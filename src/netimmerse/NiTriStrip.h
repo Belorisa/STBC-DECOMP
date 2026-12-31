@@ -25,10 +25,16 @@
 #include "NiTriStripData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x80E3C0 ??_GNiTriStrip@@UAEPAXI@Z
-// FUNCTION: STBC 0x80E3E0 ??1NiTriStrip@@UAE@XZ
+// FUNCTION: STBC 0x80E3C0 ??_GNiTriStrip@@UAEPAXI@Z @netimmerse/NiTriStrip
+// FUNCTION: STBC 0x80E3E0 ??1NiTriStrip@@UAE@XZ @netimmerse/NiTriStrip
 class NiTriStrip : public NiTriBasedGeom {
 public:
+	// FUNCTION: STBC 0x80E3B0 ?GetRTTI@NiTriStrip@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriStrip
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriStrip );
+public:
+
 	/*
 	================
 	NiTriStrip::LinkRecord
@@ -40,16 +46,10 @@ public:
 	model data's link ID at 0x28; its destructor (0x80E090) frees the array.
 	================
 	*/
-	// FUNCTION: STBC 0x80E070 ??_GLinkRecord@NiTriStrip@@UAEPAXI@Z
-	// FUNCTION: STBC 0x80E090 ??1LinkRecord@NiTriStrip@@UAE@XZ
+	// FUNCTION: STBC 0x80E070 ??_GLinkRecord@NiTriStrip@@UAEPAXI@Z @netimmerse/NiTriStrip
+	// FUNCTION: STBC 0x80E090 ??1LinkRecord@NiTriStrip@@UAE@XZ @netimmerse/NiTriStrip
 	class LinkRecord : public NiTriBasedGeom::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80E3B0 ?GetRTTI@NiTriStrip@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -84,8 +84,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriStrip *dest );
-
 	// the class's own active counts, which read the member where the base
 	// classes' go through the virtual accessor (AnimOnly.exe 0x453930 and
 	// 0x453900, in NiTriStrip.cpp, called by Display)
@@ -103,5 +101,24 @@ protected:
 };
 
 NiRegisterStream( NiTriStrip );
+
+/*
+================
+NiTriStrip::GetPickInfo
+
+The strip's next three vertices, the odd triangles wound the other way.
+================
+*/
+// FUNCTION: STBC 0x80E400 ?GetPickInfo@NiTriStrip@@UAEXGAAG00@Z @netimmerse/NiTriStrip
+inline void NiTriStrip::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
+	index0 = index;
+	if ( index % 2 == 0 ) {
+		index1 = index + 1;
+		index2 = index + 2;
+	} else {
+		index1 = index + 2;
+		index2 = index + 1;
+	}
+}
 
 #endif /* !__NITRISTRIP_H__ */

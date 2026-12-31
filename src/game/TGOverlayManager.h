@@ -109,6 +109,7 @@ public:
 	void			RemoveFamily( char *controller, char *family );
 	// Plays a copy of the phoneme at its own duration (invented name).
 	void			ShowPhoneme( TGPhoneme *phoneme );
+	void			ShowPhoneme( long id );		// the phoneme filed under the ID (name invented)
 	// Files the phoneme under the next ID and returns the ID; 0 for no
 	// phoneme.
 	long			AddPhoneme( TGPhoneme *phoneme );

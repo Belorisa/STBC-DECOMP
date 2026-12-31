@@ -23,9 +23,17 @@
 #include "NiVisKey.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x006cc860 ??_GNiVisData@@UAEPAXI@Z @netimmerse/NiVisController
+// FUNCTION: STBC 0x006cc860 ??_GNiVisData@@UAEPAXI@Z @game/TGAnimationEntry
 class NiVisData : public NiObject {
 public:
+	// FUNCTION: STBC 0x6CC850 ?GetRTTI@NiVisData@@UBEPBVNiRTTI@@XZ @game/TGAnimationEntry
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// cloning: the object itself, as NiObject's; the class keeps its own
+	// copy (AnimOnly.exe 0x4A737F)
+	NiDeclareClone( NiVisData );
+public:
+
 	/*
 	================
 	NiVisData::LinkRecord
@@ -35,15 +43,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007b5e50 ??_GLinkRecord@NiVisData@@UAEPAXI@Z @netimmerse/NiVisData
+	// FUNCTION: STBC 0x7B5E70 ??1LinkRecord@NiVisData@@UAE@XZ @netimmerse/NiVisData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x6CC850 ?GetRTTI@NiVisData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning: the object itself, as NiObject's; the class keeps its own
-	// copy (AnimOnly.exe 0x4A737F)
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

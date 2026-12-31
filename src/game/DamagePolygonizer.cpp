@@ -9,10 +9,18 @@
 */
 
 #include <iostream>
-#include "DamagePolygonizer.h"
 // retail's registration run has only these engine classes, in this order: no NiMain.h
+// NiColor.h and NiPoint2.h first: DamageTool.exe's object counts their seven static members ahead of NiObject's registration (_$E79)
+#include "NiColor.h"
+#include "NiPoint2.h"
+#include "NiTriShape.h"
+#include "NiNode.h"
 #include "NiTextureProperty.h"
 #include "NiBinaryVoxelExtraData.h"
+// retail keeps the two headers' inline copies (0x4C4BE0 to 0x4C5000) between NiBinaryVoxelExtraData's registration (0x4C4BA0)
+// and NiFlipController's, MetaVolumePolygonizer's ahead of FeatureCollector's, as DamageTool.exe does (0x417060, 0x4170B0)
+#include "DamagePolygonizer.h"
+#include "DamageMesh.h"
 // retail's run registers NiFlipController (0x4C50F0)
 #include "NiFlipController.h"
 #include "NiTextureModeProperty.h"
@@ -25,88 +33,88 @@
 #include "NiLinesData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004c4bb0 _$E251
-// FUNCTION: STBC 0x004c4bd0 _$E250
+// FUNCTION: STBC 0x004c4bb0 _$E268
+// FUNCTION: STBC 0x004c4bd0 _$E267
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004c50f0 _$E196
-// FUNCTION: STBC 0x004c5100 _$E195
+// FUNCTION: STBC 0x004c50f0 _$E211
+// FUNCTION: STBC 0x004c5100 _$E210
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004c2510 _$E32
-// FUNCTION: STBC 0x004c2520 _$E29
-// FUNCTION: STBC 0x004c2530 _$E31
-// FUNCTION: STBC 0x004c2540 _$E30
-// FUNCTION: STBC 0x004c2900 _$E38
-// FUNCTION: STBC 0x004c2910 _$E35
-// FUNCTION: STBC 0x004c2920 _$E37
-// FUNCTION: STBC 0x004c2930 _$E36
+// FUNCTION: STBC 0x004c2510 _$E36
+// FUNCTION: STBC 0x004c2520 _$E33
+// FUNCTION: STBC 0x004c2530 _$E35
+// FUNCTION: STBC 0x004c2540 _$E34
+// FUNCTION: STBC 0x004c2900 _$E42
+// FUNCTION: STBC 0x004c2910 _$E39
+// FUNCTION: STBC 0x004c2920 _$E41
+// FUNCTION: STBC 0x004c2930 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004c3b00 _$E68
-// FUNCTION: STBC 0x004c3b10 _$E67
-// FUNCTION: STBC 0x004c3b20 _$E86
-// FUNCTION: STBC 0x004c3b30 _$E85
-// FUNCTION: STBC 0x004c3b40 _$E90
-// FUNCTION: STBC 0x004c3b50 _$E89
-// FUNCTION: STBC 0x004c3b60 _$E94
-// FUNCTION: STBC 0x004c3b70 _$E93
-// FUNCTION: STBC 0x004c3b80 _$E98
-// FUNCTION: STBC 0x004c3b90 _$E97
-// FUNCTION: STBC 0x004c3ba0 _$E115
-// FUNCTION: STBC 0x004c3bb0 _$E114
-// FUNCTION: STBC 0x004c3c90 _$E121
-// FUNCTION: STBC 0x004c3ca0 _$E120
-// FUNCTION: STBC 0x004c3f90 _$E125
-// FUNCTION: STBC 0x004c3fa0 _$E124
-// FUNCTION: STBC 0x004c4150 _$E129
-// FUNCTION: STBC 0x004c4160 _$E128
-// FUNCTION: STBC 0x004c4170 _$E136
-// FUNCTION: STBC 0x004c4180 _$E135
-// FUNCTION: STBC 0x004c41d0 _$E140
-// FUNCTION: STBC 0x004c41e0 _$E139
-// FUNCTION: STBC 0x004c42a0 _$E146
-// FUNCTION: STBC 0x004c42b0 _$E145
-// FUNCTION: STBC 0x004c42c0 _$E151
-// FUNCTION: STBC 0x004c42d0 _$E150
-// FUNCTION: STBC 0x004c42e0 _$E155
-// FUNCTION: STBC 0x004c42f0 _$E154
-// FUNCTION: STBC 0x004c43c0 _$E166
-// FUNCTION: STBC 0x004c43d0 _$E165
-// FUNCTION: STBC 0x004c43e0 _$E179
-// FUNCTION: STBC 0x004c43f0 _$E178
-// FUNCTION: STBC 0x004c45d0 _$E184
-// FUNCTION: STBC 0x004c45e0 _$E183
-// FUNCTION: STBC 0x004c4890 _$E188
-// FUNCTION: STBC 0x004c48a0 _$E187
-// FUNCTION: STBC 0x004c4b90 _$E192
-// FUNCTION: STBC 0x004c4ba0 _$E191
-// FUNCTION: STBC 0x004c5110 _$E201
-// FUNCTION: STBC 0x004c5120 _$E200
-// FUNCTION: STBC 0x004c5130 _$E206
-// FUNCTION: STBC 0x004c5140 _$E205
-// FUNCTION: STBC 0x004c5150 _$E212
-// FUNCTION: STBC 0x004c5160 _$E211
-// FUNCTION: STBC 0x004c5170 _$E217
-// FUNCTION: STBC 0x004c5180 _$E216
-// FUNCTION: STBC 0x004c5190 _$E222
-// FUNCTION: STBC 0x004c51a0 _$E221
-// FUNCTION: STBC 0x004c51b0 _$E227
-// FUNCTION: STBC 0x004c51c0 _$E226
-// FUNCTION: STBC 0x004c51d0 _$E231
-// FUNCTION: STBC 0x004c51e0 _$E230
-// FUNCTION: STBC 0x004c51f0 _$E235
-// FUNCTION: STBC 0x004c5200 _$E234
+// FUNCTION: STBC 0x004c3b00 _$E98
+// FUNCTION: STBC 0x004c3b10 _$E97
+// FUNCTION: STBC 0x004c3b20 _$E102
+// FUNCTION: STBC 0x004c3b30 _$E101
+// FUNCTION: STBC 0x004c3b40 _$E106
+// FUNCTION: STBC 0x004c3b50 _$E105
+// FUNCTION: STBC 0x004c3b60 _$E110
+// FUNCTION: STBC 0x004c3b70 _$E109
+// FUNCTION: STBC 0x004c3b80 _$E114
+// FUNCTION: STBC 0x004c3b90 _$E113
+// FUNCTION: STBC 0x004c3ba0 _$E120
+// FUNCTION: STBC 0x004c3bb0 _$E119
+// FUNCTION: STBC 0x004c3c90 _$E127
+// FUNCTION: STBC 0x004c3ca0 _$E126
+// FUNCTION: STBC 0x004c3f90 _$E137
+// FUNCTION: STBC 0x004c3fa0 _$E136
+// FUNCTION: STBC 0x004c4150 _$E141
+// FUNCTION: STBC 0x004c4160 _$E140
+// FUNCTION: STBC 0x004c4170 _$E148
+// FUNCTION: STBC 0x004c4180 _$E147
+// FUNCTION: STBC 0x004c41d0 _$E152
+// FUNCTION: STBC 0x004c41e0 _$E151
+// FUNCTION: STBC 0x004c42a0 _$E158
+// FUNCTION: STBC 0x004c42b0 _$E157
+// FUNCTION: STBC 0x004c42c0 _$E163
+// FUNCTION: STBC 0x004c42d0 _$E162
+// FUNCTION: STBC 0x004c42e0 _$E167
+// FUNCTION: STBC 0x004c42f0 _$E166
+// FUNCTION: STBC 0x004c43c0 _$E174
+// FUNCTION: STBC 0x004c43d0 _$E173
+// FUNCTION: STBC 0x004c43e0 _$E188
+// FUNCTION: STBC 0x004c43f0 _$E187
+// FUNCTION: STBC 0x004c45d0 _$E193
+// FUNCTION: STBC 0x004c45e0 _$E192
+// FUNCTION: STBC 0x004c4890 _$E197
+// FUNCTION: STBC 0x004c48a0 _$E196
+// FUNCTION: STBC 0x004c4b90 _$E201
+// FUNCTION: STBC 0x004c4ba0 _$E200
+// FUNCTION: STBC 0x004c5110 _$E216
+// FUNCTION: STBC 0x004c5120 _$E215
+// FUNCTION: STBC 0x004c5130 _$E221
+// FUNCTION: STBC 0x004c5140 _$E220
+// FUNCTION: STBC 0x004c5150 _$E227
+// FUNCTION: STBC 0x004c5160 _$E226
+// FUNCTION: STBC 0x004c5170 _$E232
+// FUNCTION: STBC 0x004c5180 _$E231
+// FUNCTION: STBC 0x004c5190 _$E237
+// FUNCTION: STBC 0x004c51a0 _$E236
+// FUNCTION: STBC 0x004c51b0 _$E242
+// FUNCTION: STBC 0x004c51c0 _$E241
+// FUNCTION: STBC 0x004c51d0 _$E246
+// FUNCTION: STBC 0x004c51e0 _$E245
+// FUNCTION: STBC 0x004c51f0 _$E250
+// FUNCTION: STBC 0x004c5200 _$E249
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x004bcbc0 _$E238
+// FUNCTION: STBC 0x004bcbc0 _$E253
 
 // DATA: STBC 0x00983c60
-// FUNCTION: STBC 0x004bcbd0 _$E237
+// FUNCTION: STBC 0x004bcbd0 _$E252
 FeatureCollector *MetaVolumePolygonizer::featureCollector = new FeatureCollector( false, false, false );
 // DATA: STBC 0x00984478
-// FUNCTION: STBC 0x004bcc40 _$E241
-// FUNCTION: STBC 0x004bcc50 _$E240
+// FUNCTION: STBC 0x004bcc40 _$E256
+// FUNCTION: STBC 0x004bcc50 _$E255
 NiColor MetaVolumePolygonizer::gridColors[5];
 // DATA: STBC 0x0098406c
 unsigned int MetaVolumePolygonizer::cubeEdges[256];
@@ -325,9 +333,9 @@ void MetaVolumePolygonizer::DeleteGrids() {
 }
 
 // a cube's lower corners, as offsets in x and y; the upper ones are the
-// same at z + 1 (name invented)
+// same at z + 1 (DamageTool.exe's Vert2dKeyTable, a static of UpdateVoxel there)
 // DATA: STBC 0x0088c6f4
-static const int cubeCornerOffsets[4][2] = {
+static const int vert2dKeyTable[4][2] = {
 	{ 0, 0 },
 	{ 0, 1 },
 	{ 1, 1 },
@@ -461,7 +469,7 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 
 	bool weighed[8] = { false, false, false, false, false, false, false, false };
 	for ( i = 0; i < 4; i++ ) {
-		int index = ( y + cubeCornerOffsets[i][1] - boxLower[1] ) * layerSize[0] - boxLower[0] + x + cubeCornerOffsets[i][0];
+		int index = ( y + vert2dKeyTable[i][1] - boxLower[1] ) * layerSize[0] - boxLower[0] + x + vert2dKeyTable[i][0];
 		if ( !layerWeighed[0][index] ) {
 			weighed[i] = true;
 			layerWeights[0][index] = MetaVolumePool::GetSampleAtPoint( cube.corners[i], nearVolumes );
@@ -484,13 +492,13 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 		int corner = cubeCornerOrder[i];
 		if ( cube.weights[corner] > breakLevel ) {
 			if ( weighed[corner] ) {
-				ClearPoint( x + cubeCornerOffsets[corner][0], y + cubeCornerOffsets[corner][1], z );
+				ClearPoint( x + vert2dKeyTable[corner][0], y + vert2dKeyTable[corner][1], z );
 			}
 			corners |= 1 << corner;
 		}
 		if ( cube.weights[corner + 4] > breakLevel ) {
 			if ( weighed[corner] ) {
-				ClearPoint( x + cubeCornerOffsets[corner][0], y + cubeCornerOffsets[corner][1], z + 1 );
+				ClearPoint( x + vert2dKeyTable[corner][0], y + vert2dKeyTable[corner][1], z + 1 );
 			}
 			corners |= 1 << ( corner + 4 );
 		}
@@ -883,11 +891,11 @@ void MetaVolumePolygonizer::Refresh( void ) {
 
 /*
 ================
-MetaVolumePolygonizer::SetVoxelData
+MetaVolumePolygonizer::SetClippingVolume
 ================
 */
 // FUNCTION: STBC 0x004bf440
-void MetaVolumePolygonizer::SetVoxelData( NiBinaryVoxelExtraData *data, bool clear ) {
+void MetaVolumePolygonizer::SetClippingVolume( NiBinaryVoxelExtraData *data, bool clear ) {
 	voxelData = data;
 	// Retail calls NiPoint3's operator= (cost 57) for both corners (0x4BF49C, 0x4BF4A8) and then expands SetSize (129,
 	// 0x4BF4F2) and the grid's Clear (66): the top-level budget never rises, so the corners were copied inside an
@@ -926,11 +934,11 @@ void MetaVolumePolygonizer::SetVoxelData( NiBinaryVoxelExtraData *data, bool cle
 	cellCount = grid->setCount;
 }
 
-// The marching-cube tables (invented names). Retail holds them, with neighbourOffsets, as one run
-// of .data in this order (0x8DD350-0x8E0CDC), so none of them is const. The edges a pattern of set
-// corners makes the surface cross, one bit per edge
+// The marching-cube tables, under DamageTool.exe's names. Retail holds them, with neighbourOffsets (name
+// invented), as one run of .data in this order (0x8DD350-0x8E0CDC), so none of them is const. The edges
+// a pattern of set corners makes the surface cross, one bit per edge (EdgesNeeds there)
 // DATA: STBC 0x008dd350
-static unsigned int cubeEdgeFlags[256] = {
+static unsigned int edgesNeeds[256] = {
 	0x000, 0x109, 0x203, 0x30A, 0x406, 0x50F, 0x605, 0x70C,
 	0x80C, 0x905, 0xA0F, 0xB06, 0xC0A, 0xD03, 0xE09, 0xF00,
 	0x190, 0x099, 0x393, 0x29A, 0x596, 0x49F, 0x795, 0x69C,
@@ -966,9 +974,9 @@ static unsigned int cubeEdgeFlags[256] = {
 };
 
 // per pattern the triangles of the surface as triples of edges, -1 past the last
-// (name invented)
+// (DamageTool.exe's TriTable)
 // DATA: STBC 0x008dd750
-static int cubeTriangleTable[256][13] = {
+static int triTable[256][13] = {
 	{ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
 	{ 8, 3, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
 	{ 9, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
@@ -1259,9 +1267,9 @@ static unsigned short neighbourOffsets[26][3] = {
 	{ 1, 1, 1 }
 };
 
-// each edge's two corners (name invented)
+// each edge's two corners (DamageTool.exe's EdgeTable)
 // DATA: STBC 0x008e0bec
-static int cubeEdgeCorners[12][2] = {
+static int edgeTable[12][2] = {
 	{ 0, 1 },
 	{ 1, 2 },
 	{ 3, 2 },
@@ -1276,9 +1284,9 @@ static int cubeEdgeCorners[12][2] = {
 	{ 3, 7 },
 };
 
-// each edge's midpoint in half cells from the cell's lower corner (name invented)
+// each edge's midpoint in half cells from the cell's lower corner (DamageTool.exe's VertKeyTable)
 // DATA: STBC 0x008e0c4c
-static int cubeEdgeMidpoints[12][3] = {
+static int vertKeyTable[12][3] = {
 	{ 0, 1, 0 },
 	{ 1, 2, 0 },
 	{ 2, 1, 0 },
@@ -1334,7 +1342,7 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBsp *tree ) {
 		}
 	}
 	PopVoxelClipedTris( cube.key );
-	if ( !cubeEdgeFlags[pattern] ) {
+	if ( !edgesNeeds[pattern] ) {
 		if ( pattern == 0xFF && !breakableComponentsEnabled ) {
 			grid->Clear( cube.x, cube.y, cube.z );
 		}
@@ -1342,9 +1350,9 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBsp *tree ) {
 	}
 	pattern = ~pattern & 0xFF;
 	for ( int edge = 0; edge < 12; edge++ ) {
-		if ( cubeEdgeFlags[pattern] & ( 1 << edge ) ) {
-			int from = cubeEdgeCorners[edge][0];
-			int to = cubeEdgeCorners[edge][1];
+		if ( edgesNeeds[pattern] & ( 1 << edge ) ) {
+			int from = edgeTable[edge][0];
+			int to = edgeTable[edge][1];
 			cube.edgePoints[edge] = GetEdgePoint( cube.corners[from], cube.corners[to], cube.weights[from], cube.weights[to], isoLevel );
 			cube.edgeVertices[edge] = -1;
 		} else {
@@ -1352,13 +1360,13 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBsp *tree ) {
 		}
 	}
 	NiTList<VoxelBsp::ClipedPoly *> clipped( 2 );
-	for ( int entry = 0; cubeTriangleTable[pattern][entry] != -1; entry += 3 ) {
+	for ( int entry = 0; triTable[pattern][entry] != -1; entry += 3 ) {
 		VoxelBsp::ClipedPoly *polygon = new VoxelBsp::ClipedPoly( 12 );
-		polygon->vertices[0] = cube.edgePoints[cubeTriangleTable[pattern][entry]];
-		polygon->vertices[1] = cube.edgePoints[cubeTriangleTable[pattern][entry + 1]];
-		polygon->vertices[2] = cube.edgePoints[cubeTriangleTable[pattern][entry + 2]];
+		polygon->vertices[0] = cube.edgePoints[triTable[pattern][entry]];
+		polygon->vertices[1] = cube.edgePoints[triTable[pattern][entry + 1]];
+		polygon->vertices[2] = cube.edgePoints[triTable[pattern][entry + 2]];
 		polygon->count = 3;
-		tree->Clip( polygon, &clipped );
+		tree->Clip( polygon, clipped );
 	}
 	if ( clipped.GetSize() > 0 ) {
 		NiTListIterator pos = clipped.GetHeadPos();
@@ -1400,8 +1408,8 @@ midpoint in half cells, packed as a cell's key is (invented)
 ================
 */
 inline __int64 GetEdgeKey( const Voxel &cube, int edge ) {
-	return ( ( ( (__int64)(unsigned short)( cube.x * 2 + cubeEdgeMidpoints[edge][0] ) << 16 )
-		| (unsigned short)( cube.y * 2 + cubeEdgeMidpoints[edge][1] ) ) << 16 ) | (unsigned short)( cube.z * 2 + cubeEdgeMidpoints[edge][2] );
+	return ( ( ( (__int64)(unsigned short)( cube.x * 2 + vertKeyTable[edge][0] ) << 16 )
+		| (unsigned short)( cube.y * 2 + vertKeyTable[edge][1] ) ) << 16 ) | (unsigned short)( cube.z * 2 + vertKeyTable[edge][2] );
 }
 
 /*
@@ -1425,7 +1433,7 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube ) {
 		}
 	}
 	voxelTris.RemoveAt( cube.key );
-	if ( !cubeEdgeFlags[pattern] ) {
+	if ( !edgesNeeds[pattern] ) {
 		if ( pattern == 0xFF && !breakableComponentsEnabled ) {
 			grid->Clear( cube.x, cube.y, cube.z );
 		}
@@ -1433,9 +1441,9 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube ) {
 	}
 	pattern = ~pattern & 0xFF;
 	for ( int edge = 0; edge < 12; edge++ ) {
-		if ( cubeEdgeFlags[pattern] & ( 1 << edge ) ) {
-			int from = cubeEdgeCorners[edge][0];
-			int to = cubeEdgeCorners[edge][1];
+		if ( edgesNeeds[pattern] & ( 1 << edge ) ) {
+			int from = edgeTable[edge][0];
+			int to = edgeTable[edge][1];
 			__int64 key = GetEdgeKey( cube, edge );
 			VertexInfo vertex;
 			if ( !sharedVertices.GetAt( key, vertex ) ) {
@@ -1454,9 +1462,9 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube ) {
 	TriIndex triangles;
 	memset( &triangles, 0xFF, sizeof( triangles ) );
 	int added = 0;
-	for ( int entry = 0; cubeTriangleTable[pattern][entry] != -1; entry += 3 ) {
-		triangles.indices[added++] = featureCollector->PushTri( (unsigned short)cube.edgeVertices[cubeTriangleTable[pattern][entry]],
-			(unsigned short)cube.edgeVertices[cubeTriangleTable[pattern][entry + 1]], (unsigned short)cube.edgeVertices[cubeTriangleTable[pattern][entry + 2]] );
+	for ( int entry = 0; triTable[pattern][entry] != -1; entry += 3 ) {
+		triangles.indices[added++] = featureCollector->PushTri( (unsigned short)cube.edgeVertices[triTable[pattern][entry]],
+			(unsigned short)cube.edgeVertices[triTable[pattern][entry + 1]], (unsigned short)cube.edgeVertices[triTable[pattern][entry + 2]] );
 	}
 	voxelTris.SetAt( cube.key, triangles );
 }

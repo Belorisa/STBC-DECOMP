@@ -33,7 +33,7 @@ class ShipSubsystem;
 #define ET_DAMAGE_ICON_BLINK	0x8000B3
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00540700 ??_GDamageIcon@@UAEPAXI@Z
+// FUNCTION: STBC 0x00540700 ??_GDamageIcon@@UAEPAXI@Z @game/DamageDisplay
 class DamageIcon : public TGIcon {
 public:
 	// The icon numbers of the "DamageIcons" group, in the order Icons/DamageIcons.py loads the textures
@@ -53,22 +53,28 @@ public:
 	virtual			~DamageIcon( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00540650 ?GetObjType@DamageIcon@@UAEHXZ
+	// FUNCTION: STBC 0x00540650 ?GetObjType@DamageIcon@@UAEHXZ @game/DamageDisplay
 	virtual int		GetObjType( void ) { return CT_DAMAGE_ICON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00540660 ?IsTypeOf@DamageIcon@@UAE_NH@Z @game/DamageDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_DAMAGE_ICON ) {
+			return true;
+		}
+		return TGIcon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x005406c0 ?GetClassName@DamageIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x005406c0 ?GetClassNameA@DamageIcon@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetClassName( void ) { return "DamageIcon"; }
-	// FUNCTION: STBC 0x005406d0 ?GetSwigTypeName@DamageIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x005406d0 ?GetSwigTypeName@DamageIcon@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_DamageIcon"; }
-	// FUNCTION: STBC 0x005406e0 ?GetPythonClassName@DamageIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x005406e0 ?GetPythonClassName@DamageIcon@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetPythonClassName( void ) { return "DamageIconPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x005406f0 ?GetClassHandlers@DamageIcon@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x005406f0 ?GetClassHandlers@DamageIcon@@UAEPAVTGEventHandlerTable@@XZ @game/DamageDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	ShipSubsystem *	GetSubsystem( void ) { return subsystem; }
@@ -93,18 +99,5 @@ protected:
 	long			expireEventID;			// 0x5C that timer's event (invented name)
 	bool			blinking;				// 0x60 the blink timer runs (invented name)
 };
-
-/*
-================
-DamageIcon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00540660 ?IsTypeOf@DamageIcon@@UAE_NH@Z
-inline bool DamageIcon::IsTypeOf( int type ) {
-	if ( type == CT_DAMAGE_ICON ) {
-		return true;
-	}
-	return TGIcon::IsTypeOf( type );
-}
 
 #endif /* !__DAMAGEICON_H__ */

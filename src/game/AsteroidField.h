@@ -61,18 +61,29 @@ public:
 	virtual			~AsteroidField( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00419980 ?GetObjType@AsteroidField@@UAEHXZ @game/AsteroidField
+	virtual int		GetObjType( void ) { return CT_ASTEROID_FIELD; }
+	// FUNCTION: STBC 0x00419990 ?IsTypeOf@AsteroidField@@UAE_NH@Z @game/AsteroidField
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ASTEROID_FIELD ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004199f0 ?GetClassNameA@AsteroidField@@UAEPADXZ @game/AsteroidField
+	virtual char *	GetClassName( void ) { return "AsteroidField"; }
+	// FUNCTION: STBC 0x00419a00 ?GetSwigTypeName@AsteroidField@@UAEPADXZ @game/AsteroidField
+	virtual char *	GetSwigTypeName( void ) { return "_p_AsteroidField"; }
+	// FUNCTION: STBC 0x00419a10 ?GetPythonClassName@AsteroidField@@UAEPADXZ @game/AsteroidField
+	virtual char *	GetPythonClassName( void ) { return "AsteroidFieldPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00419a20 ?GetClassHandlers@AsteroidField@@UAEPAVTGEventHandlerTable@@XZ @game/AsteroidField
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 	// The class's handler methods by name, and in the class's table (invented names).
@@ -102,6 +113,7 @@ public:
 	bool	IsShipInside( ShipClass * );
 	static AsteroidField *	GetObject( SetClass *, char * );
 	static AsteroidField *	GetObjectByID( SetClass *, long id );
+	static AsteroidField **	GetClassObjects( SetClass *set, int *count );		// invented name
 	static int	GetNumClassObjects( SetClass * );
 
 	float			GetOuterFieldRadius( void ) { return outerFieldRadius; }

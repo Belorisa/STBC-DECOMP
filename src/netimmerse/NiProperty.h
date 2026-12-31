@@ -27,10 +27,21 @@
 #include "NiStreamMacros.h"
 #include "NiTSimpleList.h"
 
-// FUNCTION: STBC 0x0040db00 ??_GNiProperty@@UAEPAXI@Z @game/CharacterClass
-// FUNCTION: STBC 0x0040dac0 ??1NiProperty@@UAE@XZ @game/AnimTSParticleController
+// FUNCTION: STBC 0x0040db00 ??_GNiProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x0040dac0 ??1NiProperty@@UAE@XZ @game/SetClass
 class NiProperty : public NiObjectNET {
 public:
+	// registers the class's loader once; every unit that includes this
+	// header calls it from a static initializer (0x7DBB00)
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+
+	// FUNCTION: STBC 0x40DAF0 ?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiProperty );
+public:
+
 	/*
 	================
 	NiProperty::LinkRecord
@@ -42,21 +53,11 @@ public:
 	record's vtable (??_7LinkRecord@NiProperty@@6B@) too.
 	================
 	*/
-	// FUNCTION: STBC 0x008027f0 ??_GLinkRecord@NiProperty@@UAEPAXI@Z @netimmerse/NiStencilProperty
-	// FUNCTION: STBC 0x008027c0 ??1LinkRecord@NiProperty@@UAE@XZ @netimmerse/NiStencilProperty
+	// FUNCTION: STBC 0x008027f0 ??_GLinkRecord@NiProperty@@UAEPAXI@Z @netimmerse/NiMultiTextureProperty
+	// FUNCTION: STBC 0x008027c0 ??1LinkRecord@NiProperty@@UAE@XZ @netimmerse/NiMultiTextureProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
 
-	// registers the class's loader once; every unit that includes this
-	// header calls it from a static initializer (0x7DBB00)
-	static int				RegisterLoader();
-	static void				CreateFromStream( NiStream &stream, NiObject *&object );
-
-	// FUNCTION: STBC 0x40DAF0 ?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 	virtual void			CleanupClone();
 
 	// streaming
@@ -98,14 +99,12 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiProperty *dest );
-
 	// packed fields of the flags (Gamebryo lineage: NiDeclareFlags); the
 	// out-of-line copies 0x40DA60 and 0x40DA90 come from a game unit
-	// FUNCTION: STBC 0x40DA60 ?SetField@NiProperty@@IAEXGGG@Z @game/AnimTSParticleController
+	// FUNCTION: STBC 0x40DA60 ?SetField@NiProperty@@IAEXGGG@Z @game/SetClass
 	void					SetField( unsigned short value, unsigned short mask, unsigned short pos ) { flags = ( flags & ~( mask << pos ) ) | ( value << pos ); }
 	unsigned short			GetField( unsigned short mask, unsigned short pos ) const { return ( flags >> pos ) & mask; }
-	// FUNCTION: STBC 0x40DA90 ?SetBit@NiProperty@@IAEX_NG@Z @game/AnimTSParticleController
+	// FUNCTION: STBC 0x40DA90 ?SetBit@NiProperty@@IAEX_NG@Z @game/SetClass
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }
 	bool					GetBit( unsigned short pos ) const { return ( flags >> pos ) & 1; }
 
@@ -119,7 +118,7 @@ NiRegisterStream( NiProperty );
 NiProperty::NiProperty
 ================
 */
-// FUNCTION: STBC 0x40DAD0 ??0NiProperty@@QAE@XZ @game/FlareController
+// FUNCTION: STBC 0x40DAD0 ??0NiProperty@@QAE@XZ @game/SetClass
 inline NiProperty::NiProperty() {
 	flags = 0;
 }

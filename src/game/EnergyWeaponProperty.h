@@ -24,15 +24,14 @@
 #define __ENERGYWEAPONPROPERTY_H__
 
 #include "WeaponProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type EnergyWeaponProperty::Cast (0x681150) checks.
 #define CT_ENERGY_WEAPON_PROPERTY		0x8131
 
-// FUNCTION: STBC 0x006813c0 ??_GEnergyWeaponProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x006813c0 ??_GEnergyWeaponProperty@@UAEPAXI@Z @game/EnergyWeaponProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class EnergyWeaponProperty : public WeaponProperty {
 public:
@@ -40,20 +39,47 @@ public:
 	virtual			~EnergyWeaponProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00681240 ?GetObjType@EnergyWeaponProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00681240 ?GetObjType@EnergyWeaponProperty@@UAEHXZ @game/EnergyWeaponProperty
 	virtual int		GetObjType( void ) { return CT_ENERGY_WEAPON_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00681250 ?IsTypeOf@EnergyWeaponProperty@@UAE_NH@Z @game/EnergyWeaponProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ENERGY_WEAPON_PROPERTY ) {
+			return true;
+		}
+		return WeaponProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00681290 ?GetClassName@EnergyWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00681290 ?GetClassNameA@EnergyWeaponProperty@@UAEPADXZ @game/EnergyWeaponProperty
 	virtual char *	GetClassName( void ) { return "EnergyWeaponProperty"; }
-	// FUNCTION: STBC 0x006812a0 ?GetSwigTypeName@EnergyWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006812a0 ?GetSwigTypeName@EnergyWeaponProperty@@UAEPADXZ @game/EnergyWeaponProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_EnergyWeaponProperty"; }
-	// FUNCTION: STBC 0x006812b0 ?GetPythonClassName@EnergyWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006812b0 ?GetPythonClassName@EnergyWeaponProperty@@UAEPADXZ @game/EnergyWeaponProperty
 	virtual char *	GetPythonClassName( void ) { return "EnergyWeaponPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.EnergyWeaponProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x006812c0 ?WriteScript@EnergyWeaponProperty@@UAEXPAVTGStream@@@Z @game/EnergyWeaponProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.EnergyWeaponProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual bool	Copy( TGModelProperty *property );
 
@@ -93,18 +119,5 @@ protected:
 	float			indicatorIconPositionX;	// 0x88
 	float			indicatorIconPositionY;	// 0x8C
 };
-
-/*
-================
-EnergyWeaponProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00681250
-inline bool EnergyWeaponProperty::IsTypeOf( int type ) {
-	if ( type == CT_ENERGY_WEAPON_PROPERTY ) {
-		return true;
-	}
-	return WeaponProperty::IsTypeOf( type );
-}
 
 #endif /* !__ENERGYWEAPONPROPERTY_H__ */

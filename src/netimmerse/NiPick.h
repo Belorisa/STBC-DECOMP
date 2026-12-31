@@ -35,14 +35,14 @@
 #ifndef __NIPICK_H__
 #define __NIPICK_H__
 
-#include "NiTArray.h"
-#include "NiPointer.h"
-#include "NiPoint2.h"
-#include "NiPoint3.h"
+// Gamebryo 1.1.2's list, which DamageTool.exe's initialiser numbers show in its NiPick,
+// NiOBBox, NiOBBRoot, NiOBBNode and NiOBBLeaf objects: NiColor.h's four static members
+// ahead of NiNode.h, NiPoint2.h's three behind NiNode's registration
 #include "NiColor.h"
-
-class NiAVObject;
-class NiNode;
+#include "NiNode.h"
+#include "NiPoint3.h"
+#include "NiPoint2.h"
+#include "NiTArray.h"
 
 class NiPick {
 public:

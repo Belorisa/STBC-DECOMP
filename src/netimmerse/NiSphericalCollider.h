@@ -29,10 +29,16 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7A0620 ??_GNiSphericalCollider@@UAEPAXI@Z
-// FUNCTION: STBC 0x7A0640 ??1NiSphericalCollider@@UAE@XZ
+// FUNCTION: STBC 0x7A0620 ??_GNiSphericalCollider@@UAEPAXI@Z @netimmerse/NiSphericalCollider
+// FUNCTION: STBC 0x7A0640 ??1NiSphericalCollider@@UAE@XZ @netimmerse/NiSphericalCollider
 class NiSphericalCollider : public NiForce {
 public:
+	// FUNCTION: STBC 0x7A0610 ?GetRTTI@NiSphericalCollider@@UBEPBVNiRTTI@@XZ @netimmerse/NiSphericalCollider
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSphericalCollider );
+public:
+
 	/*
 	================
 	NiSphericalCollider::LinkRecord
@@ -41,16 +47,10 @@ public:
 	of its own (0x898444). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x7A0370 ??_GLinkRecord@NiSphericalCollider@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7A0390 ??1LinkRecord@NiSphericalCollider@@UAE@XZ
+	// FUNCTION: STBC 0x7A0370 ??_GLinkRecord@NiSphericalCollider@@UAEPAXI@Z @netimmerse/NiSphericalCollider
+	// FUNCTION: STBC 0x7A0390 ??1LinkRecord@NiSphericalCollider@@UAE@XZ @netimmerse/NiSphericalCollider
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7A0610 ?GetRTTI@NiSphericalCollider@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -65,6 +65,17 @@ public:
 
 							NiSphericalCollider();
 
+	// the setters (Gamebryo lineage names, SetBounce the collider base's there;
+	// SetUnknown18 and SetUnknown1C: names invented, after the members). Retail
+	// has no caller; the SDK's STBCExporter.dlu expands them (0x1003BC64 to
+	// 0x1003BCCE). The world copy of the position is set with the model one,
+	// until UpdateWorld comes
+	void					SetRadius( float radius_ );
+	void					SetPos( const NiPoint3 &pos );
+	void					SetBounce( float bounce_ );
+	void					SetUnknown18( float value );
+	void					SetUnknown1C( float value );
+
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
@@ -72,8 +83,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiSphericalCollider *dest );
-
 	float					radius;
 	float					radiusSquared;
 	float					bounce;			// the share of the velocity kept after a hit
@@ -84,5 +93,51 @@ protected:
 };
 
 NiRegisterStream( NiSphericalCollider );
+
+/*
+================
+NiSphericalCollider::SetRadius
+================
+*/
+inline void NiSphericalCollider::SetRadius( float radius_ ) {
+	radius = radius_;
+	radiusSquared = radius_ * radius_;
+}
+
+/*
+================
+NiSphericalCollider::SetPos
+================
+*/
+inline void NiSphericalCollider::SetPos( const NiPoint3 &pos ) {
+	position = worldPosition = pos;
+}
+
+/*
+================
+NiSphericalCollider::SetBounce
+================
+*/
+inline void NiSphericalCollider::SetBounce( float bounce_ ) {
+	bounce = bounce_;
+}
+
+/*
+================
+NiSphericalCollider::SetUnknown18
+================
+*/
+inline void NiSphericalCollider::SetUnknown18( float value ) {
+	unknown18 = value;
+}
+
+/*
+================
+NiSphericalCollider::SetUnknown1C
+================
+*/
+inline void NiSphericalCollider::SetUnknown1C( float value ) {
+	unknown1C = value;
+}
 
 #endif /* !__NISPHERICALCOLLIDER_H__ */

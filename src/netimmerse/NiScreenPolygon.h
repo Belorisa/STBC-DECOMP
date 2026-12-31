@@ -32,6 +32,9 @@
 
 #include "NiObject.h"
 #include "NiPointer.h"
+// Gamebryo 1.2.2 has it here too; DamageTool.exe's initialiser numbers count its
+// three static members between NiNode's registration and this class's
+#include "NiPoint2.h"
 #include "NiPropertyState.h"
 #include "NiStream.h"
 #include "NiTArray.h"
@@ -45,6 +48,12 @@ class NiPoint3;
 // FUNCTION: STBC 0x007e7930 ??_GNiScreenPolygon@@UAEPAXI@Z @netimmerse/NiScreenPolygon
 class NiScreenPolygon : public NiObject {
 public:
+	// FUNCTION: STBC 0x7E7920 ?GetRTTI@NiScreenPolygon@@UBEPBVNiRTTI@@XZ @netimmerse/NiScreenPolygon
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiScreenPolygon );
+public:
+
 	/*
 	================
 	NiScreenPolygon::LinkRecord
@@ -53,20 +62,13 @@ public:
 	by LinkObject (0x7E7260). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7E6FC0 ??_GLinkRecord@NiScreenPolygon@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7E6FE0 ??1LinkRecord@NiScreenPolygon@@UAE@XZ
+	// FUNCTION: STBC 0x7E6FC0 ??_GLinkRecord@NiScreenPolygon@@UAEPAXI@Z @netimmerse/NiScreenPolygon
+	// FUNCTION: STBC 0x7E6FE0 ??1LinkRecord@NiScreenPolygon@@UAE@XZ @netimmerse/NiScreenPolygon
 	class LinkRecord : public NiObject::LinkRecord {
 	public:
 		NiTArray<NiProperty *>	propertyLinkIDs;
 	};
 
-	// FUNCTION: STBC 0x7E7920 ?GetRTTI@NiScreenPolygon@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
-protected:
-	void					CopyMembers( NiScreenPolygon *dest );
 public:
 
 	// streaming

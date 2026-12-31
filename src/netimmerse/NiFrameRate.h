@@ -25,7 +25,8 @@
 	DamageTool.exe's symbols (the SDK tool links the same NiFrameRate:
 	?Init@NiFrameRate@@QAEX_NH@Z, ?SetupProperties@NiFrameRate@@AAEXXZ,
 	?GetStats@NiFrameRate@@QAEXAAN000PAH@Z...); SetColor is inline there too,
-	its signature after Gamebryo 1.1.2's. The members' names are invented.
+	its signature after Gamebryo 1.1.2's. The members' names are invented, but for
+	the two statics'.
 
 ===============================================================================
 */
@@ -35,14 +36,15 @@
 
 #include "NiAlphaProperty.h"
 #include "NiColor.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
-#include "NiScreenPolygon.h"
 #include "NiTextureModeProperty.h"
-#include "NiTextureProperty.h"
 #include "NiVertexColorProperty.h"
 
 class NiCamera;
+class NiScreenPolygon;
+class NiTextureProperty;
 
 class NiFrameRate {
 public:
@@ -111,6 +113,12 @@ protected:
 	float					digitHeight;			// 0x1D4
 	float					digitSpacing;			// 0x1D8
 	NiColorA				color;					// 0x1DC the polygons' vertex colour
+
+private:
+	// the glyphs' rows and the polygons' texture coordinates (DamageTool.exe's
+	// ms_NumberBits and ms_ScreenUVs, private there)
+	static unsigned short	numberBits[GLYPHS][16];
+	static NiPoint2			screenUVs[4];
 };
 
 #endif /* !__NIFRAMERATE_H__ */

@@ -41,6 +41,11 @@ class Order(unittest.TestCase):
         self.assertEqual(marks, ["!", " ", " ", " "])
         self.assertEqual(rows[0][5], "retail: after A, before C")
 
+    def test_out_of_order(self):
+        secs = [("a", 10), ("b", 40), ("c", None), ("d", 20), ("e", 30)]
+        self.assertEqual(comdat.out_of_order(secs), (4, [("b", 40)]))
+        self.assertEqual(comdat.out_of_order([("a", None)]), (0, []))
+
     def test_selections(self):
         sel = comdat.section_selections(coff_with_sections([1, 2, 0, 6]))
         self.assertEqual(sel, {1: 1, 2: 2, 4: 6})

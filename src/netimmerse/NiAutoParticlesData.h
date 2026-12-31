@@ -26,9 +26,16 @@
 #include "NiParticlesData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F5CD0 ??_GNiAutoNormalParticlesData@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F5CD0 ??_GNiAutoNormalParticlesData@@UAEPAXI@Z @netimmerse/NiAutoParticlesData
+// FUNCTION: STBC 0x7F5CF0 ??1NiAutoNormalParticlesData@@UAE@XZ @netimmerse/NiAutoParticlesData
 class NiAutoNormalParticlesData : public NiParticlesData {
 public:
+	// FUNCTION: STBC 0x7F5CC0 ?GetRTTI@NiAutoNormalParticlesData@@UBEPBVNiRTTI@@XZ @netimmerse/NiAutoParticlesData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAutoNormalParticlesData );
+public:
+
 	/*
 	================
 	NiAutoNormalParticlesData::LinkRecord
@@ -37,15 +44,10 @@ public:
 	vtable of its own (0x8996E8). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x007F5A00 ??_GLinkRecord@NiAutoNormalParticlesData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007F5A00 ??_GLinkRecord@NiAutoNormalParticlesData@@UAEPAXI@Z @netimmerse/NiAutoParticlesData
+	// FUNCTION: STBC 0x7F5A20 ??1LinkRecord@NiAutoNormalParticlesData@@UAE@XZ @netimmerse/NiAutoParticlesData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7F5CC0 ?GetRTTI@NiAutoNormalParticlesData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -63,9 +65,6 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiAutoNormalParticlesData *dest );
 };
 
 NiRegisterStream( NiAutoNormalParticlesData );

@@ -27,14 +27,15 @@
 #include "NiBezierPatch.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x838E20 ??_GNiBezierTriangle@@UAEPAXI@Z
+// FUNCTION: STBC 0x838E20 ??_GNiBezierTriangle@@UAEPAXI@Z @netimmerse/NiBezierTriangle
 class NiBezierTriangle : public NiBezierPatch {
 public:
-	// FUNCTION: STBC 0x838E10 ?GetRTTI@NiBezierTriangle@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x838E10 ?GetRTTI@NiBezierTriangle@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierTriangle
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// the clone gets the neighbours and their edges
+	NiDeclareClone( NiBezierTriangle );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -45,8 +46,7 @@ public:
 
 	virtual					~NiBezierTriangle();
 
-	// FUNCTION: STBC 0x838E50 ?GetMaxLevel@NiBezierTriangle@@UAEEXZ
-	virtual unsigned char	GetMaxLevel() { return 7; }
+	virtual unsigned char	GetMaxLevel();
 	virtual bool			IsEdgeSplit( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge );
 	virtual void			TessellateUniform( unsigned char level_ );
 	virtual void			TessellateAdaptive( unsigned char level_ );
@@ -81,14 +81,15 @@ public:
 	// of the last row is GRID_LAST_ROW
 	enum {
 		GRID_SEGMENTS		= 128,
-		GRID_ROW			= GRID_SEGMENTS + 1,
 		GRID_LAST_ROW		= GRID_SEGMENTS * ( GRID_SEGMENTS + 3 ) / 2
 	};
+	// the vertex cache's mark for a segment that isn't split, and the points
+	// of the grid's first row (retail keeps both ahead of GRID_STEP, unread;
+	// names invented)
+	static const unsigned short	NOT_SPLIT;
+	static const unsigned short	GRID_ROW;
 
 protected:
-	// the clone gets the neighbours and their edges
-	void					CopyMembers( NiBezierTriangle *dest );
-
 	// whether the grid segment from ( u0, v0 ) to ( u1, v1 ) is in view and
 	// longer on screen than screenTolerance allows; NiBezierRectangle's is
 	// its virtual slot 50 (name invented)
@@ -117,5 +118,15 @@ protected:
 };
 
 NiRegisterStream( NiBezierTriangle );
+
+/*
+================
+NiBezierTriangle::GetMaxLevel
+================
+*/
+// FUNCTION: STBC 0x838E50 ?GetMaxLevel@NiBezierTriangle@@UAEEXZ @netimmerse/NiBezierTriangle
+inline unsigned char NiBezierTriangle::GetMaxLevel() {
+	return 7;
+}
 
 #endif /* !__NIBEZIERTRIANGLE_H__ */

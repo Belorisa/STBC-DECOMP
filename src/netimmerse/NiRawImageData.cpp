@@ -6,21 +6,20 @@
 #include <string.h>
 
 #include "NiRawImageData.h"
-#include "renderer/NiD3DPixelFormat.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e0930 _$E90
+// FUNCTION: STBC 0x007e0930 _$E92
 // FUNCTION: STBC 0x007e0880 _$E17
 // FUNCTION: STBC 0x007e08a0 _$E15
 // FUNCTION: STBC 0x007e08b0 _$E23
 // FUNCTION: STBC 0x007e08d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e08e0 _$E53
-// FUNCTION: STBC 0x007e0920 _$E60
+// FUNCTION: STBC 0x007e08e0 _$E56
+// FUNCTION: STBC 0x007e0920 _$E63
 
-// FUNCTION: STBC 0x007de050 _$E67
-// FUNCTION: STBC 0x007de070 _$E64
+// FUNCTION: STBC 0x007de050 _$E69
+// FUNCTION: STBC 0x007de070 _$E66
 // DATA: STBC 0x9A15D0 ?rtti@NiRawImageData@@2VNiRTTI@@B
 const NiRTTI NiRawImageData::rtti( "NiRawImageData", &NiObject::rtti );
 
@@ -32,16 +31,16 @@ NiRawImageData::RegisterLoader
 // FUNCTION: STBC 0x7DE090 ?RegisterLoader@NiRawImageData@@SAHXZ
 NiImplementRegister( NiRawImageData )
 
-// FUNCTION: STBC 0x007de1e0 _$E73
-// FUNCTION: STBC 0x007de260 _$E70
+// FUNCTION: STBC 0x007de1e0 _$E75
+// FUNCTION: STBC 0x007de260 _$E72
 // DATA: STBC 0x9A15D8 ?PALETTIZED_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::PALETTIZED_DESC( 8, true, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 );
-// FUNCTION: STBC 0x007de280 _$E78
-// FUNCTION: STBC 0x007de310 _$E76
+// FUNCTION: STBC 0x007de280 _$E80
+// FUNCTION: STBC 0x007de310 _$E78
 // DATA: STBC 0x9A15A8 ?RGB_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::RGB_DESC( 24, false, 0xFF, 0xFF00, 0xFF0000, 0, 8, 8, 8, 0, 0, 8, 16, 0 );
-// FUNCTION: STBC 0x007de330 _$E83
-// FUNCTION: STBC 0x007de3c0 _$E81
+// FUNCTION: STBC 0x007de330 _$E85
+// FUNCTION: STBC 0x007de3c0 _$E83
 // DATA: STBC 0x9A1608 ?RGBA_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::RGBA_DESC( 24, false, 0xFF, 0xFF00, 0xFF0000, 0xFF000000, 8, 8, 8, 8, 0, 8, 16, 24 );
 

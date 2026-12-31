@@ -30,14 +30,14 @@
 class NiCamera;
 class NiAVObject;
 
-// FUNCTION: STBC 0x004e1450 ??_GNiAccumulator@@UAEPAXI@Z @netimmerse/NiAccumulator
+// FUNCTION: STBC 0x004e1450 ??_GNiAccumulator@@UAEPAXI@Z @game/Glow
 class NiAccumulator : public NiObject {
 public:
-	// FUNCTION: STBC 0x4E1430 ?GetRTTI@NiAccumulator@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x4E1430 ?GetRTTI@NiAccumulator@@UBEPBVNiRTTI@@XZ @game/Glow
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiAccumulator );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -66,8 +66,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiAccumulator *dest );
-
 	NiCamera *				camera;		// the camera accumulating, NULL between clicks
 };
 

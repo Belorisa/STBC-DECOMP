@@ -68,9 +68,10 @@ struct NiTGAHeader {
 #define TGA_BLUE( p )			( ( (unsigned char *)&( p ) )[2] )
 #define TGA_ALPHA( p )			( ( (unsigned char *)&( p ) )[3] )
 
-// the decoder state
+// the decoder state, under DamageTool.exe's names (bMapped, bRLE, pColorMap,
+// iRLECount and iRLEFlag there)
 static bool mapped;
-static bool rlEncoded;
+static bool rle;
 static unsigned int colorMap[TGA_MAX_COLORS];
 static int rleCount;
 static int rleFlag;
@@ -136,18 +137,18 @@ static void GetMapEntry( NiFile &file, unsigned int *value, int size ) {
 
 /*
 ================
-GetPixelRGBA
+GetPixel32
 
 Reads one pixel of size bits, through the run-length decoder of an encoded
-image, into four bytes at dest.
+image, into four bytes at dest. The name is DamageTool.exe's.
 ================
 */
-static void GetPixelRGBA( NiFile &file, unsigned char *dest, int size ) {
-	static unsigned char red, green, blue, alpha;
+static void GetPixel32( NiFile &file, unsigned char *dest, int size ) {
+	static unsigned char red, grn, blu, alpha;	// Red, Grn, Blu and A in DamageTool.exe
 	static unsigned int index;
 	unsigned char j, k;
 
-	if ( rlEncoded ) {
+	if ( rle ) {
 		if ( rleCount == 0 ) {
 			// a new run
 			unsigned char i = GetByte( file );
@@ -170,7 +171,7 @@ static void GetPixelRGBA( NiFile &file, unsigned char *dest, int size ) {
 
 	switch ( size ) {
 	case 8:
-		red = green = blue = index = GetByte( file );
+		red = grn = blu = index = GetByte( file );
 		alpha = 255;
 		break;
 	case 16:
@@ -179,23 +180,23 @@ static void GetPixelRGBA( NiFile &file, unsigned char *dest, int size ) {
 		k = GetByte( file );
 		index = ( (unsigned int)k << 8 ) + j;
 		red = ( k & 0x7C ) << 1;
-		green = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
-		blue = ( j & 0x1F ) << 3;
+		grn = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
+		blu = ( j & 0x1F ) << 3;
 		alpha = 255;
 		break;
 	// 32 before 24, as in GetPixel24: retail expands the 24 bit reads and
 	// the last 32 bit one and calls the first three, which the reader's
 	// nested budget gives only in this order
 	case 32:
-		blue = GetByte( file );
-		green = GetByte( file );
+		blu = GetByte( file );
+		grn = GetByte( file );
 		red = GetByte( file );
 		alpha = GetByte( file );
 		index = 0;
 		break;
 	case 24:
-		blue = GetByte( file );
-		green = GetByte( file );
+		blu = GetByte( file );
+		grn = GetByte( file );
 		red = GetByte( file );
 		alpha = 255;
 		index = 0;
@@ -211,8 +212,8 @@ encode:
 		dest[3] = TGA_ALPHA( colorMap[0] );
 	} else {
 		dest[0] = red;
-		dest[1] = green;
-		dest[2] = blue;
+		dest[1] = grn;
+		dest[2] = blu;
 		dest[3] = alpha;
 	}
 }
@@ -324,9 +325,9 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 	}
 
 	if ( header.imageType == TGA_RLEMAP || header.imageType == TGA_RLERGB || header.imageType == TGA_RLEMONO ) {
-		rlEncoded = true;
+		rle = true;
 	} else {
-		rlEncoded = false;
+		rle = false;
 	}
 
 	if ( !image->Reset( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, cols, rows ) ) {
@@ -342,7 +343,7 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 				realRow = rows - realRow - 1;
 			}
 			for ( col = 0; col < cols; col++ ) {
-				GetPixelRGBA( file, ( *image )( col, realRow ), header.pixelSize );
+				GetPixel32( file, ( *image )( col, realRow ), header.pixelSize );
 			}
 			if ( header.interleave == TGA_IL_FOUR ) {
 				trueRow += 4;
@@ -385,7 +386,7 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 ================
 GetPixel24
 
-As GetPixelRGBA, into three bytes; a mapped pixel takes its color map entry
+As GetPixel32, into three bytes; a mapped pixel takes its color map entry
 and a 32 bit pixel's alpha is skipped. DamageTool.exe's symbols give the
 name and show it static (storage class 3), with netpbm's static locals Red,
 Grn, Blu and l. Retail keeps it out of line at 0x8254E0: the reader's
@@ -395,11 +396,11 @@ pointer into the entry (retail steps it once).
 */
 // FUNCTION: STBC 0x008254e0
 static void GetPixel24( NiFile &file, unsigned char *dest, int size ) {
-	static unsigned char red, green, blue;
+	static unsigned char red, grn, blu;
 	static unsigned int index;
 	unsigned char j, k;
 
-	if ( rlEncoded ) {
+	if ( rle ) {
 		if ( rleCount == 0 ) {
 			// a new run
 			unsigned char i = GetByte( file );
@@ -422,7 +423,7 @@ static void GetPixel24( NiFile &file, unsigned char *dest, int size ) {
 
 	switch ( size ) {
 	case 8:
-		red = green = blue = index = GetByte( file );
+		red = grn = blu = index = GetByte( file );
 		break;
 	case 16:
 	case 15:
@@ -430,20 +431,20 @@ static void GetPixel24( NiFile &file, unsigned char *dest, int size ) {
 		k = GetByte( file );
 		index = ( (unsigned int)k << 8 ) + j;
 		red = ( k & 0x7C ) << 1;
-		green = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
-		blue = ( j & 0x1F ) << 3;
+		grn = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
+		blu = ( j & 0x1F ) << 3;
 		break;
 	case 32:
-		blue = GetByte( file );
-		green = GetByte( file );
+		blu = GetByte( file );
+		grn = GetByte( file );
 		red = GetByte( file );
 		// the alpha byte is read and dropped
 		GetByte( file );
 		index = 0;
 		break;
 	case 24:
-		blue = GetByte( file );
-		green = GetByte( file );
+		blu = GetByte( file );
+		grn = GetByte( file );
 		red = GetByte( file );
 		index = 0;
 		break;
@@ -457,7 +458,7 @@ encode:
 		dest[2] = *entry++;
 	} else {
 		dest[0] = red;
-		dest[1] = green;
-		dest[2] = blue;
+		dest[1] = grn;
+		dest[2] = blu;
 	}
 }

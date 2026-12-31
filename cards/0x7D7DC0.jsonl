@@ -1,0 +1,2 @@
+{"date": "2026-12-31", "kind": "try", "lane": "windows-h-249", "by": "opus", "from": 100.0, "to": 97.8, "how": "windows-h-249: <windows.h> in NiSystem.h, read by NiTMap.h, NiTList.h and NiTArray.h, no #undef lines: lost, 97.8, two frame slots exchanged; with TGObject.h reading NiSystem.h instead it stays exact; source unchanged", "wall": "compiler-state", "group": "hdr-windows"}
+{"date": "2026-12-31", "kind": "score", "lane": "windows-h-249", "commit": "89450e130e", "from": 100.0, "to": 97.8, "status": "DIFF"}

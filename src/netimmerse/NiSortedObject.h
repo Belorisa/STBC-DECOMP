@@ -18,7 +18,7 @@
 	NiClusterAccumulator keeps them in a list and deletes them (0x8223A0,
 	the pool's operator delete) after the sort, releasing the geometry
 	first. The pool (0x822300) hands out 0x1C-byte objects from blocks of
-	blockSize (0x9797B8, 4), chained through their last word (free list
+	growFreeListBy (0x9797B8, 4), chained through their last word (free list
 	0x9A2D60, blocks listed at 0x9A2D40); other sizes go to the heap.
 
 ===============================================================================
@@ -28,15 +28,22 @@
 #define __NISORTEDOBJECT_H__
 
 #include <stddef.h>
+#include "NiAVObject.h"
+#include "NiBitVector.h"
 #include "NiPointer.h"
-#include "NiCamera.h"
 #include "NiTSimpleList.h"
 
-// FUNCTION: STBC 0x7EB290 ??0NiDrawableItem@@QAE@XZ @netimmerse/NiCamera
+class NiCamera;
+
 // FUNCTION: STBC 0x7EB6F0 ??1NiDrawableItem@@QAE@XZ @netimmerse/NiClusterAccumulator
 class NiDrawableItem {
 public:
+	// FUNCTION: STBC 0x7EB290 ??0NiDrawableItem@@QAE@XZ @netimmerse/NiCamera
+							NiDrawableItem() {}
+
 	// the pool of 0x1C-byte objects
+	// (DamageTool.exe's operator new takes the size alone; retail's caller
+	// pushes a line, a file and the size, 0x7E8B13)
 	static void *			operator new( size_t size, const char *file, int line );
 	static void				operator delete( void *block );
 
@@ -57,7 +64,7 @@ public:
 
 	static NiDrawableItem *	freeList;
 	static NiTSimpleList<char *>	blocks;	// every heap block, to be freed at exit
-	static int				blockSize;		// objects per heap block
+	static int				growFreeListBy;	// objects per heap block (DamageTool.exe's ms_iGrowFreeListBy)
 };
 
 #endif /* !__NISORTEDOBJECT_H__ */

@@ -94,8 +94,11 @@ public:
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x0048e300 ?GetAIType@PreprocessingAI@@UAEHXZ @game/PreprocessingAI
+	virtual int		GetAIType( void ) { return AI_TYPE_PREPROCESSING; }
+	// BuilderAI's (0x476120) inlines it.
+	// FUNCTION: STBC 0x0048e310 ?IsAIType@PreprocessingAI@@UAE_NH@Z @game/PreprocessingAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_PREPROCESSING ? true : false; }
 
 	virtual PyObject *	GetPreprocessingInstance( void );
 	// Calls the preprocessing method when its time has come; returns the
@@ -123,7 +126,7 @@ public:
 	// The stream constructor, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper PreprocessingAI_Create calls it).
-	// FUNCTION: STBC 0x006050c0 ?Create@PreprocessingAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z
+	// FUNCTION: STBC 0x006050c0 ?Create@PreprocessingAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z @game/AppWrap
 	static PreprocessingAI *	Create( PhysicsObjectClass *object, char *name ) { return new PreprocessingAI( object, name ); }
 
 protected:
@@ -156,21 +159,9 @@ protected:
 PreprocessingAI::CreatePythonInstance
 ================
 */
-// FUNCTION: STBC 0x0047f2d0
+// FUNCTION: STBC 0x0047f2d0 @game/OptimizedAvoidObstacles
 inline PyObject *PreprocessingAI::CreatePythonInstance( void ) {
 	return PyEmbed::NewShadowInstance( this, "PreprocessingAI" );
-}
-
-/*
-================
-PreprocessingAI::IsAIType
-
-BuilderAI's (0x476120) inlines it.
-================
-*/
-// FUNCTION: STBC 0x0048e310 @game/PreprocessingAI
-inline bool PreprocessingAI::IsAIType( int type ) {
-	return type == AI_TYPE_PREPROCESSING ? true : false;
 }
 
 /*
@@ -178,7 +169,7 @@ inline bool PreprocessingAI::IsAIType( int type ) {
 PreprocessingAI::GetPreprocessingInstance
 ================
 */
-// FUNCTION: STBC 0x004760f0
+// FUNCTION: STBC 0x004760f0 @game/BuilderAI
 inline PyObject *PreprocessingAI::GetPreprocessingInstance( void ) {
 	return preprocessingInstance;
 }

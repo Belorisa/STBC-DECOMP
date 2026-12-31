@@ -38,15 +38,15 @@ class PlacementEditor;
 class TGParagraph;
 
 // The base mode: selection, the camera keys and new waypoints.
-// FUNCTION: STBC 0x0049f1f0 ??_GPlacementEditorMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x0049f230 ??1PlacementEditorMode@@UAE@XZ
+// FUNCTION: STBC 0x0049f1f0 ??_GPlacementEditorMode@@UAEPAXI@Z @game/PlacementEditor
+// FUNCTION: STBC 0x0049f230 ??1PlacementEditorMode@@UAE@XZ @game/PlacementEditor
 class PlacementEditorMode : public EditorMode {
 public:
 					PlacementEditorMode( PlacementEditor *editor );
 
 	// EditorMode
 	virtual void	RightClick( TGMouseEvent *event );
-	// FUNCTION: STBC 0x0049f1e0 ?VirtualSlot06@PlacementEditorMode@@UAEXPAVTGEvent@@@Z
+	// FUNCTION: STBC 0x0049f1e0 ?VirtualSlot06@PlacementEditorMode@@UAEXPAVTGEvent@@@Z @game/PlacementEditor
 	virtual void	VirtualSlot06( TGEvent *event ) {}
 	virtual void	KeyDown( TGKeyboardEvent *event );
 	virtual void	KeyTyped( TGKeyboardEvent *event );
@@ -76,7 +76,7 @@ protected:
 
 // Attaches the selected waypoint before the waypoint clicked, then goes
 // back to the base mode.
-// FUNCTION: STBC 0x0049FCB0 ??_GAttachWaypointMode@@UAEPAXI@Z
+// FUNCTION: STBC 0x0049FCB0 ??_GAttachWaypointMode@@UAEPAXI@Z @game/PlacementEditor
 class AttachWaypointMode : public PlacementEditorMode {
 public:
 					AttachWaypointMode( PlacementEditor *editor );
@@ -92,7 +92,7 @@ protected:
 };
 
 // Each waypoint made follows the one selected.
-// FUNCTION: STBC 0x0049FEF0 ??_GInsertWaypointsMode@@UAEPAXI@Z
+// FUNCTION: STBC 0x0049FEF0 ??_GInsertWaypointsMode@@UAEPAXI@Z @game/PlacementEditor
 class InsertWaypointsMode : public PlacementEditorMode {
 public:
 					InsertWaypointsMode( PlacementEditor *editor );
@@ -108,7 +108,7 @@ protected:
 
 // The mouse and the camera keys move the selected object instead of the
 // camera.
-// FUNCTION: STBC 0x004A00F0 ??_GMoveMode@@UAEPAXI@Z
+// FUNCTION: STBC 0x004A00F0 ??_GMoveMode@@UAEPAXI@Z @game/PlacementEditor
 class MoveMode : public PlacementEditorMode {
 public:
 					MoveMode( PlacementEditor *editor );

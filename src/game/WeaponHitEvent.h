@@ -31,8 +31,8 @@ class ObjectClass;
 #define CT_WEAPON_HIT_EVENT		0x8127
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005b8840 ??_GWeaponHitEvent@@UAEPAXI@Z
-// FUNCTION: STBC 0x005b8870 ??1WeaponHitEvent@@UAE@XZ
+// FUNCTION: STBC 0x005b8840 ??_GWeaponHitEvent@@UAEPAXI@Z @game/WeaponHitEvent
+// FUNCTION: STBC 0x005b8870 ??1WeaponHitEvent@@UAE@XZ @game/WeaponHitEvent
 class WeaponHitEvent : public TGEvent {
 public:
 	// The weapon types (the SWIG constants WeaponHitEvent_PHASER and so on).
@@ -45,13 +45,23 @@ public:
 					WeaponHitEvent( long id = 0 );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005b87d0 ?GetObjType@WeaponHitEvent@@UAEHXZ @game/WeaponHitEvent
+	virtual int		GetObjType( void ) { return CT_WEAPON_HIT_EVENT; }
+	// FUNCTION: STBC 0x005b87e0 ?IsTypeOf@WeaponHitEvent@@UAE_NH@Z @game/WeaponHitEvent
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPON_HIT_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005b8810 ?GetClassNameA@WeaponHitEvent@@UAEPADXZ @game/WeaponHitEvent
+	virtual char *	GetClassName( void ) { return "WeaponHitEvent"; }
+	// FUNCTION: STBC 0x005b8820 ?GetSwigTypeName@WeaponHitEvent@@UAEPADXZ @game/WeaponHitEvent
+	virtual char *	GetSwigTypeName( void ) { return "_p_WeaponHitEvent"; }
+	// FUNCTION: STBC 0x005b8830 ?GetPythonClassName@WeaponHitEvent@@UAEPADXZ @game/WeaponHitEvent
+	virtual char *	GetPythonClassName( void ) { return "WeaponHitEventPtr"; }
 
 	// TGEvent
 	virtual bool	Copy( TGEvent *event );

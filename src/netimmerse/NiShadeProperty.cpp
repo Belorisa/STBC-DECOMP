@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008046e0 _$E98
+// FUNCTION: STBC 0x008046e0 _$E101
 // FUNCTION: STBC 0x00804700 _$E17
 // FUNCTION: STBC 0x00804720 _$E15
 // FUNCTION: STBC 0x00804730 _$E23
 // FUNCTION: STBC 0x00804750 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00804760 _$E53
-// FUNCTION: STBC 0x00804770 _$E57
-// FUNCTION: STBC 0x00804780 _$E61
-// FUNCTION: STBC 0x00804790 _$E65
-// FUNCTION: STBC 0x008047a0 _$E69
-// FUNCTION: STBC 0x008047f0 _$E74
+// FUNCTION: STBC 0x00804760 _$E56
+// FUNCTION: STBC 0x00804770 _$E60
+// FUNCTION: STBC 0x00804780 _$E64
+// FUNCTION: STBC 0x00804790 _$E68
+// FUNCTION: STBC 0x008047a0 _$E72
+// FUNCTION: STBC 0x008047f0 _$E77
 
-// FUNCTION: STBC 0x008040a0 _$E80
-// FUNCTION: STBC 0x008040c0 _$E77
+// FUNCTION: STBC 0x008040a0 _$E83
+// FUNCTION: STBC 0x008040c0 _$E80
 // DATA: STBC 0x9A22F0 ?rtti@NiShadeProperty@@2VNiRTTI@@B
 const NiRTTI NiShadeProperty::rtti( "NiShadeProperty", &NiProperty::rtti );
 
@@ -32,15 +32,15 @@ NiShadeProperty::RegisterLoader
 // FUNCTION: STBC 0x8040E0 ?RegisterLoader@NiShadeProperty@@SAHXZ
 NiImplementRegister( NiShadeProperty )
 
-// FUNCTION: STBC 0x00804230 _$E86
-// FUNCTION: STBC 0x00804250 _$E83
+// FUNCTION: STBC 0x00804230 _$E89
+// FUNCTION: STBC 0x00804250 _$E86
 // DATA: STBC 0x9A22DC
 NiPointer<NiShadeProperty> NiShadeProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiShadePropertyInit (DamageTool.exe's name)
+	_NiShadePropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -54,9 +54,9 @@ public:
 	~_NiShadePropertyInit() { NiShadeProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00804290 _$E91
-// FUNCTION: STBC 0x00804350 _$E89
-static _NiShadePropertyInit init;
+// FUNCTION: STBC 0x00804290 _$E94
+// FUNCTION: STBC 0x00804350 _$E92
+static _NiShadePropertyInit _NiShadePropertyInitObject;
 
 /*
 ================

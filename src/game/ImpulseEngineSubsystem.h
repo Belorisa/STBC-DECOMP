@@ -38,18 +38,29 @@ public:
 	virtual			~ImpulseEngineSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00561090 ?GetObjType@ImpulseEngineSubsystem@@UAEHXZ @game/ImpulseEngineSubsystem
+	virtual int		GetObjType( void ) { return CT_IMPULSE_ENGINE_SUBSYSTEM; }
+	// FUNCTION: STBC 0x005610a0 ?IsTypeOf@ImpulseEngineSubsystem@@UAE_NH@Z @game/ImpulseEngineSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_IMPULSE_ENGINE_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00561100 ?GetClassNameA@ImpulseEngineSubsystem@@UAEPADXZ @game/ImpulseEngineSubsystem
+	virtual char *	GetClassName( void ) { return "ImpulseEngineSubsystem"; }
+	// FUNCTION: STBC 0x00561110 ?GetSwigTypeName@ImpulseEngineSubsystem@@UAEPADXZ @game/ImpulseEngineSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_ImpulseEngineSubsystem"; }
+	// FUNCTION: STBC 0x00561120 ?GetPythonClassName@ImpulseEngineSubsystem@@UAEPADXZ @game/ImpulseEngineSubsystem
+	virtual char *	GetPythonClassName( void ) { return "ImpulseEngineSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00561130 ?GetClassHandlers@ImpulseEngineSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/ImpulseEngineSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -84,18 +95,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-ImpulseEngineSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005610a0
-inline bool ImpulseEngineSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_IMPULSE_ENGINE_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__IMPULSEENGINESUBSYSTEM_H__ */

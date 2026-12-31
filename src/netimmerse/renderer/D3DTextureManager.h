@@ -210,13 +210,18 @@ public:
 	IDirect3DDevice7 *		device;			// released by the destructor
 	int						refCount;
 
-	static NiTextureManagerList	managerList;	// every texture manager
-
 	// the managers of each DirectDraw object, by Create's last argument; the
-	// destructor (0x7D46A0) removes a manager from both (names invented; the
-	// maps hold D3DTextureManager pointers in DamageTool.exe, 0x4AE1A0)
-	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	hardwareManagers;
-	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	softwareManagers;
+	// destructor (0x7D46A0) removes a manager from both (DamageTool.exe's
+	// ms_HWManagers and ms_SWManagers)
+	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	hwManagers;
+	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	swManagers;
+
+	// every texture manager; behind the maps, as retail's template copies
+	// stand (0x7D7880-0x7D78D0, then AddHead, 0x7D78E0)
+	static NiTextureManagerList	managerList;
+
+	// the next table id (DamageTool.exe's ms_uiNextManagerID)
+	static unsigned int		nextManagerID;
 };
 
 /*
@@ -228,7 +233,7 @@ its copy (0x5317D0, slot 0 of the vtable 0x6B0F40) among D3DTextureManager.cpp's
 inline copies, beside the deleting destructor's.
 ================
 */
-// FUNCTION: STBC 0x7D7B70 ?NextFrame@D3DTextureManager@@UAEXXZ
+// FUNCTION: STBC 0x7D7B70 ?NextFrame@D3DTextureManager@@UAEXXZ @netimmerse/renderer/D3DTextureManager
 inline void D3DTextureManager::NextFrame() {
 	frameCount++;
 	stateChanges = 0;

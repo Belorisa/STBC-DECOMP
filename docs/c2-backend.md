@@ -30,7 +30,8 @@ the split pass (`sub_107337EC`), then the frame layout (`sub_10733B7B` -> `sub_1
 
 The two passes share nothing but the IL files of one temporary prefix (`-il <TMP>NNNN`: `ex` the code tuples,
 with source-line markers `4F 01 80 <u16 line>`; `gl` globals and file paths; `sy` symbols and names; `in` an index;
-`db` with `/Zi`). `cl /B1`/`/B2 <program>` replaces a pass with any program, which gets the pass's command line in
+`db` with `/Zi`). A marker takes 3 bytes up to line 127 of its file and 5 from line 128 on, so a body further down weighs
+more; our comments' share of a file's weight is about 10 units of 80 bytes at most. `cl /B1`/`/B2 <program>` replaces a pass with any program, which gets the pass's command line in
 `MSC_CMD_FLAGS`; `tools/c2il.py` captures the IL that way (bw1-decomp's `docs/msvc6_passes.md`, CC0; checked here:
 blank lines and comments leave every file equal once the line markers are left out, a renamed local changes `gl`
 and `sy` only, a pair of braces changes `ex`).
@@ -65,6 +66,12 @@ Hidden back-end options (table at 0x107A35C8, passed by `cl /d2<option>`): `-vol
     value is discarded; a virtual call loads the vtable entry (1-2 more);
   - `if` adds 6 to its condition (and 4 more for an `else`), `while` 6; a `for` loop about 11 beyond its init,
     condition, step and body;
+  - **a pointer test spelled out costs 2 more**: `if ( p != NULL )` against `if ( p )`, `p == NULL` against `!p`, in an
+    `if`, a `while`, each term of `&&` and `||`, on a NiPointer and on an int against 0, with identical bytes. In a
+    function whose own cost is above 500 each plain test takes 4 units off the budget (`2 * own cost`, below), so more
+    calls stay out of line; under 500 it changes nothing. In an inline callee it is 2 cheaper at every site
+    (NiPointer.h's tests are plain in retail: with `!= NULL` 27 exact functions are lost). It closed
+    BridgeObjectClass::CollectTextures. One style through a function, never picked test by test;
   - a local declaration costs nothing beyond its initialiser's assignment;
   - **braces are tuples**: a `{ }` block is a scope and an end-scope tuple, so bracing a one-statement `if` or `else`
     body costs 2 a block with identical bytes (`if ( p < 0 ) { p = 0; } else if ( p > 1 ) { p = 1; }` 49 tuples, 45
@@ -141,14 +148,14 @@ Hidden back-end options (table at 0x107A35C8, passed by `cl /d2<option>`): `-vol
 - **A nested level's in/out pattern constrains its site order.** Inside one expanded callee every child gets `left /
   sites not yet visited`, and only an expansion lowers `left`, so for equal-cost children the shares can only fall
   after an expansion and rise while the children go out of line. Retail's pattern "out, in, in, in, out, out, out, in"
-  over eleven equal reads (NiTGAReader's GetPixelRGBA) is impossible in that order: `in` at the 5th needs `left >= 7 x
+  over eleven equal reads (NiTGAReader's GetPixel32) is impossible in that order: `in` at the 5th needs `left >= 7 x
   45`, and three expansions later the 10th still has `left / 2 >= 90`. The original had the cases in another order
   (32 before 24, as its GetPixel24): reorder until retail's pattern is monotone, then fit the budget.
 - **A non-inline member is never a site, even under `/Ob2`** (scratch, `/O2 /Ob2 /GX`): defined in the unit before
   or after its caller it is called out of line, while the same body declared `inline` is expanded wherever it is
   defined. A retail call to a COMDAT copy with ample budget left is therefore a late rejection or a site one inline
   level down, not a definition order. NiFrameRate::SetupProperties' NiRawImageData::operator() (cost 47, called at
-  0x7BBDA6) is the second: ours expands it at the top level, and retail expands costlier inlines after it (93 at
+  0x7BBDA6) was the second: at the top level it is expanded, and retail expands costlier inlines after it (93 at
   0x7BBE70, 138 at 0x7BBEC5), which a top-level budget that never rises rules out for a top-level site.
 
 ### `#pragma inline_depth` belongs to the function that holds the site
@@ -175,19 +182,6 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   rejections uncharged) and compares each site's verdict, budget left and nested share with what the compiler
   printed; over all the open functions whose wall is classed inline (144 at the time of the check, 300 to 1,000 sites
   each in the largest) every value agreed. A disagreement it prints is a case for this section.
-- MetaNebula::CreateExterior (0x59A2C0): ours expands the last `~NiPointer<NiVertexColorProperty>`'s DecRefCount
-  (nested budget 68, cost 66), retail calls it. Retail's nested budget there was below 66: three or more budget
-  units more were spent before that site in retail, or one site fewer remained (a smaller divisor makes the last
-  share larger, not smaller). The material-thunks dip (99.5 -> 98.3) fits: the SetChanged level changed costs before
-  the last site.
-- PhaserGlow::PhaserGlow (0x4E60C0): own cost 1550, budget 3100, 51 sites; ours gives the first NiBillboardNode
-  constructor's nested SetMode -> SetField a share of `3025 / 51 = 59 >= 50`, so it is expanded; retail calls
-  SetField (0x4D4F90). Retail's share was below 50, which needs a smaller own cost (a budget under ~2550: own cost
-  below ~1275 or the 1000 floor) or more than 60 sites. Retail also calls `NiPoint3()` and NiColorA constructors of
-  cost 20-56 at depth 2-3 that ours expands for free; a free (cost <= 40) callee fails only on depth, the 35000 total,
-  or an argument mismatch, so those are depth limits: an `inline_depth` lower than ours in effect where the
-  NetImmerse inline functions holding those sites were defined, or a different IL shape (the site not being a direct
-  call).
 - No rule keeps a destructor out of line at a scope exit or a `return`: a free destructor there is expanded like any
   free site, and the late checks after the copy (0x107187DF on) leave it alone. They test the copy's flag word (+0x34,
   set while its IL is read in `sub_1071BA73`): bits 0x18000 (the `___$ReturnUdt` name loop, freeing at 0x10718418),
@@ -460,7 +454,7 @@ back end 13.00.9044 (NoahBPeterson/c2scope, MIT: `docs/c2/symkeys.md` 11.5, "The
   - `WeaponSystem_GetTargetList`: the reloads of `pos` and `set` at the list loop's join (no frame tie); `set`'s
     reload first at 42-46, retail's order. The pair is `set` against `pos`, not `targets`, whose first web's id
     happens to flip at the same k.
-  - `NiMorphController::CreateObject` (`--top`): `numVertices_` and `numTargets_` (4 bytes, 3 references), reloaded
+  - `NiMorphController::CreateFromStream` (`--top`): `numVertices_` and `numTargets_` (4 bytes, 3 references), reloaded
     together at one edge (`numVertices_` with a temporary at another); edges 5 10 20 41 44 56, exact 0-4, 10-19,
     41-43, 56-63. Its 30 walk edges move many first webs' ids and change nothing else.
   - `PyEmbed::SaveModuleState`: `unsaved` and `dict` (4 bytes, 4 references), reloaded together at three edges;
@@ -586,7 +580,7 @@ different slots. Over the 105 register walls at 95% or more (`openwork walls reg
   pick gives without rotating (first fit with the cursor left in place: a preference, or a value that is not a
   temporary in retail), one cursor step back (one rotation pick fewer before it) or on (one more); and for every later
   rotation pick lined up, whether retail's register is ours, one step back (lag) or one step on (lead). A value that
-  took its register without moving the cursor leaves every later pick lagging by one. Nine walls show it (0x49C9D0,
+  took its register without moving the cursor leaves every later pick lagging by one. Nine functions showed it, all exact since (0x49C9D0,
   0x519F30, 0x575180, 0x57D780, 0x57F580, 0x584930, 0x592680, 0x7172A0, 0x742AD0): retail's value has eax in all nine;
   in 0x519F30, 0x57F580 and 0x742AD0 every later pick lags, in 0x7172A0 and 0x592680 the lag holds over part of the
   rest, and the two CanFire functions have no later pick.
@@ -606,7 +600,7 @@ different slots. Over the 105 register walls at 95% or more (`openwork walls reg
   between) with the second use leaving no instruction of its own; no such construct with evidence is known yet. One exception, measured
   in one function and not explained: `entry->GetAI()->GetID()` read inside an inline helper gives such a pick (AIManager::UpdateAI,
   0x4724E1), where the bare member doesn't.
-- **A key sort as one shared wall.** SetClass::Update 0x40FFB0 and `_wrap_TGNetGroup_Validate` 0x5E6B50 share the
+- **A key sort shared by two functions, both exact since.** SetClass::Update 0x40FFB0 and `_wrap_TGNetGroup_Validate` 0x5E6B50 share the
   operand sort of `count - (index + 1)` in the inline DeleteAt: the count's memory leaf `[temp]` weighs
   `7 + ((key mod 4) << 14)` and sorts before the index temporary (`(key << 6) & 0xFFFF`), where retail has the index
   first in 0x40FFB0 and the count first in 0x5E6B50. The count's address temporary is a value-numbering (hash)
@@ -657,7 +651,7 @@ boundary. A key-sorted operand order shared by several functions (the DeleteAt s
   symbol record's +0x0C, any other local's to its own +0x28.
 - **A local with a destructor gets its id where the front end first emits its destruction**, not at its declaration:
   an inner block's object closes first, so `TGRect outer; ... { TGRect inner; }` numbers `inner` first and packs it
-  lower (TGParagraph::VirtualSlot92). A `return` before the inner block emits the outer object's destructor there and
+  lower (TGParagraph::PlaceChars). A `return` before the inner block emits the outer object's destructor there and
   numbers it first: TGIcon::Move matches with its two early returns (`if ( !IsVisible() ) { ...; return; }`), and
   TGUIObject::Move/SetPosition take retail's rectangle order the same way. Renaming or moving the declaration
   doesn't move the id.
@@ -795,7 +789,7 @@ addresses are ours.
   referenced earlier) that reverse those sites, each replayed through the allocator, with the other sites each one
   flips. A value-numbering temporary is one distinct expression of the function's walk; its key counts the hash
   temporaries made before it (no free list), so only more or fewer distinct expressions before it move it
-  (LensFlare::UnSerialize's list-block store needs 2 or 3 more). A frame insertion moves only the later fresh frame keys (and the
+  (LensFlare::UnSerialize's list-block store needed 2 or 3 more). A frame insertion moves only the later fresh frame keys (and the
   blocks taken after a full frame block), not the temporaries: c2addr's uniform shift table is the approximation of
   this. `--variant FILE` traces a variant of the definition, so a candidate spelling's keys are read before it is
   compiled for a score.
@@ -825,7 +819,7 @@ base.** Read from C2.DLL and checked with breakpoints (`tools/c2trace.py --addr`
   `sub_1070DB59` computes by node kind (jump table 0x1070E7E0, index table 0x1070E800):
   - a variable or temporary leaf (kinds 1-2) whose descriptor's +4 is 3: `number << 6` (seen on every unnamed
     temporary of these sums); any other descriptor kind: `fold(number)` mixed `<< 5`, `((v & 0x7FF) << 5) ^ ((v << 5)
-    >> 16)` (the parameters `_a`/`_b` above, `this`, the named loop counter `i` of NiBezierTriangle::VirtualSlot45);
+    >> 16)` (the parameters `_a`/`_b` above, `this`, the named loop counter `i` of NiBezierTriangle::TessellateAdaptive);
     node kind 3: `fold(number)`; a temporary whose descriptor +0x14 holds an expression (a common subexpression)
     hashes as that expression;
   - a memory reference or address (kinds 5-6): `fold(displacement) + op - 0x145 + (hash(its base) << 8)`; the index
@@ -1081,8 +1075,8 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   ties). **Input order** means the probe gives retail's order, so retail's code generator emitted the nodes in
   another order (a statement order, an evaluation order inside a statement, a hoisted load placed elsewhere); it
   lists the ties that decide it with our source line (STMenu::GetDesiredSize and ReticleWindow's constructor are
-  exact with the value retail loads first named in a local before the statement, MATCH-PENDING: a carrier local
-  without evidence). **Not the input order** means the graph differs: a node that
+  exact with the value retail loads first named in a local before the statement, a local
+  retail's order alone shows). **Not the input order** means the graph differs: a node that
   wasn't ready (the chain that held it, every no-code node on it marked) or had the lower priority (the heights to
   make up), and a pair of memory operations retail keeps in order with no dependence in ours is named as the memory
   rule above. `python tools/c2order.py triage <addr>... | --group G [--open]` prints the kind only, without the
@@ -1101,14 +1095,15 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   - **memory**: an edge the disambiguation made or didn't (`unalias`, `alias`): TriShapeOrientedParticles'
     constructor needs its vptr store ordered before the size stores (a store through a second pointer into the
     object), ObjectClass::GetRelativePositionInfo the argument's `fstp [esp]` before a tuple item's store;
-  - **height**: a node with k more levels (ShieldClass::VirtualSlot29's property load: +2, the loop's charge chain
+  - **height**: a node with k more levels (ShieldClass::ReadUpdateState's property load: +2, the loop's charge chain
     being two edges longer than the property's);
-  - **latency**: an edge a cycle or more shorter. The x87 cases of the open set are mostly here: an x87 instruction
+  - **latency**: an edge a cycle or more shorter. Schedule-only x87 cases are mostly here: an x87 instruction
     retail issues one cycle earlier with the same instructions around it (STButton::JustifyText's fsubp,
     TGIconGroup::GetIconScreenWidth's fdiv, DamageDisplay, TractorBeamShape::SetDirection, BackdropSphere,
     OptimizedFireScript::ShouldFirePhasers). Removing the op 0x162 node on the chain (`drop`) is tried as its own
     class (**nocode**) and doesn't give retail's order in any of them: in GetIconScreenWidth it issues the fmul a
-    cycle earlier but the epilogue's pops still go ahead of the fdiv; retail's needs the fmul -> fdiv edge at 2;
+    cycle earlier but the epilogue's pops still go ahead of the fdiv; what closed that one was
+    naming both operands of the quotient in locals;
   - **cut81** (a neighbouring region holds 81 tuples: PhaserGraphic::Start, EngRepairPane::Resize), **cut** (another
     region boundary), **registers** (the same instructions only with registers masked);
   - **input**: no single change (nor a pair of the non-height ones) does it: the code generator's order differs in a
@@ -1126,8 +1121,8 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   eight other stores (height 8) and went in input order; assigning the maximum size after the scroll speed matches.
   TGActionModule::RegisterClasses: two hoisted loads tie (priority 0x14000) and go in input order, the order the
   inlined NiTArray::Add's loop names the members (a shared header). TGTextButton::TileFrame,
-  OptimizedFireScript::ShouldFirePhasers and PhysicsObjectClass::ReadNetState differ at an x87 store whose earliest
-  cycle (fld/fadd + 2 to 4) or float-store bonus decides the pick; no spelling found *(open)*.
+  OptimizedFireScript::ShouldFirePhasers and PhysicsObjectClass::ReadNetState turned on an x87 store whose earliest
+  cycle (fld/fadd + 2 to 4) or float-store bonus decides the pick; all three are exact now.
 - **Reloads after a call follow the members' variable numbers.** After the inlined NiTArray::SetSize frees the old
   block, the enregistered size and maximum of a global array are reloaded in an order the front end's numbering of
   the two members sets: on a scratch copy, `holder::tables.Add( x )` reloads the size first (retail's order in
@@ -1155,7 +1150,7 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
 - **Two null tests on one position merge only when the second tests the caller's own variable:** FocusManager's
   list walks load the next item and the element under one test when `GetNextPos( item )` comes first and
   `item != NULL ? Get( item ) : 0` second (the inline's test is on its parameter copy); written the other way round
-  the tests split, so the element-first order retail shows needs another spelling *(open)*.
+  the tests split.
 - **`/G6` (the GameSpy units)** weighs `(height + successors) << 10`, `reads << 15` and the fold bit `<< 23`, as the
   shift table says; bw1-decomp (built with `/G6`, `docs/msvc6_scheduler.md` there, CC0) logged the same formula on
   every region of a function, saw the fold bit only on the compare before a branch, and an issue model of one
@@ -1218,14 +1213,13 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
   `.bss` is placed at retail's address datum by datum, so this decides nothing we gate, but a real link would lay it
   out in the object's order. `tools/linkready.py` compares the two over every `.bss` datum an exact function
   reaches: the units with no PCH and the original names (Python, the CRT, the C++ runtime) are in retail's order in
-  all 35 measured, so the hash order holds there; the game and NetImmerse units, built with `/YX` since 2026-11-18,
-  are in another order in 552 of 591 (PyEmbed's statics are neither in hash, definition nor reverse order; its bools
-  are packed together). Whether the original game build's order follows its names' hash, a PCH's first mentions or
-  something else is *(open)*: renamed placeholders and missing statics both move it.
+  all 35 measured, so the hash order holds there; `/YX` doesn't change the order, whether the compile creates the `.pch` or reuses one (nine real files, the reuse checked by its time
+  stamp); only `/Yu` gives the reverse of first mention, and it also drops the header's own initialisers, which retail's
+  units each have. So retail's game wasn't built with `/Yu`, and `.bss` can't tell which units reused a `.pch`. Retail's header
+  statics with known names stand in hash order (over 99.6% of the pairs): one that doesn't probably has a wrong name in our source.
 - **With a PCH** (bw1-decomp): the PCH's inline bodies are emitted when the unit's own IL stream passes their offset
   in the PCH's stream, so they come after the unit's own bodies in a small unit and in the middle of a large one;
-  `_$E` numbers continue from the PCH's. The game and NetImmerse units build with `/YX` (the user's ruling,
-  2026-11-18). A whole-tree A/B of their code order against retail's (`tools/linkready.py` over two builds, 2026-11-19):
+  `_$E` numbers continue from the PCH's. Before the game's shared list, a whole-tree A/B of the code order against retail's (`tools/linkready.py` over two builds, 2026-11-19):
   509 of 607 units are in the same order either way; NetImmerse is closer to retail with `/YX` in 29 units and
   without it in 1; the game is closer with `/YX` in 27 and without it in 41 (TGActionModule: 37 of 76 sections in
   retail's order with `/YX`, 68 without, its inline copies following their first callers as retail has them). Matches
@@ -1251,33 +1245,31 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
 
   | game units built | game in order (of 15,506) | units better / worse than `/YX` | matches vs `/YX` |
   |---|---|---|---|
-  | `/YX` (today) | 14,448 | | |
+  | `/YX`, each whole include list | 14,448 | | |
   | no PCH (= `#pragma hdrstop` before the first include) | 14,792 | 42 / 28 (+395 / −51 sections) | +3 −5 |
   | PCH of NiMain.h only, then `#pragma hdrstop` | 14,795 | 43 / 28 (+397 / −50) | +4 −6 |
 
   NetImmerse: 3,028 of 3,128 with `/YX`, 2,991 without (27 units better with it, 1 without); its matches lose 8
   without it. The game's gain is mostly three registration units (UtopiaModule +188, InterfaceModule +42,
   TGActionModule +31); the units better with `/YX` gain 1 to 6 each (TGSoundModule, PlacementEditor). The matches that
-  move are declaration-count flips, not order: without the PCH the game loses MetaVolumePolygonizer::CreateUnknown138,
+  move are declaration-count flips, not order: without the PCH the game loses MetaVolumePolygonizer::CreateGridLinesNode,
   PhaserProperty's Unknown686C80 and Unknown687A60, PositionOrientationProperty::UpdateAxisLines,
   ViewScreenNode::SetOffTexture (and BinaryVoxelizer's ~BinaryVoxelizer::BoundaryData with NiMain.h alone) and gains
   ServerListCallBack, DisableGlossMaps, GetArcPosition (and _wrap_ObjectGroup_ForceToGroup with NiMain.h);
   PhaserProperty's sweep holds its two only with TGPointerMap.h, and then NiMain.h, inside the PCH, whatever the
-  order. So no one setting reproduces retail's copy placement: it is a per-unit boundary, the original's include
-  block, which our reconstructed include order doesn't carry. *(open)*: whether a unit's boundary can be placed from
-  its retail order (the last header whose copies sit at the end) with a real `#pragma hdrstop` or include order as
-  the evidence, and whether that is admissible source.
+  order. The boundary was the end of one header list most game files share: with it (`src/game/GameHeaders.h`, `#pragma hdrstop`)
+  most of these copies stand in retail's order. The tables here are from before it.
   **Per-unit `/YX` (`auto_pch_units`, src/game).** A unit is added only when its matches improve with `/YX` (none lost
   anywhere) and its sections in retail's order increase (functions plus `_$E` stubs, `comdat.py order`). Whole-game
   sweep of every `src/game` unit, built with and without `/YX`; the units whose matches moved:
 
   | unit | matches without -> with | in retail's order (functions + stubs) without -> with | verdict |
   |---|---|---|---|
-  | game/DamagePolygonizer (CreateUnknown138 0x4C2940) | +1 (51 -> 52 in the unit's own count) | 97 -> 98 | added |
+  | game/DamagePolygonizer (CreateGridLinesNode 0x4C2940) | +1 (51 -> 52 in the unit's own count) | 97 -> 98 | added |
   | game/PhaserProperty (Unknown686C80, Unknown687A60, Unknown687730) | +3 | 126 -> 126 | not added: order unchanged |
   | game/PositionOrientationProperty (UpdateAxisLines) | +1 | 115 -> 115 | not added: order unchanged |
   | game/ViewScreenNode (SetOffTexture 0x676B20) | +1 | 116 -> 116 | not added: order unchanged |
-  | game/GameSpyServerList (ServerListCallBack 0x69CF30) | -1 | 116 -> 116 | not added: match lost |
+  | game/GameSpyServerList, now part of game/GameSpy (ServerListCallBack 0x69CF30) | -1 | 116 -> 116 | not added: match lost |
   | game/PhaserBank (GetArcPosition 0x571AB0) | -1 | 155 -> 155 | not added: match lost |
   | game/NetFile (0x6A4560) | -1 | 170 -> 167 (functions 60 -> 53, stubs 110 -> 114) | not added: match and function order lost |
   | game/ModelHelpers (DisableGlossMaps 0x45CD20) | 0 | 121 -> 121 | not added: no gain (the full-tree sweep's flip is absent in this tree) |

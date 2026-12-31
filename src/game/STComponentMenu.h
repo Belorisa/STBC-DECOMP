@@ -34,31 +34,37 @@ class TGObject;
 #define CT_ST_COMPONENT_MENU	0x80F4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00536750 ??_GSTComponentMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x00536750 ??_GSTComponentMenu@@UAEPAXI@Z @game/STSubsystemMenu
 class STComponentMenu : public STMenu {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
 	// FUNCTION: STBC 0x00557d30 ??0STComponentMenu@@QAE@J@Z @game/InterfaceModule
 					STComponentMenu( long id ) : STMenu( id ) {}
 					STComponentMenu( ShipClass *ship, ShipSubsystem *subsystem, TGEvent *event );
-	// FUNCTION: STBC 0x00536780 ??1STComponentMenu@@UAE@XZ
+	// FUNCTION: STBC 0x00536780 ??1STComponentMenu@@UAE@XZ @game/STSubsystemMenu
 	virtual			~STComponentMenu( void ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x00536690 ?GetObjType@STComponentMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00536690 ?GetObjType@STComponentMenu@@UAEHXZ @game/STSubsystemMenu
 	virtual int		GetObjType( void ) { return CT_ST_COMPONENT_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005366a0 ?IsTypeOf@STComponentMenu@@UAE_NH@Z @game/STSubsystemMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_COMPONENT_MENU ) {
+			return true;
+		}
+		return STMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00536710 ?GetClassName@STComponentMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00536710 ?GetClassNameA@STComponentMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetClassName( void ) { return "STComponentMenu"; }
-	// FUNCTION: STBC 0x00536720 ?GetSwigTypeName@STComponentMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00536720 ?GetSwigTypeName@STComponentMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STComponentMenu"; }
-	// FUNCTION: STBC 0x00536730 ?GetPythonClassName@STComponentMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00536730 ?GetPythonClassName@STComponentMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetPythonClassName( void ) { return "STComponentMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00536740 ?GetClassHandlers@STComponentMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00536740 ?GetClassHandlers@STComponentMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STSubsystemMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGPane
@@ -90,18 +96,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STComponentMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005366a0
-inline bool STComponentMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_COMPONENT_MENU ) {
-		return true;
-	}
-	return STMenu::IsTypeOf( type );
-}
 
 #endif /* !__STCOMPONENTMENU_H__ */

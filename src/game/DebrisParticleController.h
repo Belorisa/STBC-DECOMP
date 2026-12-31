@@ -23,11 +23,11 @@
 #include "PointParticleController.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004c89d0 ??_GDebrisParticleController@@UAEPAXI@Z
-// FUNCTION: STBC 0x004c89f0 ??1DebrisParticleController@@UAE@XZ
+// FUNCTION: STBC 0x004c89d0 ??_GDebrisParticleController@@UAEPAXI@Z @game/DebrisParticleController
+// FUNCTION: STBC 0x004c89f0 ??1DebrisParticleController@@UAE@XZ @game/DebrisParticleController
 class DebrisParticleController : public PointParticleController {
 public:
-	// FUNCTION: STBC 0x004c89c0 ?GetRTTI@DebrisParticleController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004c89c0 ?GetRTTI@DebrisParticleController@@UBEPBVNiRTTI@@XZ @game/DebrisParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

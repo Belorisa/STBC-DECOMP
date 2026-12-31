@@ -40,8 +40,14 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006b3610 ?GetObjType@TGMessageEvent@@UAEHXZ @game/TGNetworkModule
 	virtual int		GetObjType( void ) { return CT_MESSAGE_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x006b3650 ?GetClassName@TGMessageEvent@@UAEPADXZ @game/TGNetworkModule
+	// FUNCTION: STBC 0x006b3620 ?IsTypeOf@TGMessageEvent@@UAE_NH@Z @game/TGNetworkModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MESSAGE_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x006b3650 ?GetClassNameA@TGMessageEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGMessageEvent"; }
 	// FUNCTION: STBC 0x006b3660 ?GetSwigTypeName@TGMessageEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMessageEvent"; }
@@ -59,18 +65,5 @@ public:
 protected:
 	TGMessage *		message;			// 0x28 owned (invented name)
 };
-
-/*
-================
-TGMessageEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006b3620 ?IsTypeOf@TGMessageEvent@@UAE_NH@Z @game/TGNetworkModule
-inline bool TGMessageEvent::IsTypeOf( int type ) {
-	if ( type == CT_MESSAGE_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGMESSAGEEVENT_H__ */

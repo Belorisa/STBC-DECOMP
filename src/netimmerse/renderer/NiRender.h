@@ -28,6 +28,11 @@
 #include "NiFrustum.h"
 #include "NiRect.h"
 #include "NiAccumulator.h"
+// Gamebryo 1.1.2's NiRenderer.h reads NiColor.h here. Retail shows it: SetClass
+// keeps NiColor's copies (0x40DB20, 0x40DB40) ahead of NiAlphaProperty's (0x40DB60),
+// and between NiAlphaProperty's and NiGeometryData's registration stubs there is no
+// room for it (Game, 0x406750 and 0x406C70; TopWindow, 0x50E2E0 and 0x50E7A0).
+#include "NiColor.h"
 #include "NiImage.h"
 #include "NiDynamicEffect.h"
 #include "NiPropertyState.h"
@@ -38,8 +43,6 @@ class NiPlane;
 
 
 
-class NiColor;
-class NiColorA;
 class NiPoint2;
 class NiDynamicEffect;
 class NiAVObject;
@@ -61,9 +64,16 @@ class NiPoint3;
 class NiMatrix3;
 
 
-// FUNCTION: STBC 0x7E2D80 ??_GNiRender@@UAEPAXI@Z
+// FUNCTION: STBC 0x7E2D80 ??_GNiRender@@UAEPAXI@Z @netimmerse/renderer/NiRender
 class NiRender : public NiObject {
 public:
+	// the images GetBuffer gives (DamageTool.exe's type name; the enumerators'
+	// names invented)
+	enum BufferType {
+		BACK_BUFFER = 1,
+		FRONT_BUFFER
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7E2A40)
 	static int				RegisterLoader();
@@ -71,7 +81,7 @@ public:
 	// abstract (0x7E31B0)
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
-	// FUNCTION: STBC 0x7E3520 ?GetRTTI@NiRender@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7E3520 ?GetRTTI@NiRender@@UBEPBVNiRTTI@@XZ @netimmerse/renderer/NiRender
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -87,11 +97,10 @@ public:
 	virtual const char *	GetDriverInfo() = 0;	// the display device's name
 	virtual unsigned int	GetFlags() = 0;
 	virtual bool			IsTextureFormatAvailable( NiImage::TexFormat format ) = 0;
-	// FUNCTION: STBC 0x7E35E0 ?ValidateRenderState@NiRender@@UAEIABVNiPropertyState@@PBVNiDynamicEffectState@@@Z
-	virtual unsigned int	ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects ) { return 0x800000; }
+	virtual unsigned int	ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects );
 	// the render state's half of ValidateRenderState: what the properties ask
 	// for that the device can't give (name invented; NiD3DRender's override)
-	// FUNCTION: STBC 0x7E3530 ?ValidateProperties@NiRender@@UAEIPAVNiPropertyState@@@Z
+	// FUNCTION: STBC 0x7E3530 ?ValidateProperties@NiRender@@UAEIPAVNiPropertyState@@@Z @netimmerse/renderer/NiRender
 	virtual unsigned int	ValidateProperties( NiPropertyState *state ) { return 0x800000; }
 	virtual void			SwapBuffers() = 0;
 	virtual void			ClearBuffer( const NiRect<float> *rect, unsigned int flags ) = 0;
@@ -99,16 +108,16 @@ public:
 	virtual unsigned int	GetBackbufferHeight() = 0;
 	// the frame buffer's bits per pixel (Gamebryo 1.2.2: NiRenderer::
 	// GetBackbufferBitsPerPixel, after GetBackbufferHeight as here)
-	// FUNCTION: STBC 0x7E3540 ?GetBackbufferBitsPerPixel@NiRender@@UAEIXZ
+	// FUNCTION: STBC 0x7E3540 ?GetBackbufferBitsPerPixel@NiRender@@UAEIXZ @netimmerse/renderer/NiRender
 	virtual unsigned int	GetBackbufferBitsPerPixel() { return 0; }
-	virtual NiImage *		GetBuffer( int which ) = 0;
+	virtual NiImage *		GetBuffer( BufferType which ) = 0;
 	virtual void			ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed ) = 0;
 	virtual bool			SetBackgroundColor( const NiColor &color ) = 0;
-	// FUNCTION: STBC 0x7E3550 ?SetStencilClear@NiRender@@UAEXI@Z
+	// FUNCTION: STBC 0x7E3550 ?SetStencilClear@NiRender@@UAEXI@Z @netimmerse/renderer/NiRender
 	virtual void			SetStencilClear( unsigned int clear ) {}
-	// FUNCTION: STBC 0x7E3560 ?GetMaxFogValue@NiRender@@UAEMXZ
+	// FUNCTION: STBC 0x7E3560 ?GetMaxFogValue@NiRender@@UAEMXZ @netimmerse/renderer/NiRender
 	virtual float			GetMaxFogValue() { return 1.0f; }
-	// FUNCTION: STBC 0x7E3570 ?SetMaxFogValue@NiRender@@UAEXM@Z
+	// FUNCTION: STBC 0x7E3570 ?SetMaxFogValue@NiRender@@UAEXM@Z @netimmerse/renderer/NiRender
 	virtual void			SetMaxFogValue( float fogValue ) {}
 	virtual bool			PrecacheTexture( NiImage *image, bool forceLoad, bool locked ) = 0;
 	virtual bool			PurgeAllTextures( bool purgeLocked ) = 0;
@@ -116,24 +125,21 @@ public:
 	// the argument names of the texture slots are the lineage's (Gamebryo
 	// 1.2.2: NiRenderer::PrecacheTexture, PurgeAllTextures, GetTextureMemoryStats,
 	// GetTextureStats, SetMipmapSkipLevel, SetStencilClear, SetMaxFogValue)
-	// FUNCTION: STBC 0x7E35F0 ?GetTextureMemoryStats@NiRender@@UAE_NAAI0@Z
-	virtual bool			GetTextureMemoryStats( unsigned int &total, unsigned int &available ) { return false; }
-	// FUNCTION: STBC 0x7E3600 ?GetTextureStats@NiRender@@UAE_NAAI0000@Z
-	virtual bool			GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures ) { return false; }
-	// FUNCTION: STBC 0x7E3610 ?GetTextureManagerStatus@NiRender@@UAEIXZ
-	virtual unsigned int	GetTextureManagerStatus() { return 0; }
+	virtual bool			GetTextureMemoryStats( unsigned int &total, unsigned int &available );
+	virtual bool			GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures );
+	virtual unsigned int	GetTextureManagerStatus();
 	virtual bool			SetMipmapSkipLevel( unsigned int skip ) = 0;
 	virtual unsigned int	GetMipmapSkipLevel() = 0;
-	// FUNCTION: STBC 0x7E3580 ?SetMaxTextureSize@NiRender@@UAEXI@Z
+	// FUNCTION: STBC 0x7E3580 ?SetMaxTextureSize@NiRender@@UAEXI@Z @netimmerse/renderer/NiRender
 	virtual void			SetMaxTextureSize( unsigned int size ) {}
 	// the texture size limits SetMaxTextureSize set, else the device's (name
 	// invented: the slot after SetMaxTextureSize, its counterpart)
-	// FUNCTION: STBC 0x7E3590 ?GetMaxTextureSize@NiRender@@UAEXPAI0@Z
+	// FUNCTION: STBC 0x7E3590 ?GetMaxTextureSize@NiRender@@UAEXPAI0@Z @netimmerse/renderer/NiRender
 	virtual void			GetMaxTextureSize( unsigned int *width, unsigned int *height ) {}
 	virtual void			BeginPaint( NiCamera *camera );
 	virtual void			EndPaint();
 	// the effect is being deleted
-	// FUNCTION: STBC 0x7E35A0 ?PurgeEffect@NiRender@@UAEXPBVNiDynamicEffect@@@Z
+	// FUNCTION: STBC 0x7E35A0 ?PurgeEffect@NiRender@@UAEXPBVNiDynamicEffect@@@Z @netimmerse/renderer/NiRender
 	virtual void			PurgeEffect( const NiDynamicEffect *effect ) {}
 	// the camera: location, direction, up and right vectors, frustum and
 	// view port
@@ -153,10 +159,10 @@ public:
 	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors ) = 0;
 	// the camera's active culling planes (NiCamera's call)
 	virtual void			UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask ) = 0;
-	// FUNCTION: STBC 0x7E35B0 ?PreloadTexture@NiRender@@UAE_NPAVNiImage@@@Z
+	// FUNCTION: STBC 0x7E35B0 ?PreloadTexture@NiRender@@UAE_NPAVNiImage@@@Z @netimmerse/renderer/NiRender
 	virtual bool			PreloadTexture( NiImage *image ) { return true; }
 	// the data is being deleted
-	// FUNCTION: STBC 0x7E35C0 ?PurgeGeometryData@NiRender@@UAEXPBVNiGeometryData@@@Z
+	// FUNCTION: STBC 0x7E35C0 ?PurgeGeometryData@NiRender@@UAEXPBVNiGeometryData@@@Z @netimmerse/renderer/NiRender
 	virtual void			PurgeGeometryData( const NiGeometryData *data ) {}
 
 							NiRender();
@@ -175,6 +181,10 @@ public:
 	static const NiRTTI		rtti;
 
 	static NiTList<NiRender *>	allRenderers;	// every live renderer, added to by the constructor
+	// the last creation error, which the game reads when a renderer can't be
+	// made; NiD3DRender fills it (DamageTool.exe's ms_pErrorString, a member of
+	// this class there too, protected)
+	static char				errorString[256];
 
 	// the accumulator that sorts what a camera draws; NiCamera::Click
 	// (0x7E7FA0) brackets the scene with its slots 12 and 13 (names after
@@ -213,5 +223,45 @@ protected:
 };
 
 NiRegisterStream( NiRender );
+
+/*
+================
+NiRender::ValidateRenderState
+================
+*/
+// FUNCTION: STBC 0x7E35E0 ?ValidateRenderState@NiRender@@UAEIABVNiPropertyState@@PBVNiDynamicEffectState@@@Z @netimmerse/renderer/NiRender
+inline unsigned int NiRender::ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects ) {
+	return 0x800000;
+}
+
+/*
+================
+NiRender::GetTextureMemoryStats
+================
+*/
+// FUNCTION: STBC 0x7E35F0 ?GetTextureMemoryStats@NiRender@@UAE_NAAI0@Z @netimmerse/renderer/NiRender
+inline bool NiRender::GetTextureMemoryStats( unsigned int &total, unsigned int &available ) {
+	return false;
+}
+
+/*
+================
+NiRender::GetTextureStats
+================
+*/
+// FUNCTION: STBC 0x7E3600 ?GetTextureStats@NiRender@@UAE_NAAI0000@Z @netimmerse/renderer/NiRender
+inline bool NiRender::GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures ) {
+	return false;
+}
+
+/*
+================
+NiRender::GetTextureManagerStatus
+================
+*/
+// FUNCTION: STBC 0x7E3610 ?GetTextureManagerStatus@NiRender@@UAEIXZ @netimmerse/renderer/NiRender
+inline unsigned int NiRender::GetTextureManagerStatus() {
+	return 0;
+}
 
 #endif /* !__NIRENDER_H__ */

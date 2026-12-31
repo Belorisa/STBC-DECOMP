@@ -74,21 +74,21 @@ public:
 					~TGModule( void );
 
 	virtual void	Initialize( void ) = 0;
-	// FUNCTION: STBC 0x4863E0 ?Load@TGModule@@UAEXXZ
+	// FUNCTION: STBC 0x4863E0 ?Load@TGModule@@UAEXXZ @game/OptimizedFireScript
 	virtual void	Load( void ) {}
 	// Slots 2, 3, 6 and 7 (names invented): each frame; before Unload at the
 	// shutdown; before the display mode changes, letting go of the renderer;
 	// after it, with the new renderer.
-	// FUNCTION: STBC 0x4863F0 ?Update@TGModule@@UAEXXZ
+	// FUNCTION: STBC 0x4863F0 ?Update@TGModule@@UAEXXZ @game/OptimizedFireScript
 	virtual void	Update( void ) {}
-	// FUNCTION: STBC 0x486400 ?PreUnload@TGModule@@UAEXXZ
+	// FUNCTION: STBC 0x486400 ?PreUnload@TGModule@@UAEXXZ @game/OptimizedFireScript
 	virtual void	PreUnload( void ) {}
-	// FUNCTION: STBC 0x43AD60 ?Unload@TGModule@@UAEXXZ
+	// FUNCTION: STBC 0x43AD60 ?Unload@TGModule@@UAEXXZ @game/UtopiaModule
 	virtual void	Unload( void ) {}
 	virtual void	Terminate( void ) = 0;
-	// FUNCTION: STBC 0x486410 ?ReleaseRenderer@TGModule@@UAEXXZ
+	// FUNCTION: STBC 0x486410 ?ReleaseRenderer@TGModule@@UAEXXZ @game/OptimizedFireScript
 	virtual void	ReleaseRenderer( void ) {}
-	// FUNCTION: STBC 0x486420 ?AttachRenderer@TGModule@@UAEXH@Z
+	// FUNCTION: STBC 0x486420 ?AttachRenderer@TGModule@@UAEXH@Z @game/OptimizedFireScript
 	virtual void	AttachRenderer( int ) {}
 
 	// Inserts the module before the first one of a lower priority; a

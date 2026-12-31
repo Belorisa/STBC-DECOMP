@@ -22,9 +22,16 @@
 #include "NiFloatController.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004db170 ??_GNiAlphaController@@UAEPAXI@Z @netimmerse/NiAlphaController
+// FUNCTION: STBC 0x004db170 ??_GNiAlphaController@@UAEPAXI@Z @game/BlinkingLightUnit
+// FUNCTION: STBC 0x4DB190 ??1NiAlphaController@@UAE@XZ @game/BlinkingLightUnit
 class NiAlphaController : public NiFloatController {
 public:
+	// FUNCTION: STBC 0x4DB160 ?GetRTTI@NiAlphaController@@UBEPBVNiRTTI@@XZ @game/BlinkingLightUnit
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAlphaController );
+public:
+
 	/*
 	================
 	NiAlphaController::LinkRecord
@@ -34,14 +41,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x00795b80 ??_GLinkRecord@NiAlphaController@@UAEPAXI@Z @netimmerse/NiAlphaController
+	// FUNCTION: STBC 0x795BA0 ??1LinkRecord@NiAlphaController@@UAE@XZ @netimmerse/NiAlphaController
 	class LinkRecord : public NiFloatController::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x4DB160 ?GetRTTI@NiAlphaController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -52,10 +54,7 @@ public:
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x4DB1A0 ?TargetIsRequiredType@NiAlphaController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiMaterialProperty, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							// the data defaults to none (Gamebryo lineage; CreateClone
 							// passes the default, AnimOnly.exe 0x47A9E7)
@@ -69,11 +68,18 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiAlphaController *dest );
 };
 
 NiRegisterStream( NiAlphaController );
+
+/*
+================
+NiAlphaController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x4DB1A0 ?TargetIsRequiredType@NiAlphaController@@UBE_NXZ @game/BlinkingLightUnit
+inline bool NiAlphaController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiMaterialProperty, target );
+}
 
 #endif /* !__NIALPHACONTROLLER_H__ */

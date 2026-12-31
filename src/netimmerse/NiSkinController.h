@@ -26,30 +26,17 @@
 #define __NISKINCONTROLLER_H__
 
 #include "NiTimeController.h"
-#include "NiBound.h"
+// not NiBound.h: DamageTool.exe's initialiser numbers count NiPoint3.h's five static members
+// ahead of NiSkinController's registration, in its three objects that read this header first
+#include "NiPoint3.h"
 #include "NiStreamMacros.h"
 
 class NiBone;
+class NiBound;
 
-// FUNCTION: STBC 0x00805970 ??_GNiSkinController@@UAEPAXI@Z
+// FUNCTION: STBC 0x00805970 ??_GNiSkinController@@UAEPAXI@Z @netimmerse/NiSkinController
 class NiSkinController : public NiTimeController {
 public:
-	/*
-	================
-	NiSkinController::LinkRecord
-
-	NiTimeController's link IDs and an array of the bones' link IDs, which
-	LinkObject frees. The class name is DamageTool.exe's convention (no build shows this one); only the derived classes
-	create records.
-	================
-	*/
-	class LinkRecord : public NiTimeController::LinkRecord {
-	public:
-								LinkRecord() { boneLinkIDs = 0; }
-
-		NiBone **				boneLinkIDs;	// heap array of boneCount link IDs
-	};
-
 	/*
 	================
 	NiSkinController::BoneVertex
@@ -71,11 +58,28 @@ public:
 		float				weight;
 	};
 
-	// FUNCTION: STBC 0x00805960 ?GetRTTI@NiSkinController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x00805960 ?GetRTTI@NiSkinController@@UBEPBVNiRTTI@@XZ @netimmerse/NiSkinController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiSkinController );
+public:
+
+	/*
+	================
+	NiSkinController::LinkRecord
+
+	NiTimeController's link IDs and an array of the bones' link IDs, which
+	LinkObject frees. The class name is DamageTool.exe's convention (no build shows this one); only the derived classes
+	create records.
+	================
+	*/
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { boneLinkIDs = 0; }
+
+		NiBone **				boneLinkIDs;	// heap array of boneCount link IDs
+	};
+
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 public:
@@ -126,6 +130,36 @@ public:
 	void					SetBones( NiBone **bones_ ) { bones = bones_; }	// AnimOnly.exe 0x44A2A0
 	unsigned int			GetBoneCount() const { return boneCount; }
 
+	// each bone's vertex count, and each bone's vertices (names invented, after
+	// their setters). Retail has no caller; the SDK's STBCExporter.dlu reads
+	// both (0x1002020A, 0x10020211)
+	unsigned int *			GetVertexCounts() const;
+	BoneVertex **			GetBoneVertices() const;
+
+	// flags, past NiTimeController's
+	enum {
+		UPDATE_NORMALS_POS	= 4		// NiTriShapeSkinController::OnPreDisplay recomputes the target's normals, when it has some (name invented)
+	};
+
+	// (names invented; the getter is AnimOnly.exe's 0x452270.) Retail doesn't
+	// call the setter; STBCExporter.dlu expands it for a triangle shape's
+	// controller and for a Bezier mesh's (0x10046CC6, 0x1004847A), so it is the
+	// base's
+	void					SetUpdateNormals( bool updateNormals );
+	bool					GetUpdateNormals() const { return GetBit( UPDATE_NORMALS_POS ); }
+
+	// set an array and rebuild the bone bounds, as the SDK's debug
+	// NetImmerse 3.1 compiles CopyMembers (AnimOnly.exe 0x44A2C0, 0x44A300
+	// and 0x44A320; names invented). STBCExporter.dlu expands the three, one
+	// after the other, in its own code (0x10046C91 to 0x10046CC1)
+	void					SetBoneCount( unsigned int count ) { boneCount = count; ComputeBoneBounds(); }
+	void					SetVertexCounts( unsigned int *counts ) { vertexCounts = counts; ComputeBoneBounds(); }
+	void					SetBoneVertices( BoneVertex **vertices, unsigned short **indices ) {
+								vertexIndices = indices;
+								boneVertices = vertices;
+								ComputeBoneBounds();
+							}
+
 protected:
 	// the bound of the bones' vertices, by the bones' transforms (DamageTool.exe's
 	// name)
@@ -143,21 +177,8 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiSkinController *dest );
-
 	// builds the bone bounds once every array is there (name invented)
 	void					ComputeBoneBounds();
-
-	// set an array and rebuild the bone bounds, as the SDK's debug
-	// NetImmerse 3.1 compiles CopyMembers (AnimOnly.exe 0x44A2C0, 0x44A300
-	// and 0x44A320; names invented)
-	void					SetBoneCount( unsigned int count ) { boneCount = count; ComputeBoneBounds(); }
-	void					SetVertexCounts( unsigned int *counts ) { vertexCounts = counts; ComputeBoneBounds(); }
-	void					SetBoneVertices( BoneVertex **vertices, unsigned short **indices ) {
-								vertexIndices = indices;
-								boneVertices = vertices;
-								ComputeBoneBounds();
-							}
 
 	NiBone **				bones;			// heap array of boneCount bones, not referenced
 	NiBound *				boneBounds;		// array new of boneCount bounds of each bone's vertices
@@ -168,5 +189,32 @@ protected:
 };
 
 NiRegisterStream( NiSkinController );
+
+/*
+================
+NiSkinController::GetVertexCounts
+================
+*/
+inline unsigned int *NiSkinController::GetVertexCounts() const {
+	return vertexCounts;
+}
+
+/*
+================
+NiSkinController::GetBoneVertices
+================
+*/
+inline NiSkinController::BoneVertex **NiSkinController::GetBoneVertices() const {
+	return boneVertices;
+}
+
+/*
+================
+NiSkinController::SetUpdateNormals
+================
+*/
+inline void NiSkinController::SetUpdateNormals( bool updateNormals ) {
+	SetBit( updateNormals, UPDATE_NORMALS_POS );
+}
 
 #endif /* !__NISKINCONTROLLER_H__ */

@@ -19,6 +19,7 @@
 
 #include <assert.h>
 #include "NiBinaryStream.h"
+#include "NiSystem.h"
 #include "NiTArray.h"
 #include "NiTStringMap.h"
 #include "NiPointer.h"
@@ -56,7 +57,7 @@ class NiLinkIDItem;
 
 class NiStream {
 public:
-	// FUNCTION: STBC 0x004554d0 ??_GLinkRecord@NiStream@@UAEPAXI@Z @game/NiBinaryVoxelData
+	// FUNCTION: STBC 0x004554d0 ??_GLinkRecord@NiStream@@UAEPAXI@Z @game/TGDimmerController
 	class LinkRecord {
 	public:
 		virtual				~LinkRecord() {}
@@ -165,6 +166,7 @@ public:
 	// the external images kept by file name in the map imagePalette, so that
 	// NiImage::LoadBinary shares one image per file (DamageTool.exe's name)
 	void				SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map );
+	const NiTStringMap<NiPointer<NiImage> > *	GetImagePalette() const;	// DamageTool.exe 0x4360C0
 	void				SetImage( char *name, NiImage *image );
 	NiImage *			GetImage( char *name );
 
@@ -173,7 +175,7 @@ protected:
 	// linkID times the golden ratio, scaled to the bucket count.
 	// DamageTool.exe (0x435690) takes the link ID as an NiObject *; retail's
 	// LoadStream calls it where that form's cast, one unit dearer, expands it.
-	unsigned int		HashFunction( unsigned int linkID );
+	unsigned int		HashFunction( NiObject *linkID );
 
 	static unsigned int	hashTableSize;		// buckets of the link ID map (DamageTool.exe's ms_uiHashTableSize)
 	static double		doubleHashTableSize;	// hashTableSize as a double (DamageTool.exe's ms_dHashTableSize)

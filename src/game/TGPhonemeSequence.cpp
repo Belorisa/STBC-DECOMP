@@ -15,9 +15,6 @@
 #include <windows.h>
 #include <string.h>
 
-// <windows.h>'s ANSI/wide macro would rename TGObject's method.
-#undef GetClassName
-
 #include "TGPhonemeSequence.h"
 #include "TGPhonemeAction.h"
 #include "TGOverlayAction.h"
@@ -30,50 +27,50 @@
 #include "TGAnimNode.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00708000 _$E32
-// FUNCTION: STBC 0x00708010 _$E29
-// FUNCTION: STBC 0x00708020 _$E31
-// FUNCTION: STBC 0x00708030 _$E30
-// FUNCTION: STBC 0x00708040 _$E38
-// FUNCTION: STBC 0x00708050 _$E35
-// FUNCTION: STBC 0x00708060 _$E37
-// FUNCTION: STBC 0x00708070 _$E36
+// FUNCTION: STBC 0x00708000 _$E36
+// FUNCTION: STBC 0x00708010 _$E33
+// FUNCTION: STBC 0x00708020 _$E35
+// FUNCTION: STBC 0x00708030 _$E34
+// FUNCTION: STBC 0x00708040 _$E42
+// FUNCTION: STBC 0x00708050 _$E39
+// FUNCTION: STBC 0x00708060 _$E41
+// FUNCTION: STBC 0x00708070 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00709640 _$E169
-// FUNCTION: STBC 0x00709660 _$E168
+// FUNCTION: STBC 0x00709640 _$E178
+// FUNCTION: STBC 0x00709660 _$E177
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00708080 _$E75
-// FUNCTION: STBC 0x00708090 _$E74
-// FUNCTION: STBC 0x007080a0 _$E84
-// FUNCTION: STBC 0x007080b0 _$E83
-// FUNCTION: STBC 0x007080c0 _$E97
-// FUNCTION: STBC 0x007080d0 _$E96
-// FUNCTION: STBC 0x007080e0 _$E101
-// FUNCTION: STBC 0x007080f0 _$E100
-// FUNCTION: STBC 0x00708100 _$E105
-// FUNCTION: STBC 0x00708110 _$E104
-// FUNCTION: STBC 0x00708120 _$E109
-// FUNCTION: STBC 0x00708130 _$E108
-// FUNCTION: STBC 0x00708140 _$E113
-// FUNCTION: STBC 0x00708150 _$E112
-// FUNCTION: STBC 0x00708160 _$E118
-// FUNCTION: STBC 0x00708170 _$E117
-// FUNCTION: STBC 0x00708180 _$E146
-// FUNCTION: STBC 0x00708190 _$E145
-// FUNCTION: STBC 0x007081c0 _$E155
-// FUNCTION: STBC 0x007081d0 _$E154
+// FUNCTION: STBC 0x00708080 _$E82
+// FUNCTION: STBC 0x00708090 _$E81
+// FUNCTION: STBC 0x007080a0 _$E91
+// FUNCTION: STBC 0x007080b0 _$E90
+// FUNCTION: STBC 0x007080c0 _$E105
+// FUNCTION: STBC 0x007080d0 _$E104
+// FUNCTION: STBC 0x007080e0 _$E109
+// FUNCTION: STBC 0x007080f0 _$E108
+// FUNCTION: STBC 0x00708100 _$E113
+// FUNCTION: STBC 0x00708110 _$E112
+// FUNCTION: STBC 0x00708120 _$E117
+// FUNCTION: STBC 0x00708130 _$E116
+// FUNCTION: STBC 0x00708140 _$E121
+// FUNCTION: STBC 0x00708150 _$E120
+// FUNCTION: STBC 0x00708160 _$E126
+// FUNCTION: STBC 0x00708170 _$E125
+// FUNCTION: STBC 0x00708180 _$E154
+// FUNCTION: STBC 0x00708190 _$E153
+// FUNCTION: STBC 0x007081c0 _$E163
+// FUNCTION: STBC 0x007081d0 _$E162
 
 // The playing sequences' list: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x007081e0 _$E162
-// FUNCTION: STBC 0x007081f0 _$E158
-// FUNCTION: STBC 0x00708220 _$E161
-// FUNCTION: STBC 0x00708230 _$E159
+// FUNCTION: STBC 0x007081e0 _$E170
+// FUNCTION: STBC 0x007081f0 _$E166
+// FUNCTION: STBC 0x00708220 _$E169
+// FUNCTION: STBC 0x00708230 _$E167
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007081a0 _$E151
-// FUNCTION: STBC 0x007081b0 _$E150
+// FUNCTION: STBC 0x007081a0 _$E159
+// FUNCTION: STBC 0x007081b0 _$E158
 
 // DATA: STBC 0x0099b698
 NiTList<TGPhonemeSequence *> TGPhonemeSequence::sequences( 2 );
@@ -218,7 +215,7 @@ bool TGPhonemeAction::FixUpPointers( void ) {
 	if ( !TGAction::FixUpPointers() ) {
 		return false;
 	}
-	if ( savedManager != 0 && pointerMap.Find( savedManager ) == NULL ) {
+	if ( savedManager != 0 && g_kTGPointerMap.Find( savedManager ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -233,7 +230,7 @@ TGPhonemeAction::PostFixUp
 void TGPhonemeAction::PostFixUp( void ) {
 	TGAction::PostFixUp();
 	if ( savedManager != 0 ) {
-		manager = (TGOverlayManager *)pointerMap.Find( savedManager );
+		manager = (TGOverlayManager *)g_kTGPointerMap.Find( savedManager );
 	}
 }
 
@@ -447,7 +444,7 @@ bool TGPhonemeSequence::FixUpPointers( void ) {
 	if ( !TGAction::FixUpPointers() ) {
 		return false;
 	}
-	if ( savedManager != 0 && pointerMap.Find( savedManager ) == NULL ) {
+	if ( savedManager != 0 && g_kTGPointerMap.Find( savedManager ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -462,7 +459,7 @@ TGPhonemeSequence::PostFixUp
 void TGPhonemeSequence::PostFixUp( void ) {
 	TGAction::PostFixUp();
 	if ( savedManager != 0 ) {
-		manager = (TGOverlayManager *)pointerMap.Find( savedManager );
+		manager = (TGOverlayManager *)g_kTGPointerMap.Find( savedManager );
 	}
 }
 
@@ -551,7 +548,7 @@ bool TGOverlayAction::FixUpPointers( void ) {
 	if ( !TGAction::FixUpPointers() ) {
 		return false;
 	}
-	if ( savedManager != 0 && pointerMap.Find( savedManager ) == NULL ) {
+	if ( savedManager != 0 && g_kTGPointerMap.Find( savedManager ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -566,6 +563,6 @@ TGOverlayAction::PostFixUp
 void TGOverlayAction::PostFixUp( void ) {
 	TGAction::PostFixUp();
 	if ( savedManager != 0 ) {
-		manager = (TGOverlayManager *)pointerMap.Find( savedManager );
+		manager = (TGOverlayManager *)g_kTGPointerMap.Find( savedManager );
 	}
 }

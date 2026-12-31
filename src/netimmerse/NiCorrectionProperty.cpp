@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f9ab0 _$E98
+// FUNCTION: STBC 0x007f9ab0 _$E101
 // FUNCTION: STBC 0x007f9ad0 _$E17
 // FUNCTION: STBC 0x007f9af0 _$E15
 // FUNCTION: STBC 0x007f9b00 _$E23
 // FUNCTION: STBC 0x007f9b20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f9b30 _$E53
-// FUNCTION: STBC 0x007f9b40 _$E57
-// FUNCTION: STBC 0x007f9b50 _$E61
-// FUNCTION: STBC 0x007f9b60 _$E65
-// FUNCTION: STBC 0x007f9b70 _$E69
-// FUNCTION: STBC 0x007f9bc0 _$E74
+// FUNCTION: STBC 0x007f9b30 _$E56
+// FUNCTION: STBC 0x007f9b40 _$E60
+// FUNCTION: STBC 0x007f9b50 _$E64
+// FUNCTION: STBC 0x007f9b60 _$E68
+// FUNCTION: STBC 0x007f9b70 _$E72
+// FUNCTION: STBC 0x007f9bc0 _$E77
 
-// FUNCTION: STBC 0x007f9470 _$E80
-// FUNCTION: STBC 0x007f9490 _$E77
+// FUNCTION: STBC 0x007f9470 _$E83
+// FUNCTION: STBC 0x007f9490 _$E80
 // DATA: STBC 0x9A1ED0 ?rtti@NiCorrectionProperty@@2VNiRTTI@@B
 const NiRTTI NiCorrectionProperty::rtti( "NiCorrectionProperty", &NiProperty::rtti );
 
@@ -32,15 +32,15 @@ NiCorrectionProperty::RegisterLoader
 // FUNCTION: STBC 0x7F94B0 ?RegisterLoader@NiCorrectionProperty@@SAHXZ
 NiImplementRegister( NiCorrectionProperty )
 
-// FUNCTION: STBC 0x007f9600 _$E86
-// FUNCTION: STBC 0x007f9620 _$E83
+// FUNCTION: STBC 0x007f9600 _$E89
+// FUNCTION: STBC 0x007f9620 _$E86
 // DATA: STBC 0x9A1EEC
 NiPointer<NiCorrectionProperty> NiCorrectionProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiCorrectionPropertyInit (DamageTool.exe's name)
+	_NiCorrectionPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -54,10 +54,10 @@ public:
 	~_NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007f9660 _$E91
-// FUNCTION: STBC 0x007f9720 _$E89
+// FUNCTION: STBC 0x007f9660 _$E94
+// FUNCTION: STBC 0x007f9720 _$E92
 // DATA: STBC 0x9A1ED8
-static _NiCorrectionPropertyInit init;
+static _NiCorrectionPropertyInit _NiCorrectionPropertyInitObject;
 
 /*
 ================

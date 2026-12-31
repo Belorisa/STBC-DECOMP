@@ -26,7 +26,7 @@ class TGStream;
 #define CT_ENG_POWER_DISPLAY		0x8108
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0054fac0 ??_GEngPowerDisplay@@UAEPAXI@Z
+// FUNCTION: STBC 0x0054fac0 ??_GEngPowerDisplay@@UAEPAXI@Z @game/EngPowerDisplay
 class EngPowerDisplay : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -39,19 +39,25 @@ public:
 	virtual			~EngPowerDisplay( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0054fa10 ?GetObjType@EngPowerDisplay@@UAEHXZ
+	// FUNCTION: STBC 0x0054fa10 ?GetObjType@EngPowerDisplay@@UAEHXZ @game/EngPowerDisplay
 	virtual int		GetObjType( void ) { return CT_ENG_POWER_DISPLAY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0054fa20 ?IsTypeOf@EngPowerDisplay@@UAE_NH@Z @game/EngPowerDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ENG_POWER_DISPLAY ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0054fa80 ?GetClassName@EngPowerDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054fa80 ?GetClassNameA@EngPowerDisplay@@UAEPADXZ @game/EngPowerDisplay
 	virtual char *	GetClassName( void ) { return "EngPowerDisplay"; }
-	// FUNCTION: STBC 0x0054fa90 ?GetSwigTypeName@EngPowerDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054fa90 ?GetSwigTypeName@EngPowerDisplay@@UAEPADXZ @game/EngPowerDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_EngPowerDisplay"; }
-	// FUNCTION: STBC 0x0054faa0 ?GetPythonClassName@EngPowerDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054faa0 ?GetPythonClassName@EngPowerDisplay@@UAEPADXZ @game/EngPowerDisplay
 	virtual char *	GetPythonClassName( void ) { return "EngPowerDisplayPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0054fab0 ?GetClassHandlers@EngPowerDisplay@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0054fab0 ?GetClassHandlers@EngPowerDisplay@@UAEPAVTGEventHandlerTable@@XZ @game/EngPowerDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// The display; NULL until one is made (the SWIG wrapper EngPowerDisplay_GetPowerDisplay).
@@ -73,18 +79,5 @@ protected:
 public:
 	static EngPowerDisplay *	Create( float width, float height ) { return new EngPowerDisplay( width, height ); }	// the SWIG wrapper EngPowerDisplay_Create expands it
 };
-
-/*
-================
-EngPowerDisplay::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0054fa20 ?IsTypeOf@EngPowerDisplay@@UAE_NH@Z
-inline bool EngPowerDisplay::IsTypeOf( int type ) {
-	if ( type == CT_ENG_POWER_DISPLAY ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__ENGPOWERDISPLAY_H__ */

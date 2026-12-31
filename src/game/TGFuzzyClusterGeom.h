@@ -40,10 +40,10 @@
 class NiNode;
 
 
-// FUNCTION: STBC 0x00599330 ??_GTGFuzzyClusterGeom@@UAEPAXI@Z
+// FUNCTION: STBC 0x00599330 ??_GTGFuzzyClusterGeom@@UAEPAXI@Z @game/Nebula
 class TGFuzzyClusterGeom : public TGFuzzyTriShape {
 public:
-	// FUNCTION: STBC 0x00599320 ?GetRTTI@TGFuzzyClusterGeom@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x00599320 ?GetRTTI@TGFuzzyClusterGeom@@UBEPBVNiRTTI@@XZ @game/Nebula
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 	virtual					~TGFuzzyClusterGeom();
 
@@ -64,11 +64,11 @@ protected:
 	bool					opaque;				// 0xF0 every vertex has the fuzziness 1
 };
 
-// FUNCTION: STBC 0x00598090 ??_GTGFuzzyClusterInnerGeom@@UAEPAXI@Z
-// FUNCTION: STBC 0x005980b0 ??1TGFuzzyClusterInnerGeom@@UAE@XZ
+// FUNCTION: STBC 0x00598090 ??_GTGFuzzyClusterInnerGeom@@UAEPAXI@Z @game/Nebula
+// FUNCTION: STBC 0x005980b0 ??1TGFuzzyClusterInnerGeom@@UAE@XZ @game/Nebula
 class TGFuzzyClusterInnerGeom : public NiTriShape {
 public:
-	// FUNCTION: STBC 0x00598080 ?GetRTTI@TGFuzzyClusterInnerGeom@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x00598080 ?GetRTTI@TGFuzzyClusterInnerGeom@@UBEPBVNiRTTI@@XZ @game/Nebula
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual void			OnPreDisplay( NiCamera *camera );

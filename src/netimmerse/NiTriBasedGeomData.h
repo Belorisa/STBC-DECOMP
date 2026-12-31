@@ -24,14 +24,14 @@
 #include "NiGeometryData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007EF050 ??_GNiTriBasedGeomData@@UAEPAXI@Z
+// FUNCTION: STBC 0x007EF050 ??_GNiTriBasedGeomData@@UAEPAXI@Z @netimmerse/NiTriBasedGeomData
 class NiTriBasedGeomData : public NiGeometryData {
 public:
-	// FUNCTION: STBC 0x007EF040 ?GetRTTI@NiTriBasedGeomData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x007EF040 ?GetRTTI@NiTriBasedGeomData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriBasedGeomData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiTriBasedGeomData );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -45,10 +45,8 @@ public:
 
 
 	// the triangles in use
-	// FUNCTION: STBC 0x007EF080 ?SetActiveTriangleCount@NiTriBasedGeomData@@UAEXG@Z
-	virtual void			SetActiveTriangleCount( unsigned short count ) {}
-	// FUNCTION: STBC 0x007EF090 ?GetActiveTriangleCount@NiTriBasedGeomData@@UBEGXZ
-	virtual unsigned short	GetActiveTriangleCount() const { return triangleCount; }
+	virtual void			SetActiveTriangleCount( unsigned short count );
+	virtual unsigned short	GetActiveTriangleCount() const;
 
 protected:
 							NiTriBasedGeomData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
@@ -65,8 +63,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriBasedGeomData *dest );
-
 	unsigned short			triangleCount;
 };
 
@@ -88,6 +84,27 @@ NiTriBasedGeomData::SetTriangleCount
 */
 inline void NiTriBasedGeomData::SetTriangleCount( unsigned short count ) {
 	triangleCount = count;
+}
+
+/*
+================
+NiTriBasedGeomData::SetActiveTriangleCount
+
+Every triangle is always in use; the dynamic data classes keep a count.
+================
+*/
+// FUNCTION: STBC 0x007EF080 ?SetActiveTriangleCount@NiTriBasedGeomData@@UAEXG@Z @netimmerse/NiTriBasedGeomData
+inline void NiTriBasedGeomData::SetActiveTriangleCount( unsigned short count ) {
+}
+
+/*
+================
+NiTriBasedGeomData::GetActiveTriangleCount
+================
+*/
+// FUNCTION: STBC 0x007EF090 ?GetActiveTriangleCount@NiTriBasedGeomData@@UBEGXZ @netimmerse/NiTriBasedGeomData
+inline unsigned short NiTriBasedGeomData::GetActiveTriangleCount() const {
+	return triangleCount;
 }
 
 #endif /* !__NITRIBASEDGEOMDATA_H__ */

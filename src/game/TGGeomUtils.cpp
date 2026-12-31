@@ -16,18 +16,18 @@
 #include "TGPoint3.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00457490 _$E54
-// FUNCTION: STBC 0x004574b0 _$E53
+// FUNCTION: STBC 0x00457490 _$E84
+// FUNCTION: STBC 0x004574b0 _$E83
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004574c0 _$E32
-// FUNCTION: STBC 0x004574d0 _$E29
-// FUNCTION: STBC 0x004574e0 _$E31
-// FUNCTION: STBC 0x004574f0 _$E30
-// FUNCTION: STBC 0x00457500 _$E38
-// FUNCTION: STBC 0x00457510 _$E35
-// FUNCTION: STBC 0x00457520 _$E37
-// FUNCTION: STBC 0x00457530 _$E36
+// FUNCTION: STBC 0x004574c0 _$E36
+// FUNCTION: STBC 0x004574d0 _$E33
+// FUNCTION: STBC 0x004574e0 _$E35
+// FUNCTION: STBC 0x004574f0 _$E34
+// FUNCTION: STBC 0x00457500 _$E42
+// FUNCTION: STBC 0x00457510 _$E39
+// FUNCTION: STBC 0x00457520 _$E41
+// FUNCTION: STBC 0x00457530 _$E40
 
 /*
 ================

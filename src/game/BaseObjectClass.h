@@ -65,38 +65,53 @@ public:
 	virtual			~BaseObjectClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00430950 ?GetObjType@BaseObjectClass@@UAEHXZ @game/BaseObjectClass
+	virtual int		GetObjType( void ) { return CT_BASE_OBJECT; }
+	// FUNCTION: STBC 0x00430960 ?IsTypeOf@BaseObjectClass@@UAE_NH@Z @game/BaseObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BASE_OBJECT ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004309a0 ?GetClassNameA@BaseObjectClass@@UAEPADXZ @game/BaseObjectClass
+	virtual char *	GetClassName( void ) { return "BaseObjectClass"; }
+	// FUNCTION: STBC 0x004309b0 ?GetSwigTypeName@BaseObjectClass@@UAEPADXZ @game/BaseObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_BaseObjectClass"; }
+	// FUNCTION: STBC 0x004309c0 ?GetPythonClassName@BaseObjectClass@@UAEPADXZ @game/BaseObjectClass
+	virtual char *	GetPythonClassName( void ) { return "BaseObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004309d0 ?GetClassHandlers@BaseObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/BaseObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	virtual void	Update( float time );
 	virtual void	UpdateNodeOnly( void );
-	// FUNCTION: STBC 0x00419880 ?SetLastUpdateTime@BaseObjectClass@@UAEXM@Z
+	// FUNCTION: STBC 0x00419880 ?SetLastUpdateTime@BaseObjectClass@@UAEXM@Z @game/AsteroidField
 	virtual void	SetLastUpdateTime( float time ) { lastUpdateTime = time; }		// invented name
 	virtual void	SetContainingSet( SetClass *set );								// invented name
-	virtual TGAnimNode *	GetAnimNode( void );
+	// The object the object shows, when it is an animation node.
+	// FUNCTION: STBC 0x00419890 ?GetAnimNode@BaseObjectClass@@UAEPAVTGAnimNode@@XZ @game/AsteroidField
+	virtual TGAnimNode *	GetAnimNode( void ) {
+		NiAVObject *object = niObject;		// NiDynamicCast evaluates its argument twice
+		return NiDynamicCast( TGAnimNode, object );
+	}
 	virtual void	SetName( char *name_ );
-	// FUNCTION: STBC 0x004198d0 ?Rotate@BaseObjectClass@@UAEXPAVTGMatrix3@@@Z
+	// FUNCTION: STBC 0x004198d0 ?Rotate@BaseObjectClass@@UAEXPAVTGMatrix3@@@Z @game/AsteroidField
 	virtual void	Rotate( TGMatrix3 *matrix ) { Rotate( *matrix ); }
 	virtual void	Rotate( const NiMatrix3 &matrix );
 	virtual void	SetTranslateXYZ( float x, float y, float z );
-	// FUNCTION: STBC 0x004198e0 ?SetTranslate@BaseObjectClass@@UAEXABVTGPoint3@@@Z
+	// FUNCTION: STBC 0x004198e0 ?SetTranslate@BaseObjectClass@@UAEXABVTGPoint3@@@Z @game/AsteroidField
 	virtual void	SetTranslate( const TGPoint3 &point ) { SetTranslate( &point ); }
-	// FUNCTION: STBC 0x00419900 ?SetTranslate@BaseObjectClass@@UAEXPBVNiPoint3@@@Z
-	virtual void	SetTranslate( const NiPoint3 *point ) { SetTranslateXYZ( point->x, point->y, point->z ); }
+	virtual void	SetTranslate( const NiPoint3 *point );
 	virtual void	SetAngleAxisRotation( float angle, float x, float y, float z );
-	// FUNCTION: STBC 0x004198f0 ?SetMatrixRotation@BaseObjectClass@@UAEXPAVTGMatrix3@@@Z
+	// FUNCTION: STBC 0x004198f0 ?SetMatrixRotation@BaseObjectClass@@UAEXPAVTGMatrix3@@@Z @game/AsteroidField
 	virtual void	SetMatrixRotation( TGMatrix3 *matrix ) { SetMatrixRotation( *matrix ); }
 	virtual void	SetMatrixRotation( const NiMatrix3 &matrix );
 	virtual void	SetScale( float scale );
@@ -120,15 +135,15 @@ public:
 	// unit's, except GetWorldForwardTG's (0x480690).
 	// FUNCTION: STBC 0x00480690 ?GetWorldForwardTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/OptimizedAvoidObstacles
 	TGPoint3		GetWorldForwardTG( void ) { return GetWorldForward(); }
-	// FUNCTION: STBC 0x005f4900 ?GetWorldBackwardTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x005f4900 ?GetWorldBackwardTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetWorldBackwardTG( void ) { return -GetWorldForward(); }
-	// FUNCTION: STBC 0x005f49e0 ?GetWorldUpTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x005f49e0 ?GetWorldUpTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetWorldUpTG( void ) { return GetWorldUp(); }
-	// FUNCTION: STBC 0x005f4ab0 ?GetWorldDownTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x005f4ab0 ?GetWorldDownTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetWorldDownTG( void ) { return -GetWorldUp(); }
-	// FUNCTION: STBC 0x005f4b90 ?GetWorldRightTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x005f4b90 ?GetWorldRightTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetWorldRightTG( void ) { return GetWorldRight(); }
-	// FUNCTION: STBC 0x005f4c60 ?GetWorldLeftTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x005f4c60 ?GetWorldLeftTG@BaseObjectClass@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetWorldLeftTG( void ) { return -GetWorldRight(); }
 
 	static BaseObjectClass *	Create( NiAVObject *object );
@@ -157,8 +172,8 @@ public:
 	bool			ContainsNode( NiAVObject *target, NiAVObject *root );
 
 	// The order of the objects of a set's type lists (TGSortedList): by ID.
-	int				CompareKey( long id_ );								// invented name
-	int				Compare( BaseObjectClass *other ) { return CompareKey( other->GetObjID() ); }	// invented name
+	int				Compare( long id_ );								// invented name
+	int				Compare( BaseObjectClass *other ) { return Compare( other->GetObjID() ); }	// invented name
 	void			AlignToVectors( const NiPoint3 &forward, const NiPoint3 &up );
 	void			AlignToVectors( const TGPoint3 &forward, const TGPoint3 &up ) { AlignToVectors( (NiPoint3)forward, (NiPoint3)up ); }
 	// The turn that takes the object's own forward and up onto the given ones,
@@ -198,28 +213,15 @@ protected:
 
 /*
 ================
-BaseObjectClass::IsTypeOf
+BaseObjectClass::SetTranslate
+
+Behind the class: retail's copy (0x419900) follows SetMatrixRotation's (0x4198F0),
+apart from the other overload's (0x4198E0).
 ================
 */
-// FUNCTION: STBC 0x00430960
-inline bool BaseObjectClass::IsTypeOf( int type ) {
-	if ( type == CT_BASE_OBJECT ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
-BaseObjectClass::GetAnimNode
-
-The object the object shows, when it is an animation node.
-================
-*/
-// FUNCTION: STBC 0x00419890
-inline TGAnimNode *BaseObjectClass::GetAnimNode( void ) {
-	NiAVObject *object = niObject;		// NiDynamicCast evaluates its argument twice
-	return NiDynamicCast( TGAnimNode, object );
+// FUNCTION: STBC 0x00419900 ?SetTranslate@BaseObjectClass@@UAEXPBVNiPoint3@@@Z @game/AsteroidField
+inline void BaseObjectClass::SetTranslate( const NiPoint3 *point ) {
+	SetTranslateXYZ( point->x, point->y, point->z );
 }
 
 // Helpers of the unit for turning one direction onto another (invented

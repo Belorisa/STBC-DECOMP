@@ -56,11 +56,11 @@ protected:
 	NiPlane *			planes;			// 0x10 owned: one per triangle
 };
 
-// FUNCTION: STBC 0x00464df0 ??_GOBBRoot@@UAEPAXI@Z
-// FUNCTION: STBC 0x00464e10 ??1OBBRoot@@UAE@XZ
+// FUNCTION: STBC 0x00464df0 ??_GOBBRoot@@UAEPAXI@Z @game/OBBRoot
+// FUNCTION: STBC 0x00464e10 ??1OBBRoot@@UAE@XZ @game/OBBRoot
 class OBBRoot : public NiExtraData {
 public:
-	// FUNCTION: STBC 0x00464de0 ?GetRTTI@OBBRoot@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x00464de0 ?GetRTTI@OBBRoot@@UBEPBVNiRTTI@@XZ @game/OBBRoot
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -81,16 +81,16 @@ public:
 	// tests (0x418F40, 0x418FE0) take the point or box into the shape's
 	// model space as these do, without the shape argument.
 	bool					FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
-										NiPick &pick, Damage *callback );
+										NiPick &pick, IntersectionModifier *callback );
 	bool					FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
-										NiPick &pick, Damage *callback );
+										NiPick &pick, IntersectionModifier *callback );
 	bool					FindSphereIntersections( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> &lists );
-	bool					FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
+	bool					FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, IntersectionModifier *callback, IntersectionModifier *otherCallback );
 	// Gathers the triangles that meet a world box into the shape's list
 	// (the tree's slot 6, with the box taken into the shape's model space);
 	// with depth below 1, every triangle of the shape.
 	bool					FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
-										Damage *callback );
+										IntersectionModifier *callback );
 
 
 	static const NiRTTI		rtti;

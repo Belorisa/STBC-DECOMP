@@ -35,29 +35,35 @@ class TGObject;
 #define TGBUTTON_TYPE			0x207
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726990 ??_GTGButton@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726990 ??_GTGButton@@UAEPAXI@Z @game/TGUIModule
 class TGButton : public TGButtonBase {
 public:
-	// FUNCTION: STBC 0x007268c0 ??0TGButton@@QAE@J@Z
+	// FUNCTION: STBC 0x007268c0 ??0TGButton@@QAE@J@Z @game/TGUIModule
 					TGButton( long id ) : TGButtonBase( id ) {}
 					TGButton( char *groupName = NULL, int firstIconNum = 0, NiColorA *color = NULL );
 	virtual			~TGButton( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x007268e0 ?GetObjType@TGButton@@UAEHXZ
+	// FUNCTION: STBC 0x007268e0 ?GetObjType@TGButton@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGBUTTON_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007268f0 ?IsTypeOf@TGButton@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGBUTTON_TYPE ) {
+			return true;
+		}
+		return TGButtonBase::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00726950 ?GetClassName@TGButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726950 ?GetClassNameA@TGButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGButton"; }
-	// FUNCTION: STBC 0x00726960 ?GetSwigTypeName@TGButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726960 ?GetSwigTypeName@TGButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGButton"; }
-	// FUNCTION: STBC 0x00726970 ?GetPythonClassName@TGButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726970 ?GetPythonClassName@TGButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00726980 ?GetClassHandlers@TGButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00726980 ?GetClassHandlers@TGButton@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -85,18 +91,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGButton::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x007268f0
-inline bool TGButton::IsTypeOf( int type ) {
-	if ( type == TGBUTTON_TYPE ) {
-		return true;
-	}
-	return TGButtonBase::IsTypeOf( type );
-}
 
 #endif /* !__TGBUTTON_H__ */

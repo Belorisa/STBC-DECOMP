@@ -42,7 +42,7 @@ enum lightPlacementType_t {
 	LIGHT_TYPE_SPOT
 };
 
-// FUNCTION: STBC 0x00441090 ??_GLightPlacement@@UAEPAXI@Z
+// FUNCTION: STBC 0x00441090 ??_GLightPlacement@@UAEPAXI@Z @game/UtopiaModule
 class LightPlacement : public PlacementObject {
 public:
 	// FUNCTION: STBC 0x00440fc0 ??0LightPlacement@@QAE@J@Z @game/UtopiaModule
@@ -52,16 +52,27 @@ public:
 	virtual			~LightPlacement( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00440fe0 ?GetObjType@LightPlacement@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_LIGHT_PLACEMENT; }
+	// FUNCTION: STBC 0x00440ff0 ?IsTypeOf@LightPlacement@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_LIGHT_PLACEMENT ) {
+			return true;
+		}
+		return PlacementObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00441050 ?GetClassNameA@LightPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "LightPlacement"; }
+	// FUNCTION: STBC 0x00441060 ?GetSwigTypeName@LightPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_LightPlacement"; }
+	// FUNCTION: STBC 0x00441070 ?GetPythonClassName@LightPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "LightPlacementPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00441080 ?GetClassHandlers@LightPlacement@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -89,68 +100,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-LightPlacement::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00440fe0
-inline int LightPlacement::GetObjType( void ) {
-	return CT_LIGHT_PLACEMENT;
-}
-
-/*
-================
-LightPlacement::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00440ff0
-inline bool LightPlacement::IsTypeOf( int type ) {
-	if ( type == CT_LIGHT_PLACEMENT ) {
-		return true;
-	}
-	return PlacementObject::IsTypeOf( type );
-}
-
-/*
-================
-LightPlacement::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00441050
-inline char *LightPlacement::GetClassName( void ) {
-	return "LightPlacement";
-}
-
-/*
-================
-LightPlacement::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00441060
-inline char *LightPlacement::GetSwigTypeName( void ) {
-	return "_p_LightPlacement";
-}
-
-/*
-================
-LightPlacement::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00441070
-inline char *LightPlacement::GetPythonClassName( void ) {
-	return "LightPlacementPtr";
-}
-
-/*
-================
-LightPlacement::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00441080
-inline TGEventHandlerTable *LightPlacement::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__LIGHTPLACEMENT_H__ */

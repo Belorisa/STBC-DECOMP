@@ -19,11 +19,11 @@
 #include "TGSortedList.h"
 #include "TGNetPlayer.h"
 
-// FUNCTION: STBC 0x006b34b0 ??_GTGPlayerList@@UAEPAXI@Z @game/TGNetwork
+// FUNCTION: STBC 0x006b34b0 ??_GTGPlayerList@@UAEPAXI@Z @game/TGNetworkModule
 class TGPlayerList {
 public:
 					TGPlayerList( void );
-					// FUNCTION: STBC 0x006b3450 ??1TGPlayerList@@UAE@XZ @game/TGNetwork
+					// FUNCTION: STBC 0x006b3450 ??1TGPlayerList@@UAE@XZ @game/TGNetworkModule
 	virtual			~TGPlayerList( void ) {}
 
 	int				GetNumPlayers( void ) { return players.GetCount(); }

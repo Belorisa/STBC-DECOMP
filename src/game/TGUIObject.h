@@ -70,26 +70,37 @@ enum alignment_t {						// invented name
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0072fd40 ??_GTGUIObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x0072fd40 ??_GTGUIObject@@UAEPAXI@Z @game/TGUIObject
 class TGUIObject : public TGEventHandlerObject {
 public:
 					TGUIObject( long id = 0 );
 	virtual			~TGUIObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0072fca0 ?GetObjType@TGUIObject@@UAEHXZ @game/TGUIObject
+	virtual int		GetObjType( void ) { return TGUIOBJECT_TYPE; }
+	// FUNCTION: STBC 0x0072fcb0 ?IsTypeOf@TGUIObject@@UAE_NH@Z @game/TGUIObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGUIOBJECT_TYPE ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual void	Print( int indent = 0, int depth = -1 );
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0072fcf0 ?GetClassNameA@TGUIObject@@UAEPADXZ @game/TGUIObject
+	virtual char *	GetClassName( void ) { return "TGUIObject"; }
+	// FUNCTION: STBC 0x0072fd00 ?GetSwigTypeName@TGUIObject@@UAEPADXZ @game/TGUIObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGUIObject"; }
+	// FUNCTION: STBC 0x0072fd10 ?GetPythonClassName@TGUIObject@@UAEPADXZ @game/TGUIObject
+	virtual char *	GetPythonClassName( void ) { return "TGUIObjectPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0072fd20 ?GetClassHandlers@TGUIObject@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIObject
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	virtual void	SetParent( TGPane *parent, bool layout = true );
 	virtual void	SetPosition( float x, float y, bool layout = true );
@@ -118,21 +129,21 @@ public:
 	virtual void	SetNotVisible( bool layout = true );
 	virtual void	SetExclusive( bool layout = true );
 	virtual void	SetNotExclusive( bool layout = true );
-	// FUNCTION: STBC 0x00442b10 ?SetSkipParent@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442b10 ?SetSkipParent@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetSkipParent( void ) { flags |= TGUIO_SKIP_PARENT; }
-	// FUNCTION: STBC 0x00442b20 ?SetNoSkipParent@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442b20 ?SetNoSkipParent@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetNoSkipParent( void ) { flags &= ~TGUIO_SKIP_PARENT; }
-	// FUNCTION: STBC 0x00442b30 ?SetAlwaysHandleEvents@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442b30 ?SetAlwaysHandleEvents@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetAlwaysHandleEvents( void ) { flags |= TGUIO_ALWAYS_HANDLE_EVENTS; }
-	// FUNCTION: STBC 0x00442b40 ?SetNotAlwaysHandleEvents@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442b40 ?SetNotAlwaysHandleEvents@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetNotAlwaysHandleEvents( void ) { flags &= ~TGUIO_ALWAYS_HANDLE_EVENTS; }
 	virtual void	SetUseParentBatch( bool layout = true );
 	virtual void	SetNotUseParentBatch( bool layout = true );
 	virtual void	SetBatchChildPolys( bool layout = true );
 	virtual void	SetNotBatchChildPolys( bool layout = true );
-	// FUNCTION: STBC 0x00442ba0 ?SetNoFocus@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442ba0 ?SetNoFocus@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetNoFocus( void ) { flags |= TGUIO_NO_FOCUS; }
-	// FUNCTION: STBC 0x00442bb0 ?SetNotNoFocus@TGUIObject@@UAEXXZ
+	// FUNCTION: STBC 0x00442bb0 ?SetNotNoFocus@TGUIObject@@UAEXXZ @game/UtopiaModule
 	virtual void	SetNotNoFocus( void ) { flags &= ~TGUIO_NO_FOCUS; }
 	virtual void	Layout( void );
 	// The visibility flag, and the icon polys the object puts in its batches:
@@ -140,7 +151,8 @@ public:
 	virtual void	UpdateCompletelyVisible( void );						// sets TGUIO_COMPLETELY_VISIBLE from the flags and the parent's
 	virtual void	ReleasePolys( void );						// empty here; called when the object leaves its batch
 	virtual void	MovePolys( NiPoint2 *offset );			// empty here; called with the distance moved
-	virtual void	ClipPolys( TGRect *clipRect );			// empty here; called with the new clip rectangle
+	// FUNCTION: STBC 0x0072fd30 ?ClipPolys@TGUIObject@@UAEXPAVTGRect@@@Z @game/TGUIObject
+	virtual void	ClipPolys( TGRect *clipRect ) {}			// empty here; called with the new clip rectangle
 	virtual void	RenderBatches( void *argument );			// draws the batches with the renderer
 
 	TGPane *		GetParent( void ) { return parent; }
@@ -207,23 +219,10 @@ protected:
 
 /*
 ================
-TGUIObject::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0072fcb0
-inline bool TGUIObject::IsTypeOf( int type ) {
-	if ( type == TGUIOBJECT_TYPE ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
 TGUIObject::GetDesiredSize
 ================
 */
-// FUNCTION: STBC 0x00442c60
+// FUNCTION: STBC 0x00442c60 @game/UtopiaModule
 inline void TGUIObject::GetDesiredSize( NiPoint2 *size ) {
 	size->x = bounds.width;
 	size->y = bounds.height;
@@ -234,7 +233,7 @@ inline void TGUIObject::GetDesiredSize( NiPoint2 *size ) {
 TGUIObject::SetNotUseParentBatch
 ================
 */
-// FUNCTION: STBC 0x0053b4a0
+// FUNCTION: STBC 0x0053b4a0 @game/STTiledIcon
 inline void TGUIObject::SetNotUseParentBatch( bool layout ) {
 	flags &= ~TGUIO_USE_PARENT_BATCH;
 	if ( layout == true ) {
@@ -247,7 +246,7 @@ inline void TGUIObject::SetNotUseParentBatch( bool layout ) {
 TGUIObject::SetNotBatchChildPolys
 ================
 */
-// FUNCTION: STBC 0x0053b4c0
+// FUNCTION: STBC 0x0053b4c0 @game/STTiledIcon
 inline void TGUIObject::SetNotBatchChildPolys( bool layout ) {
 	flags &= ~TGUIO_BATCH_CHILD_POLYS;
 	if ( layout == true ) {

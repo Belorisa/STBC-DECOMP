@@ -11,14 +11,14 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008165d0 _$E65
+// FUNCTION: STBC 0x008165d0 _$E68
 // FUNCTION: STBC 0x008165f0 _$E17
 // FUNCTION: STBC 0x00816610 _$E15
 // FUNCTION: STBC 0x00816620 _$E23
 // FUNCTION: STBC 0x00816640 _$E21
 
 // DATA: STBC 0x9A2950 ?IDENTITY@NiQuaternion@@2V1@B
-// FUNCTION: STBC 0x008158f0 _$E58
+// FUNCTION: STBC 0x008158f0 _$E61
 const NiQuaternion NiQuaternion::IDENTITY( 1.0f, 0.0f, 0.0f, 0.0f );
 
 // DATA: STBC 0x89A748 ?epsilon@NiQuaternion@@2MB

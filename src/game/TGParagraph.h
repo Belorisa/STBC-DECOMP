@@ -74,10 +74,10 @@ class TGObject;
 PyObject *	TGParagraph_GetCString( PyObject *self, PyObject *args );
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726080 ??_GTGParagraph@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726080 ??_GTGParagraph@@UAEPAXI@Z @game/TGUIModule
 class TGParagraph : public TGPane {
 public:
-	// FUNCTION: STBC 0x00725f20 ??0TGParagraph@@QAE@J@Z
+	// FUNCTION: STBC 0x00725f20 ??0TGParagraph@@QAE@J@Z @game/TGUIModule
 					TGParagraph( long id = 0 ) : TGPane( id ), string( "" ), ignoreString( "" ) {}
 	// TGParagraph_Create's arguments: the string, a width, a colour, a font group name, a size, the flags (invented names).
 					TGParagraph( char *string, float width, NiColorA *color, char *fontGroupName, float fontSize, int flags );
@@ -85,18 +85,29 @@ public:
 	virtual			~TGParagraph( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00725fa0 ?GetObjType@TGParagraph@@UAEHXZ @game/TGUIModule
+	virtual int		GetObjType( void ) { return TGPARAGRAPH_TYPE; }
+	// FUNCTION: STBC 0x00725fb0 ?IsTypeOf@TGParagraph@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGPARAGRAPH_TYPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00726010 ?GetClassNameA@TGParagraph@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetClassName( void ) { return "TGParagraph"; }
+	// FUNCTION: STBC 0x00726020 ?GetSwigTypeName@TGParagraph@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGParagraph"; }
+	// FUNCTION: STBC 0x00726030 ?GetPythonClassName@TGParagraph@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetPythonClassName( void ) { return "TGParagraphPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00726040 ?GetClassHandlers@TGParagraph@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotTrueFocus( bool layout = true );
@@ -109,8 +120,11 @@ public:
 	// TGPane
 	virtual void	InsertChild( int index, TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true );
 
-	virtual void	GetString( TGString *string );
-	virtual float	GetWrapWidth( void );
+	// Copies the text into string.
+	// FUNCTION: STBC 0x00726050 ?GetString@TGParagraph@@UAEXPAVTGString@@@Z @game/TGUIModule
+	virtual void	GetString( TGString *string ) { *string = this->string; }
+	// FUNCTION: STBC 0x00726060 ?GetWrapWidth@TGParagraph@@UAEMXZ @game/TGUIModule
+	virtual float	GetWrapWidth( void ) { return wrapWidth; }
 	virtual void	SetWrapWidth( float width, bool layout = true );
 	virtual void	InsertChar( unsigned short c, bool layout = true );
 	virtual void	RecalcBounds( bool layout = true );
@@ -120,7 +134,8 @@ public:
 	virtual void	SetCursorPosition( int position );
 	// TGParagraph_MoveCursorToEnd: the cursor after the last character.
 	void			MoveCursorToEnd( void ) { SetCursorPosition( numPolys ); }
-	virtual char *	GetCString( void );							// the string as a new C string (the Python method TGParagraph.GetCString)
+	// FUNCTION: STBC 0x00726070 ?GetCString@TGParagraph@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetCString( void ) { return string.GetCString(); }							// the string as a new C string (the Python method TGParagraph.GetCString)
 	virtual void	PlaceChars( NiPoint2 *start );			// places the characters from start (name invented)
 	// Places character index at *position in rect, wrapping to the next line
 	// (the tallest character of the line so far in *lineHeight); true when the
@@ -213,7 +228,7 @@ TGParagraph::AppendString
 TGParagraph_AppendString: the text goes in at the end.
 ================
 */
-// FUNCTION: STBC 0x005d4900 ?AppendString@TGParagraph@@QAEXPAD_N@Z
+// FUNCTION: STBC 0x005d4900 ?AppendString@TGParagraph@@QAEXPAD_N@Z @game/AppWrap
 inline void TGParagraph::AppendString( char *string, bool layout ) {
 	TGString text( string );
 	cursorPosition = numPolys;
@@ -231,101 +246,6 @@ TGParagraph_InsertString: the C string goes in at the cursor.
 inline void TGParagraph::InsertString( char *string, bool layout ) {
 	TGString text( string );
 	InsertString( &text, layout );
-}
-
-/*
-================
-TGParagraph::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00725fa0
-inline int TGParagraph::GetObjType( void ) {
-	return TGPARAGRAPH_TYPE;
-}
-
-/*
-================
-TGParagraph::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00725fb0
-inline bool TGParagraph::IsTypeOf( int type ) {
-	if ( type == TGPARAGRAPH_TYPE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
-
-/*
-================
-TGParagraph::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00726010
-inline char *TGParagraph::GetClassName( void ) {
-	return "TGParagraph";
-}
-
-/*
-================
-TGParagraph::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00726020
-inline char *TGParagraph::GetSwigTypeName( void ) {
-	return "_p_TGParagraph";
-}
-
-/*
-================
-TGParagraph::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00726030
-inline char *TGParagraph::GetPythonClassName( void ) {
-	return "TGParagraphPtr";
-}
-
-/*
-================
-TGParagraph::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00726040
-inline TGEventHandlerTable *TGParagraph::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-TGParagraph::GetString
-
-Copies the text into string.
-================
-*/
-// FUNCTION: STBC 0x00726050
-inline void TGParagraph::GetString( TGString *string ) {
-	*string = this->string;
-}
-
-/*
-================
-TGParagraph::GetWrapWidth
-================
-*/
-// FUNCTION: STBC 0x00726060
-inline float TGParagraph::GetWrapWidth( void ) {
-	return wrapWidth;
-}
-
-/*
-================
-TGParagraph::GetCString
-================
-*/
-// FUNCTION: STBC 0x00726070
-inline char *TGParagraph::GetCString( void ) {
-	return string.GetCString();
 }
 
 #endif /* !__TGPARAGRAPH_H__ */

@@ -37,7 +37,7 @@
 template <class T> class NiTSimpleArray {
 public:
 					NiTSimpleArray( unsigned int maxSize_, unsigned int growBy_ );
-	virtual			~NiTSimpleArray() { delete [] base; }
+	virtual			~NiTSimpleArray();
 
 	unsigned int	GetSize() const { return size; }
 	unsigned int	GetMaxSize() const { return maxSize; }
@@ -68,6 +68,20 @@ template <class T> inline NiTSimpleArray<T>::NiTSimpleArray( unsigned int maxSiz
 	size = 0;
 	base = new T[maxSize];
 	assert( base );
+}
+
+/*
+================
+NiTSimpleArray::~NiTSimpleArray
+
+Behind the class, as NiTArray's: retail has its deleting destructors behind
+the first template copies (0x834BA0 and 0x834BD0 after ~NiPointer<
+NiTriShapeData>, 0x834B40; 0x831FC0 after ~NiPointer<NiBezierTriangle>,
+0x831F80), and a body inside the class puts them before.
+================
+*/
+template <class T> inline NiTSimpleArray<T>::~NiTSimpleArray() {
+	delete [] base;
 }
 
 /*

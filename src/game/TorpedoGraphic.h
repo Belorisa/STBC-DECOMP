@@ -55,7 +55,7 @@ TorpedoController
 Spins the torpedo's core, pulses its glow and replays its flares.
 ================
 */
-// FUNCTION: STBC 0x004f5bb0 ??_GTorpedoController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004f5bb0 ??_GTorpedoController@@UAEPAXI@Z @game/TorpedoGraphic
 class TorpedoController : public NiTimeController {
 public:
 							TorpedoController( float rotationSpeed_, NiAVObject *spinObject_, float minScale_, float maxScale_,
@@ -64,7 +64,7 @@ public:
 	virtual					~TorpedoController();
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x004f5ba0 ?TargetIsRequiredType@TorpedoController@@UBE_NXZ
+	// FUNCTION: STBC 0x004f5ba0 ?TargetIsRequiredType@TorpedoController@@UBE_NXZ @game/TorpedoGraphic
 	virtual bool			TargetIsRequiredType() const { return true; }
 
 protected:
@@ -97,8 +97,8 @@ The torpedo's light, core, glow and flares.
 // GetRTTI (0x4F5B90), the scalar deleting destructor (0x4F54F0) and the
 // implicit destructor (0x4F5510) are emitted with the vtable, by the
 // constructor.
-// FUNCTION: STBC 0x004f54f0 ??_GTorpedoGraphic@@UAEPAXI@Z
-// FUNCTION: STBC 0x004f5510 ??1TorpedoGraphic@@UAE@XZ
+// FUNCTION: STBC 0x004f54f0 ??_GTorpedoGraphic@@UAEPAXI@Z @game/TorpedoGraphic
+// FUNCTION: STBC 0x004f5510 ??1TorpedoGraphic@@UAE@XZ @game/TorpedoGraphic
 class TorpedoGraphic : public NiNode {
 public:
 	// The arguments of Torpedo::CreateTorpedoModel, in its order: the core's
@@ -111,6 +111,7 @@ public:
 											float glowMaxScale, char *flareTexture, TGColorA *flareColor, int numFlares,
 											float flareLength, float flareLife );
 
+	// FUNCTION: STBC 0x004f5b90 ?GetRTTI@TorpedoGraphic@@UBEPBVNiRTTI@@XZ @game/TorpedoGraphic
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// the light, the first child

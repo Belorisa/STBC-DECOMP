@@ -29,73 +29,107 @@
 #include <string.h>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004bb990 _$E246
-// FUNCTION: STBC 0x004bb9b0 _$E245
+// FUNCTION: STBC 0x004bb990 _$E265
+// FUNCTION: STBC 0x004bb9b0 _$E264
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004bbc30 _$E189
-// FUNCTION: STBC 0x004bbc40 _$E188
+// FUNCTION: STBC 0x004bbc30 _$E206
+// FUNCTION: STBC 0x004bbc40 _$E205
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004b83a0 _$E32
-// FUNCTION: STBC 0x004b83b0 _$E29
-// FUNCTION: STBC 0x004b83c0 _$E31
-// FUNCTION: STBC 0x004b83d0 _$E30
-// FUNCTION: STBC 0x004b83e0 _$E38
-// FUNCTION: STBC 0x004b83f0 _$E35
-// FUNCTION: STBC 0x004b8400 _$E37
-// FUNCTION: STBC 0x004b8410 _$E36
+// FUNCTION: STBC 0x004b83a0 _$E36
+// FUNCTION: STBC 0x004b83b0 _$E33
+// FUNCTION: STBC 0x004b83c0 _$E35
+// FUNCTION: STBC 0x004b83d0 _$E34
+// FUNCTION: STBC 0x004b83e0 _$E42
+// FUNCTION: STBC 0x004b83f0 _$E39
+// FUNCTION: STBC 0x004b8400 _$E41
+// FUNCTION: STBC 0x004b8410 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b9c60 _$E68
-// FUNCTION: STBC 0x004b9c70 _$E67
-// FUNCTION: STBC 0x004bae30 _$E72
-// FUNCTION: STBC 0x004bae40 _$E71
-// FUNCTION: STBC 0x004bae50 _$E76
-// FUNCTION: STBC 0x004bae60 _$E75
-// FUNCTION: STBC 0x004bae70 _$E80
-// FUNCTION: STBC 0x004bae80 _$E79
-// FUNCTION: STBC 0x004bae90 _$E84
-// FUNCTION: STBC 0x004baea0 _$E83
-// FUNCTION: STBC 0x004baeb0 _$E106
-// FUNCTION: STBC 0x004baec0 _$E105
-// FUNCTION: STBC 0x004bafe0 _$E119
-// FUNCTION: STBC 0x004baff0 _$E118
-// FUNCTION: STBC 0x004bb080 _$E123
-// FUNCTION: STBC 0x004bb090 _$E122
-// FUNCTION: STBC 0x004bb0a0 _$E127
-// FUNCTION: STBC 0x004bb0b0 _$E126
-// FUNCTION: STBC 0x004bb0c0 _$E134
-// FUNCTION: STBC 0x004bb0d0 _$E133
-// FUNCTION: STBC 0x004bb100 _$E138
-// FUNCTION: STBC 0x004bb110 _$E137
-// FUNCTION: STBC 0x004bb120 _$E144
-// FUNCTION: STBC 0x004bb130 _$E143
-// FUNCTION: STBC 0x004bb350 _$E149
-// FUNCTION: STBC 0x004bb360 _$E148
-// FUNCTION: STBC 0x004bb370 _$E153
-// FUNCTION: STBC 0x004bb380 _$E152
-// FUNCTION: STBC 0x004bbbd0 _$E167
-// FUNCTION: STBC 0x004bbbe0 _$E166
-// FUNCTION: STBC 0x004bbbf0 _$E180
-// FUNCTION: STBC 0x004bbc00 _$E179
-// FUNCTION: STBC 0x004bbc10 _$E185
-// FUNCTION: STBC 0x004bbc20 _$E184
-// FUNCTION: STBC 0x004bbc50 _$E194
-// FUNCTION: STBC 0x004bbc60 _$E193
-// FUNCTION: STBC 0x004bbc70 _$E199
-// FUNCTION: STBC 0x004bbc80 _$E198
-// FUNCTION: STBC 0x004bbc90 _$E205
-// FUNCTION: STBC 0x004bbca0 _$E204
-// FUNCTION: STBC 0x004bbcb0 _$E210
-// FUNCTION: STBC 0x004bbcc0 _$E209
-// FUNCTION: STBC 0x004bbcd0 _$E215
-// FUNCTION: STBC 0x004bbce0 _$E214
-// FUNCTION: STBC 0x004bbcf0 _$E220
-// FUNCTION: STBC 0x004bbd00 _$E219
+// FUNCTION: STBC 0x004b9c60 _$E75
+// FUNCTION: STBC 0x004b9c70 _$E74
+// FUNCTION: STBC 0x004bae30 _$E95
+// FUNCTION: STBC 0x004bae40 _$E94
+// FUNCTION: STBC 0x004bae50 _$E99
+// FUNCTION: STBC 0x004bae60 _$E98
+// FUNCTION: STBC 0x004bae70 _$E103
+// FUNCTION: STBC 0x004bae80 _$E102
+// FUNCTION: STBC 0x004bae90 _$E107
+// FUNCTION: STBC 0x004baea0 _$E106
+// FUNCTION: STBC 0x004baeb0 _$E113
+// FUNCTION: STBC 0x004baec0 _$E112
+// FUNCTION: STBC 0x004bafe0 _$E129
+// FUNCTION: STBC 0x004baff0 _$E128
+// FUNCTION: STBC 0x004bb080 _$E139
+// FUNCTION: STBC 0x004bb090 _$E138
+// FUNCTION: STBC 0x004bb0a0 _$E143
+// FUNCTION: STBC 0x004bb0b0 _$E142
+// FUNCTION: STBC 0x004bb0c0 _$E150
+// FUNCTION: STBC 0x004bb0d0 _$E149
+// FUNCTION: STBC 0x004bb100 _$E154
+// FUNCTION: STBC 0x004bb110 _$E153
+// FUNCTION: STBC 0x004bb120 _$E160
+// FUNCTION: STBC 0x004bb130 _$E159
+// FUNCTION: STBC 0x004bb350 _$E165
+// FUNCTION: STBC 0x004bb360 _$E164
+// FUNCTION: STBC 0x004bb370 _$E169
+// FUNCTION: STBC 0x004bb380 _$E168
+// FUNCTION: STBC 0x004bbbd0 _$E183
+// FUNCTION: STBC 0x004bbbe0 _$E182
+// FUNCTION: STBC 0x004bbbf0 _$E197
+// FUNCTION: STBC 0x004bbc00 _$E196
+// FUNCTION: STBC 0x004bbc10 _$E202
+// FUNCTION: STBC 0x004bbc20 _$E201
+// FUNCTION: STBC 0x004bbc50 _$E211
+// FUNCTION: STBC 0x004bbc60 _$E210
+// FUNCTION: STBC 0x004bbc70 _$E216
+// FUNCTION: STBC 0x004bbc80 _$E215
+// FUNCTION: STBC 0x004bbc90 _$E222
+// FUNCTION: STBC 0x004bbca0 _$E221
+// FUNCTION: STBC 0x004bbcb0 _$E227
+// FUNCTION: STBC 0x004bbcc0 _$E226
+// FUNCTION: STBC 0x004bbcd0 _$E232
+// FUNCTION: STBC 0x004bbce0 _$E231
+// FUNCTION: STBC 0x004bbcf0 _$E237
+// FUNCTION: STBC 0x004bbd00 _$E236
+
+/*
+================
+EdgeMap
+
+The vertices the cutting makes on the shape's edges, keyed by the edge's two
+vertex indices. Evidence: the vtable 0x88C69C, whose slots
+1-4 are NiTMap<__int64, unsigned short>'s (0x88C6B0) and whose slot 0 is
+its own deleting destructor (0x4B71C0); the constructor (0x4B7100) is
+NiTMap's with 37 buckets and the vtable stored after it. The name is from
+DamageTool.exe's RTTI, which names EdgeMap : NiTMap<__int64, unsigned
+short> with the same vtable (its own deleting destructor, NiTMap's four
+slots), and its symbol table: ProcessTri and the other edge cuts take an
+EdgeMap *. Defined in this unit, the constructor and destructor implicit:
+retail keeps the constructor, the destructor and ??_G behind their first
+caller (0x4B7100-0x4B71C0), in that order, not among the header copies.
+================
+*/
+// FUNCTION: STBC 0x004b7100 ??0EdgeMap@@QAE@XZ @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x004b71c0 ??_GEdgeMap@@UAEPAXI@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x004b7150 ??1EdgeMap@@UAE@XZ @game/VisibleDamageBuilder
+class EdgeMap : public NiTMap<__int64, unsigned short> {
+public:
+	// (invented) records the mesh index of an edge's cut point. An inline
+	// level around SetAt existed: retail (0x4B79C0, 0x4B8420) and DamageTool
+	// (0x410320, 0x410CF0) call SetAt out of line at the corners and expand
+	// it at the later cut, and a top-level site can't, since the top-level
+	// inline budget only falls. Its name and extent are not shown.
+	void				AddEdge( __int64 key, unsigned short index ) { SetAt( key, index ); }
+};
 
 // DATA: STBC 0x00983bc4
-SimpleFeatureCollector *MetaSurfacePolygonizer::meshes[3];
+SimpleFeatureCollector *MetaSurfacePolygonizer::baseFeatures;
+// DATA: STBC 0x00983bc8
+SimpleFeatureCollector *MetaSurfacePolygonizer::damageFeatures;
+// DATA: STBC 0x00983bcc
+SimpleFeatureCollector *MetaSurfacePolygonizer::holeFeatures;
 
 /*
 ================
@@ -104,9 +138,9 @@ MetaSurfacePolygonizer::Initialize
 */
 // FUNCTION: STBC 0x004b35c0
 void MetaSurfacePolygonizer::Initialize() {
-	meshes[0] = new SimpleFeatureCollector( true, true, true );
-	meshes[1] = new SimpleFeatureCollector( true, false, false );
-	meshes[2] = new SimpleFeatureCollector( true, false, false );
+	baseFeatures = new SimpleFeatureCollector( true, true, true );
+	damageFeatures = new SimpleFeatureCollector( true, false, false );
+	holeFeatures = new SimpleFeatureCollector( true, false, false );
 }
 
 /*
@@ -116,24 +150,24 @@ MetaSurfacePolygonizer::Shutdown
 */
 // FUNCTION: STBC 0x004b36a0
 void MetaSurfacePolygonizer::Shutdown() {
-	delete meshes[0];
-	meshes[0] = NULL;
-	delete meshes[1];
-	meshes[1] = NULL;
-	delete meshes[2];
-	meshes[2] = NULL;
+	delete baseFeatures;
+	baseFeatures = NULL;
+	delete damageFeatures;
+	damageFeatures = NULL;
+	delete holeFeatures;
+	holeFeatures = NULL;
 }
 
 /*
 ================
-TriShapeInfo::TriShapeInfo
+MetaSurfacePolygonizer::TriShapeInfo::TriShapeInfo
 
 Copies the shape's triangles and marks in largeTriangles every triangle whose
 longest edge is longer than twice the builder's damage resolution.
 ================
 */
 // FUNCTION: STBC 0x004b3710
-TriShapeInfo::TriShapeInfo( NiTriShape *shape_, NiNode *model, float damageRes )
+MetaSurfacePolygonizer::TriShapeInfo::TriShapeInfo( NiTriShape *shape_, NiNode *model, float damageRes )
 	: volumes( 2 ),
 	  touchedTriangles( shape_->GetShapeData()->GetTriangleCount() ),
 	  foldedTriangles( shape_->GetShapeData()->GetTriangleCount() ),
@@ -182,24 +216,24 @@ TriShapeInfo::TriShapeInfo( NiTriShape *shape_, NiNode *model, float damageRes )
 
 /*
 ================
-TriShapeInfo::~TriShapeInfo
+MetaSurfacePolygonizer::TriShapeInfo::~TriShapeInfo
 ================
 */
 // FUNCTION: STBC 0x004b3c00
-TriShapeInfo::~TriShapeInfo() {
+MetaSurfacePolygonizer::TriShapeInfo::~TriShapeInfo() {
 	delete [] triList;
 	delete [] touchedList;
 }
 
 /*
 ================
-TriShapeInfo::MoveTo
+MetaSurfacePolygonizer::TriShapeInfo::MoveTo
 
 (name invented, from what it does)
 ================
 */
 // FUNCTION: STBC 0x004b3d70
-void TriShapeInfo::MoveTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax ) {
+void MetaSurfacePolygonizer::TriShapeInfo::MoveTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax ) {
 	other->model->AttachChild( shape, false );
 	shape->SetTranslate( ( shape->GetWorldTranslate() - model->GetWorldTranslate() ) * model->GetWorldRotate()
 						 * ( 1.0f / model->GetWorldScale() ) );
@@ -245,14 +279,14 @@ static inline void CopyBits( unsigned char *dest, const unsigned char *source, u
 
 /*
 ================
-TriShapeInfo::CopyTo
+MetaSurfacePolygonizer::TriShapeInfo::CopyTo
 
 (name invented, from what it does)
 ================
 */
 // FUNCTION: STBC 0x004b3fe0
 // MATCH-PENDING: R17, the bit arrays are copied by the invented file-local inline CopyBits, which writes DamageBitArray::GetByteCount's rounding out: retail copies its two pointers to the string registers after the size (mov esi, edi; mov edi, eax at 0x4B40D2); calling GetByteCount in it 99.7 (one lea's operand order), a memcpy at each place 51.6
-TriShapeInfo *TriShapeInfo::CopyTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax ) {
+MetaSurfacePolygonizer::TriShapeInfo *MetaSurfacePolygonizer::TriShapeInfo::CopyTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax ) {
 	NiPointer<NiTriShape> copy = (NiTriShape *)shape->Clone();
 	other->model->AttachChild( copy, false );
 	TriShapeInfo *piece = new TriShapeInfo( copy, NULL, 0.0f );
@@ -289,13 +323,13 @@ TriShapeInfo *TriShapeInfo::CopyTo( MetaSurfacePolygonizer *other, NiNode *model
 
 /*
 ================
-TriShapeInfo::FoldTriangle
+MetaSurfacePolygonizer::TriShapeInfo::HideTri
 
-(name invented, from what it does)
+Folds the triangle into its first corner (DamageTool.exe's name).
 ================
 */
 // FUNCTION: STBC 0x004b4380
-void TriShapeInfo::FoldTriangle( unsigned short triangle ) {
+void MetaSurfacePolygonizer::TriShapeInfo::HideTri( unsigned short triangle ) {
 	NiTriShapeData *data = shape->GetShapeData();
 	if ( data->GetRefCount() > 1 ) {
 		unsigned short vertexCount = data->GetVertexCount();
@@ -329,13 +363,13 @@ void TriShapeInfo::FoldTriangle( unsigned short triangle ) {
 
 /*
 ================
-TriShapeInfo::RemoveTouched
+MetaSurfacePolygonizer::TriShapeInfo::RemoveTouched
 
 (name invented, from what it does)
 ================
 */
 // FUNCTION: STBC 0x004b45e0
-void TriShapeInfo::RemoveTouched( unsigned short triangle ) {
+void MetaSurfacePolygonizer::TriShapeInfo::RemoveTouched( unsigned short triangle ) {
 	if ( touchedTriangles.Clear( triangle ) ) {
 		for ( int i = 0; i < touchedCount; i++ ) {
 			if ( touchedList[i] == triangle ) {
@@ -349,17 +383,17 @@ void TriShapeInfo::RemoveTouched( unsigned short triangle ) {
 
 /*
 ================
-TriShapeInfo::RemoveTriangle
+MetaSurfacePolygonizer::TriShapeInfo::RemoveTriangle
 
 (name invented, from what it does)
 ================
 */
 // FUNCTION: STBC 0x004b4660
-void TriShapeInfo::RemoveTriangle( unsigned short triangle ) {
+void MetaSurfacePolygonizer::TriShapeInfo::RemoveTriangle( unsigned short triangle ) {
 	if ( !removedTriangles.TestAndSet( triangle ) ) {
 		RemoveTouched( triangle );
 		if ( !foldedTriangles.IsSet( triangle ) ) {
-			FoldTriangle( triangle );
+			HideTri( triangle );
 		}
 	}
 }
@@ -404,17 +438,17 @@ build adds the cached piece.
 ================
 */
 // FUNCTION: STBC 0x004b48c0
-bool MetaSurfacePolygonizer::Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
-										  unsigned short *corner2, TriShapeInfo **piece ) {
-	if ( *corner == *corner1 ) {
+bool MetaSurfacePolygonizer::Preprocess( NiTriShape *shape, int triangle, unsigned short &corner, unsigned short &corner1,
+										  unsigned short &corner2, TriShapeInfo **piece ) {
+	if ( corner == corner1 ) {
 		TriShapeInfo *found = *piece;
 		if ( found == NULL ) {
 			found = GetTrisShapeInfo( shape );
 			*piece = found;
 		}
 		if ( found != NULL && found->IsTriangleTouched( triangle ) ) {
-			*corner1 = found->triList[triangle * 3 + 1];
-			*corner2 = found->triList[triangle * 3 + 2];
+			corner1 = found->triList[triangle * 3 + 1];
+			corner2 = found->triList[triangle * 3 + 2];
 			return true;
 		}
 	}
@@ -499,6 +533,17 @@ bool MetaSurfacePolygonizer::PointInHole( TriShapeInfo *piece, NiPoint3 &point )
 
 /*
 ================
+MetaSurfacePolygonizer::UnhideTris
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x004b4b10
+void MetaSurfacePolygonizer::UnhideTris( void ) {
+}
+
+/*
+================
 MetaSurfacePolygonizer::SetDamageGeometryEnabled
 
 Named after DamageableObject's setting that Damage passes it.
@@ -579,29 +624,29 @@ void MetaSurfacePolygonizer::Refresh( bool force ) {
 		if ( !( piece->flags & 1 ) ) {
 			continue;
 		}
-		meshes[0]->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
-		meshes[0]->SetBaseTriBuffer( 0, NULL );
-		meshes[1]->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
-		meshes[1]->SetBaseTriBuffer( 0, NULL );
+		baseFeatures->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
+		baseFeatures->SetBaseTriBuffer( 0, NULL );
+		damageFeatures->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
+		damageFeatures->SetBaseTriBuffer( 0, NULL );
 		if ( generateHoleGeometry ) {
-			meshes[2]->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
-			meshes[2]->SetBaseTriBuffer( 0, NULL );
+			holeFeatures->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
+			holeFeatures->SetBaseTriBuffer( 0, NULL );
 		}
 		unsigned short triangleCount = piece->touchedCount;
 		NiTriShape *shape = piece->shape;
 		if ( piece->volumes.GetSize() > 0 ) {
-			// the piece's volumes in an array
-			// DATA: STBC 0x00983bd0 _?volumeArray@?BA@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAPAVMetaVolume@@A
-			static MetaVolume **volumeArray;
-			// DATA: STBC 0x00983bd4 _?volumeCapacity@?BA@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4IA
-			static unsigned int volumeCapacity;
+			// the piece's volumes in an array (DamageTool.exe's sppLiveVolumes and siLiveVolumeSize)
+			// DATA: STBC 0x00983bd0 _?liveVolumes@?BA@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAPAVMetaVolume@@A
+			static MetaVolume **liveVolumes;
+			// DATA: STBC 0x00983bd4 _?liveVolumeSize@?BA@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4IA
+			static unsigned int liveVolumeSize;
 			int volumeCount = 0;
-			if ( volumeCapacity < piece->volumes.GetSize() ) {
-				delete [] volumeArray;
-				volumeArray = new MetaVolume *[piece->volumes.GetSize()];
-				volumeCapacity = piece->volumes.GetSize();
+			if ( liveVolumeSize < piece->volumes.GetSize() ) {
+				delete [] liveVolumes;
+				liveVolumes = new MetaVolume *[piece->volumes.GetSize()];
+				liveVolumeSize = piece->volumes.GetSize();
 			}
-			MetaVolume **volumes = volumeArray;
+			MetaVolume **volumes = liveVolumes;
 			NiTListIterator volumePos = piece->volumes.GetHeadPos();
 			while ( volumePos ) {
 				volumes[volumeCount++] = piece->volumes.GetNext( volumePos );
@@ -613,47 +658,49 @@ void MetaSurfacePolygonizer::Refresh( bool force ) {
 			NiPoint3 *normals = data->GetNormals();
 
 			// per vertex: its weight, three vertex indices (0xFFFF for
-			// none) and whether it is weighed yet
-			// DATA: STBC 0x00983bd8 _?vertexBuffer@?BF@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAEA
-			static unsigned char *vertexBuffer;
-			// DATA: STBC 0x00983bdc _?vertexCapacity@?BF@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4HA
-			static int vertexCapacity;
+			// none) and whether it is weighed yet (DamageTool.exe's
+			// spMeshVertBuffer and siMeshVertBufferSize)
+			// DATA: STBC 0x00983bd8 _?meshVertBuffer@?BF@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAEA
+			static unsigned char *meshVertBuffer;
+			// DATA: STBC 0x00983bdc _?meshVertBufferSize@?BF@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4HA
+			static int meshVertBufferSize;
 			unsigned short vertexCount = piece->shape->GetShapeData()->GetVertexCount();
-			if ( vertexCapacity < vertexCount ) {
-				delete [] vertexBuffer;
-				vertexBuffer = new unsigned char[vertexCount * 11];
-				vertexCapacity = vertexCount;
+			if ( meshVertBufferSize < vertexCount ) {
+				delete [] meshVertBuffer;
+				meshVertBuffer = new unsigned char[vertexCount * 11];
+				meshVertBufferSize = vertexCount;
 			}
-			float *weights = (float *)vertexBuffer;
+			float *weights = (float *)meshVertBuffer;
 			int weightSize = vertexCount * sizeof( float );
-			unsigned short *remap0 = (unsigned short *)( vertexBuffer + weightSize );
+			unsigned short *remap0 = (unsigned short *)( meshVertBuffer + weightSize );
 			int remapSize = vertexCount * 3 * sizeof( unsigned short );
 			memset( remap0, 0xFF, remapSize );
 			unsigned short *remap1 = remap0 + vertexCount;
 			unsigned short *remap2 = remap1 + vertexCount;
-			bool *weighed = (bool *)( vertexBuffer + remapSize + weightSize );
+			bool *weighed = (bool *)( meshVertBuffer + remapSize + weightSize );
 			memset( weighed, 0, vertexCount );
 
 			// per touched triangle: whether it is large (largeTriangles) and
 			// whether the polygonizer's grid cuts it (cutTriangles), its
-			// corners and the flags ProcessMesh gives it
+			// corners and the flags ProcessMesh gives it (DamageTool.exe's
+			// spMeshTriBuffer and suiMeshTriBufferSize)
 			// DATA: STBC 0x00983b60 _?largeTriangles@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4UDamageBitArray@@A
 			static DamageBitArray largeTriangles;
 			// DATA: STBC 0x00983b90 _?gridTriangles@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4UDamageBitArray@@A
 			static DamageBitArray gridTriangles;
-			// DATA: STBC 0x00983be0 _?triangleBuffer@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAGA
-			static unsigned short *triangleBuffer;
-			// DATA: STBC 0x00983ba0 _?triangleCapacity@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4IA
-			static unsigned int triangleCapacity;
-			if ( triangleCount > triangleCapacity ) {
-				delete [] triangleBuffer;
-				triangleBuffer = new unsigned short[triangleCount * 4];
-				triangleCapacity = triangleCount;
+			// DATA: STBC 0x00983be0 _?meshTriBuffer@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4PAGA
+			static unsigned short *meshTriBuffer;
+			// DATA: STBC 0x00983ba0 _?meshTriBufferSize@?BI@??Refresh@MetaSurfacePolygonizer@@QAEX_N@Z@4IA
+			static unsigned int meshTriBufferSize;
+			if ( triangleCount > meshTriBufferSize ) {
+				delete [] meshTriBuffer;
+				meshTriBuffer = new unsigned short[triangleCount * 4];
+				meshTriBufferSize = triangleCount;
 				largeTriangles.SetSize( triangleCount );
 				gridTriangles.SetSize( triangleCount );
 			}
-			unsigned short *triangles = triangleBuffer;
-			unsigned short *triangleFlags = triangleBuffer + triangleCount * 3;
+			unsigned short *triangles = meshTriBuffer;
+			unsigned short *triangleFlags = meshTriBuffer + triangleCount * 3;
 			memset( triangleFlags, 0, triangleCount * sizeof( unsigned short ) );
 			largeTriangles.ClearAll();
 			gridTriangles.ClearAll();
@@ -662,7 +709,7 @@ void MetaSurfacePolygonizer::Refresh( bool force ) {
 			for ( unsigned short i = 0; i < triangleCount; i++ ) {
 				unsigned short triangle = piece->touchedList[i];
 				if ( !piece->foldedTriangles.IsSet( triangle ) ) {
-					piece->FoldTriangle( triangle );
+					piece->HideTri( triangle );
 				}
 				if ( piece->cutTriangles.IsSet( triangle ) ) {
 					gridTriangles.Set( i );
@@ -710,17 +757,17 @@ void MetaSurfacePolygonizer::Refresh( bool force ) {
 	needsRefresh = false;
 }
 // The exit-time destructors of the two static bit arrays.
-// FUNCTION: STBC 0x004b5620 _$E229
-// FUNCTION: STBC 0x004b5630 _$E228
+// FUNCTION: STBC 0x004b5620 _$E246
+// FUNCTION: STBC 0x004b5630 _$E245
 
 /*
 ================
 MetaSurfacePolygonizer::CollectFeatures
 
 Replaces the piece's damage shapes with ones built from the shared meshes:
-meshes[0] under baseNode and, unless generateHoleGeometry, its back faces with the
-texture coordinates scaled by 5 under insideNode; meshes[1] under damageNode,
-two-sided unless generateHoleGeometry; meshes[2], with generateHoleGeometry, under holeNode.
+baseFeatures under baseNode and, unless generateHoleGeometry, its back faces with the
+texture coordinates scaled by 5 under insideNode; damageFeatures under damageNode,
+two-sided unless generateHoleGeometry; holeFeatures, with generateHoleGeometry, under holeNode.
 A mesh left empty takes its shape away.
 ================
 */
@@ -732,16 +779,16 @@ void MetaSurfacePolygonizer::CollectFeatures( TriShapeInfo *piece ) {
 	if ( piece->insideShape != NULL && piece->insideShape->GetParent() != NULL ) {
 		piece->insideShape->GetParent()->DetachChild( piece->insideShape );
 	}
-	if ( meshes[0]->GetVertexCount() > 0 ) {
-		int vertexCount = meshes[0]->GetVertexCount();
-		int triangleCount = meshes[0]->GetTriangleCount();
+	if ( baseFeatures->GetVertexCount() > 0 ) {
+		int vertexCount = baseFeatures->GetVertexCount();
+		int triangleCount = baseFeatures->GetTriangleCount();
 		NiPoint3 *vertices = new NiPoint3[vertexCount];
 		NiPoint2 *textures = new NiPoint2[vertexCount];
 		NiPoint3 *normals = new NiPoint3[vertexCount];
 		NiColorA *colors = new NiColorA[vertexCount];
-		meshes[0]->CollectVerts( vertices, textures, normals, colors );
+		baseFeatures->CollectVerts( vertices, textures, normals, colors );
 		unsigned short *triList = new unsigned short[triangleCount * 3];
-		meshes[0]->CollectTris( triList );
+		baseFeatures->CollectTris( triList );
 		piece->baseShape = new NiTriShape( vertexCount, vertices, normals, colors, textures, triangleCount, triList );
 		baseNode->AttachChild( piece->baseShape, true );
 		CopyTextureState( piece->baseShape, piece->shape );
@@ -775,15 +822,15 @@ void MetaSurfacePolygonizer::CollectFeatures( TriShapeInfo *piece ) {
 	if ( piece->damageShape != NULL && piece->damageShape->GetParent() != NULL ) {
 		piece->damageShape->GetParent()->DetachChild( piece->damageShape );
 	}
-	if ( meshes[1]->GetVertexCount() > 0 ) {
-		int damageCount = meshes[1]->GetVertexCount();
-		int triangleCount = meshes[1]->GetTriangleCount();
+	if ( damageFeatures->GetVertexCount() > 0 ) {
+		int damageCount = damageFeatures->GetVertexCount();
+		int triangleCount = damageFeatures->GetTriangleCount();
 		NiPoint3 *vertices = new NiPoint3[damageCount];
 		NiPoint2 *textures = new NiPoint2[damageCount];
 		if ( !generateHoleGeometry ) {
 			unsigned short *triList = new unsigned short[triangleCount * 6];
-			meshes[1]->CollectVerts( vertices, textures, NULL, NULL );
-			meshes[1]->CollectTris( triList );
+			damageFeatures->CollectVerts( vertices, textures, NULL, NULL );
+			damageFeatures->CollectTris( triList );
 			for ( int i = 0; i < triangleCount; i++ ) {
 				triList[( triangleCount + i ) * 3] = triList[i * 3];
 				triList[( triangleCount + i ) * 3 + 1] = triList[i * 3 + 2];
@@ -792,14 +839,14 @@ void MetaSurfacePolygonizer::CollectFeatures( TriShapeInfo *piece ) {
 			piece->damageShape = new NiTriShape( damageCount, vertices, NULL, NULL, textures, triangleCount * 2, triList );
 		} else {
 			unsigned short *triList = new unsigned short[triangleCount * 3];
-			meshes[1]->CollectVerts( vertices, textures, NULL, NULL );
-			meshes[1]->CollectTris( triList );
+			damageFeatures->CollectVerts( vertices, textures, NULL, NULL );
+			damageFeatures->CollectTris( triList );
 			piece->damageShape = new NiTriShape( damageCount, vertices, NULL, NULL, textures, triangleCount, triList );
 		}
 		damageNode->AttachChild( piece->damageShape, true );
 		piece->damageShape->UpdateProperties();
 		piece->damageShape->UpdateEffects();
-		meshes[1]->Reset();
+		damageFeatures->Reset();
 	} else {
 		piece->damageShape = NULL;
 	}
@@ -807,18 +854,18 @@ void MetaSurfacePolygonizer::CollectFeatures( TriShapeInfo *piece ) {
 	if ( piece->holeShape != NULL && piece->holeShape->GetParent() != NULL ) {
 		piece->holeShape->GetParent()->DetachChild( piece->holeShape );
 	}
-	if ( generateHoleGeometry && meshes[2]->GetVertexCount() > 0 ) {
-		int holeCount = meshes[2]->GetVertexCount();
-		int triangleCount = meshes[2]->GetTriangleCount();
+	if ( generateHoleGeometry && holeFeatures->GetVertexCount() > 0 ) {
+		int holeCount = holeFeatures->GetVertexCount();
+		int triangleCount = holeFeatures->GetTriangleCount();
 		NiPoint3 *vertices = new NiPoint3[holeCount];
 		NiPoint2 *textures = new NiPoint2[holeCount];
 		unsigned short *triList = new unsigned short[triangleCount * 3];
-		meshes[2]->CollectVerts( vertices, textures, NULL, NULL );
-		meshes[2]->CollectTris( triList );
+		holeFeatures->CollectVerts( vertices, textures, NULL, NULL );
+		holeFeatures->CollectTris( triList );
 		piece->holeShape = new NiTriShape( holeCount, vertices, NULL, NULL, textures, triangleCount, triList );
 		holeNode->AttachChild( piece->holeShape, true );
 		piece->holeShape->UpdateProperties();
-		meshes[2]->Reset();
+		holeFeatures->Reset();
 	} else {
 		piece->holeShape = NULL;
 	}
@@ -840,7 +887,7 @@ of this shape, as this is.
 */
 // FUNCTION: STBC 0x004b5ed0
 bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2, bool inGrid,
-										  const unsigned short *triangle, unsigned short *flags, const NiPoint3 *vertices, const NiPoint2 *textures,
+										  const unsigned short *triangle, unsigned short &flags, const NiPoint3 *vertices, const NiPoint2 *textures,
 										  const NiPoint3 *normals, unsigned int volumeCount, MetaVolume **volumes ) {
 	// MATCH-PENDING: R17, the bare block around the tail is shown only by the frame: it opens the edge maps' scope after the sampling loops, where edges1 shares normal0's slot
 	int corner0 = triangle[0];
@@ -892,47 +939,49 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 	int steps = 1 << ( bits - 1 );
 	int sampleCount = ( ( steps + 1 ) * ( steps + 1 ) + 1 + steps ) / 2;
 
-	// DATA: STBC 0x00983be4 _?sampleWeights@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAMA
-	static float *sampleWeights;
-	// DATA: STBC 0x00983be8 _?sampleWeightCapacity@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4HA
-	static int sampleWeightCapacity;
-	if ( sampleWeightCapacity < sampleCount ) {
-		delete [] sampleWeights;
-		sampleWeights = new float[sampleCount];
-		sampleWeightCapacity = sampleCount;
+	// the samples' weights; this buffer and the next two and their sizes have DamageTool.exe's names
+	// (spTesSampleBuffer, spTriBuffer, spVertBuffer; siTesSampleBufferSize, siTriBufferSize, siVertBufferSize)
+	// DATA: STBC 0x00983be4 _?tesSampleBuffer@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4PAMA
+	static float *tesSampleBuffer;
+	// DATA: STBC 0x00983be8 _?tesSampleBufferSize@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4HA
+	static int tesSampleBufferSize;
+	if ( tesSampleBufferSize < sampleCount ) {
+		delete [] tesSampleBuffer;
+		tesSampleBuffer = new float[sampleCount];
+		tesSampleBufferSize = sampleCount;
 	}
-	float *weights = sampleWeights;
+	float *weights = tesSampleBuffer;
 	memset( weights, 0, sampleCount * sizeof( float ) );
 	int triangleCount = steps * steps;
-	// DATA: STBC 0x00983bec _?sampleTriangles@?BK@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAGA
-	static unsigned short *sampleTriangles;
-	// DATA: STBC 0x00983bf0 _?sampleTriangleCapacity@?BK@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4HA
-	static int sampleTriangleCapacity;
-	if ( sampleTriangleCapacity < triangleCount ) {
-		delete [] sampleTriangles;
-		sampleTriangles = new unsigned short[triangleCount * 4];
-		sampleTriangleCapacity = triangleCount;
+	// DATA: STBC 0x00983bec _?triBuffer@?BK@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4PAGA
+	static unsigned short *triBuffer;
+	// DATA: STBC 0x00983bf0 _?triBufferSize@?BK@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4HA
+	static int triBufferSize;
+	if ( triBufferSize < triangleCount ) {
+		delete [] triBuffer;
+		triBuffer = new unsigned short[triangleCount * 4];
+		triBufferSize = triangleCount;
 	}
-	unsigned short *sampleTriangle = sampleTriangles;
+	unsigned short *sampleTriangle = triBuffer;
 	// per sample: its point, texture coordinates and normal, three
 	// remaps, and its class (1 none, 2 below scorchLevel, 4 below damageLevel,
 	// 8 whole)
-	// DATA: STBC 0x00983bf4 _?sampleBuffer@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAEA
-	static unsigned char *sampleBuffer;
-	// DATA: STBC 0x00983bf8 _?sampleCapacity@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4HA
-	static int sampleCapacity;
-	// DATA: STBC 0x00983bfc _?sampleClasses@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAEA
+	// DATA: STBC 0x00983bf4 _?vertBuffer@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4PAEA
+	static unsigned char *vertBuffer;
+	// DATA: STBC 0x00983bf8 _?vertBufferSize@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4HA
+	static int vertBufferSize;
+	// DATA: STBC 0x00983bfc _?sampleClasses@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBGAAGPBVNiPoint3@@PBVNiPoint2@@4IPAPAVMetaVolume@@@Z@4PAEA
 	static unsigned char *sampleClasses;
-	if ( sampleCapacity < sampleCount ) {
-		delete [] sampleBuffer;
-		sampleBuffer = new unsigned char[sampleCount * 38];
-		sampleCapacity = sampleCount;
+	if ( vertBufferSize < sampleCount ) {
+		delete [] vertBuffer;
+		vertBuffer = new unsigned char[sampleCount * 38];
+		vertBufferSize = sampleCount;
 		delete [] sampleClasses;
 		sampleClasses = new unsigned char[sampleCount];
 	}
-	NiPoint3 *points = (NiPoint3 *)sampleBuffer;
-	NiPoint2 *sampleTextures = (NiPoint2 *)( sampleBuffer + sampleCount * sizeof( NiPoint3 ) );
-	NiPoint3 *sampleNormals = (NiPoint3 *)( sampleBuffer + sampleCount * ( sizeof( NiPoint3 ) + sizeof( NiPoint2 ) ) );
+	NiPoint3 *points = (NiPoint3 *)vertBuffer;
+	NiPoint2 *sampleTextures = (NiPoint2 *)( vertBuffer + sampleCount * sizeof( NiPoint3 ) );
+	NiPoint3 *sampleNormals = (NiPoint3 *)( vertBuffer + sampleCount * ( sizeof( NiPoint3 ) + sizeof( NiPoint2 ) ) );
 	unsigned char *classes = sampleClasses;
 
 	float stepCount = (float)steps;
@@ -943,7 +992,7 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 	NiPoint3 normalStepU = ( normal1 - normal0 ) / stepCount;
 	NiPoint3 normalStepV = ( normal2 - normal0 ) / stepCount;
 	int sample = 0;
-	*flags = 1;
+	flags = 1;
 	int i;
 	if ( !inGrid ) {
 		for ( i = 0; i < steps + 1; i++ ) {
@@ -970,12 +1019,12 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 				} else {
 					classes[sample] = 1;
 				}
-				*flags |= classes[sample];
+				flags |= classes[sample];
 			}
 		}
-		if ( *flags == 1 ) {
+		if ( flags == 1 ) {
 			return false;
-		} else if ( *flags == 4 || *flags == 8 || *flags == 2 ) {
+		} else if ( flags == 4 || flags == 8 || flags == 2 ) {
 			return false;
 		}
 	} else {
@@ -991,7 +1040,7 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 			for ( int j = 0; j < steps + 1 - i; j++, sample++ ) {
 				if ( !grid->IsSet( (unsigned short)cellPoint.x, (unsigned short)cellPoint.y, (unsigned short)cellPoint.z ) ) {
 					weights[sample] = damageLevel * 1.1f;
-					*flags |= 8;
+					flags |= 8;
 					classes[sample] = 8;
 				} else {
 					weights[sample] = MetaVolume::SumStrengths( point, volumeCount, volumes );
@@ -1006,7 +1055,7 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 					} else {
 						classes[sample] = 1;
 					}
-					*flags |= classes[sample];
+					flags |= classes[sample];
 				}
 				points[sample] = point;
 				point += stepU;
@@ -1041,7 +1090,7 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 			}
 		}
 
-		unsigned short *sampleRemap0 = (unsigned short *)( sampleBuffer + sampleCount * ( sizeof( NiPoint3 ) * 2 + sizeof( NiPoint2 ) ) );
+		unsigned short *sampleRemap0 = (unsigned short *)( vertBuffer + sampleCount * ( sizeof( NiPoint3 ) * 2 + sizeof( NiPoint2 ) ) );
 		memset( sampleRemap0, 0xFF, sampleCount * 3 * sizeof( unsigned short ) );
 		unsigned short *sampleRemap1 = sampleRemap0 + sampleCount;
 		unsigned short *sampleRemap2 = sampleRemap1 + sampleCount;
@@ -1076,11 +1125,12 @@ A triangle's six points: corner k at 2k, the point where the edge from
 corner k to corner k + 1 crosses the threshold at 2k + 1. Indexed by the
 bits of the corners below the threshold: which edges cross it, and the up
 to two triangles that cover the part below it (0xFFFF after the last).
-The complement's entry covers the part above (name invented).
+The complement's entry covers the part above. The names are
+DamageTool.exe's (EdgeNeeds, TriNeeds).
 ================
 */
 // DATA: STBC 0x0088c620
-static const unsigned char edgeCrossings[8][3] = {
+static const unsigned char edgeNeeds[8][3] = {
 	{ 0, 0, 0 },
 	{ 1, 0, 1 },
 	{ 1, 1, 0 },
@@ -1091,7 +1141,7 @@ static const unsigned char edgeCrossings[8][3] = {
 	{ 0, 0, 0 }
 };
 // DATA: STBC 0x0088c638
-static const short cutTriangles[8][2][3] = {
+static const short triNeeds[8][2][3] = {
 	{ { -1, -1, -1 }, { -1, -1, -1 } },
 	{ { 0, 1, 5 }, { -1, -1, -1 } },
 	{ { 1, 2, 3 }, { -1, -1, -1 } },
@@ -1193,9 +1243,9 @@ inline void CutEdge( NiPoint3 &point, NiPoint2 &texture, NiPoint3 &normal, const
 MetaSurfacePolygonizer::ProcessTri
 
 The part of the triangle whose weights fall below scorchLevel goes into
-meshes[0], its corners darker the closer they are to the threshold; the
-rest is cut again by damageLevel into meshes[1] (and meshes[2] with
-generateHoleGeometry). Returns 2 when meshes[0] got a triangle, with the flags of the
+baseFeatures, its corners darker the closer they are to the threshold; the
+rest is cut again by damageLevel into damageFeatures (and holeFeatures with
+generateHoleGeometry). Returns 2 when baseFeatures got a triangle, with the flags of the
 second cut.
 ================
 */
@@ -1236,7 +1286,7 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 					shade = 0.0f;
 				}
 				NiColorA color( shade, shade, shade, 1.0f );
-				remap0[corner] = indices[slot] = meshes[0]->PushVert( &vertices[corner], &textures[corner], &normals[corner], &color );
+				remap0[corner] = indices[slot] = baseFeatures->PushVert( &vertices[corner], &textures[corner], &normals[corner], &color );
 			} else {
 				indices[slot] = remap0[corner];
 			}
@@ -1248,7 +1298,7 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 			pointWeights[slot] = weights[corner];
 		}
 		slot++;
-		if ( edgeCrossings[below][k] ) {
+		if ( edgeNeeds[below][k] ) {
 			unsigned short next = triangle[( k + 1 ) % 3];
 			CutEdge( points[slot], pointTextures[slot], pointNormals[slot], vertices[corner], vertices[next], textures[corner],
 					 textures[next], normals[corner], normals[next], weights[corner], weights[next], scorchLevel );
@@ -1256,7 +1306,7 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 			keys[slot] = EdgeKey( corner, next );
 			if ( !edges0->GetAt( keys[slot], indices[slot] ) ) {
 				NiColorA black( 0.0f, 0.0f, 0.0f, 1.0f );
-				indices[slot] = meshes[0]->PushVert( &points[slot], &pointTextures[slot], &pointNormals[slot], &black );
+				indices[slot] = baseFeatures->PushVert( &points[slot], &pointTextures[slot], &pointNormals[slot], &black );
 				edges0->AddEdge( keys[slot], indices[slot] );
 			}
 		}
@@ -1265,27 +1315,27 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 
 	int i;
 	for ( i = 0; i < 2; i++ ) {
-		if ( cutTriangles[below][i][0] == -1 ) {
+		if ( triNeeds[below][i][0] == -1 ) {
 			break;
 		}
-		meshes[0]->PushTri( indices[cutTriangles[below][i][0]], indices[cutTriangles[below][i][1]], indices[cutTriangles[below][i][2]] );
+		baseFeatures->PushTri( indices[triNeeds[below][i][0]], indices[triNeeds[below][i][1]], indices[triNeeds[below][i][2]] );
 		result |= 2;
 	}
 	unsigned int above = ~below & 7;
 	if ( generateHoleGeometry ) {
 		for ( i = 0; i < 2; i++ ) {
-			if ( cutTriangles[above][i][0] == -1 ) {
+			if ( triNeeds[above][i][0] == -1 ) {
 				break;
 			}
-			result |= ProcessDamageAndHoleTri( remap1, remap2, edges1, edges2, (const unsigned short *)cutTriangles[above][i], keys, pointWeights,
+			result |= ProcessDamageAndHoleTri( remap1, remap2, edges1, edges2, (const unsigned short *)triNeeds[above][i], keys, pointWeights,
 											   points, pointTextures );
 		}
 	} else {
 		for ( i = 0; i < 2; i++ ) {
-			if ( cutTriangles[above][i][0] == -1 ) {
+			if ( triNeeds[above][i][0] == -1 ) {
 				break;
 			}
-			result |= ProcessDamageTri( remap1, edges1, (const unsigned short *)cutTriangles[above][i], keys, pointWeights, points, pointTextures );
+			result |= ProcessDamageTri( remap1, edges1, (const unsigned short *)triNeeds[above][i], keys, pointWeights, points, pointTextures );
 		}
 	}
 	return result;
@@ -1296,7 +1346,7 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 MetaSurfacePolygonizer::ProcessDamageAndHoleTri
 
 The second cut with generateHoleGeometry: the part of the polygon below damageLevel
-goes into meshes[1], the part above into meshes[2], both with the
+goes into damageFeatures, the part above into holeFeatures, both with the
 texture coordinates scaled by 5.
 ================
 */
@@ -1304,7 +1354,7 @@ texture coordinates scaled by 5.
 unsigned short MetaSurfacePolygonizer::ProcessDamageAndHoleTri( unsigned short *remap1, unsigned short *remap2, EdgeMap *edges1,
 													EdgeMap *edges2, const unsigned short *corners, const __int64 *keys,
 													const float *weights, const NiPoint3 *points, const NiPoint2 *textures ) {
-	// MATCH-PENDING: R17, exact through the invented EdgeKey (budget only). EdgeMap::AddEdge counts (user's ruling, 2026-12-06): a compiler rule shows an inline level around the corners' SetAt (retail and DamageTool both call SetAt out of line at the corners and expand it at the later cut, which no top-level site can do, the top-level budget never rising); its name, extent and use at the cut are invented; CutEdge's level is shown by retail's fld/fstp copies of both weights into frame slots (by-value parameters)
+	// MATCH-PENDING: R17, exact through the invented EdgeKey (budget only) and the two tests' `!= 0`, which the budget alone shows with the three pointers apart (plain tests 86.7). EdgeMap::AddEdge counts (user's ruling, 2026-12-06): a compiler rule shows an inline level around the corners' SetAt (retail and DamageTool both call SetAt out of line at the corners and expand it at the later cut, which no top-level site can do, the top-level budget never rising); its name, extent and use at the cut are invented; CutEdge's level is shown by retail's fld/fstp copies of both weights into frame slots (by-value parameters)
 	unsigned short result = 0;
 	unsigned int below = 0;
 	if ( weights[corners[0]] < damageLevel ) {
@@ -1321,35 +1371,35 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageAndHoleTri( unsigned short *
 	unsigned short slot = 0;
 	for ( int k = 0; k < 3; k++ ) {
 		unsigned short point = corners[k];
-		if ( below & ( 1 << k ) ) {
+		if ( ( below & ( 1 << k ) ) != 0 ) {
 			if ( keys[point] < 0xFFFF ) {
 				if ( remap1[keys[point]] == 0xFFFF ) {
 					NiPoint2 texture = textures[point] * 5.0f;
-					remap1[keys[point]] = indices1[slot] = meshes[1]->PushVert( &points[point], &texture, NULL, NULL );
+					remap1[keys[point]] = indices1[slot] = damageFeatures->PushVert( &points[point], &texture, NULL, NULL );
 				} else {
 					indices1[slot] = remap1[keys[point]];
 				}
 			} else if ( !edges1->GetAt( keys[point], indices1[slot] ) ) {
 				NiPoint2 texture = textures[point] * 5.0f;
-				indices1[slot] = meshes[1]->PushVert( &points[point], &texture, NULL, NULL );
+				indices1[slot] = damageFeatures->PushVert( &points[point], &texture, NULL, NULL );
 				edges1->AddEdge( keys[point], indices1[slot] );
 			}
 		} else {
 			if ( keys[point] <= 0xFFFF ) {
 				if ( remap2[keys[point]] == 0xFFFF ) {
 					NiPoint2 texture = textures[point] * 5.0f;
-					remap2[keys[point]] = indices2[slot] = meshes[2]->PushVert( &points[point], &texture, NULL, NULL );
+					remap2[keys[point]] = indices2[slot] = holeFeatures->PushVert( &points[point], &texture, NULL, NULL );
 				} else {
 					indices2[slot] = remap2[keys[point]];
 				}
 			} else if ( !edges2->GetAt( keys[point], indices2[slot] ) ) {
 				NiPoint2 texture = textures[point] * 5.0f;
-				indices2[slot] = meshes[2]->PushVert( &points[point], &texture, NULL, NULL );
+				indices2[slot] = holeFeatures->PushVert( &points[point], &texture, NULL, NULL );
 				edges2->AddEdge( keys[point], indices2[slot] );
 			}
 		}
 		slot++;
-		if ( edgeCrossings[below][k] ) {
+		if ( edgeNeeds[below][k] != 0 ) {
 			unsigned short next = corners[( k + 1 ) % 3];
 			__int64 key = EdgeKey( keys[point], keys[next] );
 			if ( !edges1->GetAt( key, indices1[slot] ) ) {
@@ -1358,8 +1408,8 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageAndHoleTri( unsigned short *
 				CutEdge( points[point], points[next], textures[point], textures[next], weights[point], weights[next], damageLevel,
 						 edgePoint, texture );
 				texture *= 5.0f;
-				indices1[slot] = meshes[1]->PushVert( &edgePoint, &texture, NULL, NULL );
-				indices2[slot] = meshes[2]->PushVert( &edgePoint, &texture, NULL, NULL );
+				indices1[slot] = damageFeatures->PushVert( &edgePoint, &texture, NULL, NULL );
+				indices2[slot] = holeFeatures->PushVert( &edgePoint, &texture, NULL, NULL );
 				edges1->AddEdge( key, indices1[slot] );
 				edges2->AddEdge( key, indices2[slot] );
 			} else {
@@ -1370,20 +1420,20 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageAndHoleTri( unsigned short *
 	}
 
 	int i;
-	const short *triangle = cutTriangles[below][0];
+	const short *triangle = triNeeds[below][0];
 	for ( i = 0; i < 2; i++, triangle += 3 ) {
 		if ( triangle[0] == -1 ) {
 			break;
 		}
-		meshes[1]->PushTri( indices1[triangle[0]], indices1[triangle[1]], indices1[triangle[2]] );
+		damageFeatures->PushTri( indices1[triangle[0]], indices1[triangle[1]], indices1[triangle[2]] );
 		result |= 4;
 	}
-	triangle = cutTriangles[~below & 7][0];
+	triangle = triNeeds[~below & 7][0];
 	for ( i = 0; i < 2; i++, triangle += 3 ) {
 		if ( triangle[0] == -1 ) {
 			break;
 		}
-		meshes[2]->PushTri( indices2[triangle[0]], indices2[triangle[1]], indices2[triangle[2]] );
+		holeFeatures->PushTri( indices2[triangle[0]], indices2[triangle[1]], indices2[triangle[2]] );
 		result |= 8;
 	}
 	return result;
@@ -1394,8 +1444,8 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageAndHoleTri( unsigned short *
 MetaSurfacePolygonizer::ProcessDamageTri
 
 The second cut without generateHoleGeometry: the part of the polygon below damageLevel
-goes into meshes[1] with the texture coordinates scaled by 5. Returns 4
-when meshes[1] got a triangle, with 8 when a part lies above.
+goes into damageFeatures with the texture coordinates scaled by 5. Returns 4
+when damageFeatures got a triangle, with 8 when a part lies above.
 ================
 */
 // FUNCTION: STBC 0x004b8420
@@ -1418,23 +1468,23 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageTri( unsigned short *remap1,
 	unsigned short slot = 0;
 	for ( int k = 0; k < 3; k++ ) {
 		unsigned short point = corners[k];
-		if ( below & ( 1 << k ) ) {
+		if ( ( below & ( 1 << k ) ) != 0 ) {
 			if ( keys[point] < 0xFFFF ) {
 				if ( remap1[keys[point]] == 0xFFFF ) {
 					NiPoint2 texture = textures[point] * 5.0f;
-					indices[slot] = meshes[1]->PushVert( &points[point], &texture, NULL, NULL );
+					indices[slot] = damageFeatures->PushVert( &points[point], &texture, NULL, NULL );
 					remap1[keys[point]] = indices[slot];
 				} else {
 					indices[slot] = remap1[keys[point]];
 				}
 			} else if ( !edges1->GetAt( keys[point], indices[slot] ) ) {
 				NiPoint2 texture = textures[point] * 5.0f;
-				indices[slot] = meshes[1]->PushVert( &points[point], &texture, NULL, NULL );
+				indices[slot] = damageFeatures->PushVert( &points[point], &texture, NULL, NULL );
 				edges1->AddEdge( keys[point], indices[slot] );
 			}
 		}
 		slot++;
-		if ( edgeCrossings[below][k] ) {
+		if ( edgeNeeds[below][k] != 0 ) {
 			unsigned short next = corners[( k + 1 ) % 3];
 			__int64 key = EdgeKey( keys[point], keys[next] );
 			if ( !edges1->GetAt( key, indices[slot] ) ) {
@@ -1443,7 +1493,7 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageTri( unsigned short *remap1,
 				CutEdge( points[point], points[next], textures[point], textures[next], weights[point], weights[next], damageLevel,
 						 edgePoint, texture );
 				texture *= 5.0f;
-				indices[slot] = meshes[1]->PushVert( &edgePoint, &texture, NULL, NULL );
+				indices[slot] = damageFeatures->PushVert( &edgePoint, &texture, NULL, NULL );
 				edges1->AddEdge( key, indices[slot] );
 			}
 		}
@@ -1451,13 +1501,13 @@ unsigned short MetaSurfacePolygonizer::ProcessDamageTri( unsigned short *remap1,
 	}
 
 	for ( int i = 0; i < 2; i++ ) {
-		if ( cutTriangles[below][i][0] == -1 ) {
+		if ( triNeeds[below][i][0] == -1 ) {
 			break;
 		}
-		meshes[1]->PushTri( indices[cutTriangles[below][i][0]], indices[cutTriangles[below][i][1]], indices[cutTriangles[below][i][2]] );
+		damageFeatures->PushTri( indices[triNeeds[below][i][0]], indices[triNeeds[below][i][1]], indices[triNeeds[below][i][2]] );
 		result |= 4;
 	}
-	if ( cutTriangles[~below & 7][0][0] != -1 ) {
+	if ( triNeeds[~below & 7][0][0] != -1 ) {
 		result |= 8;
 	}
 	return result;
@@ -1505,7 +1555,7 @@ MetaSurfacePolygonizer::GetTrisShapeInfo
 ================
 */
 // FUNCTION: STBC 0x004b8e80
-TriShapeInfo *MetaSurfacePolygonizer::GetTrisShapeInfo( NiTriShape *shape ) {
+MetaSurfacePolygonizer::TriShapeInfo *MetaSurfacePolygonizer::GetTrisShapeInfo( NiTriShape *shape ) {
 	NiTListIterator pos = pieces.GetHeadPos();
 	while ( pos ) {
 		TriShapeInfo *piece = pieces.GetNext( pos );
@@ -1949,7 +1999,7 @@ void MetaSurfacePolygonizer::ProcessMesh( unsigned short *remap0, unsigned short
 	EdgeMap edges1;
 	EdgeMap edges2;
 	for ( unsigned short i = 0; i < triangleCount; i++ ) {
-		if ( !largeTriangles->IsSet( i ) || !SubdivideTri( remap0, remap1, remap2, gridTriangles->IsSet( i ), triangles, &triangleFlags[i], vertices,
+		if ( !largeTriangles->IsSet( i ) || !SubdivideTri( remap0, remap1, remap2, gridTriangles->IsSet( i ), triangles, triangleFlags[i], vertices,
 							 textures, normals, volumeCount, volumes ) ) {
 			triangleFlags[i] = ProcessTri( remap0, remap1, remap2, &edges0, &edges1, &edges2, triangles, weights,
 											  vertices, textures, normals );

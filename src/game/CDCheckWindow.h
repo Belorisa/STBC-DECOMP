@@ -46,8 +46,8 @@ class TGEventHandlerTable;
 #define ET_ABORT_ATTEMPT		0x800102
 #define ET_SHOW_RETRY_DIALOG	0x800103
 
-// FUNCTION: STBC 0x004fc5a0 ??_GCDCheckWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x004fc5d0 ??1CDCheckWindow@@UAE@XZ
+// FUNCTION: STBC 0x004fc5a0 ??_GCDCheckWindow@@UAEPAXI@Z @game/CDCheckWindow
+// FUNCTION: STBC 0x004fc5d0 ??1CDCheckWindow@@UAE@XZ @game/CDCheckWindow
 class CDCheckWindow : public MainWindow {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -57,15 +57,26 @@ public:
 					CDCheckWindow( long id );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004fc4f0 ?GetObjType@CDCheckWindow@@UAEHXZ @game/CDCheckWindow
+	virtual int		GetObjType( void ) { return CT_CD_CHECK_WINDOW; }
+	// FUNCTION: STBC 0x004fc500 ?IsTypeOf@CDCheckWindow@@UAE_NH@Z @game/CDCheckWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CD_CHECK_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004fc560 ?GetClassNameA@CDCheckWindow@@UAEPADXZ @game/CDCheckWindow
+	virtual char *	GetClassName( void ) { return "CDCheckWindow"; }
+	// FUNCTION: STBC 0x004fc570 ?GetSwigTypeName@CDCheckWindow@@UAEPADXZ @game/CDCheckWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_CDCheckWindow"; }
+	// FUNCTION: STBC 0x004fc580 ?GetPythonClassName@CDCheckWindow@@UAEPADXZ @game/CDCheckWindow
+	virtual char *	GetPythonClassName( void ) { return "CDCheckWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004fc590 ?GetClassHandlers@CDCheckWindow@@UAEPAVTGEventHandlerTable@@XZ @game/CDCheckWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// MainWindow
 	virtual void	Update( float time );

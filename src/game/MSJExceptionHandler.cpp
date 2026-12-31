@@ -15,10 +15,10 @@
 #include "MSJExceptionHandler.h"
 
 // The instance's construction and its destruction at exit.
-// FUNCTION: STBC 0x00716a10 _$E22
-// FUNCTION: STBC 0x00716a20 _$E19
-// FUNCTION: STBC 0x00716a30 _$E21
-// FUNCTION: STBC 0x00716a40 _$E20
+// FUNCTION: STBC 0x00716a10 _$E26
+// FUNCTION: STBC 0x00716a20 _$E23
+// FUNCTION: STBC 0x00716a30 _$E25
+// FUNCTION: STBC 0x00716a40 _$E24
 
 // DATA: STBC 0x0099c15c
 MSJExceptionHandler g_MSJExceptionHandler;

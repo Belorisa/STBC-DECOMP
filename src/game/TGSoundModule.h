@@ -10,7 +10,8 @@
 	starts the sound manager on the application's window; each frame it
 	updates the CD player and the music; at the end it shuts the sound
 	manager down. The class name is SWON's (Tesla_pt.exe 0xD60F60,
-	"TGSoundModule::Initialize() called."); the instance's name is invented.
+	"TGSoundModule::Initialize() called."); the instance's, g_k and the
+	class's name, fits retail's .bss order.
 
 	Evidence: the one instance at 0x99B748 is built by 0x7096C0 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x8968B0) and
@@ -28,11 +29,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x007096b0 ??1TGSoundModule@@QAE@XZ
+// FUNCTION: STBC 0x007096b0 ??1TGSoundModule@@QAE@XZ @game/TGSoundModule
 class TGSoundModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x007096c0 ??0TGSoundModule@@QAE@XZ
-					TGSoundModule( void ) : TGModule( 0x80000000 ) {}
+					TGSoundModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

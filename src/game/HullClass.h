@@ -37,14 +37,25 @@ public:
 	static HullClass *	Create( void ) { return new HullClass; }
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00560490 ?GetObjType@HullClass@@UAEHXZ @game/HullClass
+	virtual int		GetObjType( void ) { return CT_HULL_SUBSYSTEM; }
+	// FUNCTION: STBC 0x005604a0 ?IsTypeOf@HullClass@@UAE_NH@Z @game/HullClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_HULL_SUBSYSTEM ) {
+			return true;
+		}
+		return ShipSubsystem::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x005604f0 ?GetClassNameA@HullClass@@UAEPADXZ @game/HullClass
+	virtual char *	GetClassName( void ) { return "HullClass"; }
+	// FUNCTION: STBC 0x00560500 ?GetSwigTypeName@HullClass@@UAEPADXZ @game/HullClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_HullClass"; }
+	// FUNCTION: STBC 0x00560510 ?GetPythonClassName@HullClass@@UAEPADXZ @game/HullClass
+	virtual char *	GetPythonClassName( void ) { return "HullClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00560520 ?GetClassHandlers@HullClass@@UAEPAVTGEventHandlerTable@@XZ @game/HullClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -53,18 +64,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-HullClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005604a0
-inline bool HullClass::IsTypeOf( int type ) {
-	if ( type == CT_HULL_SUBSYSTEM ) {
-		return true;
-	}
-	return ShipSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__HULLCLASS_H__ */

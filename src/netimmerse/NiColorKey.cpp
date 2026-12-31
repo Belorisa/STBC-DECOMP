@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079d6f0 _$E65
-// FUNCTION: STBC 0x0079d710 _$E64
+// FUNCTION: STBC 0x0079d6f0 _$E68
+// FUNCTION: STBC 0x0079d710 _$E67
 // FUNCTION: STBC 0x0079d720 _$E17
 // FUNCTION: STBC 0x0079d730 _$E14
 // FUNCTION: STBC 0x0079d740 _$E16

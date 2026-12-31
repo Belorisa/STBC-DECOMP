@@ -26,9 +26,16 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x0080B7D0 ??_GNiTrianglesData@@UAEPAXI@Z
+// FUNCTION: STBC 0x0080B7D0 ??_GNiTrianglesData@@UAEPAXI@Z @netimmerse/NiTrianglesData
+// FUNCTION: STBC 0x80B7F0 ??1NiTrianglesData@@UAE@XZ @netimmerse/NiTrianglesData
 class NiTrianglesData : public NiTriBasedGeomData {
 public:
+	// FUNCTION: STBC 0x80B7C0 ?GetRTTI@NiTrianglesData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTrianglesData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTrianglesData );
+public:
+
 	/*
 	================
 	NiTrianglesData::LinkRecord
@@ -37,16 +44,10 @@ public:
 	vtable of its own (0x89A348). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x80B550 ??_GLinkRecord@NiTrianglesData@@UAEPAXI@Z
-	// FUNCTION: STBC 0x80B570 ??1LinkRecord@NiTrianglesData@@UAE@XZ
+	// FUNCTION: STBC 0x80B550 ??_GLinkRecord@NiTrianglesData@@UAEPAXI@Z @netimmerse/NiTrianglesData
+	// FUNCTION: STBC 0x80B570 ??1LinkRecord@NiTrianglesData@@UAE@XZ @netimmerse/NiTrianglesData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80B7C0 ?GetRTTI@NiTrianglesData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -63,8 +64,7 @@ public:
 
 	// the triangles in use, at most the triangle count
 	virtual void			SetActiveTriangleCount( unsigned short count );
-	// FUNCTION: STBC 0x80B830 ?GetActiveTriangleCount@NiTrianglesData@@UBEGXZ
-	virtual unsigned short	GetActiveTriangleCount() const { return activeTriangleCount; }
+	virtual unsigned short	GetActiveTriangleCount() const;
 
 	// three vertices to each triangle
 							NiTrianglesData( NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
@@ -77,11 +77,53 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTrianglesData *dest );
-
 	unsigned short			activeTriangleCount;
 };
 
 NiRegisterStream( NiTrianglesData );
+
+/*
+================
+NiTrianglesData::SetActiveTriangleCount
+================
+*/
+// FUNCTION: STBC 0x80B810 ?SetActiveTriangleCount@NiTrianglesData@@UAEXG@Z @netimmerse/NiTrianglesData
+inline void NiTrianglesData::SetActiveTriangleCount( unsigned short count ) {
+	if ( count <= triangleCount ) {
+		activeTriangleCount = count;
+	} else {
+		activeTriangleCount = triangleCount;
+	}
+}
+
+/*
+================
+NiTrianglesData::GetActiveTriangleCount
+================
+*/
+// FUNCTION: STBC 0x80B830 ?GetActiveTriangleCount@NiTrianglesData@@UBEGXZ @netimmerse/NiTrianglesData
+inline unsigned short NiTrianglesData::GetActiveTriangleCount() const {
+	return activeTriangleCount;
+}
+
+/*
+================
+NiTrianglesData::SetActiveVertexCount
+================
+*/
+// FUNCTION: STBC 0x80B840 ?SetActiveVertexCount@NiTrianglesData@@UAEXG@Z @netimmerse/NiTrianglesData
+inline void NiTrianglesData::SetActiveVertexCount( unsigned short count ) {
+	SetActiveTriangleCount( count / 3 );
+}
+
+/*
+================
+NiTrianglesData::GetActiveVertexCount
+================
+*/
+// FUNCTION: STBC 0x80B870 ?GetActiveVertexCount@NiTrianglesData@@UBEGXZ @netimmerse/NiTrianglesData
+inline unsigned short NiTrianglesData::GetActiveVertexCount() const {
+	return activeTriangleCount * 3;
+}
 
 #endif /* !__NITRIANGLESDATA_H__ */

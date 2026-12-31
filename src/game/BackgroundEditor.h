@@ -81,7 +81,7 @@ public:
 		}
 		return Editor::IsTypeOf( type );
 	}
-	// FUNCTION: STBC 0x00441430 ?GetClassName@BackgroundEditor@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00441430 ?GetClassNameA@BackgroundEditor@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "BackgroundEditor"; }
 	// FUNCTION: STBC 0x00441440 ?GetSwigTypeName@BackgroundEditor@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_BackgroundEditor"; }
@@ -140,8 +140,8 @@ protected:
 
 // The background editor's mode: an EditorMode that selects only backdrop
 // spheres (invented name).
-// FUNCTION: STBC 0x00495e30 ??_GBackgroundEditorMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00495e50 ??1BackgroundEditorMode@@UAE@XZ
+// FUNCTION: STBC 0x00495e30 ??_GBackgroundEditorMode@@UAEPAXI@Z @game/BackgroundEditor
+// FUNCTION: STBC 0x00495e50 ??1BackgroundEditorMode@@UAE@XZ @game/BackgroundEditor
 class BackgroundEditorMode : public EditorMode {
 public:
 					BackgroundEditorMode( BackgroundEditor *editor ) : EditorMode( editor ) {}

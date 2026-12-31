@@ -24,24 +24,30 @@
 #define CT_TG_STRING_EVENT		0x109
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00405740 ??_GTGStringEvent@@UAEPAXI@Z @game/Game
-// FUNCTION: STBC 0x00405770 ??1TGStringEvent@@UAE@XZ @game/Game
+// FUNCTION: STBC 0x00405740 ??_GTGStringEvent@@UAEPAXI@Z @game/Episode
+// FUNCTION: STBC 0x00405770 ??1TGStringEvent@@UAE@XZ @game/Episode
 class TGStringEvent : public TGEvent {
 public:
 	// FUNCTION: STBC 0x00407c70 ??0TGStringEvent@@QAE@J@Z @game/Game
 					TGStringEvent( long id = 0 ) : TGEvent( id ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x004056d0 ?GetObjType@TGStringEvent@@UAEHXZ @game/Game
+	// FUNCTION: STBC 0x004056d0 ?GetObjType@TGStringEvent@@UAEHXZ @game/Episode
 	virtual int		GetObjType( void ) { return CT_TG_STRING_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004056e0 ?IsTypeOf@TGStringEvent@@UAE_NH@Z @game/Episode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_STRING_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00405710 ?GetClassName@TGStringEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x00405710 ?GetClassNameA@TGStringEvent@@UAEPADXZ @game/Episode
 	virtual char *	GetClassName( void ) { return "TGStringEvent"; }
-	// FUNCTION: STBC 0x00405720 ?GetSwigTypeName@TGStringEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x00405720 ?GetSwigTypeName@TGStringEvent@@UAEPADXZ @game/Episode
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGStringEvent"; }
-	// FUNCTION: STBC 0x00405730 ?GetPythonClassName@TGStringEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x00405730 ?GetPythonClassName@TGStringEvent@@UAEPADXZ @game/Episode
 	virtual char *	GetPythonClassName( void ) { return "TGStringEventPtr"; }
 
 	// TGEvent
@@ -64,19 +70,6 @@ public:
 protected:
 	TGString		value;					// 0x28
 };
-
-/*
-================
-TGStringEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004056e0 ?IsTypeOf@TGStringEvent@@UAE_NH@Z @game/Game
-inline bool TGStringEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_STRING_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 // The Python method GetCString of the shadow class: the string as a Python
 // string (PyEmbed::AddClassMethod from TGEventModule's startup).

@@ -41,42 +41,9 @@ class NiNode;
 class NiParticles;
 class NiTriShape;
 
-// FUNCTION: STBC 0x7B3AF0 ??_GNiParticleSystemController@@UAEPAXI@Z
+// FUNCTION: STBC 0x7B3AF0 ??_GNiParticleSystemController@@UAEPAXI@Z @netimmerse/NiPSysController
 class NiParticleSystemController : public NiTimeController {
 public:
-	/*
-	================
-	NiParticleSystemController::LinkRecord
-
-	The link IDs LoadBinary (0x7B2460) reads and LinkObject (0x7B2910)
-	resolves: the particle object's and the color data's, the particle
-	objects', the saved particles' objects', the forces' and the colliders'.
-	The class name is DamageTool.exe's convention (no build shows this one); its vtable is 0x8987E8.
-	================
-	*/
-	// FUNCTION: STBC 0x7B3B10 ??_GLinkRecord@NiParticleSystemController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7B3B30 ??1LinkRecord@NiParticleSystemController@@UAE@XZ
-	class LinkRecord : public NiTimeController::LinkRecord {
-	public:
-								LinkRecord() : forceLinkIDs( 1, 1 ), colliderLinkIDs( 1, 1 ) {
-									particleObjectLinkID = 0;
-									colorDataLinkID = 0;
-								}
-
-		NiNode *				particleObjectLinkID;
-		NiColorData *			colorDataLinkID;
-		// The first array's vtable (0x8987F0) is NiDynamicEffect::LinkRecord's
-		// NiTArray<NiNode *>; the second (0x88BA2C, destructors 0x46C540 and
-		// 0x46C630) is OBBForest's array of triangle shapes (built at 0x463FC0),
-		// so it is an NiTArray<NiTriShape *>; the force and collider arrays
-		// share the third (0x8987EC), taken as the pointer type the IDs stand
-		// for, as NiNode::LinkRecord's are
-		NiTArray<NiNode *>		particleObjectLinkIDs;
-		NiTArray<NiTriShape *>	savedParticleLinkIDs;
-		NiTArray<NiForce *>		forceLinkIDs;
-		NiTArray<NiForce *>		colliderLinkIDs;
-	};
-
 	// flags, past NiTimeController's
 	enum {
 		UNKNOWN_10_POS		= 4,		// cleared by the constructor
@@ -109,9 +76,9 @@ public:
 	restarts (name invented).
 	================
 	*/
-	// FUNCTION: STBC 0x7AF9B0 ??0Particle@NiParticleSystemController@@QAE@XZ
-	// FUNCTION: STBC 0x7AF0B0 ??1Particle@NiParticleSystemController@@QAE@XZ
-	// FUNCTION: STBC 0x7AEFE0 ??_EParticle@NiParticleSystemController@@QAEPAXI@Z
+	// FUNCTION: STBC 0x7AF9B0 ??0Particle@NiParticleSystemController@@QAE@XZ @netimmerse/NiPSysController
+	// FUNCTION: STBC 0x7AF0B0 ??1Particle@NiParticleSystemController@@QAE@XZ @netimmerse/NiPSysController
+	// FUNCTION: STBC 0x7AEFE0 ??_EParticle@NiParticleSystemController@@QAEPAXI@Z @netimmerse/NiPSysController
 	struct Particle {
 		float				rotationSpeed;	// radians a second (name invented: UpdateParticles turns rotation.angle by it)
 		float				age;			// its age when saved; a spawned child starts lifeSpan younger (name invented)
@@ -122,11 +89,44 @@ public:
 		Rotation			rotation;
 	};
 
-	// FUNCTION: STBC 0x7B3AE0 ?GetRTTI@NiParticleSystemController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7B3AE0 ?GetRTTI@NiParticleSystemController@@UBEPBVNiRTTI@@XZ @netimmerse/NiPSysController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiParticleSystemController );
+public:
+
+	/*
+	================
+	NiParticleSystemController::LinkRecord
+
+	The link IDs LoadBinary (0x7B2460) reads and LinkObject (0x7B2910)
+	resolves: the particle object's and the color data's, the particle
+	objects', the saved particles' objects', the forces' and the colliders'.
+	The class name is DamageTool.exe's convention (no build shows this one); its vtable is 0x8987E8.
+	================
+	*/
+	// FUNCTION: STBC 0x7B3B10 ??_GLinkRecord@NiParticleSystemController@@UAEPAXI@Z @netimmerse/NiPSysController
+	// FUNCTION: STBC 0x7B3B30 ??1LinkRecord@NiParticleSystemController@@UAE@XZ @netimmerse/NiPSysController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() : forceLinkIDs( 1, 1 ), colliderLinkIDs( 1, 1 ) {
+									particleObjectLinkID = 0;
+									colorDataLinkID = 0;
+								}
+
+		NiNode *				particleObjectLinkID;
+		NiColorData *			colorDataLinkID;
+		// The first array's vtable (0x8987F0) is NiDynamicEffect::LinkRecord's
+		// NiTArray<NiNode *>; the second (0x88BA2C, destructors 0x46C540 and
+		// 0x46C630) is OBBForest's array of triangle shapes (built at 0x463FC0),
+		// so it is an NiTArray<NiTriShape *>; the force and collider arrays
+		// share the third (0x8987EC), taken as the pointer type the IDs stand
+		// for, as NiNode::LinkRecord's are
+		NiTArray<NiNode *>		particleObjectLinkIDs;
+		NiTArray<NiTriShape *>	savedParticleLinkIDs;
+		NiTArray<NiForce *>		forceLinkIDs;
+		NiTArray<NiForce *>		colliderLinkIDs;
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -142,10 +142,7 @@ public:
 
 	virtual void			Update( float time );
 	virtual void			SetTarget( NiObjectNET *target_ );
-	// FUNCTION: STBC 0x7B3BA0 ?TargetIsRequiredType@NiParticleSystemController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiObjectNET, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 	// finds whether the target is an NiParticles or an NiNode, and sizes
 	// the arrays for an NiParticles' vertices (name invented: PostLinkObject
@@ -264,8 +261,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiParticleSystemController *dest );
-
 	// the particle's size factor at its age: growing after birth, fading
 	// before its end
 	float					GetGrowFade( float age, int generation );
@@ -361,5 +356,15 @@ protected:
 };
 
 NiRegisterStream( NiParticleSystemController );
+
+/*
+================
+NiParticleSystemController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7B3BA0 ?TargetIsRequiredType@NiParticleSystemController@@UBE_NXZ @netimmerse/NiPSysController
+inline bool NiParticleSystemController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiObjectNET, target );
+}
 
 #endif /* !__NIPSYSCONTROLLER_H__ */

@@ -33,7 +33,6 @@
 
 #include "PoweredSubsystem.h"
 #include "NiTList.h"
-#include "WeaponSystemTarget.h"
 
 class FiringChain;
 class ObjectClass;
@@ -42,6 +41,7 @@ class TGObject;
 class TGString;
 class Weapon;
 class WeaponSystemProperty;
+struct WeaponSystemTarget;
 
 // GetObjType's value for a WeaponSystem.
 #define CT_WEAPON_SYSTEM			0x801D
@@ -62,16 +62,27 @@ public:
 	virtual			~WeaponSystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00584190 ?GetObjType@WeaponSystem@@UAEHXZ @game/WeaponSystem
+	virtual int		GetObjType( void ) { return CT_WEAPON_SYSTEM; }
+	// FUNCTION: STBC 0x005841a0 ?IsTypeOf@WeaponSystem@@UAE_NH@Z @game/WeaponSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPON_SYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00584200 ?GetClassNameA@WeaponSystem@@UAEPADXZ @game/WeaponSystem
+	virtual char *	GetClassName( void ) { return "WeaponSystem"; }
+	// FUNCTION: STBC 0x00584210 ?GetSwigTypeName@WeaponSystem@@UAEPADXZ @game/WeaponSystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_WeaponSystem"; }
+	// FUNCTION: STBC 0x00584220 ?GetPythonClassName@WeaponSystem@@UAEPADXZ @game/WeaponSystem
+	virtual char *	GetPythonClassName( void ) { return "WeaponSystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00584230 ?GetClassHandlers@WeaponSystem@@UAEPAVTGEventHandlerTable@@XZ @game/WeaponSystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -160,6 +171,10 @@ public:
 	bool			GetTargetPosition( WeaponSystemTarget *target, NiPoint3 *position, ObjectClass **targetObject );
 protected:
 
+	// The targets the ship being stepped sees, gathered by UpdateVisibleTargets
+	// (invented name).
+	static NiTList<ObjectClass *>	visibleTargets;
+
 	bool			tryingToFire;			// 0xA8
 	bool			firing;					// 0xA9
 	bool			unknownAA;				// 0xAA only saved and loaded
@@ -173,30 +188,14 @@ protected:
 	NiTList<FiringChain *>	firingChains;	// 0xD8
 
 	static TGEventHandlerTable	classHandlers;		// invented name
-	// The targets the ship being stepped sees, gathered by UpdateVisibleTargets
-	// (invented name).
-	static NiTList<ObjectClass *>	visibleTargets;
 };
-
-/*
-================
-WeaponSystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005841a0
-inline bool WeaponSystem::IsTypeOf( int type ) {
-	if ( type == CT_WEAPON_SYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 /*
 ================
 WeaponSystem::StartFiring
 ================
 */
-// FUNCTION: STBC 0x00573cc0
+// FUNCTION: STBC 0x00573cc0 @game/PhaserSystem
 inline void WeaponSystem::StartFiring( ObjectClass *target, NiPoint3 *offset ) {
 	StartFiringAtTarget( target, offset );
 }
@@ -206,7 +205,7 @@ inline void WeaponSystem::StartFiring( ObjectClass *target, NiPoint3 *offset ) {
 WeaponSystem::SetGroupFireMode
 ================
 */
-// FUNCTION: STBC 0x00573ce0
+// FUNCTION: STBC 0x00573ce0 @game/PhaserSystem
 inline void WeaponSystem::SetGroupFireMode( int mode ) {
 	groupFireMode = mode;
 }

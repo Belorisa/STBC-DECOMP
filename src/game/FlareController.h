@@ -39,6 +39,7 @@
 #include "EffectController.h"
 #include "NiLinPosKey.h"
 #include "NiPoint2.h"
+#include "TriShapeOrientedParticles.h"
 
 class TextureAnimContainer;
 class TextureAnimTrack;
@@ -50,17 +51,17 @@ FlareControllerData
 EffectControllerData with the flares' dimension keys.
 ================
 */
-// FUNCTION: STBC 0x004f19b0 ??_GFlareControllerData@@UAEPAXI@Z
-// FUNCTION: STBC 0x004f19d0 ??1FlareControllerData@@UAE@XZ
+// FUNCTION: STBC 0x004f19b0 ??_GFlareControllerData@@UAEPAXI@Z @game/FlareController
+// FUNCTION: STBC 0x004f19d0 ??1FlareControllerData@@UAE@XZ @game/FlareController
 class FlareControllerData : public EffectControllerData {
 public:
 	KeyArray<NiLinPosKey>	dimensionKeys;		// 0x44 x the width, y the length, over the flare's life
 };
 
-// FUNCTION: STBC 0x004f1990 ??_GFlareController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004f1990 ??_GFlareController@@UAEPAXI@Z @game/FlareController
 class FlareController : public EffectController {
 public:
-	// FUNCTION: STBC 0x004f1950 ?GetRTTI@FlareController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004f1950 ?GetRTTI@FlareController@@UBEPBVNiRTTI@@XZ @game/FlareController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -72,7 +73,13 @@ public:
 	virtual void			Stop();
 	virtual void			Update( float time );
 	virtual void			SetTarget( NiObjectNET *target_ );
-	virtual bool			TargetIsRequiredType() const;
+	// FUNCTION: STBC 0x004f1960 ?TargetIsRequiredType@FlareController@@UBE_NXZ @game/FlareController
+	virtual bool			TargetIsRequiredType() const {
+		if ( !target ) {
+			return false;
+		}
+		return target->IsKindOf( &TriShapeOrientedParticles::rtti );
+	}
 
 	virtual void			CreateTarget( char *textureAnimName );
 

@@ -46,7 +46,6 @@
 #define __SETCLASS_H__
 
 #include "TGEventHandlerObject.h"
-#include "DistanceModifier.h"
 #include "SetObjectTable.h"
 #include "TGSortedList.h"
 #include "TGString.h"
@@ -62,6 +61,7 @@
 class Backdrop;
 class BaseObjectClass;
 class CameraObjectClass;
+class DistanceModifier;
 class GlowRenderer;
 class LightObjectClass;
 class NiCamera;
@@ -85,7 +85,7 @@ class TGStream;
 #define ET_EXITED_SET		0x80005F		// an object left a set
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0040dbd0 ??_GSetClass@@UAEPAXI@Z
+// FUNCTION: STBC 0x0040dbd0 ??_GSetClass@@UAEPAXI@Z @game/SetClass
 class SetClass : public TGEventHandlerObject {
 public:
 	// A sound the set plays for one of the objects nearest the active
@@ -98,18 +98,29 @@ public:
 	virtual			~SetClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0040d970 ?GetObjType@SetClass@@UAEHXZ @game/SetClass
+	virtual int		GetObjType( void ) { return CT_SET; }
+	// FUNCTION: STBC 0x0040d980 ?IsTypeOf@SetClass@@UAE_NH@Z @game/SetClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SET ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0040d9c0 ?GetClassNameA@SetClass@@UAEPADXZ @game/SetClass
+	virtual char *	GetClassName( void ) { return "SetClass"; }
+	// FUNCTION: STBC 0x0040d9d0 ?GetSwigTypeName@SetClass@@UAEPADXZ @game/SetClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_SetClass"; }
+	// FUNCTION: STBC 0x0040d9e0 ?GetPythonClassName@SetClass@@UAEPADXZ @game/SetClass
+	virtual char *	GetPythonClassName( void ) { return "SetClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0040d9f0 ?GetClassHandlers@SetClass@@UAEPAVTGEventHandlerTable@@XZ @game/SetClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -122,9 +133,15 @@ public:
 	// frame, and the view screen Render with its camera).
 	virtual void	Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers, bool drawIcons );
 	virtual void	RenderActiveCamera( void );
-	// The order of the sets by name (TGSortedList's CompareKey and Compare).
-	virtual int		CompareKey( char *name_ );			// invented name
-	virtual int		Compare( SetClass *other );			// invented name
+	// The order of the sets by name (TGSortedList's Compare; invented name),
+	// against another set and against a name: zero when the set has the name;
+	// positive when the name sorts after the set's, negative when before. One
+	// overloaded name: retail's copies stand in this order, their slots (27,
+	// 28) in the reverse of it.
+	// FUNCTION: STBC 0x0040da00 ?Compare@SetClass@@UAEHPAV1@@Z @game/SetClass
+	virtual int		Compare( SetClass *other ) { return Compare( other->GetName() ); }
+	// FUNCTION: STBC 0x0040da10 ?Compare@SetClass@@UAEHPAD@Z @game/SetClass
+	virtual int		Compare( char *name_ ) { return strcmp( name_, name ); }
 	// Reads the background model's texture replacements that
 	// ObjectClass's slot 64 wrote (name invented: Restore hands them to
 	// ReplaceTexture).
@@ -327,19 +344,6 @@ public:
 					SetClass( long id = 0 );
 	static SetClass *	Create( void ) { return new SetClass; }	// the SWIG wrapper SetClass_Create expands it
 };
-
-/*
-================
-SetClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0040d980
-inline bool SetClass::IsTypeOf( int type ) {
-	if ( type == CT_SET ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 // The Python methods SetClass.GetTargetableObjects, GetClassObjectList and
 // GetNavPoints (UtopiaModule::Initialize adds them to the class).

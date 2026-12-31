@@ -31,10 +31,13 @@
 
 #include <string.h>
 
-#include "NiAccumulator.h"
+// ahead of NiAccumulator.h: the units that read this header first register
+// NiAVObject and then NiAccumulator (NiLines, 0x7FEFD0 before 0x7FEFE0)
 #include "NiAVObject.h"
+#include "NiAccumulator.h"
 #include "renderer/NiRender.h"
 #include "NiNode.h"
+#include "NiBitVector.h"
 #include "NiFrustum.h"
 #include "NiPlane.h"
 #include "NiRect.h"
@@ -43,36 +46,14 @@
 
 class NiDrawableItem;
 
-/*
-================
-NiBitVector
-
-One bit per frustum plane; a set bit takes the plane out of culling
-(0x7E9710). NiCamera's constructor clears it. The class name is
-DamageTool.exe's (NiAVObject::CullAgainstPlanes( NiCamera *, NiBitVector & ),
-0x437430, byte-identical to retail's 0x7DCA70); the Gamebryo lineage keeps
-its forward declaration in NiAVObject.h and NiNode.h. The member names are
-invented.
-================
-*/
-class NiBitVector {
-public:
-							NiBitVector() { memset( bits, 0, sizeof( bits ) ); }
-							// (AnimOnly.exe 0x429700 and 0x429780)
-							NiBitVector( const NiBitVector &v ) { memcpy( bits, v.bits, sizeof( bits ) ); }
-	NiBitVector &			operator=( const NiBitVector &v ) { memcpy( bits, v.bits, sizeof( bits ) ); return *this; }
-
-	bool					IsSet( unsigned int index ) const { return ( bits[index >> 5] & ( 1 << ( index & 31 ) ) ) != 0; }
-	void					Set( unsigned int index ) { bits[index >> 5] |= 1 << ( index & 31 ); }
-	void					Clear( unsigned int index ) { bits[index >> 5] &= ~( 1 << ( index & 31 ) ); }
-	// (AnimOnly.exe 0x4299D0; the name is in NiCamera::Click's assert)
-	bool					IsZero() const { return bits[0] == 0 && bits[1] == 0 && bits[2] == 0 && bits[3] == 0; }
-
-	unsigned int			bits[4];
-};
-
 class NiCamera : public NiAVObject {
 public:
+	// FUNCTION: STBC 0x7EB1F0 ?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ @netimmerse/NiCamera
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiCamera );
+public:
+
 	/*
 	================
 	NiCamera::LinkRecord
@@ -84,6 +65,7 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007eb220 ??_GLinkRecord@NiCamera@@UAEPAXI@Z @netimmerse/NiCamera
+	// FUNCTION: STBC 0x7EB240 ??1LinkRecord@NiCamera@@UAE@XZ @netimmerse/NiCamera
 	class LinkRecord : public NiAVObject::LinkRecord {
 	public:
 								LinkRecord() { sceneLinkID = 0; rendererLinkID = 0; }
@@ -92,12 +74,6 @@ public:
 		NiRender *				rendererLinkID;
 		NiTArray<NiScreenPolygon *>	screenPolygonLinkIDs;
 	};
-
-	// FUNCTION: STBC 0x7EB1F0 ?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -110,12 +86,10 @@ public:
 	virtual					~NiCamera();
 
 protected:
-	// FUNCTION: STBC 0x7EB280 ?IsVisualObject@NiCamera@@MAE_NXZ
-	virtual bool			IsVisualObject() { return false; }
+	virtual bool			IsVisualObject();
 	virtual void			UpdateWorldData();
 	// a camera has no extent: its world bound is the eye point
-	// FUNCTION: STBC 0x7E8AF0 ?UpdateWorldBound@NiCamera@@MAEXXZ
-	virtual void			UpdateWorldBound() { worldBound.SetCenter( worldTranslate ); }
+	virtual void			UpdateWorldBound();
 public:
 
 							NiCamera();
@@ -136,6 +110,9 @@ public:
 	// and at least minNearPlaneDist (Gamebryo lineage names)
 	void					SetViewFrustum( const NiFrustum &frustum_ );
 	const NiFrustum &		GetViewFrustum() const;
+	// (Gamebryo lineage name.) Retail has no caller; Dark Age of Camelot's
+	// game.dll expands it in its own camera setup (0x43BC4A)
+	static void				SetMinNearPlaneDist( float distance );
 	void					SetViewPort( const NiRect<float> &port_ );
 	const NiRect<float> &	GetViewPort() const;
 	// the 4x4 world-to-camera matrix, row by row (Gamebryo 1.2.2 name)
@@ -236,8 +213,6 @@ protected:
 	friend class NiBezierTriangle;
 	friend class NiBezierRectangle;
 
-	void					CopyMembers( NiCamera *dest );
-
 public:
 	// the frustum planes from the eye and its axes (Gamebryo 1.2.2 names)
 	void					GetNearPlane( float distance, NiPlane *plane ) const;
@@ -272,6 +247,19 @@ protected:
 };
 
 NiRegisterStream( NiCamera );
+
+/*
+================
+NiCamera::IsVisualObject
+
+Behind the class: retail keeps the copy after the class's registration
+(0x7EB270).
+================
+*/
+// FUNCTION: STBC 0x7EB280 ?IsVisualObject@NiCamera@@MAE_NXZ @netimmerse/NiCamera
+inline bool NiCamera::IsVisualObject() {
+	return false;
+}
 
 /*
 ================
@@ -329,6 +317,15 @@ inline void NiCamera::SetViewFrustum( const NiFrustum &frustum_ ) {
 	frustum.bottom = frustum_.bottom;
 	frustum.nearDistance = nearDistance;
 	frustum.farDistance = frustum_.farDistance;
+}
+
+/*
+================
+NiCamera::SetMinNearPlaneDist
+================
+*/
+inline void NiCamera::SetMinNearPlaneDist( float distance ) {
+	minNearPlaneDist = distance;
 }
 
 /*
@@ -399,7 +396,7 @@ inline NiRender *NiCamera::GetRenderer() const {
 NiCamera::AttachScreenPoly
 ================
 */
-// FUNCTION: STBC 0x7BCA10 ?AttachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
+// FUNCTION: STBC 0x7BCA10 ?AttachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z @netimmerse/NiFrameRate
 inline void NiCamera::AttachScreenPoly( NiPointer<NiScreenPolygon> polygon ) {
 	screenPolygons.AddFirstEmpty( polygon );
 }
@@ -411,7 +408,7 @@ NiCamera::DetachScreenPoly
 Empties the polygon's slot; the array keeps its size.
 ================
 */
-// FUNCTION: STBC 0x7BCE40 ?DetachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
+// FUNCTION: STBC 0x7BCE40 ?DetachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z @netimmerse/NiFrameRate
 inline void NiCamera::DetachScreenPoly( NiPointer<NiScreenPolygon> polygon ) {
 	for ( unsigned int i = 0; i < screenPolygons.GetSize(); i++ ) {
 		if ( screenPolygons.GetAt( i ) == polygon ) {

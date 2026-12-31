@@ -39,18 +39,29 @@ public:
 	virtual			~AsteroidTile( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0041c090 ?GetObjType@AsteroidTile@@UAEHXZ @game/AsteroidTile
+	virtual int		GetObjType( void ) { return CT_ASTEROID_TILE; }
+	// FUNCTION: STBC 0x0041c0a0 ?IsTypeOf@AsteroidTile@@UAE_NH@Z @game/AsteroidTile
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ASTEROID_TILE ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0041c100 ?GetClassNameA@AsteroidTile@@UAEPADXZ @game/AsteroidTile
+	virtual char *	GetClassName( void ) { return "AsteroidTile"; }
+	// FUNCTION: STBC 0x0041c110 ?GetSwigTypeName@AsteroidTile@@UAEPADXZ @game/AsteroidTile
+	virtual char *	GetSwigTypeName( void ) { return "_p_AsteroidTile"; }
+	// FUNCTION: STBC 0x0041c120 ?GetPythonClassName@AsteroidTile@@UAEPADXZ @game/AsteroidTile
+	virtual char *	GetPythonClassName( void ) { return "AsteroidTilePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0041c130 ?GetClassHandlers@AsteroidTile@@UAEPAVTGEventHandlerTable@@XZ @game/AsteroidTile
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 	// The class's handler methods by name, and in the class's table (invented names).

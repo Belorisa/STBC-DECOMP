@@ -3,38 +3,38 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiSwitchNode.h"
-#include "NiCollisionRecord.h"
+#include "NiCollisionGroup.h"
 #include "NiPick.h"
 #include "NiStream.h"
 #include "NiCamera.h"
 #include "NiScreenPolygon.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fcd60 _$E53
-// FUNCTION: STBC 0x007fcd70 _$E61
-// FUNCTION: STBC 0x007fcd80 _$E65
-// FUNCTION: STBC 0x007fcd90 _$E69
-// FUNCTION: STBC 0x007fcda0 _$E73
-// FUNCTION: STBC 0x007fcdb0 _$E95
-// FUNCTION: STBC 0x007fcdc0 _$E57
-// FUNCTION: STBC 0x007fcdd0 _$E102
-// FUNCTION: STBC 0x007fcde0 _$E115
-// FUNCTION: STBC 0x007fcdf0 _$E120
-// FUNCTION: STBC 0x007fce00 _$E127
-// FUNCTION: STBC 0x007fce10 _$E131
-// FUNCTION: STBC 0x007fce20 _$E135
-// FUNCTION: STBC 0x007fce30 _$E142
-// FUNCTION: STBC 0x007fcee0 _$E146
+// FUNCTION: STBC 0x007fcd60 _$E72
+// FUNCTION: STBC 0x007fcd70 _$E76
+// FUNCTION: STBC 0x007fcd80 _$E80
+// FUNCTION: STBC 0x007fcd90 _$E84
+// FUNCTION: STBC 0x007fcda0 _$E88
+// FUNCTION: STBC 0x007fcdb0 _$E94
+// FUNCTION: STBC 0x007fcdc0 _$E98
+// FUNCTION: STBC 0x007fcdd0 _$E109
+// FUNCTION: STBC 0x007fcde0 _$E123
+// FUNCTION: STBC 0x007fcdf0 _$E128
+// FUNCTION: STBC 0x007fce00 _$E137
+// FUNCTION: STBC 0x007fce10 _$E141
+// FUNCTION: STBC 0x007fce20 _$E148
+// FUNCTION: STBC 0x007fce30 _$E155
+// FUNCTION: STBC 0x007fcee0 _$E159
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fcd40 _$E166
+// FUNCTION: STBC 0x007fcd40 _$E174
 // FUNCTION: STBC 0x007fcce0 _$E17
 // FUNCTION: STBC 0x007fcd00 _$E15
 // FUNCTION: STBC 0x007fcd10 _$E23
 // FUNCTION: STBC 0x007fcd30 _$E21
 
-// FUNCTION: STBC 0x007fbaa0 _$E159
-// FUNCTION: STBC 0x007fbac0 _$E156
+// FUNCTION: STBC 0x007fbaa0 _$E165
+// FUNCTION: STBC 0x007fbac0 _$E162
 // DATA: STBC 0x9A2030 ?rtti@NiSwitchNode@@2VNiRTTI@@B
 const NiRTTI NiSwitchNode::rtti( "NiSwitchNode", &NiNode::rtti );
 
@@ -245,13 +245,13 @@ otherwise NiNode's test of every child.
 ================
 */
 // FUNCTION: STBC 0x7FC480
-bool NiSwitchNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiSwitchNode::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( record0.GetAVObject() == this );
 	if ( GetUpdateOnlyActive() ) {
 		if ( index >= 0 ) {
 			NiAVObject *child = GetAt( index );
 			if ( child ) {
-				NiCollisionRecord record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
+				NiCollisionGroup::Record record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
 				if ( record1.GetAVObject()->TestCollision( deltaTime, record1, record ) ) {
 					return true;
 				}
@@ -271,13 +271,13 @@ As TestCollision.
 ================
 */
 // FUNCTION: STBC 0x7FC510
-int NiSwitchNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+int NiSwitchNode::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( record0.GetAVObject() == this );
 	if ( GetUpdateOnlyActive() ) {
 		if ( index >= 0 ) {
 			NiAVObject *child = GetAt( index );
 			if ( child ) {
-				NiCollisionRecord record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
+				NiCollisionGroup::Record record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
 				return record1.GetAVObject()->FindCollisions( deltaTime, record1, record );
 			}
 		}

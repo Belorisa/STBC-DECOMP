@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079cfd0 _$E75
-// FUNCTION: STBC 0x0079cff0 _$E74
+// FUNCTION: STBC 0x0079cfd0 _$E78
+// FUNCTION: STBC 0x0079cff0 _$E77
 // FUNCTION: STBC 0x0079d000 _$E17
 // FUNCTION: STBC 0x0079d010 _$E14
 // FUNCTION: STBC 0x0079d020 _$E16
@@ -17,10 +17,10 @@
 // FUNCTION: STBC 0x0079d070 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079d080 _$E42
-// FUNCTION: STBC 0x0079d090 _$E41
-// FUNCTION: STBC 0x0079d0a0 _$E45
-// FUNCTION: STBC 0x0079d0b0 _$E44
+// FUNCTION: STBC 0x0079d080 _$E68
+// FUNCTION: STBC 0x0079d090 _$E67
+// FUNCTION: STBC 0x0079d0a0 _$E71
+// FUNCTION: STBC 0x0079d0b0 _$E70
 
 /*
 ================

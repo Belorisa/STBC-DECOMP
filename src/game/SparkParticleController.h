@@ -26,11 +26,11 @@
 #include "NiLines.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004d2520 ??_GSparkParticleController@@UAEPAXI@Z
-// FUNCTION: STBC 0x004d2540 ??1SparkParticleController@@UAE@XZ
+// FUNCTION: STBC 0x004d2520 ??_GSparkParticleController@@UAEPAXI@Z @game/SparkParticleController
+// FUNCTION: STBC 0x004d2540 ??1SparkParticleController@@UAE@XZ @game/SparkParticleController
 class SparkParticleController : public PointParticleController {
 public:
-	// FUNCTION: STBC 0x004d2510 ?GetRTTI@SparkParticleController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004d2510 ?GetRTTI@SparkParticleController@@UBEPBVNiRTTI@@XZ @game/SparkParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

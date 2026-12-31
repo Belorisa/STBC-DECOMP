@@ -34,6 +34,12 @@ typedef NiTSimpleList<NiDynamicEffect *>	NiDynamicEffectList;
 // FUNCTION: STBC 0x007e67d0 ??_GNiNode@@UAEPAXI@Z @netimmerse/NiNode
 class NiNode : public NiAVObject {
 public:
+	// FUNCTION: STBC 0x4E3640 ?GetRTTI@NiNode@@UBEPBVNiRTTI@@XZ @game/LensFlare
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiNode );
+public:
+
 	/*
 	================
 	NiNode::LinkRecord
@@ -59,11 +65,6 @@ public:
 		NiTArray<NiDynamicEffect *>	effectLinkIDs;
 	};
 
-	// FUNCTION: STBC 0x4E3640 ?GetRTTI@NiNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiNode
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 	virtual void			CleanupClone();
@@ -90,20 +91,20 @@ public:
 	virtual void			CreateOBB( int );
 	virtual void			DestroyOBB();
 	virtual void			UpdateDownwardPass( float time );
-	// FUNCTION: STBC 0x4D5170 ?IsVisualObject@NiNode@@UAE_NXZ @netimmerse/NiNode
+	// FUNCTION: STBC 0x4D5170 ?IsVisualObject@NiNode@@UAE_NXZ @game/WarpFlash
 	// the node's visual flag, read and set through the flag bits as the
 	// debug copies do (AnimOnly.exe 0x420820, 0x420840: the setter is called
 	// out of line by NiNode's constructor, UpdateDownwardPass, UpdateWorldBound
 	// and NiSwitchNode::UpdateModelBound); GetViewerStrings shows the flag as
 	// "m_bVisual", which names the setter (Gamebryo 1.1.2 keeps the reader as
 	// NiAVObject::IsVisualObject)
-	virtual bool			IsVisualObject() { return GetBit( UNKNOWN_08_POS ); }
-	void					SetVisual( bool visual ) { SetBit( visual, UNKNOWN_08_POS ); }
+	virtual bool			IsVisualObject();
+	void					SetVisual( bool visual );
 	virtual void			UpdatePropertiesDownward( NiPropertyState *parentState );
 	virtual void			UpdateEffectsDownward( NiDynamicEffectState *parentState );
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 	virtual void			UpdateWorldBound();
 
@@ -150,8 +151,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiNode *dest );
-
 	// attaches the clones of the effects in list (the original's), last first
 	void					CopyEffectListClones( const NiDynamicEffectList *list );
 
@@ -167,6 +166,24 @@ protected:
 };
 
 NiRegisterStream( NiNode );
+
+/*
+================
+NiNode::IsVisualObject
+================
+*/
+inline bool NiNode::IsVisualObject() {
+	return GetBit( UNKNOWN_08_POS );
+}
+
+/*
+================
+NiNode::SetVisual
+================
+*/
+inline void NiNode::SetVisual( bool visual ) {
+	SetBit( visual, UNKNOWN_08_POS );
+}
 
 /*
 ================
@@ -203,7 +220,7 @@ The child at index, or NULL past the end. The out-of-line copy (0x4321A0)
 comes from a game unit.
 ================
 */
-// FUNCTION: STBC 0x4321A0
+// FUNCTION: STBC 0x4321A0 @game/BaseObjectClass
 inline NiAVObject *NiNode::GetAt( unsigned int index ) const {
 	if ( children.GetSize() <= index ) {
 		return 0;

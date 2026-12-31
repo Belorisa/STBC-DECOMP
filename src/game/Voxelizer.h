@@ -67,14 +67,48 @@ struct VoxelizerCellBlock;
 
 class BinaryVoxelizer {
 public:
+	// A triangle of the model, or a piece of one, while a cell's tree is
+	// built: the plane it lies in and its corners. Arrays of them are built
+	// and destroyed through the vector iterators, so the constructor and
+	// destructor have out-of-line copies.
+	// FUNCTION: STBC 0x004af440 ??_EClipPoly@BinaryVoxelizer@@QAEPAXI@Z @game/Voxelizer
+	class ClipPoly {
+	public:
+		int					plane;			// 0x00 index into the voxelizer's planes
+		int					count;			// 0x04 corners
+		int					capacity;		// 0x08 corners the array holds
+		float				minX;			// 0x0C the least x of the corners
+		float				maxX;			// 0x10 the greatest
+		NiPoint3 *			corners;		// 0x14 owned
+
+							// FUNCTION: STBC 0x004b10b0 ??0ClipPoly@BinaryVoxelizer@@QAE@XZ @game/Voxelizer
+							ClipPoly() { count = 0; capacity = 9; corners = new NiPoint3[9]; }
+							// FUNCTION: STBC 0x004b10e0 ??1ClipPoly@BinaryVoxelizer@@QAE@XZ @game/Voxelizer
+							~ClipPoly() { delete [] corners; }
+
+		// qsort's order for polygons: by their least x
+		// FUNCTION: STBC 0x004b10f0 ?CompareMinX@ClipPoly@BinaryVoxelizer@@SAHPBX0@Z @game/Voxelizer
+		static int			CompareMinX( const void *a, const void *b ) {
+								const ClipPoly *first = (const ClipPoly *)a;
+								const ClipPoly *second = (const ClipPoly *)b;
+								if ( first->minX < second->minX ) {
+									return -1;
+								}
+								if ( first->minX > second->minX ) {
+									return 1;
+								}
+								return 0;
+							}
+	};
+
 	// One row's runs of cells along x, gathered while a plane is sliced. Rows
 	// that come out equal are shared between slices, so they are counted.
-	// FUNCTION: STBC 0x004ad370 ??_GInsideData@BinaryVoxelizer@@UAEPAXI@Z
+	// FUNCTION: STBC 0x004ad370 ??_GInsideData@BinaryVoxelizer@@UAEPAXI@Z @game/Voxelizer
 	class InsideData {
 	public:
 		// eight runs of a row being built, as start and end pairs, and the
 		// next eight
-		// FUNCTION: STBC 0x004b1180 ??_GInsideChunk@InsideData@BinaryVoxelizer@@QAEPAXI@Z
+		// FUNCTION: STBC 0x004b1180 ??_GInsideChunk@InsideData@BinaryVoxelizer@@QAEPAXI@Z @game/Voxelizer
 		struct InsideChunk {
 			unsigned short		values[16];
 			InsideChunk *		next;
@@ -87,7 +121,7 @@ public:
 		virtual				~InsideData();
 
 		// the bytes the row takes in the data's block
-		// FUNCTION: STBC 0x004b1120 ?GetSize@InsideData@BinaryVoxelizer@@UBEIXZ
+		// FUNCTION: STBC 0x004b1120 ?GetSize@InsideData@BinaryVoxelizer@@UBEIXZ @game/Voxelizer
 		virtual unsigned int	GetSize() const { return GetSize( count ); }
 
 		void				Refer();
@@ -111,33 +145,10 @@ public:
 		int					refs;			// 0x18
 	};
 
-	// A triangle of the model, or a piece of one, while a cell's tree is
-	// built: the plane it lies in and its corners. Arrays of them are built
-	// and destroyed through the vector iterators, so the constructor and
-	// destructor have out-of-line copies.
-	// FUNCTION: STBC 0x004af440 ??_EClipPoly@BinaryVoxelizer@@QAEPAXI@Z
-	class ClipPoly {
-	public:
-		int					plane;			// 0x00 index into the voxelizer's planes
-		int					count;			// 0x04 corners
-		int					capacity;		// 0x08 corners the array holds
-		float				minX;			// 0x0C the least x of the corners
-		float				maxX;			// 0x10 the greatest
-		NiPoint3 *			corners;		// 0x14 owned
-
-							// FUNCTION: STBC 0x004b10b0 ??0ClipPoly@BinaryVoxelizer@@QAE@XZ
-							ClipPoly() { count = 0; capacity = 9; corners = new NiPoint3[9]; }
-							// FUNCTION: STBC 0x004b10e0 ??1ClipPoly@BinaryVoxelizer@@QAE@XZ
-							~ClipPoly() { delete [] corners; }
-
-		// qsort's order for polygons: by their least x
-		static int			CompareMinX( const void *a, const void *b );
-	};
-
 	// A node of a surface cell's tree while it is built: the plane that
 	// splits the cell's triangles and the subtrees on either side. PackSelf
 	// turns it into the data's NiBinaryVoxelData::VoxelPackedBsp, with the subtrees as indices.
-	// FUNCTION: STBC 0x004ad9d0 ??1VoxelBspRoot@BinaryVoxelizer@@QAE@XZ
+	// FUNCTION: STBC 0x004ad9d0 ??1VoxelBspRoot@BinaryVoxelizer@@QAE@XZ @game/Voxelizer
 	class VoxelBspNode {
 	public:
 		int					plane;			// 0x00 index into the voxelizer's planes
@@ -147,7 +158,7 @@ public:
 		VoxelBspNode *		back;			// 0x10 owned
 
 							VoxelBspNode() { back = NULL; front = NULL; }
-							// FUNCTION: STBC 0x004b1130 ??1VoxelBspNode@BinaryVoxelizer@@QAE@XZ
+							// FUNCTION: STBC 0x004b1130 ??1VoxelBspNode@BinaryVoxelizer@@QAE@XZ @game/Voxelizer
 							~VoxelBspNode() { delete front; delete back; }
 
 		// stores the node as a NiBinaryVoxelData::VoxelPackedBsp
@@ -205,14 +216,14 @@ public:
 	};
 
 	// One row's runs of surface cells, with the trees of each run's cells.
-	// FUNCTION: STBC 0x004b11b0 ??_GBoundaryData@BinaryVoxelizer@@UAEPAXI@Z
+	// FUNCTION: STBC 0x004b11b0 ??_GBoundaryData@BinaryVoxelizer@@UAEPAXI@Z @game/Voxelizer
 	class BoundaryData : public InsideData {
 	public:
 							BoundaryData();
 		virtual				~BoundaryData();
 
 		// the bytes the row takes in the data's block
-		// FUNCTION: STBC 0x004b1170 ?GetSize@BoundaryData@BinaryVoxelizer@@UBEIXZ
+		// FUNCTION: STBC 0x004b1170 ?GetSize@BoundaryData@BinaryVoxelizer@@UBEIXZ @game/Voxelizer
 		virtual unsigned int	GetSize() const { return count * sizeof( VoxelSurfaceSpan ) + sizeof( int ); }
 
 		// appends the run from start up to end with the trees of its cells
@@ -252,6 +263,7 @@ public:
 
 		void				AddInside( unsigned short y, InsideData *row );
 		void				AddBoundary( unsigned short y, BoundaryData *row );
+		void				CleanUp();	// DamageTool.exe's name (0x407ED0)
 
 protected:
 		// the written rows' offsets in the data's block, in order; returns
@@ -413,6 +425,16 @@ starts the row with an empty block of cell lists
 inline BinaryVoxelizer::BoundaryData::BoundaryData() {
 	cellTail = new VoxelizerCellBlock;
 	cellHead = cellTail;
+}
+
+/*
+================
+BinaryVoxelizer::BoundaryData::~BoundaryData
+================
+*/
+// FUNCTION: STBC 0x004b11d0 ??1BoundaryData@BinaryVoxelizer@@UAE@XZ @game/Voxelizer
+inline BinaryVoxelizer::BoundaryData::~BoundaryData() {
+	delete cellHead;
 }
 
 #endif /* !__VOXELIZER_H__ */

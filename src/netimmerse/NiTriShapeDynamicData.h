@@ -28,12 +28,18 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x0080C8F0 ??_GNiTriShapeDynamicData@@UAEPAXI@Z
+// FUNCTION: STBC 0x0080C8F0 ??_GNiTriShapeDynamicData@@UAEPAXI@Z @netimmerse/NiTriShapeDynamicData
 // the implicit destructor; retail keeps TriShapeParticlesData's constructor's copy
 // (its unwind and the deleting destructor reach it)
 // FUNCTION: STBC 0x004FB580 ??1NiTriShapeDynamicData@@UAE@XZ @game/TriShapeParticles
 class NiTriShapeDynamicData : public NiTriShapeData {
 public:
+	// FUNCTION: STBC 0x80C8E0 ?GetRTTI@NiTriShapeDynamicData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriShapeDynamicData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriShapeDynamicData );
+public:
+
 	/*
 	================
 	NiTriShapeDynamicData::LinkRecord
@@ -42,15 +48,10 @@ public:
 	vtable of its own. The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x0080C550 ??_GLinkRecord@NiTriShapeDynamicData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x0080C550 ??_GLinkRecord@NiTriShapeDynamicData@@UAEPAXI@Z @netimmerse/NiTriShapeDynamicData
+	// FUNCTION: STBC 0x80C570 ??1LinkRecord@NiTriShapeDynamicData@@UAE@XZ @netimmerse/NiTriShapeDynamicData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80C8E0 ?GetRTTI@NiTriShapeDynamicData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -60,11 +61,9 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x4FB5B0 ?SetActiveVertexCount@NiTriShapeDynamicData@@UAEXG@Z
-	virtual void			SetActiveVertexCount( unsigned short count ) { activeVertices = count; }
+	virtual void			SetActiveVertexCount( unsigned short count );
 	virtual unsigned short	GetActiveVertexCount() const;
-	// FUNCTION: STBC 0x4FB5C0 ?SetActiveTriangleCount@NiTriShapeDynamicData@@UAEXG@Z
-	virtual void			SetActiveTriangleCount( unsigned short count ) { activeTriangles = count; }
+	virtual void			SetActiveTriangleCount( unsigned short count );
 	virtual unsigned short	GetActiveTriangleCount() const;
 
 							NiTriShapeDynamicData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short *triList_, unsigned short activeVertices_, unsigned short activeTriangles_ );
@@ -77,12 +76,30 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriShapeDynamicData *dest );
-
 	unsigned short			activeVertices;		// the vertices drawn, from the first
 	unsigned short			activeTriangles;	// the triangles drawn, from the first
 };
 
 NiRegisterStream( NiTriShapeDynamicData );
+
+/*
+================
+NiTriShapeDynamicData::SetActiveVertexCount
+================
+*/
+// FUNCTION: STBC 0x4FB5B0 ?SetActiveVertexCount@NiTriShapeDynamicData@@UAEXG@Z @game/TriShapeParticles
+inline void NiTriShapeDynamicData::SetActiveVertexCount( unsigned short count ) {
+	activeVertices = count;
+}
+
+/*
+================
+NiTriShapeDynamicData::SetActiveTriangleCount
+================
+*/
+// FUNCTION: STBC 0x4FB5C0 ?SetActiveTriangleCount@NiTriShapeDynamicData@@UAEXG@Z @game/TriShapeParticles
+inline void NiTriShapeDynamicData::SetActiveTriangleCount( unsigned short count ) {
+	activeTriangles = count;
+}
 
 #endif /* !__NITRISHAPEDYNAMICDATA_H__ */

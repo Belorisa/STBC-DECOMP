@@ -30,7 +30,7 @@ class TGObject;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGString;
-// FUNCTION: STBC 0x00516fa0 ??_GSortedRegionMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x00516fa0 ??_GSortedRegionMenu@@UAEPAXI@Z @game/SortedRegionMenu
 class SortedRegionMenu : public STCharacterMenu {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -42,20 +42,26 @@ public:
 	virtual			~SortedRegionMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00516ed0 ?GetObjType@SortedRegionMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00516ed0 ?GetObjType@SortedRegionMenu@@UAEHXZ @game/SortedRegionMenu
 	virtual int		GetObjType( void ) { return CT_SORTED_REGION_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00516ee0 ?IsTypeOf@SortedRegionMenu@@UAE_NH@Z @game/SortedRegionMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SORTED_REGION_MENU ) {
+			return true;
+		}
+		return STCharacterMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00516f60 ?GetClassName@SortedRegionMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00516f60 ?GetClassNameA@SortedRegionMenu@@UAEPADXZ @game/SortedRegionMenu
 	virtual char *	GetClassName( void ) { return "SortedRegionMenu"; }
-	// FUNCTION: STBC 0x00516f70 ?GetSwigTypeName@SortedRegionMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00516f70 ?GetSwigTypeName@SortedRegionMenu@@UAEPADXZ @game/SortedRegionMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_SortedRegionMenu"; }
-	// FUNCTION: STBC 0x00516f80 ?GetPythonClassName@SortedRegionMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00516f80 ?GetPythonClassName@SortedRegionMenu@@UAEPADXZ @game/SortedRegionMenu
 	virtual char *	GetPythonClassName( void ) { return "SortedRegionMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00516f90 ?GetClassHandlers@SortedRegionMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00516f90 ?GetClassHandlers@SortedRegionMenu@@UAEPAVTGEventHandlerTable@@XZ @game/SortedRegionMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGPane
@@ -128,18 +134,5 @@ public:
 					SortedRegionMenu( TGString *name, char *region, char *placement );
 	static SortedRegionMenu *	CreateW( TGString *name, char *region, char *placement ) { return new SortedRegionMenu( name, region, placement ); }	// the SWIG wrapper SortedRegionMenu_CreateW expands it
 };
-
-/*
-================
-SortedRegionMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00516ee0 ?IsTypeOf@SortedRegionMenu@@UAE_NH@Z
-inline bool SortedRegionMenu::IsTypeOf( int type ) {
-	if ( type == CT_SORTED_REGION_MENU ) {
-		return true;
-	}
-	return STCharacterMenu::IsTypeOf( type );
-}
 
 #endif /* !__SORTEDREGIONMENU_H__ */

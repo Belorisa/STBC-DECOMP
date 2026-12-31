@@ -12,16 +12,21 @@
 #include <iostream>
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x00701500 _$E39
-// FUNCTION: STBC 0x00701510 _$E36
-// FUNCTION: STBC 0x00701520 _$E38
-// FUNCTION: STBC 0x00701530 _$E37
-// FUNCTION: STBC 0x00701540 _$E45
-// FUNCTION: STBC 0x00701550 _$E42
-// FUNCTION: STBC 0x00701560 _$E44
-// FUNCTION: STBC 0x00701570 _$E43
-// FUNCTION: STBC 0x007018b0 _$E52
-// FUNCTION: STBC 0x007018d0 _$E51
+// FUNCTION: STBC 0x00701500 _$E36
+// FUNCTION: STBC 0x00701510 _$E33
+// FUNCTION: STBC 0x00701520 _$E35
+// FUNCTION: STBC 0x00701530 _$E34
+// FUNCTION: STBC 0x00701540 _$E42
+// FUNCTION: STBC 0x00701550 _$E39
+// FUNCTION: STBC 0x00701560 _$E41
+// FUNCTION: STBC 0x00701570 _$E40
+// FUNCTION: STBC 0x007018b0 _$E62
+// FUNCTION: STBC 0x007018d0 _$E61
+
+// DATA: STBC 0x008967b8
+const int TGConditionHandler::INITIAL_CONDITIONS = 1;
+// DATA: STBC 0x008967bc
+const int TGConditionHandler::CONDITION_GROWTH = 2;
 
 /*
 ================
@@ -31,7 +36,7 @@ TGConditionHandler::TGConditionHandler
 // FUNCTION: STBC 0x00701580
 TGConditionHandler::TGConditionHandler( void ) {
 	numConditions = 0;
-	maxConditions = 1;
+	maxConditions = INITIAL_CONDITIONS;
 	conditions = new TGCondition *[maxConditions];
 }
 
@@ -62,13 +67,13 @@ TGConditionHandler::AddCondition
 // FUNCTION: STBC 0x00701620
 void TGConditionHandler::AddCondition( TGCondition *condition ) {
 	if ( numConditions + 1 > maxConditions ) {
-		TGCondition **newConditions = new TGCondition *[maxConditions + 2];
+		TGCondition **newConditions = new TGCondition *[maxConditions + CONDITION_GROWTH];
 		for ( int i = 0; i < numConditions; i++ ) {
 			newConditions[i] = conditions[i];
 		}
 		delete [] conditions;
 		conditions = newConditions;
-		maxConditions += 2;
+		maxConditions += CONDITION_GROWTH;
 	}
 	conditions[numConditions] = condition;
 	numConditions++;

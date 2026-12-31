@@ -6,8 +6,9 @@
 	The module of the movie classes: at startup it files the creators of
 	TGMovieAction and TGCreditAction for the load (types 0x901 and 0x902);
 	each frame it advances the credits by the application's clock; at the
-	end it stops every movie and switches out of movie mode. The class and
-	its names are invented.
+	end it stops every movie and switches out of movie mode.
+	The name fits retail's .bss order as the instance's, g_kTGMovieModule;
+	the class's other names are invented.
 
 	Evidence: the one instance at 0x995988 is built by 0x6ADFB0 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x89568C) and
@@ -29,11 +30,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006adfa0 ??1TGMovieModule@@QAE@XZ
+// FUNCTION: STBC 0x006adfa0 ??1TGMovieModule@@QAE@XZ @game/TGMovieModule
 class TGMovieModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006adfb0 ??0TGMovieModule@@QAE@XZ
-					TGMovieModule( void ) : TGModule( 0x80000000 ) {}
+					TGMovieModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

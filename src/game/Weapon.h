@@ -47,16 +47,27 @@ public:
 	virtual			~Weapon( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005832f0 ?GetObjType@Weapon@@UAEHXZ @game/Weapon
+	virtual int		GetObjType( void ) { return CT_WEAPON; }
+	// FUNCTION: STBC 0x00583300 ?IsTypeOf@Weapon@@UAE_NH@Z @game/Weapon
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPON ) {
+			return true;
+		}
+		return ShipSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00583350 ?GetClassNameA@Weapon@@UAEPADXZ @game/Weapon
+	virtual char *	GetClassName( void ) { return "Weapon"; }
+	// FUNCTION: STBC 0x00583360 ?GetSwigTypeName@Weapon@@UAEPADXZ @game/Weapon
+	virtual char *	GetSwigTypeName( void ) { return "_p_Weapon"; }
+	// FUNCTION: STBC 0x00583370 ?GetPythonClassName@Weapon@@UAEPADXZ @game/Weapon
+	virtual char *	GetPythonClassName( void ) { return "WeaponPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00583380 ?GetClassHandlers@Weapon@@UAEPAVTGEventHandlerTable@@XZ @game/Weapon
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -68,7 +79,9 @@ public:
 	virtual bool	FireDumb( float, bool );
 	virtual bool	CanFire( void );
 	virtual TGPoint3	CalculateRoughDirection( void );
-	virtual float	CalculateWeaponAppeal( void );
+	// A plain weapon has no appeal.
+	// FUNCTION: STBC 0x00583390 ?CalculateWeaponAppeal@Weapon@@UAEMXZ @game/Weapon
+	virtual float	CalculateWeaponAppeal( void ) { return 0.0f; }
 
 	static Weapon *	Cast( TGObject * );
 	WeaponProperty *	GetProperty( void );
@@ -101,25 +114,12 @@ public:
 
 /*
 ================
-Weapon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00583300
-inline bool Weapon::IsTypeOf( int type ) {
-	if ( type == CT_WEAPON ) {
-		return true;
-	}
-	return ShipSubsystem::IsTypeOf( type );
-}
-
-/*
-================
 Weapon::Fire
 
 A plain weapon cannot fire.
 ================
 */
-// FUNCTION: STBC 0x0056f9f0
+// FUNCTION: STBC 0x0056f9f0 @game/EnergyWeapon
 inline bool Weapon::Fire( float, bool ) {
 	return false;
 }
@@ -129,7 +129,7 @@ inline bool Weapon::Fire( float, bool ) {
 Weapon::FireDumb
 ================
 */
-// FUNCTION: STBC 0x0056fa00
+// FUNCTION: STBC 0x0056fa00 @game/EnergyWeapon
 inline bool Weapon::FireDumb( float, bool ) {
 	return false;
 }
@@ -139,7 +139,7 @@ inline bool Weapon::FireDumb( float, bool ) {
 Weapon::CanFire
 ================
 */
-// FUNCTION: STBC 0x0056fa10
+// FUNCTION: STBC 0x0056fa10 @game/EnergyWeapon
 inline bool Weapon::CanFire( void ) {
 	return false;
 }
@@ -151,7 +151,7 @@ Weapon::CalculateRoughDirection
 A plain weapon points nowhere.
 ================
 */
-// FUNCTION: STBC 0x0056fa20
+// FUNCTION: STBC 0x0056fa20 @game/EnergyWeapon
 inline TGPoint3 Weapon::CalculateRoughDirection( void ) {
 	return TGPoint3::ZERO;
 }

@@ -4,26 +4,25 @@
 #include <assert.h>
 #include <string.h>
 
-#include "NiDirect3D.h"
 #include "DDFramebuffer.h"
 #include "DDDevice.h"
 #include "NiDDImage.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007cb210 _$E53
-// FUNCTION: STBC 0x007cb220 _$E57
-// FUNCTION: STBC 0x007cb230 _$E64
-// FUNCTION: STBC 0x007cb240 _$E77
-// FUNCTION: STBC 0x007cb250 _$E81
-// FUNCTION: STBC 0x007cb260 _$E85
-// FUNCTION: STBC 0x007cb270 _$E89
-// FUNCTION: STBC 0x007cb280 _$E93
-// FUNCTION: STBC 0x007cb290 _$E115
-// FUNCTION: STBC 0x007cb2a0 _$E120
-// FUNCTION: STBC 0x007cb2b0 _$E127
+// FUNCTION: STBC 0x007cb210 _$E57
+// FUNCTION: STBC 0x007cb220 _$E61
+// FUNCTION: STBC 0x007cb230 _$E72
+// FUNCTION: STBC 0x007cb240 _$E86
+// FUNCTION: STBC 0x007cb250 _$E106
+// FUNCTION: STBC 0x007cb260 _$E110
+// FUNCTION: STBC 0x007cb270 _$E114
+// FUNCTION: STBC 0x007cb280 _$E118
+// FUNCTION: STBC 0x007cb290 _$E124
+// FUNCTION: STBC 0x007cb2a0 _$E129
+// FUNCTION: STBC 0x007cb2b0 _$E138
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007cb1f0 _$E151
+// FUNCTION: STBC 0x007cb1f0 _$E156
 // FUNCTION: STBC 0x007caee0 _$E17
 // FUNCTION: STBC 0x007caf00 _$E15
 // FUNCTION: STBC 0x007caf10 _$E23
@@ -256,13 +255,13 @@ DDFramebuffer::GetSurfaceDims
 ================
 */
 // FUNCTION: STBC 0x7C9C50
-bool DDFramebuffer::GetSurfaceDims( IDirectDrawSurface7 *surface, unsigned int *width_, unsigned int *height_ ) {
+bool DDFramebuffer::GetSurfaceDims( IDirectDrawSurface7 *surface, int &width_, int &height_ ) {
 	DDSURFACEDESC2 desc;
 	if ( !GetSurfaceDesc( surface, desc ) ) {
 		return false;
 	}
-	*width_ = desc.dwWidth;
-	*height_ = desc.dwHeight;
+	width_ = desc.dwWidth;
+	height_ = desc.dwHeight;
 	return true;
 }
 
@@ -313,11 +312,11 @@ DDFramebuffer::DDFramebuffer() {
 DDFramebuffer::InitDevice
 ================
 */
-// FUNCTION: STBC 0x7C9DF0 ?InitDevice@DDFramebuffer@@SAPAVDDDeviceObject@@HPBVNi3DDeviceDesc@@@Z
-DDDeviceObject *DDFramebuffer::InitDevice( int unknown, const Ni3DDeviceDesc *device ) {
-	// the default device's flag: cleared for mode 1
+// FUNCTION: STBC 0x7C9DF0 ?InitDevice@DDFramebuffer@@SAPAVDDDeviceObject@@W4BufferType@1@PBVNi3DDeviceDesc@@@Z
+DDDeviceObject *DDFramebuffer::InitDevice( BufferType mode_, const Ni3DDeviceDesc *device ) {
+	// the default device's flag: cleared for a flipping chain
 	bool defaultFlag = true;
-	if ( unknown == 1 ) {
+	if ( mode_ == FRAMEBUFFER_FLIPPING ) {
 		defaultFlag = false;
 	}
 	if ( device ) {
@@ -345,8 +344,8 @@ in hardware.
 ================
 */
 
-// FUNCTION: STBC 0x7C9E50 ?Create@DDFramebuffer@@SAPAV1@PAVDDDeviceObject@@HIIIPAUHWND__@@1PAUIDirect3DDevice7@@@Z
-DDFramebuffer *DDFramebuffer::Create( DDDeviceObject *directDraw_, int mode, unsigned int flags, unsigned int width_,
+// FUNCTION: STBC 0x7C9E50 ?Create@DDFramebuffer@@SAPAV1@PAVDDDeviceObject@@W4BufferType@1@W4FlagType@NiD3DRender@@IIPAUHWND__@@3PAUIDirect3DDevice7@@@Z
+DDFramebuffer *DDFramebuffer::Create( DDDeviceObject *directDraw_, BufferType mode, NiD3DRender::FlagType flags, unsigned int width_,
 											unsigned int height_, HWND window_, HWND focusWindow, IDirect3DDevice7 *device ) {
 	NiD3DRender::Message( "(Creation): Creating framebuffer object" );
 	DDFramebuffer *frameBuffer = new DDFramebuffer;
@@ -378,8 +377,8 @@ failed:
 DDFramebuffer::Create
 ================
 */
-// FUNCTION: STBC 0x7CA030 ?Create@DDFramebuffer@@SAPAV1@PAVDDDeviceObject@@HPAUHWND__@@PAUIDirectDrawSurface7@@2@Z
-DDFramebuffer *DDFramebuffer::Create( DDDeviceObject *directDraw_, int mode, HWND window_,
+// FUNCTION: STBC 0x7CA030 ?Create@DDFramebuffer@@SAPAV1@PAVDDDeviceObject@@W4BufferType@1@PAUHWND__@@PAUIDirectDrawSurface7@@3@Z
+DDFramebuffer *DDFramebuffer::Create( DDDeviceObject *directDraw_, BufferType mode, HWND window_,
 														IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
 	DDFramebuffer *frameBuffer = new DDFramebuffer;
 	if ( !frameBuffer ) {
@@ -415,7 +414,7 @@ local it never reads.
 ================
 */
 // FUNCTION: STBC 0x7CA1D0
-bool DDFramebuffer::CreateBuffers( int mode_, unsigned int flags, unsigned int width_, unsigned int height_,
+bool DDFramebuffer::CreateBuffers( BufferType mode_, NiD3DRender::FlagType flags, unsigned int width_, unsigned int height_,
 										HWND window_, HWND focusWindow, bool videoMemory, IDirect3DDevice7 *device ) {
 	unsigned int bitDepth;
 	mode = mode_;
@@ -426,7 +425,7 @@ bool DDFramebuffer::CreateBuffers( int mode_, unsigned int flags, unsigned int w
 		width = width_;
 		height = height_;
 		unsigned int depth;
-		if ( flags & FRAMEBUFFER_32_BIT ) {
+		if ( flags & NiD3DRender::USE_32BITBUFFERS ) {
 			depth = 32;
 		} else {
 			depth = 16;
@@ -434,7 +433,7 @@ bool DDFramebuffer::CreateBuffers( int mode_, unsigned int flags, unsigned int w
 		if ( !directDraw->SetDisplayMode( focusWindow, true, width, height, depth ) ) {
 			return false;
 		}
-		bool tripleBuffer = ( flags & FRAMEBUFFER_TRIPLE_BUFFER ) ? true : false;
+		bool tripleBuffer = ( flags & NiD3DRender::USE_TRIPLE_BUFFER ) ? true : false;
 		if ( !CreateOnscreenFlippingBuffers( tripleBuffer ) ) {
 			return false;
 		}
@@ -501,7 +500,7 @@ has it (AnimOnly.exe 0x51E1EF, DDFramebuffer.cpp).
 ================
 */
 // FUNCTION: STBC 0x7CA640
-bool DDFramebuffer::UseAppBuffers( int mode_, HWND window_, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
+bool DDFramebuffer::UseAppBuffers( BufferType mode_, HWND window_, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
 	// LINEAGE: AnimOnly.exe 0x51E229 (DDFramebuffer.cpp) clears a dword local first that no
 	// statement reads; its type and name are invented
 	HRESULT result = DD_OK;
@@ -525,7 +524,7 @@ bool DDFramebuffer::UseAppBuffers( int mode_, HWND window_, IDirectDrawSurface7 
 		frontImage = NiDDBufferImage::Create( front, ddraw );
 		directDraw->SetPrimarySurface( frontSurface, frontImage );
 		// BUG: the dimensions come from the front surface, though the error names the back buffer
-		if ( !GetSurfaceDims( frontSurface, &width, &height ) ) {
+		if ( !GetSurfaceDims( frontSurface, width, height ) ) {
 			NiD3DRender::Error( "Creation failed: Cannot get dimensions from app-supplied back buffer" );
 			return false;
 		}
@@ -559,7 +558,7 @@ bool DDFramebuffer::UseAppBuffers( int mode_, HWND window_, IDirectDrawSurface7 
 		}
 		backImage = NiDDBufferImage::Create( back, ddraw );
 		backSurface->AddRef();
-		if ( !GetSurfaceDims( backSurface, &width, &height ) ) {
+		if ( !GetSurfaceDims( backSurface, width, height ) ) {
 			NiD3DRender::Error( "Creation failed: Cannot get dimensions from app-supplied back buffer" );
 			return false;
 		}

@@ -27,22 +27,9 @@
 #include "NiPoint3.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7AAC20 ??_GNiMorphData@@UAEPAXI@Z
+// FUNCTION: STBC 0x7AAC20 ??_GNiMorphData@@UAEPAXI@Z @netimmerse/NiMorphData
 class NiMorphData : public NiObject {
 public:
-	/*
-	================
-	NiMorphData::LinkRecord
-
-	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
-	of its own (0x89868C). The class name follows DamageTool.exe's records (no build shows this one).
-	================
-	*/
-	// FUNCTION: STBC 0x7AA370 ??_GLinkRecord@NiMorphData@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7AA390 ??1LinkRecord@NiMorphData@@UAE@XZ
-	class LinkRecord : public NiObject::LinkRecord {
-	};
-
 	/*
 	================
 	NiMorphData::MorphTarget
@@ -77,12 +64,26 @@ public:
 		unsigned int		lastIndex;		// the key found by the last interpolation
 	};
 
-	// FUNCTION: STBC 0x7AAC10 ?GetRTTI@NiMorphData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7AAC10 ?GetRTTI@NiMorphData@@UBEPBVNiRTTI@@XZ @netimmerse/NiMorphData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning: the object itself, as NiObject's; the class keeps its own
 	// copy (AnimOnly.exe 0x4985BD)
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiMorphData );
+public:
+
+	/*
+	================
+	NiMorphData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x89868C). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7AA370 ??_GLinkRecord@NiMorphData@@UAEPAXI@Z @netimmerse/NiMorphData
+	// FUNCTION: STBC 0x7AA390 ??1LinkRecord@NiMorphData@@UAE@XZ @netimmerse/NiMorphData
+	class LinkRecord : public NiObject::LinkRecord {
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

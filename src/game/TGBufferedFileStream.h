@@ -39,10 +39,13 @@ public:
 	virtual void	WriteCString( char *string );
 	virtual void	ReadCWLine( unsigned short *string, int size, unsigned short terminator );
 	virtual void	WriteCWLine( unsigned short *string );
-	// FUNCTION: STBC 0x006d3740 ?ReadWChar@TGBufferedFileStream@@UAEFXZ @game/TGBufferedFileStream
-	virtual short	ReadWChar( void ) { return ReadShort(); }
-	// FUNCTION: STBC 0x006d3880 ?WriteWChar@TGBufferedFileStream@@UAEXG@Z @game/TGBufferedFileStream
-	virtual void	WriteWChar( unsigned short c ) { WriteShort( c ); }
+	virtual short	ReadWChar( void );
+	virtual void	WriteWChar( unsigned short c );
+	// new slots
+	virtual void	SetBufferSize( int size );		// invented name
+	// FUNCTION: STBC 0x006d3300 ?GetBufferSize@TGBufferedFileStream@@UAEHXZ @game/TGBufferedFileStream
+	virtual int		GetBufferSize( void ) { return bufferSize; }		// invented name
+
 	// TGStream's bodies again: the vtable's slots 16 to 19 hold these copies,
 	// not TGStream's (0x6CF010, 0x6CF020, 0x6D2030, 0x6D2040)
 	// FUNCTION: STBC 0x006d3310 ?ReadPointer@TGBufferedFileStream@@UAEJXZ @game/TGBufferedFileStream
@@ -68,13 +71,8 @@ public:
 	virtual long	ReadID( void );
 	virtual void	WriteID( long id );
 	virtual long	GetPos( void );
-	virtual void	SetPos( long offset, int origin );
+	virtual void	SetPosition( long offset, int origin );
 	virtual bool	Eof( void );
-
-	// new slots
-	virtual void	SetBufferSize( int size );		// invented name
-	// FUNCTION: STBC 0x006d3300 ?GetBufferSize@TGBufferedFileStream@@UAEHXZ @game/TGBufferedFileStream
-	virtual int		GetBufferSize( void ) { return bufferSize; }		// invented name
 
 protected:
 	void			Flush( void );

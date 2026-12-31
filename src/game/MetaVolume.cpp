@@ -15,65 +15,65 @@
 #include "NiWireframeProperty.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004bc9a0 _$E180
-// FUNCTION: STBC 0x004bc9c0 _$E179
+// FUNCTION: STBC 0x004bc9a0 _$E195
+// FUNCTION: STBC 0x004bc9c0 _$E194
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004bc920 _$E32
-// FUNCTION: STBC 0x004bc930 _$E29
-// FUNCTION: STBC 0x004bc940 _$E31
-// FUNCTION: STBC 0x004bc950 _$E30
-// FUNCTION: STBC 0x004bc960 _$E38
-// FUNCTION: STBC 0x004bc970 _$E35
-// FUNCTION: STBC 0x004bc980 _$E37
-// FUNCTION: STBC 0x004bc990 _$E36
+// FUNCTION: STBC 0x004bc920 _$E36
+// FUNCTION: STBC 0x004bc930 _$E33
+// FUNCTION: STBC 0x004bc940 _$E35
+// FUNCTION: STBC 0x004bc950 _$E34
+// FUNCTION: STBC 0x004bc960 _$E42
+// FUNCTION: STBC 0x004bc970 _$E39
+// FUNCTION: STBC 0x004bc980 _$E41
+// FUNCTION: STBC 0x004bc990 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004bc9d0 _$E68
-// FUNCTION: STBC 0x004bc9e0 _$E67
-// FUNCTION: STBC 0x004bc9f0 _$E79
-// FUNCTION: STBC 0x004bca00 _$E78
-// FUNCTION: STBC 0x004bca10 _$E83
-// FUNCTION: STBC 0x004bca20 _$E82
-// FUNCTION: STBC 0x004bca30 _$E87
-// FUNCTION: STBC 0x004bca40 _$E86
-// FUNCTION: STBC 0x004bca50 _$E91
-// FUNCTION: STBC 0x004bca60 _$E90
-// FUNCTION: STBC 0x004bca70 _$E108
-// FUNCTION: STBC 0x004bca80 _$E107
-// FUNCTION: STBC 0x004bcaa0 _$E113
-// FUNCTION: STBC 0x004bcab0 _$E112
-// FUNCTION: STBC 0x004bcac0 _$E117
-// FUNCTION: STBC 0x004bcad0 _$E116
-// FUNCTION: STBC 0x004bcae0 _$E130
-// FUNCTION: STBC 0x004bcaf0 _$E129
-// FUNCTION: STBC 0x004bcb00 _$E134
-// FUNCTION: STBC 0x004bcb10 _$E133
-// FUNCTION: STBC 0x004bcb20 _$E138
-// FUNCTION: STBC 0x004bcb30 _$E137
-// FUNCTION: STBC 0x004bcb40 _$E145
-// FUNCTION: STBC 0x004bcb50 _$E144
-// FUNCTION: STBC 0x004bcb60 _$E149
-// FUNCTION: STBC 0x004bcb70 _$E148
-// FUNCTION: STBC 0x004bcb80 _$E155
-// FUNCTION: STBC 0x004bcb90 _$E154
-// FUNCTION: STBC 0x004bcba0 _$E160
-// FUNCTION: STBC 0x004bcbb0 _$E159
+// FUNCTION: STBC 0x004bc9d0 _$E75
+// FUNCTION: STBC 0x004bc9e0 _$E74
+// FUNCTION: STBC 0x004bc9f0 _$E95
+// FUNCTION: STBC 0x004bca00 _$E94
+// FUNCTION: STBC 0x004bca10 _$E99
+// FUNCTION: STBC 0x004bca20 _$E98
+// FUNCTION: STBC 0x004bca30 _$E103
+// FUNCTION: STBC 0x004bca40 _$E102
+// FUNCTION: STBC 0x004bca50 _$E107
+// FUNCTION: STBC 0x004bca60 _$E106
+// FUNCTION: STBC 0x004bca70 _$E113
+// FUNCTION: STBC 0x004bca80 _$E112
+// FUNCTION: STBC 0x004bcaa0 _$E120
+// FUNCTION: STBC 0x004bcab0 _$E119
+// FUNCTION: STBC 0x004bcac0 _$E124
+// FUNCTION: STBC 0x004bcad0 _$E123
+// FUNCTION: STBC 0x004bcae0 _$E138
+// FUNCTION: STBC 0x004bcaf0 _$E137
+// FUNCTION: STBC 0x004bcb00 _$E148
+// FUNCTION: STBC 0x004bcb10 _$E147
+// FUNCTION: STBC 0x004bcb20 _$E152
+// FUNCTION: STBC 0x004bcb30 _$E151
+// FUNCTION: STBC 0x004bcb40 _$E159
+// FUNCTION: STBC 0x004bcb50 _$E158
+// FUNCTION: STBC 0x004bcb60 _$E163
+// FUNCTION: STBC 0x004bcb70 _$E162
+// FUNCTION: STBC 0x004bcb80 _$E169
+// FUNCTION: STBC 0x004bcb90 _$E168
+// FUNCTION: STBC 0x004bcba0 _$E174
+// FUNCTION: STBC 0x004bcbb0 _$E173
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004bbd10 _$E166
-// FUNCTION: STBC 0x004bbd20 _$E162
-// FUNCTION: STBC 0x004bbd40 _$E165
-// FUNCTION: STBC 0x004bbd50 _$E163
+// FUNCTION: STBC 0x004bbd10 _$E180
+// FUNCTION: STBC 0x004bbd20 _$E176
+// FUNCTION: STBC 0x004bbd40 _$E179
+// FUNCTION: STBC 0x004bbd50 _$E177
 // DATA: STBC 0x983C10 ?rtti@MetaVolume@@2VNiRTTI@@B
 const NiRTTI MetaVolume::rtti( "MetaVolume", &NiObject::rtti );
 
-// FUNCTION: STBC 0x004bbd70 _$E171
-// FUNCTION: STBC 0x004bbd80 _$E168
-// FUNCTION: STBC 0x004bbd90 _$E170
-// FUNCTION: STBC 0x004bbda0 _$E169
+// FUNCTION: STBC 0x004bbd70 _$E185
+// FUNCTION: STBC 0x004bbd80 _$E182
+// FUNCTION: STBC 0x004bbd90 _$E184
+// FUNCTION: STBC 0x004bbda0 _$E183
 // DATA: STBC 0x00983c28
-NiPointer<NiTriShape> MetaVolume::sphereModel;
+NiPointer<NiTriShape> MetaVolume::unitSphere;
 
 /*
 ================
@@ -143,11 +143,11 @@ A new node holding a copy of the sphere model, scaled to the radius.
 */
 // FUNCTION: STBC 0x004bbf20
 NiAVObject *MetaVolume::GetInfluenceGeometry( void ) const {
-	if ( sphereModel == NULL ) {
+	if ( unitSphere == NULL ) {
 		BuildUnitSphere();
 	}
 	NiNode *node = new NiNode;
-	node->AttachChild( (NiAVObject *)sphereModel->Clone(), false );
+	node->AttachChild( (NiAVObject *)unitSphere->Clone(), false );
 	node->SetScale( radius );
 	node->Update( 0.0f );
 	node->UpdateProperties();
@@ -241,12 +241,12 @@ void MetaVolume::BuildUnitSphere( void ) {
 	NiTriShape *shape = new NiTriShape( vertexCount, vertices, NULL, NULL, NULL, faceCount, triangles );
 	delete [] spare;
 	shape->CollapseVertices( 0 );
-	sphereModel = shape;
+	unitSphere = shape;
 
 	NiWireframeProperty *wireframe = new NiWireframeProperty;
 	wireframe->SetWireframe( true );
-	sphereModel->AttachProperty( wireframe );
-	sphereModel->UpdateProperties();
+	unitSphere->AttachProperty( wireframe );
+	unitSphere->UpdateProperties();
 }
 
 /*

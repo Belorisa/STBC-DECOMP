@@ -3,51 +3,64 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiStream.h"
-#include "NiBezierPatch.h"
-#include "NiTriShapeData.h"
-#include "NiTriShapeDynamicData.h"
-#include "NiColor.h"
-#include "NiPoint2.h"
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
 #include "NiDynamicEffect.h"
 #include "NiNode.h"
 #include "NiPick.h"
+#include "NiColor.h"
+#include "NiPoint2.h"
 #include "NiTriBasedGeom.h"
+// behind NiCamera.h and NiTriBasedGeom.h: retail registers NiCamera (0x8322A0),
+// the geometry classes (0x8322B0-0x8322E0) and then NiTriShapeData,
+// NiTriShapeDynamicData and NiBezierPatch (0x8322F0, 0x832300, 0x832310)
+#include "NiBezierPatch.h"
+#include "NiTriShapeData.h"
+#include "NiTriShapeDynamicData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00834c00 _$E210
+// FUNCTION: STBC 0x00834c00 _$E223
 // FUNCTION: STBC 0x008321e0 _$E17
 // FUNCTION: STBC 0x00832200 _$E15
 // FUNCTION: STBC 0x00832210 _$E23
 // FUNCTION: STBC 0x00832230 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00832320 _$E188
-// FUNCTION: STBC 0x00832340 _$E185
-// FUNCTION: STBC 0x008324b0 _$E193
-// FUNCTION: STBC 0x008324d0 _$E191
-// FUNCTION: STBC 0x00832170 _$E53
-// FUNCTION: STBC 0x00832180 _$E57
-// FUNCTION: STBC 0x00832190 _$E61
-// FUNCTION: STBC 0x008321a0 _$E65
-// FUNCTION: STBC 0x008321b0 _$E69
-// FUNCTION: STBC 0x008321c0 _$E91
-// FUNCTION: STBC 0x008321d0 _$E124
-// FUNCTION: STBC 0x00832240 _$E131
-// FUNCTION: STBC 0x00832250 _$E144
-// FUNCTION: STBC 0x00832260 _$E149
-// FUNCTION: STBC 0x00832270 _$E156
-// FUNCTION: STBC 0x00832280 _$E160
-// FUNCTION: STBC 0x00832290 _$E164
-// FUNCTION: STBC 0x008322a0 _$E171
-// FUNCTION: STBC 0x008322b0 _$E103
-// FUNCTION: STBC 0x008322c0 _$E175
-// FUNCTION: STBC 0x008322d0 _$E107
-// FUNCTION: STBC 0x008322e0 _$E182
-// FUNCTION: STBC 0x008322f0 _$E111
-// FUNCTION: STBC 0x00832300 _$E115
-// FUNCTION: STBC 0x00832310 _$E120
+// FUNCTION: STBC 0x00832320 _$E199
+// FUNCTION: STBC 0x00832340 _$E196
+// FUNCTION: STBC 0x008324b0 _$E204
+// FUNCTION: STBC 0x008324d0 _$E202
+// FUNCTION: STBC 0x00832170 _$E72
+// FUNCTION: STBC 0x00832180 _$E76
+// FUNCTION: STBC 0x00832190 _$E80
+// FUNCTION: STBC 0x008321a0 _$E84
+// FUNCTION: STBC 0x008321b0 _$E88
+// FUNCTION: STBC 0x008321c0 _$E94
+// FUNCTION: STBC 0x008321d0 _$E98
+// FUNCTION: STBC 0x00832240 _$E109
+// FUNCTION: STBC 0x00832250 _$E123
+// FUNCTION: STBC 0x00832260 _$E128
+// FUNCTION: STBC 0x00832270 _$E137
+// FUNCTION: STBC 0x00832280 _$E141
+// FUNCTION: STBC 0x00832290 _$E148
+// FUNCTION: STBC 0x008322a0 _$E155
+// FUNCTION: STBC 0x008322b0 _$E160
+// FUNCTION: STBC 0x008322c0 _$E169
+// FUNCTION: STBC 0x008322d0 _$E173
+// FUNCTION: STBC 0x008322e0 _$E180
+// FUNCTION: STBC 0x008322f0 _$E184
+// FUNCTION: STBC 0x00832300 _$E188
+// FUNCTION: STBC 0x00832310 _$E193
+
+// The library's copyright and version, which nothing reads. The names are the ones
+// DamageTool.exe's symbol table gives NiMain's, NiSystem's and NiDirect3D's pairs.
+// Only the build order shows that NiSurface's stands in this file: retail has it right
+// before evaluators, which then sits at its place in this file's data, and AnimOnly.exe
+// before a table of that size and this file's assert strings.
+// DATA: STBC 0x9798B8 _NDLCopyRight
+static char NDLCopyRight[] = "Copyright 2000 Numerical Design, Ltd.";
+// DATA: STBC 0x9798E0 _NetImmerseVersion
+static char NetImmerseVersion[] = "NiSurface NetImmerse Version 3.1";
 
 // DATA: STBC 0x9B2F98 ?rtti@NiBezierPatch@@2VNiRTTI@@B
 const NiRTTI NiBezierPatch::rtti( "NiBezierPatch", &NiAVObject::rtti );
@@ -127,6 +140,19 @@ NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPoin
 	worldPositions = 0;
 	worldNormals = 0;
 	worldSetsStale = false;
+}
+
+/*
+================
+NiBezierPatch::GetMaxLevel
+
+Defined here, between the constructors, as retail has it: an inline copy
+comes ahead of the deleting destructor (0x8326A0) or at the unit's end.
+================
+*/
+// FUNCTION: STBC 0x8326C0
+unsigned char NiBezierPatch::GetMaxLevel() {
+	return 0;
 }
 
 /*
@@ -615,7 +641,7 @@ NiBezierPatch::VirtualSlot32
 ================
 */
 // FUNCTION: STBC 0x8336F0
-bool NiBezierPatch::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiBezierPatch::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( 0 );
 	return false;
 }
@@ -626,7 +652,7 @@ NiBezierPatch::VirtualSlot33
 ================
 */
 // FUNCTION: STBC 0x833700
-int NiBezierPatch::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+int NiBezierPatch::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( 0 );
 	return 0;
 }

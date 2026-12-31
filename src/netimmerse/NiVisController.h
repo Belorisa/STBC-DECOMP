@@ -26,6 +26,12 @@
 // FUNCTION: STBC 0x007b6c20 ??_GNiVisController@@UAEPAXI@Z @netimmerse/NiVisController
 class NiVisController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x7B6C10 ?GetRTTI@NiVisController@@UBEPBVNiRTTI@@XZ @netimmerse/NiVisController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiVisController );
+public:
+
 	/*
 	================
 	NiVisController::LinkRecord
@@ -36,18 +42,13 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007b6c40 ??_GLinkRecord@NiVisController@@UAEPAXI@Z @netimmerse/NiVisController
+	// FUNCTION: STBC 0x7B6C60 ??1LinkRecord@NiVisController@@UAE@XZ @netimmerse/NiVisController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
 		NiVisData *				dataLinkID;
 	};
-
-	// FUNCTION: STBC 0x7B6C10 ?GetRTTI@NiVisController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -92,12 +93,22 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiVisController *dest );
-
 	NiPointer<NiVisData>	data;
 	unsigned int			lastIndex;	// the key the last update found
 };
 
 NiRegisterStream( NiVisController );
+
+/*
+================
+NiVisController::TargetIsRequiredType
+
+The target must be an NiAVObject.
+================
+*/
+// FUNCTION: STBC 0x7B6C90 ?TargetIsRequiredType@NiVisController@@UBE_NXZ @netimmerse/NiVisController
+inline bool NiVisController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIVISCONTROLLER_H__ */

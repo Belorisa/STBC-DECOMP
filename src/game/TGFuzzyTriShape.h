@@ -26,10 +26,13 @@
 
 class NiCamera;
 
-// FUNCTION: STBC 0x00456f80 ??_GTGFuzzyTriShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x00456f80 ??_GTGFuzzyTriShape@@UAEPAXI@Z @game/TGFuzzyTriShape
 class TGFuzzyTriShape : public NiTriShape {
 public:
-	virtual const NiRTTI *	GetRTTI() const;
+	// Inline: retail keeps the copy (0x456F70) among the headers' copies behind the
+	// unit's code, right before ??_G (0x456F80) and the destructor (0x456FA0).
+	// FUNCTION: STBC 0x00456f70 ?GetRTTI@TGFuzzyTriShape@@UBEPBVNiRTTI@@XZ @game/TGFuzzyTriShape
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();

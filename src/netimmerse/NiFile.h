@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include "NiBinaryStream.h"
 
-// FUNCTION: STBC 0x86E600 ??_GNiFile@@UAEPAXI@Z
+// FUNCTION: STBC 0x86E600 ??_GNiFile@@UAEPAXI@Z @netimmerse/NiFile
 class NiFile : public NiBinaryStream {
 public:
 	enum OpenMode {

@@ -30,9 +30,16 @@
 #include "NiEnvMappedTriShapeData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007FBA60 ??_GNiEnvMappedTriShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x007FBA60 ??_GNiEnvMappedTriShape@@UAEPAXI@Z @netimmerse/NiEnvMappedTriShape
+// FUNCTION: STBC 0x7FBA80 ??1NiEnvMappedTriShape@@UAE@XZ @netimmerse/NiEnvMappedTriShape
 class NiEnvMappedTriShape : public NiTriShape {
 public:
+	// FUNCTION: STBC 0x007FBA50 ?GetRTTI@NiEnvMappedTriShape@@UBEPBVNiRTTI@@XZ @netimmerse/NiEnvMappedTriShape
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiEnvMappedTriShape );
+public:
+
 	/*
 	================
 	NiEnvMappedTriShape::LinkRecord
@@ -41,16 +48,10 @@ public:
 	its own (0x899BD0). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7FB6E0 ??_GLinkRecord@NiEnvMappedTriShape@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FB700 ??1LinkRecord@NiEnvMappedTriShape@@UAE@XZ
+	// FUNCTION: STBC 0x7FB6E0 ??_GLinkRecord@NiEnvMappedTriShape@@UAEPAXI@Z @netimmerse/NiEnvMappedTriShape
+	// FUNCTION: STBC 0x7FB700 ??1LinkRecord@NiEnvMappedTriShape@@UAE@XZ @netimmerse/NiEnvMappedTriShape
 	class LinkRecord : public NiTriShape::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x007FBA50 ?GetRTTI@NiEnvMappedTriShape@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -77,8 +78,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiEnvMappedTriShape *dest );
-
 	// sphere-maps the world normals seen from the camera into the data's
 	// texture coordinates (0x7FB3F0; DamageTool.exe's name)
 	void					UpdateReflection( const NiPoint3 &cameraLocation );

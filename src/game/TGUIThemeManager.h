@@ -32,7 +32,7 @@
 class TGUITheme;
 class TGStream;
 
-// FUNCTION: STBC 0x00746b80 ??_GTGUIThemeManager@@UAEPAXI@Z
+// FUNCTION: STBC 0x00746b80 ??_GTGUIThemeManager@@UAEPAXI@Z @game/TGUIThemeManager
 class TGUIThemeManager {
 public:
 					TGUIThemeManager( void );

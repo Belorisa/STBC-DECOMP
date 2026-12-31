@@ -19,86 +19,86 @@
 #include <string.h>
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007b7ff0 _$E440
+// FUNCTION: STBC 0x007b7ff0 _$E453
 // FUNCTION: STBC 0x007b7f20 _$E17
 // FUNCTION: STBC 0x007b7f40 _$E15
 // FUNCTION: STBC 0x007b7f50 _$E23
 // FUNCTION: STBC 0x007b7f70 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b7f80 _$E53
-// FUNCTION: STBC 0x007b7f90 _$E57
-// FUNCTION: STBC 0x007b7fa0 _$E61
-// FUNCTION: STBC 0x007b7fb0 _$E65
-// FUNCTION: STBC 0x007b7fc0 _$E69
-// FUNCTION: STBC 0x007b7fd0 _$E73
-// FUNCTION: STBC 0x007b7fe0 _$E95
-// FUNCTION: STBC 0x007b8010 _$E102
-// FUNCTION: STBC 0x007b8020 _$E115
-// FUNCTION: STBC 0x007b8030 _$E120
-// FUNCTION: STBC 0x007b8040 _$E127
-// FUNCTION: STBC 0x007b8050 _$E131
-// FUNCTION: STBC 0x007b8060 _$E135
-// FUNCTION: STBC 0x007b8070 _$E142
-// FUNCTION: STBC 0x007b80a0 _$E161
-// FUNCTION: STBC 0x007b8110 _$E202
-// FUNCTION: STBC 0x007b81b0 _$E243
-// FUNCTION: STBC 0x007b81d0 _$E252
-// FUNCTION: STBC 0x007b8220 _$E273
-// FUNCTION: STBC 0x007b8260 _$E291
-// FUNCTION: STBC 0x007b8270 _$E296
-// FUNCTION: STBC 0x007b8280 _$E301
-// FUNCTION: STBC 0x007b82a0 _$E310
-// FUNCTION: STBC 0x007b82d0 _$E323
-// FUNCTION: STBC 0x007b82f0 _$E332
-// FUNCTION: STBC 0x007b8320 _$E345
-// FUNCTION: STBC 0x007b8330 _$E350
-// FUNCTION: STBC 0x007b83c0 _$E387
-// FUNCTION: STBC 0x007b83e0 _$E396
-// FUNCTION: STBC 0x007b83f0 _$E401
-// FUNCTION: STBC 0x007b8080 _$E152
-// FUNCTION: STBC 0x007b8090 _$E156
-// FUNCTION: STBC 0x007b80b0 _$E173
-// FUNCTION: STBC 0x007b80c0 _$E177
-// FUNCTION: STBC 0x007b80d0 _$E181
-// FUNCTION: STBC 0x007b80e0 _$E188
-// FUNCTION: STBC 0x007b80f0 _$E192
-// FUNCTION: STBC 0x007b8100 _$E198
-// FUNCTION: STBC 0x007b8120 _$E206
-// FUNCTION: STBC 0x007b8130 _$E210
-// FUNCTION: STBC 0x007b8140 _$E214
-// FUNCTION: STBC 0x007b8150 _$E218
-// FUNCTION: STBC 0x007b8160 _$E222
-// FUNCTION: STBC 0x007b8170 _$E226
-// FUNCTION: STBC 0x007b8180 _$E230
-// FUNCTION: STBC 0x007b8190 _$E234
-// FUNCTION: STBC 0x007b81a0 _$E238
-// FUNCTION: STBC 0x007b81c0 _$E247
-// FUNCTION: STBC 0x007b81e0 _$E256
-// FUNCTION: STBC 0x007b81f0 _$E260
-// FUNCTION: STBC 0x007b8200 _$E264
-// FUNCTION: STBC 0x007b8210 _$E268
-// FUNCTION: STBC 0x007b8230 _$E277
-// FUNCTION: STBC 0x007b8240 _$E281
-// FUNCTION: STBC 0x007b8250 _$E285
-// FUNCTION: STBC 0x007b8290 _$E305
-// FUNCTION: STBC 0x007b82b0 _$E314
-// FUNCTION: STBC 0x007b82c0 _$E318
-// FUNCTION: STBC 0x007b82e0 _$E327
-// FUNCTION: STBC 0x007b8300 _$E336
-// FUNCTION: STBC 0x007b8310 _$E340
-// FUNCTION: STBC 0x007b8340 _$E354
-// FUNCTION: STBC 0x007b8350 _$E358
-// FUNCTION: STBC 0x007b8360 _$E362
-// FUNCTION: STBC 0x007b8370 _$E366
-// FUNCTION: STBC 0x007b8380 _$E370
-// FUNCTION: STBC 0x007b8390 _$E374
-// FUNCTION: STBC 0x007b83a0 _$E378
-// FUNCTION: STBC 0x007b83b0 _$E382
-// FUNCTION: STBC 0x007b83d0 _$E391
+// FUNCTION: STBC 0x007b7f80 _$E56
+// FUNCTION: STBC 0x007b7f90 _$E60
+// FUNCTION: STBC 0x007b7fa0 _$E80
+// FUNCTION: STBC 0x007b7fb0 _$E84
+// FUNCTION: STBC 0x007b7fc0 _$E88
+// FUNCTION: STBC 0x007b7fd0 _$E92
+// FUNCTION: STBC 0x007b7fe0 _$E98
+// FUNCTION: STBC 0x007b8010 _$E109
+// FUNCTION: STBC 0x007b8020 _$E123
+// FUNCTION: STBC 0x007b8030 _$E128
+// FUNCTION: STBC 0x007b8040 _$E137
+// FUNCTION: STBC 0x007b8050 _$E141
+// FUNCTION: STBC 0x007b8060 _$E148
+// FUNCTION: STBC 0x007b8070 _$E155
+// FUNCTION: STBC 0x007b80a0 _$E174
+// FUNCTION: STBC 0x007b8110 _$E213
+// FUNCTION: STBC 0x007b81b0 _$E255
+// FUNCTION: STBC 0x007b81d0 _$E264
+// FUNCTION: STBC 0x007b8220 _$E285
+// FUNCTION: STBC 0x007b8260 _$E303
+// FUNCTION: STBC 0x007b8270 _$E308
+// FUNCTION: STBC 0x007b8280 _$E313
+// FUNCTION: STBC 0x007b82a0 _$E322
+// FUNCTION: STBC 0x007b82d0 _$E335
+// FUNCTION: STBC 0x007b82f0 _$E344
+// FUNCTION: STBC 0x007b8320 _$E357
+// FUNCTION: STBC 0x007b8330 _$E362
+// FUNCTION: STBC 0x007b83c0 _$E405
+// FUNCTION: STBC 0x007b83e0 _$E414
+// FUNCTION: STBC 0x007b83f0 _$E419
+// FUNCTION: STBC 0x007b8080 _$E165
+// FUNCTION: STBC 0x007b8090 _$E169
+// FUNCTION: STBC 0x007b80b0 _$E179
+// FUNCTION: STBC 0x007b80c0 _$E188
+// FUNCTION: STBC 0x007b80d0 _$E192
+// FUNCTION: STBC 0x007b80e0 _$E199
+// FUNCTION: STBC 0x007b80f0 _$E203
+// FUNCTION: STBC 0x007b8100 _$E209
+// FUNCTION: STBC 0x007b8120 _$E217
+// FUNCTION: STBC 0x007b8130 _$E221
+// FUNCTION: STBC 0x007b8140 _$E225
+// FUNCTION: STBC 0x007b8150 _$E229
+// FUNCTION: STBC 0x007b8160 _$E233
+// FUNCTION: STBC 0x007b8170 _$E237
+// FUNCTION: STBC 0x007b8180 _$E241
+// FUNCTION: STBC 0x007b8190 _$E245
+// FUNCTION: STBC 0x007b81a0 _$E250
+// FUNCTION: STBC 0x007b81c0 _$E259
+// FUNCTION: STBC 0x007b81e0 _$E268
+// FUNCTION: STBC 0x007b81f0 _$E272
+// FUNCTION: STBC 0x007b8200 _$E276
+// FUNCTION: STBC 0x007b8210 _$E280
+// FUNCTION: STBC 0x007b8230 _$E289
+// FUNCTION: STBC 0x007b8240 _$E293
+// FUNCTION: STBC 0x007b8250 _$E297
+// FUNCTION: STBC 0x007b8290 _$E317
+// FUNCTION: STBC 0x007b82b0 _$E326
+// FUNCTION: STBC 0x007b82c0 _$E330
+// FUNCTION: STBC 0x007b82e0 _$E339
+// FUNCTION: STBC 0x007b8300 _$E348
+// FUNCTION: STBC 0x007b8310 _$E352
+// FUNCTION: STBC 0x007b8340 _$E366
+// FUNCTION: STBC 0x007b8350 _$E370
+// FUNCTION: STBC 0x007b8360 _$E375
+// FUNCTION: STBC 0x007b8370 _$E379
+// FUNCTION: STBC 0x007b8380 _$E383
+// FUNCTION: STBC 0x007b8390 _$E387
+// FUNCTION: STBC 0x007b83a0 _$E391
+// FUNCTION: STBC 0x007b83b0 _$E400
+// FUNCTION: STBC 0x007b83d0 _$E409
 
 // DATA: STBC 0x9A09CC
-bool NiApplication::unknown9A09CC;
+bool NiApplication::direct3DCreated;
 
 // DATA: STBC 0x9A09D0
 NiApplication *NiApplication::application;
@@ -107,10 +107,13 @@ NiApplication *NiApplication::application;
 HINSTANCE NiApplication::instance;
 
 // DATA: STBC 0x9A09D8
-HACCEL NiApplication::accelerator;
+HACCEL NiApplication::accel;
 
 // DATA: STBC 0x9A09DC
 NiCommand *NiApplication::command;
+
+// DATA: STBC 0x9A09E0
+int NiApplication::winMode;
 
 /*
 ================
@@ -290,7 +293,7 @@ bool NiApplication::CreateRenderer() {
 
 	NiImage::defMipmap = true;
 	if ( rendererType == RENDERER_DIRECT3D ) {
-		unknown9A09CC = true;
+		direct3DCreated = true;
 		if ( rendererDialog && bitDepth == 0 ) {
 			NiPointer<NiD3DRender> selected = NiD3DSelect::CreateRenderer( appWindow->GetWindow(), appWindow->GetRenderWindow(), stencil, fullscreen );
 			renderer = selected;
@@ -302,7 +305,7 @@ bool NiApplication::CreateRenderer() {
 			if ( stencil ) {
 				flags = 5;
 			}
-			Ni3DDeviceDesc *device;
+			const Ni3DDeviceDesc *device;
 			if ( hardware ) {
 				if ( fullscreen ) {
 					device = NiD3DRender::GetDefaultFullscreenDeviceDesc();
@@ -321,14 +324,14 @@ bool NiApplication::CreateRenderer() {
 				} else {
 					flags |= 0x10;
 				}
-				renderer = NiD3DRender::Create( 1, appWindow->GetWidth(), appWindow->GetHeight(), flags, window, 0, device );
+				renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, appWindow->GetWidth(), appWindow->GetHeight(), (NiD3DRender::FlagType)flags, window, 0, device );
 			} else if ( fullscreen ) {
-				renderer = NiD3DRender::Create( 1, 640, 480, flags, window, 0, device );
+				renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, 640, 480, (NiD3DRender::FlagType)flags, window, 0, device );
 			} else {
-				renderer = NiD3DRender::Create( 0, 0, 0, flags, window, 0, device );
+				renderer = NiD3DRender::Create( NiD3DRender::RENDER_WINDOWED, 0, 0, (NiD3DRender::FlagType)flags, window, 0, device );
 			}
 			if ( renderer == NULL ) {
-				sprintf( errorText, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiD3DRender::errorString );
+				sprintf( errorText, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiRender::errorString );
 			}
 		}
 		if ( renderer ) {
@@ -501,4 +504,28 @@ void NiApplication::EnableFrameRate( bool enable ) {
 		}
 	}
 	frameRateEnabled = enable;
+}
+
+/*
+================
+NiApplication::HidePointer
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x7B7F00
+void NiApplication::HidePointer() {
+	ShowCursor( FALSE );
+}
+
+/*
+================
+NiApplication::ShowPointer
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x7B7F10
+void NiApplication::ShowPointer() {
+	ShowCursor( TRUE );
 }

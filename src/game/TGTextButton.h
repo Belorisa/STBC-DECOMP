@@ -70,10 +70,10 @@ class TGString;
 #define FRAME_NUM_ICONS			9
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726b40 ??_GTGTextButton@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726b40 ??_GTGTextButton@@UAEPAXI@Z @game/TGUIModule
 class TGTextButton : public TGButtonBase {
 public:
-	// FUNCTION: STBC 0x00726a00 ??0TGTextButton@@QAE@J@Z
+	// FUNCTION: STBC 0x00726a00 ??0TGTextButton@@QAE@J@Z @game/TGUIModule
 					TGTextButton( long id ) : TGButtonBase( id ) {}
 					TGTextButton( char *text = NULL, char *iconGroupName = NULL, int firstIconNum = 0, float iconScale = 1.0f,
 								int frameMode = FRAME_STRETCH_TO_FIT, float horizontalMargin = 0.01f, float verticalMargin = 0.005f );
@@ -82,20 +82,26 @@ public:
 	virtual			~TGTextButton( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00726a90 ?GetObjType@TGTextButton@@UAEHXZ
+	// FUNCTION: STBC 0x00726a90 ?GetObjType@TGTextButton@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGTEXTBUTTON_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00726aa0 ?IsTypeOf@TGTextButton@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGTEXTBUTTON_TYPE ) {
+			return true;
+		}
+		return TGButtonBase::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00726b00 ?GetClassName@TGTextButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726b00 ?GetClassNameA@TGTextButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGTextButton"; }
-	// FUNCTION: STBC 0x00726b10 ?GetSwigTypeName@TGTextButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726b10 ?GetSwigTypeName@TGTextButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGTextButton"; }
-	// FUNCTION: STBC 0x00726b20 ?GetPythonClassName@TGTextButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00726b20 ?GetPythonClassName@TGTextButton@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGTextButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00726b30 ?GetClassHandlers@TGTextButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00726b30 ?GetClassHandlers@TGTextButton@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -159,18 +165,5 @@ public:
 	static TGTextButton *	CreateW( TGString *text, char *iconGroupName, int firstIconNum, float iconScale, int frameMode, float horizontalMargin, float verticalMargin ) { return new TGTextButton( text, iconGroupName, firstIconNum, iconScale, frameMode, horizontalMargin, verticalMargin ); }	// the SWIG wrapper TGTextButton_CreateW expands it
 	static TGTextButton *	Create( char *text, char *iconGroupName, int firstIconNum, float iconScale, int frameMode, float horizontalMargin, float verticalMargin ) { return new TGTextButton( text, iconGroupName, firstIconNum, iconScale, frameMode, horizontalMargin, verticalMargin ); }	// the SWIG wrapper TGTextButton_Create expands it
 };
-
-/*
-================
-TGTextButton::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00726aa0
-inline bool TGTextButton::IsTypeOf( int type ) {
-	if ( type == TGTEXTBUTTON_TYPE ) {
-		return true;
-	}
-	return TGButtonBase::IsTypeOf( type );
-}
 
 #endif /* !__TGTEXTBUTTON_H__ */

@@ -1,9 +1,11 @@
 // NiDrawableItem.cpp -- the cluster sorter's objects and their pool
 
 #include "NiRTLib.h"
-#include "NiSortedObject.h"
+// the renderer first: retail registers NiAccumulator, NiRawImageData and NiImage (0x8224D0 to
+// 0x8224F0) ahead of NiExtraData (0x822500), as DamageTool.exe's object does
+#include "renderer/NiRender.h"
 #include "NiNode.h"
-#include "NiDynamicEffect.h"
+#include "NiSortedObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x00822440 _$E160
@@ -13,23 +15,23 @@
 // FUNCTION: STBC 0x008224b0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008224c0 _$E53
-// FUNCTION: STBC 0x008224d0 _$E57
-// FUNCTION: STBC 0x008224e0 _$E102
-// FUNCTION: STBC 0x008224f0 _$E115
-// FUNCTION: STBC 0x00822500 _$E61
-// FUNCTION: STBC 0x00822510 _$E65
-// FUNCTION: STBC 0x00822520 _$E69
-// FUNCTION: STBC 0x00822530 _$E73
-// FUNCTION: STBC 0x00822540 _$E95
-// FUNCTION: STBC 0x00822560 _$E127
-// FUNCTION: STBC 0x00822550 _$E120
-// FUNCTION: STBC 0x00822570 _$E131
+// FUNCTION: STBC 0x008224c0 _$E56
+// FUNCTION: STBC 0x008224d0 _$E60
+// FUNCTION: STBC 0x008224e0 _$E71
+// FUNCTION: STBC 0x008224f0 _$E85
+// FUNCTION: STBC 0x00822500 _$E105
+// FUNCTION: STBC 0x00822510 _$E109
+// FUNCTION: STBC 0x00822520 _$E113
+// FUNCTION: STBC 0x00822530 _$E117
+// FUNCTION: STBC 0x00822540 _$E123
+// FUNCTION: STBC 0x00822560 _$E137
+// FUNCTION: STBC 0x00822550 _$E128
+// FUNCTION: STBC 0x00822570 _$E141
 
 // DATA: STBC 0x9A2D60 ?freeList@NiDrawableItem@@2PAV1@A
 NiDrawableItem *NiDrawableItem::freeList;
 
-// FUNCTION: STBC 0x008222c0 _$E148
+// FUNCTION: STBC 0x008222c0 _$E147
 // DATA: STBC 0x9A2D40 ?blocks@NiDrawableItem@@2V?$NiTSimpleList@PAD@@A
 NiTSimpleList<char *> NiDrawableItem::blocks;
 
@@ -55,12 +57,12 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x008222d0 _$E153
-// FUNCTION: STBC 0x008222e0 _$E151
-static NiDrawableItemShutdown shutdown;
+// FUNCTION: STBC 0x008222d0 _$E152
+// FUNCTION: STBC 0x008222e0 _$E150
+static NiDrawableItemShutdown itemShutdown;
 
-// DATA: STBC 0x9797B8 ?blockSize@NiDrawableItem@@2HA
-int NiDrawableItem::blockSize = 4;
+// DATA: STBC 0x9797B8 ?growFreeListBy@NiDrawableItem@@2HA
+int NiDrawableItem::growFreeListBy = 4;
 
 /*
 ================
@@ -82,16 +84,16 @@ void *NiDrawableItem::operator new( size_t size, const char *file, int line ) {
 	} else {
 		// a new block: the first object is returned, the others chained into
 		// the free list
-		size_t blockBytes = sizeof( NiDrawableItem ) * blockSize;
+		size_t blockBytes = sizeof( NiDrawableItem ) * growFreeListBy;
 		object = (NiDrawableItem *)new char[blockBytes];
 		if ( !object ) {
 			return 0;
 		}
 		blocks.AddHead( (char *)object );
-		for ( int i = 1; i < blockSize; i++ ) {
+		for ( int i = 1; i < growFreeListBy; i++ ) {
 			object[i - 1].nextFree = &object[i];
 		}
-		object[blockSize - 1].nextFree = 0;
+		object[growFreeListBy - 1].nextFree = 0;
 		freeList = &object[1];
 	}
 	return object;

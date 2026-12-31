@@ -75,11 +75,6 @@ public:
 	NiPoint3				worldAxis[3];
 	float					worldExtent[3];
 
-	// a ray direction closer than this to a face plane is parallel to it
-	static const float		PARALLEL_EPSILON;
-	// the bound of a ray's parameter interval before any slab narrows it
-	static const float		MAX_DISTANCE;
-
 protected:
 	NiOBBRoot *				root;			// the tree's root; NULL until the tree is built
 };

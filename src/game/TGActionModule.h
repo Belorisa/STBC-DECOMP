@@ -9,6 +9,7 @@
 	SetEvaluationFunction; each frame it advances the phoneme sequences by
 	the game frame time (at most the time rate); at the end it deletes the
 	live actions. The class and its names are invented.
+	The class name is invented, and g_k before it doesn't fit retail's .bss order.
 
 	Evidence: the one instance at 0x99AEB0 is built by 0x6FCB60 (TGModule's
 	constructor with the priority -2, then the vtable 0x896380) and
@@ -26,10 +27,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006fcba0 ??1TGActionModule@@QAE@XZ
+// FUNCTION: STBC 0x006fcba0 ??1TGActionModule@@QAE@XZ @game/TGActionModule
 class TGActionModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006fcb60 ??0TGActionModule@@QAE@XZ
+	// FUNCTION: STBC 0x006fcb60 ??0TGActionModule@@QAE@XZ @game/TGActionModule
 					TGActionModule( void ) : TGModule( (unsigned int)-2 ) {}
 
 	// TGModule

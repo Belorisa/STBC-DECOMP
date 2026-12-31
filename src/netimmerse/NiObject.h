@@ -19,13 +19,14 @@
 #define __NIOBJECT_H__
 
 #include "NiRTTI.h"
+#include "NiClone.h"
 #include "NiTArray.h"
 #include "NiStreamMacros.h"
 #include "NiStream.h"
 
 template <class T> class NiPointer;
 
-// FUNCTION: STBC 0x007d87c0 ??_GNiObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x007d87c0 ??_GNiObject@@UAEPAXI@Z @netimmerse/NiObject
 class NiObject {
 public:
 	// the load record of NiObject's members, the base of its subclasses'
@@ -44,15 +45,15 @@ public:
 	static int				RegisterLoader();
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
-	// FUNCTION: STBC 0x458770 ?GetRTTI@NiObject@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x458770 ?GetRTTI@NiObject@@UBEPBVNiRTTI@@XZ @game/TGOverlayController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
-	// FUNCTION: STBC 0x458780 ?CreateClone@NiObject@@UAEPAV1@XZ
+	// FUNCTION: STBC 0x458780 ?CreateClone@NiObject@@UAEPAV1@XZ @game/TGOverlayController
 	virtual NiObject *		CreateClone() { return this; }
-	// FUNCTION: STBC 0x438FF0 ?ProcessClone@NiObject@@UAEXPAV1@@Z
+	// FUNCTION: STBC 0x438FF0 ?ProcessClone@NiObject@@UAEXPAV1@@Z @game/UtopiaApp
 	virtual void			ProcessClone( NiObject *clone ) {}
-	// FUNCTION: STBC 0x439000 ?CleanupClone@NiObject@@UAEXXZ
+	// FUNCTION: STBC 0x439000 ?CleanupClone@NiObject@@UAEXXZ @game/UtopiaApp
 	virtual void			CleanupClone() {}		// clears what cloning left behind (name: DamageTool.exe 0x402CD0)
 
 	// streaming
@@ -66,7 +67,7 @@ public:
 	virtual					~NiObject();
 
 	// after the stream has linked every object (name: DamageTool.exe 0x402CE0)
-	// FUNCTION: STBC 0x40DA50 ?PostLinkObject@NiObject@@UAEXXZ
+	// FUNCTION: STBC 0x40DA50 ?PostLinkObject@NiObject@@UAEXXZ @game/SetClass
 	virtual void			PostLinkObject() {}
 
 protected:
@@ -96,7 +97,7 @@ public:
 
 	static void				SetCopyType( CopyType copyType );
 	static CopyType			GetCopyType();
-	static void				SetAppendCharacter( char appendCharacter );
+	static void				SetAppendCharacter( char appendCharacter_ );
 	static char				GetAppendCharacter();
 	// the number of live objects, for WinMain's leak report (Gamebryo
 	// lineage name: NiRefObject::GetTotalObjectCount)
@@ -113,7 +114,7 @@ protected:
 
 	static unsigned int		objects;			// live NiObjects
 	static CopyType			defaultCopyType;
-	static char				defaultAppendCharacter;
+	static char				appendCharacter;	// what a copy's name ends in (DamageTool.exe's ms_cAppendCharacter)
 };
 
 NiRegisterStream( NiObject );
@@ -175,7 +176,7 @@ The out-of-line copy (0x450530) comes from a game unit. The walk is a while
 loop over a local, as its debug copy is (AnimOnly.exe 0x403620).
 ================
 */
-// FUNCTION: STBC 0x450530 ?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z
+// FUNCTION: STBC 0x450530 ?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z @game/LODModel
 inline bool NiObject::IsKindOf( const NiRTTI *rtti_ ) const {
 	const NiRTTI *objectRTTI = GetRTTI();
 	while ( objectRTTI ) {

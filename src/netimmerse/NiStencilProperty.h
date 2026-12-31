@@ -28,11 +28,11 @@
 
 class NiStencilProperty : public NiProperty {
 public:
-	// FUNCTION: STBC 0x808150 ?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x808150 ?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ @netimmerse/NiStencilProperty
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiStencilProperty );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -42,9 +42,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x8081A0 ?Type@NiStencilProperty@@UAEHXZ
-	virtual int				Type() { return STENCIL; }
-	static int				GetType() { return STENCIL; }
+	virtual int				Type();
+	static int				GetType();
 
 	enum TestFunc {
 		TEST_NEVER,
@@ -79,22 +78,19 @@ public:
 							}
 							// written out: it stores the vptr (0x808190), which the
 							// compiler's own destructor would not
-	// FUNCTION: STBC 0x808160 ??_GNiStencilProperty@@UAEPAXI@Z
-	// FUNCTION: STBC 0x808190 ??1NiStencilProperty@@UAE@XZ
-	virtual					~NiStencilProperty() {}
+	virtual					~NiStencilProperty();
 
 	// accessors (Gamebryo lineage names)
-	NiBool					GetStencilOn() const { return enable; }
-	TestFunc				GetStencilFunction() const { return function; }
-	unsigned int			GetStencilReference() const { return reference; }
-	unsigned int			GetStencilMask() const { return mask; }
-	Action					GetStencilFailAction() const { return failAction; }
-	Action					GetStencilPassZFailAction() const { return zFailAction; }
-	Action					GetStencilPassAction() const { return passAction; }
+	NiBool					GetStencilOn() const;
+	TestFunc				GetStencilFunction() const;
+	unsigned int			GetStencilReference() const;
+	unsigned int			GetStencilMask() const;
+	Action					GetStencilFailAction() const;
+	Action					GetStencilPassZFailAction() const;
+	Action					GetStencilPassAction() const;
 
 	// the stencil property of objects without one
-	// FUNCTION: STBC 0x820DE0 ?GetDefault@NiStencilProperty@@SA?AV?$NiPointer@VNiStencilProperty@@@@XZ
-	static NiPointer<NiStencilProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiStencilProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -103,15 +99,13 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiStencilProperty>	defaultProperty;	// name invented
+	static NiPointer<NiStencilProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 	// "prefix = TEST_..." and "prefix = ACTION_..." in a new block
 	static char *			GetViewerString( const char *prefix, TestFunc function );
 	static char *			GetViewerString( const char *prefix, Action action );
 
 protected:
-	void					CopyMembers( NiStencilProperty *dest );
-
 	NiBool					enable;
 	TestFunc				function;
 	unsigned int			reference;
@@ -122,5 +116,107 @@ protected:
 };
 
 NiRegisterStream( NiStencilProperty );
+
+/*
+================
+NiStencilProperty::GetType
+================
+*/
+inline int NiStencilProperty::GetType() {
+	return STENCIL;
+}
+
+/*
+================
+NiStencilProperty::~NiStencilProperty
+================
+*/
+// FUNCTION: STBC 0x808160 ??_GNiStencilProperty@@UAEPAXI@Z @netimmerse/NiStencilProperty
+// FUNCTION: STBC 0x808190 ??1NiStencilProperty@@UAE@XZ @netimmerse/NiStencilProperty
+inline NiStencilProperty::~NiStencilProperty() {
+}
+
+/*
+================
+NiStencilProperty::GetStencilOn
+================
+*/
+inline NiBool NiStencilProperty::GetStencilOn() const {
+	return enable;
+}
+
+/*
+================
+NiStencilProperty::GetStencilFunction
+================
+*/
+inline NiStencilProperty::TestFunc NiStencilProperty::GetStencilFunction() const {
+	return function;
+}
+
+/*
+================
+NiStencilProperty::GetStencilReference
+================
+*/
+inline unsigned int NiStencilProperty::GetStencilReference() const {
+	return reference;
+}
+
+/*
+================
+NiStencilProperty::GetStencilMask
+================
+*/
+inline unsigned int NiStencilProperty::GetStencilMask() const {
+	return mask;
+}
+
+/*
+================
+NiStencilProperty::GetStencilFailAction
+================
+*/
+inline NiStencilProperty::Action NiStencilProperty::GetStencilFailAction() const {
+	return failAction;
+}
+
+/*
+================
+NiStencilProperty::GetStencilPassZFailAction
+================
+*/
+inline NiStencilProperty::Action NiStencilProperty::GetStencilPassZFailAction() const {
+	return zFailAction;
+}
+
+/*
+================
+NiStencilProperty::GetStencilPassAction
+================
+*/
+inline NiStencilProperty::Action NiStencilProperty::GetStencilPassAction() const {
+	return passAction;
+}
+
+/*
+================
+NiStencilProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820DE0 ?GetDefault@NiStencilProperty@@SA?AV?$NiPointer@VNiStencilProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiStencilProperty> NiStencilProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiStencilProperty::Type
+================
+*/
+// FUNCTION: STBC 0x8081A0 ?Type@NiStencilProperty@@UAEHXZ @netimmerse/NiStencilProperty
+inline int NiStencilProperty::Type() {
+	return STENCIL;
+}
 
 #endif /* !__NISTENCILPROPERTY_H__ */

@@ -47,7 +47,7 @@ struct DIDEVICEOBJECTDATA;
 // NiTList at 0x00 and a NiTMap of 37 buckets with the vtable 0x896144 at
 // 0x18; GetUnicodeKey looks keys up in the map, SetCurrentUnicodeKeyList
 // matches the list against the keys held.
-// FUNCTION: STBC 0x006e52b0 ??1TGUnicodeKeyList@@QAE@XZ
+// FUNCTION: STBC 0x006e52b0 ??1TGUnicodeKeyList@@QAE@XZ @game/TGInputManager
 class TGUnicodeKeyList {
 public:
 					TGUnicodeKeyList( void ) : keys( 2 ) {}

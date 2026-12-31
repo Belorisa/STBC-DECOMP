@@ -24,10 +24,16 @@
 #include "NiSwitchNode.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7FD7F0 ??_GNiFltAnimationNode@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FD810 ??1NiFltAnimationNode@@UAE@XZ
+// FUNCTION: STBC 0x7FD7F0 ??_GNiFltAnimationNode@@UAEPAXI@Z @netimmerse/NiFltAnimationNode
+// FUNCTION: STBC 0x7FD810 ??1NiFltAnimationNode@@UAE@XZ @netimmerse/NiFltAnimationNode
 class NiFltAnimationNode : public NiSwitchNode {
 public:
+	// FUNCTION: STBC 0x7FD7E0 ?GetRTTI@NiFltAnimationNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiFltAnimationNode
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiFltAnimationNode );
+public:
+
 	/*
 	================
 	NiFltAnimationNode::LinkRecord
@@ -41,16 +47,10 @@ public:
 	constructor, 0x7F7C50, out of line).
 	================
 	*/
-	// FUNCTION: STBC 0x7FD350 ??_GLinkRecord@NiFltAnimationNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FD370 ??1LinkRecord@NiFltAnimationNode@@UAE@XZ
+	// FUNCTION: STBC 0x7FD350 ??_GLinkRecord@NiFltAnimationNode@@UAEPAXI@Z @netimmerse/NiFltAnimationNode
+	// FUNCTION: STBC 0x7FD370 ??1LinkRecord@NiFltAnimationNode@@UAE@XZ @netimmerse/NiFltAnimationNode
 	class LinkRecord : public NiSwitchNode::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7FD7E0 ?GetRTTI@NiFltAnimationNode@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -85,8 +85,6 @@ protected:
 		BOUNCE_MASK				= 0x0040,
 		BOUNCE_POS				= 6
 	};
-
-	void					CopyMembers( NiFltAnimationNode *dest );
 
 	// makes the child for the time active (DamageTool.exe's name)
 	void					SelectIndex( double time );

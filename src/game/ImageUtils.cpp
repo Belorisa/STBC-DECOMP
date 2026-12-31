@@ -20,48 +20,50 @@
 #include "renderer/NiRender.h"
 #include "NiRawImageData.h"
 #include "renderer/NiImage.h"
-#include "renderer/NiD3DPixelFormat.h"
+#include "renderer/NiDDPixelDesc.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00459390 _$E32
-// FUNCTION: STBC 0x004593a0 _$E29
-// FUNCTION: STBC 0x004593b0 _$E31
-// FUNCTION: STBC 0x004593c0 _$E30
-// FUNCTION: STBC 0x004593d0 _$E38
-// FUNCTION: STBC 0x004593e0 _$E35
-// FUNCTION: STBC 0x004593f0 _$E37
-// FUNCTION: STBC 0x00459400 _$E36
+// FUNCTION: STBC 0x00459390 _$E36
+// FUNCTION: STBC 0x004593a0 _$E33
+// FUNCTION: STBC 0x004593b0 _$E35
+// FUNCTION: STBC 0x004593c0 _$E34
+// FUNCTION: STBC 0x004593d0 _$E42
+// FUNCTION: STBC 0x004593e0 _$E39
+// FUNCTION: STBC 0x004593f0 _$E41
+// FUNCTION: STBC 0x00459400 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00459410 _$E150
-// FUNCTION: STBC 0x00459430 _$E149
+// FUNCTION: STBC 0x00459410 _$E164
+// FUNCTION: STBC 0x00459430 _$E163
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00459440 _$E68
-// FUNCTION: STBC 0x00459450 _$E67
-// FUNCTION: STBC 0x00459460 _$E72
-// FUNCTION: STBC 0x00459470 _$E71
-// FUNCTION: STBC 0x00459490 _$E79
-// FUNCTION: STBC 0x004594a0 _$E78
-// FUNCTION: STBC 0x004594b0 _$E92
-// FUNCTION: STBC 0x004594c0 _$E91
-// FUNCTION: STBC 0x004594d0 _$E96
-// FUNCTION: STBC 0x004594e0 _$E95
-// FUNCTION: STBC 0x004594f0 _$E100
-// FUNCTION: STBC 0x00459500 _$E99
-// FUNCTION: STBC 0x00459510 _$E104
-// FUNCTION: STBC 0x00459520 _$E103
-// FUNCTION: STBC 0x00459530 _$E108
-// FUNCTION: STBC 0x00459540 _$E107
-// FUNCTION: STBC 0x00459550 _$E130
-// FUNCTION: STBC 0x00459560 _$E129
-// FUNCTION: STBC 0x00459570 _$E135
-// FUNCTION: STBC 0x00459580 _$E134
-// FUNCTION: STBC 0x00459590 _$E142
-// FUNCTION: STBC 0x004595a0 _$E141
+// FUNCTION: STBC 0x00459440 _$E75
+// FUNCTION: STBC 0x00459450 _$E74
+// FUNCTION: STBC 0x00459460 _$E79
+// FUNCTION: STBC 0x00459470 _$E78
+// FUNCTION: STBC 0x00459490 _$E90
+// FUNCTION: STBC 0x004594a0 _$E89
+// FUNCTION: STBC 0x004594b0 _$E104
+// FUNCTION: STBC 0x004594c0 _$E103
+// FUNCTION: STBC 0x004594d0 _$E124
+// FUNCTION: STBC 0x004594e0 _$E123
+// FUNCTION: STBC 0x004594f0 _$E128
+// FUNCTION: STBC 0x00459500 _$E127
+// FUNCTION: STBC 0x00459510 _$E132
+// FUNCTION: STBC 0x00459520 _$E131
+// FUNCTION: STBC 0x00459530 _$E136
+// FUNCTION: STBC 0x00459540 _$E135
+// FUNCTION: STBC 0x00459550 _$E142
+// FUNCTION: STBC 0x00459560 _$E141
+// FUNCTION: STBC 0x00459570 _$E147
+// FUNCTION: STBC 0x00459580 _$E146
+// FUNCTION: STBC 0x00459590 _$E156
+// FUNCTION: STBC 0x004595a0 _$E155
 
 // The TGA file's footer: no extension or developer area, and the signature.
-static const char TGA_SIGNATURE[] = "TRUEVISION-XFILE.";
+// Not const: retail has it in .data, ahead of the unit's string literals.
+// DATA: STBC 0x008daf0c _TGA_SIGNATURE
+static char TGA_SIGNATURE[] = "TRUEVISION-XFILE.";
 
 /*
 ================
@@ -189,6 +191,7 @@ image's pixel format conversion.
 ================
 */
 // FUNCTION: STBC 0x00458e40
+// PARKED: declaration count: moved by the four constants of TGPoolManager.h, which every unit reads; source unchanged since it was exact
 bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName != NULL && image != NULL ) {
 		FILE *file = fopen( fileName, "w+b" );
@@ -247,6 +250,22 @@ bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 		}
 	}
 	return false;
+}
+
+/*
+================
+BuildIdentityTable
+
+Fills a 256-entry table with each index: a table that changes nothing (name
+invented, as the builders after it). Nothing in retail calls it, and no
+header declares it: nothing shows that one did.
+================
+*/
+// FUNCTION: STBC 0x00459110
+void BuildIdentityTable( unsigned char *table ) {
+	for ( int i = 0; i < 256; i++ ) {
+		table[i] = i;
+	}
 }
 
 /*

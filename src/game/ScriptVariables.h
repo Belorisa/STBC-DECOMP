@@ -16,8 +16,8 @@
 	vtables 0x88B608, 0x88B610, 0x88B658 and 0x88B660 sit beside
 	SetFloatVarEvent's, in the order of the units.
 
-	The elements of a TGSortedList compare themselves: CompareKey( name ) and
-	Compare( other ), both virtual. The variables have no virtual destructor;
+	The elements of a TGSortedList compare themselves: Compare( other ) and
+	Compare( name ), both virtual. The variables have no virtual destructor;
 	the scopes do.
 
 ===============================================================================
@@ -26,6 +26,7 @@
 #ifndef __SCRIPTVARIABLES_H__
 #define __SCRIPTVARIABLES_H__
 
+#include <string.h>
 #include "TGSortedList.h"
 
 // A float variable of a scope (invented name).
@@ -34,8 +35,8 @@ public:
 					FloatVariable( void );
 					~FloatVariable( void );
 
-	virtual int		CompareKey( char *key );
 	virtual int		Compare( FloatVariable *other );
+	virtual int		Compare( char *key );
 
 	char *			GetName( void ) { return name; }
 	void			SetName( char *name_ );
@@ -52,8 +53,13 @@ public:
 					FloatVariableScope( void );
 	virtual			~FloatVariableScope( void );
 
-	virtual int		CompareKey( char *key );
-	virtual int		Compare( FloatVariableScope *other );
+	// The order of the scopes by name, against another scope and against a name. One
+	// overloaded name (invented): retail's copies stand in this order, their slots
+	// (1, 2) in the reverse of it.
+	// FUNCTION: STBC 0x00447f70 ?Compare@FloatVariableScope@@UAEHPAV1@@Z @game/FloatVariableScope
+	virtual int		Compare( FloatVariableScope *other ) { return Compare( other->GetName() ); }
+	// FUNCTION: STBC 0x00447f80 ?Compare@FloatVariableScope@@UAEHPAD@Z @game/FloatVariableScope
+	virtual int		Compare( char *key ) { return strcmp( key, name ); }
 
 	char *			GetName( void ) { return name; }
 	void			SetName( char *name_ );
@@ -72,8 +78,8 @@ public:
 					StringVariable( void );
 					~StringVariable( void );
 
-	virtual int		CompareKey( char *key );
 	virtual int		Compare( StringVariable *other );
+	virtual int		Compare( char *key );
 
 	char *			GetName( void ) { return name; }
 	void			SetName( char *name_ );
@@ -90,8 +96,13 @@ public:
 					StringVariableScope( void );
 	virtual			~StringVariableScope( void );
 
-	virtual int		CompareKey( char *key );
-	virtual int		Compare( StringVariableScope *other );
+	// The order of the scopes by name, against another scope and against a name. One
+	// overloaded name (invented): retail's copies stand in this order, their slots
+	// (1, 2) in the reverse of it.
+	// FUNCTION: STBC 0x0044a420 ?Compare@StringVariableScope@@UAEHPAV1@@Z @game/StringVariableScope
+	virtual int		Compare( StringVariableScope *other ) { return Compare( other->GetName() ); }
+	// FUNCTION: STBC 0x0044a430 ?Compare@StringVariableScope@@UAEHPAD@Z @game/StringVariableScope
+	virtual int		Compare( char *key ) { return strcmp( key, name ); }
 
 	char *			GetName( void ) { return name; }
 	void			SetName( char *name_ );

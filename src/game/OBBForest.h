@@ -38,18 +38,18 @@
 class NiAVObject;
 class NiPick;
 class NiTriShape;
-class Damage;
+class IntersectionModifier;
 class CollisionRecorder;
 struct TriCollection;
 
-// FUNCTION: STBC 0x0046c380 ??_GOBBForest@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046c380 ??_GOBBForest@@UAEPAXI@Z @game/OBBRoot
 class OBBForest : public NiObject {
 public:
 	// leafSize is passed to each new OBBRoot; with 0 the shapes that have
 	// none are left out
 						OBBForest( NiAVObject *root_, unsigned int leafSize );
 	// the copy that the model viewer's unit keeps
-	// FUNCTION: STBC 0x0046c3a0 ??1OBBForest@@UAE@XZ
+	// FUNCTION: STBC 0x0046c3a0 ??1OBBForest@@UAE@XZ @game/OBBRoot
 	virtual				~OBBForest() {}
 
 	// gathers the shapes again, keeping only those that have an OBBRoot
@@ -77,7 +77,7 @@ public:
 	static bool			HasOBBRoots( NiAVObject *object );
 
 	// (invented): only the registers of LODModelPart::BuildModel show the setter
-	void				SetCallback( Damage *callback_ ) { callback = callback_; }
+	void				SetCallback( IntersectionModifier *callback_ ) { callback = callback_; }
 	// the axis-aligned box around the shapes (invented): one getter for both,
 	// shown only by the inline budget of ShipClass::UpdateBox
 	void				GetBox( NiPoint3 *center_, NiPoint3 *halfExtent_ ) const { *center_ = center; *halfExtent_ = halfExtent; }
@@ -101,8 +101,8 @@ protected:
 	NiPoint3			center;					// 0x44 the axis-aligned box around them
 	NiPoint3			halfExtent;				// 0x50
 	NiPointer<NiAVObject>	root;				// 0x5C the model
-	NiTArray<NiTriShape *>	shapes;				// 0x60 the shapes that have an OBBRoot
-	Damage *		callback;				// 0x78 the ray tests' callback object, or NULL (invented name)
+	NiTArray<NiTriShape *>	shapes;				// 0x60 the shapes that have an OBBRoot (OBBRoot pointers in DamageTool.exe; CreateRecursive adds the shape, 0x4641DF)
+	IntersectionModifier *	callback;				// 0x78 the ray tests' callback object, or NULL (invented name)
 };
 
 #endif /* !__OBBMODEL_H__ */

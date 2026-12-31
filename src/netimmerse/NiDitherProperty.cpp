@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007faa40 _$E98
+// FUNCTION: STBC 0x007faa40 _$E101
 // FUNCTION: STBC 0x007faa60 _$E17
 // FUNCTION: STBC 0x007faa80 _$E15
 // FUNCTION: STBC 0x007faa90 _$E23
 // FUNCTION: STBC 0x007faab0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007faac0 _$E53
-// FUNCTION: STBC 0x007faad0 _$E57
-// FUNCTION: STBC 0x007faae0 _$E61
-// FUNCTION: STBC 0x007faaf0 _$E65
-// FUNCTION: STBC 0x007fab00 _$E69
-// FUNCTION: STBC 0x007fab10 _$E74
+// FUNCTION: STBC 0x007faac0 _$E56
+// FUNCTION: STBC 0x007faad0 _$E60
+// FUNCTION: STBC 0x007faae0 _$E64
+// FUNCTION: STBC 0x007faaf0 _$E68
+// FUNCTION: STBC 0x007fab00 _$E72
+// FUNCTION: STBC 0x007fab10 _$E77
 
-// FUNCTION: STBC 0x007fa400 _$E80
-// FUNCTION: STBC 0x007fa420 _$E77
+// FUNCTION: STBC 0x007fa400 _$E83
+// FUNCTION: STBC 0x007fa420 _$E80
 // DATA: STBC 0x9A1F70 ?rtti@NiDitherProperty@@2VNiRTTI@@B
 const NiRTTI NiDitherProperty::rtti( "NiDitherProperty", &NiProperty::rtti );
 
@@ -32,15 +32,15 @@ NiDitherProperty::RegisterLoader
 // FUNCTION: STBC 0x7FA440 ?RegisterLoader@NiDitherProperty@@SAHXZ
 NiImplementRegister( NiDitherProperty )
 
-// FUNCTION: STBC 0x007fa590 _$E86
-// FUNCTION: STBC 0x007fa5b0 _$E83
+// FUNCTION: STBC 0x007fa590 _$E89
+// FUNCTION: STBC 0x007fa5b0 _$E86
 // DATA: STBC 0x9A1F54
 NiPointer<NiDitherProperty> NiDitherProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiDitherPropertyInit (DamageTool.exe's name)
+	_NiDitherPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -54,9 +54,9 @@ public:
 	~_NiDitherPropertyInit() { NiDitherProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007fa5f0 _$E91
-// FUNCTION: STBC 0x007fa6b0 _$E89
-static _NiDitherPropertyInit init;
+// FUNCTION: STBC 0x007fa5f0 _$E94
+// FUNCTION: STBC 0x007fa6b0 _$E92
+static _NiDitherPropertyInit _NiDitherPropertyInitObject;
 
 /*
 ================

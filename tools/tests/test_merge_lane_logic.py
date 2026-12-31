@@ -119,5 +119,62 @@ class Prune(unittest.TestCase):
                 merge_lane.prune(Path(d))
 
 
+class IncludeOrder(unittest.TestCase):
+    """order_lines only reports: whatever `statics.py order --check` does, the reviewer gets lines and no exception."""
+
+    def lines(self, script):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "tools").mkdir()
+            (Path(d) / "tools" / "statics.py").write_text(script, encoding="utf-8")
+            return merge_lane.order_lines(d)
+
+    def test_all_known(self):
+        out = self.lines("print('include order: 5 units read, 2 listed out of retail\\'s order, 0 new, 0 not judged')")
+        self.assertEqual(len(out), 1)
+        self.assertNotIn("review", out[0])
+
+    def test_new_unit_is_listed_for_review(self):
+        out = self.lines("import sys\nprint('NEW game/X: 1 of 7 entries out of place (header)')\nprint('    _$E1 NiNode')\n"
+                         "print('include order: 5 units read, 2 listed out of retail\\'s order, 1 new, 0 not judged')\nsys.exit(1)")
+        self.assertIn("(review:", out[0])
+        self.assertIn("NEW game/X", out[1])
+        self.assertEqual(len(out), 3)
+
+    def test_a_check_that_fails_is_said(self):
+        out = self.lines("raise SystemExit('boom')")
+        self.assertEqual(out, ["  include order: not checked (boom)"])
+
+
+class FunctionOrder(unittest.TestCase):
+    """census_lines only reports: the count beside main's, the units that rose, and a failure said in words."""
+
+    @staticmethod
+    def tree(d, name, units):
+        t = Path(d) / name
+        (t / "tools").mkdir(parents=True)
+        body = "raise SystemExit('boom')" if units is None else (
+            "import json, sys\nu = %r\njson.dump(u, open(sys.argv[3], 'w'))\n"
+            "print('function order: %%d of 9 functions out of retail\\'s order, in %%d units' %% (sum(map(len, u.values())), len(u)))" % units)
+        (t / "tools" / "comdat.py").write_text(body, encoding="utf-8")
+        return t
+
+    def lines(self, ours, base):
+        with tempfile.TemporaryDirectory() as d:
+            return merge_lane.census_lines(self.tree(d, "slot", ours), self.tree(d, "main", base))
+
+    def test_better_is_one_line(self):
+        out = self.lines({"game/A": [["f", 1]]}, {"game/A": [["f", 1], ["g", 2]]})
+        self.assertEqual(out, ["  function order: 1 of 9 functions out of retail's order, in 1 units (main: 2)"])
+
+    def test_a_unit_that_rose_is_named(self):
+        out = self.lines({"game/A": [["f", 1]], "game/B": [["g", 2]]}, {"game/A": [["f", 1]]})
+        self.assertIn("(main: 1; review:", out[0])
+        self.assertEqual(out[1:], ["    game/B: 1, was 0"])
+
+    def test_a_count_that_fails_is_said(self):
+        self.assertEqual(self.lines(None, {}), ["  function order: not counted (boom)"])
+        self.assertIn("(main: not counted, boom)", self.lines({}, None)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

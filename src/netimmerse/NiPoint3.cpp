@@ -9,16 +9,16 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00811c60 _$E78
+// FUNCTION: STBC 0x00811c60 _$E81
 // FUNCTION: STBC 0x00811c80 _$E17
 // FUNCTION: STBC 0x00811ca0 _$E15
 // FUNCTION: STBC 0x00811cb0 _$E23
 // FUNCTION: STBC 0x00811cd0 _$E21
 
-// FUNCTION: STBC 0x008119e0 _$E54
-// FUNCTION: STBC 0x00811a00 _$E57
-// FUNCTION: STBC 0x00811a20 _$E60
-// FUNCTION: STBC 0x00811a40 _$E63
+// FUNCTION: STBC 0x008119e0 _$E57
+// FUNCTION: STBC 0x00811a00 _$E60
+// FUNCTION: STBC 0x00811a20 _$E63
+// FUNCTION: STBC 0x00811a40 _$E66
 // DATA: STBC 0x9A2878 ?ZERO@NiPoint3@@2V1@B
 const NiPoint3 NiPoint3::ZERO( 0.0f, 0.0f, 0.0f );
 // DATA: STBC 0x9A2840 ?UNIT_X@NiPoint3@@2V1@B
@@ -28,7 +28,7 @@ const NiPoint3 NiPoint3::UNIT_Y( 0.0f, 1.0f, 0.0f );
 // DATA: STBC 0x9A2868 ?UNIT_Z@NiPoint3@@2V1@B
 const NiPoint3 NiPoint3::UNIT_Z( 0.0f, 0.0f, 1.0f );
 
-// FUNCTION: STBC 0x00811a60 _$E66
+// FUNCTION: STBC 0x00811a60 _$E69
 // DATA: STBC 0x9A284C
 unsigned int *NiPoint3::sqrtTable = NiPoint3::InitSqrtTable();
 
@@ -41,8 +41,8 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x00811ae0 _$E71
-// FUNCTION: STBC 0x00811af0 _$E69
+// FUNCTION: STBC 0x00811ae0 _$E74
+// FUNCTION: STBC 0x00811af0 _$E72
 static NiSqrtTableRelease sqrtTableRelease;
 
 /*

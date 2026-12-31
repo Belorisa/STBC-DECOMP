@@ -14,18 +14,18 @@
 #include <new>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004b3510 _$E57
-// FUNCTION: STBC 0x004b3530 _$E56
+// FUNCTION: STBC 0x004b3510 _$E87
+// FUNCTION: STBC 0x004b3530 _$E86
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004b3540 _$E32
-// FUNCTION: STBC 0x004b3550 _$E29
-// FUNCTION: STBC 0x004b3560 _$E31
-// FUNCTION: STBC 0x004b3570 _$E30
-// FUNCTION: STBC 0x004b3580 _$E38
-// FUNCTION: STBC 0x004b3590 _$E35
-// FUNCTION: STBC 0x004b35a0 _$E37
-// FUNCTION: STBC 0x004b35b0 _$E36
+// FUNCTION: STBC 0x004b3540 _$E36
+// FUNCTION: STBC 0x004b3550 _$E33
+// FUNCTION: STBC 0x004b3560 _$E35
+// FUNCTION: STBC 0x004b3570 _$E34
+// FUNCTION: STBC 0x004b3580 _$E42
+// FUNCTION: STBC 0x004b3590 _$E39
+// FUNCTION: STBC 0x004b35a0 _$E41
+// FUNCTION: STBC 0x004b35b0 _$E40
 
 /*
 ================

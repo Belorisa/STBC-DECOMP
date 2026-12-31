@@ -4,8 +4,8 @@
 	NiMain.h
 
 	The NetImmerse core library's umbrella header: the scene graph, property,
-	geometry, light and particle classes, in alphabetical order but for
-	NiTriShape.h.
+	geometry, light and particle classes, in alphabetical order (NiTriShape.h
+	stands where the original's NiAlphaSorter.h included it).
 
 	Evidence: units that include it carry the 73 class registrations of these
 	headers (NiStreamMacros.h) in the order this list gives, each header's own
@@ -22,7 +22,12 @@
 #include "NiAccumulator.h"
 #include "NiAlphaAccumulator.h"
 #include "NiAlphaProperty.h"
-// out of the alphabet: all 341 retail runs of this header have NiTriShape before NiLight
+// the original's NiAlphaSorter.h stood here (the file name after its class; the
+// strings of retail and the SDK's tools don't have its two classes, NiAlphaSorter
+// and NiAlphaProxy, which the NetImmerse 3.1 in Dark Age of Camelot's game.dll
+// names): DamageTool.exe's initialiser numbers count two static members between
+// NiTriShape's registration and NiLight's, and it brought NiTriShape.h, which all
+// 341 retail runs have ahead of NiLight
 #include "NiTriShape.h"
 #include "NiAmbientLight.h"
 #include "NiAutoParticles.h"
@@ -31,6 +36,9 @@
 #include "NiBone.h"
 #include "NiBSPNode.h"
 #include "NiCamera.h"
+// registers nothing; DamageTool.exe's initialiser numbers count its class's NiRTTI
+// between NiBSPNode's registration and NiCollisionSwitch's
+#include "NiCloneExtraData.h"
 #include "NiClusterAccumulator.h"
 #include "NiCollisionSwitch.h"
 #include "NiCorrectionProperty.h"
@@ -67,6 +75,9 @@
 #include "NiTextureProperty.h"
 #include "NiTransparentProperty.h"
 #include "NiTriangles.h"
+// registers nothing; DamageTool.exe's initialiser numbers count its epsilon between
+// NiTriangles's registration and NiTriShapeDynamicData's
+#include "NiTriIntersect.h"
 #include "NiTriShapeDynamicData.h"
 #include "NiTriShapeSkinController.h"
 #include "NiTriStrip.h"

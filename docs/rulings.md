@@ -99,10 +99,17 @@ row in `config/exceptions.md`. No assembler is added to the toolchain.
 
 ## Build flags and precompiled headers
 
-- Game units build without a precompiled header, NetImmerse with `/YX`. The build mode stays as it is.
+- NetImmerse builds with `/YX`. A game unit builds without a precompiled header, but for the 224 that read the shared header list first
+  (`src/game/GameHeaders.h`, then `#pragma hdrstop`), which have `/YX`, and the exceptions below.
+  A new game file with the engine, framework and audio headers starts with that list too.
 - A game unit gets its own `/YX` or `/Ob2` only when its matches and its retail section order both improve; for `/YX`,
   retail's own EH states may stand in for the order when the unit gains and loses nothing. Never because a neighbour has it,
   or to move a score. The evidence is recorded in `docs/toolchain.md`. Exceptions are the user's, unit by unit.
+- A TG framework unit may take its own `/YX` without a gained match when it puts most of the unit's initialisers at retail's exact
+  place, where hardly any stand without it, and no function is lost (user's ruling, 2026-12-30).
+- A game file with a short include list (without the shared list of engine, framework and audio headers most game files start with)
+  may do the same (user's ruling, 2026-12-30), when it also puts more functions in retail's order than out of it; a function of
+  `config/declaration_sensitive.txt` in a known state is no loss.
 
 ## NetImmerse: the debug build and the Gamebryo lineage
 

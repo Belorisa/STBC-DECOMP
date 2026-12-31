@@ -32,7 +32,7 @@ class TGConditionHandler {
 public:
 					TGConditionHandler( void );
 
-	// FUNCTION: STBC 0x007015B0 ?ConditionChanged@TGConditionHandler@@UAEXPAVTGCondition@@@Z
+	// FUNCTION: STBC 0x007015B0 ?ConditionChanged@TGConditionHandler@@UAEXPAVTGCondition@@@Z @game/TGConditionHandler
 	virtual void	ConditionChanged( TGCondition * ) {}
 	// The handler becomes one of the condition's handlers.
 	virtual void	AddCondition( TGCondition *condition );
@@ -51,8 +51,13 @@ public:
 
 protected:
 	int				numConditions;			// 0x04
-	int				maxConditions;			// 0x08 the array's size; grows by two
+	int				maxConditions;			// 0x08 the array's size
 	TGCondition **	conditions;				// 0x0C not owned
+
+	// The array's first size and what it grows by; retail keeps both at
+	// 0x8967B8, unread (invented names).
+	static const int	INITIAL_CONDITIONS;
+	static const int	CONDITION_GROWTH;
 };
 
 #endif /* !__TGCONDITIONHANDLER_H__ */

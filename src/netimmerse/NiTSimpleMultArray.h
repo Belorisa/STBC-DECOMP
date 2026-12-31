@@ -34,19 +34,8 @@
 // FUNCTION: STBC 0x834B60 ??_G?$NiTSimpleMultArray@VNiPoint2@@@@UAEPAXI@Z @netimmerse/NiBezierPatch
 template <class T> class NiTSimpleMultArray {
 public:
-							// as its debug copy (AnimOnly.exe 0x4D4D80, NiTSimpleMultArray.inl)
-							NiTSimpleMultArray( unsigned int setCount_, unsigned int maxSize_, unsigned int growBy_ ) {
-								assert( maxSize_ > 0 );
-								setCount = setCount_;
-								maxSize = maxSize_;
-								growBy = growBy_;
-								sizes = new unsigned int[setCount];
-								assert( sizes );
-								memset( sizes, 0, setCount * sizeof( unsigned int ) );
-								base = new T[maxSize * setCount];
-								assert( base );
-							}
-	virtual					~NiTSimpleMultArray() { delete [] sizes; delete [] base; }
+							NiTSimpleMultArray( unsigned int setCount_, unsigned int maxSize_, unsigned int growBy_ );
+	virtual					~NiTSimpleMultArray();
 
 	// where the array starts (AnimOnly.exe 0x4D4CC0, called by
 	// NiBezierPatch::Tessellate with 0; name after NiTSimpleArray's)
@@ -61,19 +50,7 @@ public:
 	void					Realloc( unsigned int newMaxSize );
 	// takes setCount_ arrays (keeping the count when it is 0) and allocates
 	// every array anew, empty (name invented)
-	// (out of line at 0x83A680, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A680 ?Reset@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierTriangle2
-	void					Reset( unsigned int setCount_ ) {
-								if ( setCount_ )
-									setCount = setCount_;
-								delete [] base;
-								base = new T[maxSize * setCount];
-								assert( base );
-								delete [] sizes;
-								sizes = new unsigned int[setCount];
-								assert( sizes );
-								memset( sizes, 0, setCount * sizeof( unsigned int ) );
-							}
+	void					Reset( unsigned int setCount_ );
 
 protected:
 	T *						base;			// setCount blocks of maxSize elements
@@ -82,6 +59,39 @@ protected:
 	unsigned int *			sizes;			// the used elements per array
 	unsigned int			growBy;			// 2, as NiTSimpleArray's
 };
+
+/*
+================
+NiTSimpleMultArray::NiTSimpleMultArray
+
+As its debug copy (AnimOnly.exe 0x4D4D80), whose asserts are lines 21, 27 and
+31 of NiTSimpleMultArray.inl: a member written behind the class.
+================
+*/
+template <class T> inline NiTSimpleMultArray<T>::NiTSimpleMultArray( unsigned int setCount_, unsigned int maxSize_, unsigned int growBy_ ) {
+	assert( maxSize_ > 0 );
+	setCount = setCount_;
+	maxSize = maxSize_;
+	growBy = growBy_;
+	sizes = new unsigned int[setCount];
+	assert( sizes );
+	memset( sizes, 0, setCount * sizeof( unsigned int ) );
+	base = new T[maxSize * setCount];
+	assert( base );
+}
+
+/*
+================
+NiTSimpleMultArray::~NiTSimpleMultArray
+
+Behind the class, as NiTSimpleArray's: retail has the deleting destructor
+(0x834B60) after ~NiPointer<NiTriShapeData> (0x834B40).
+================
+*/
+template <class T> inline NiTSimpleMultArray<T>::~NiTSimpleMultArray() {
+	delete [] sizes;
+	delete [] base;
+}
 
 /*
 ================
@@ -123,6 +133,28 @@ template <class T> inline void NiTSimpleMultArray<T>::Realloc( unsigned int newM
 		memcpy( &base[i * maxSize], &oldBase[i * oldMaxSize], sizes[i] * sizeof( T ) );
 	}
 	delete [] oldBase;
+}
+
+/*
+================
+NiTSimpleMultArray::Reset
+
+Its debug copy's asserts (AnimOnly.exe 0x4DA1D0) are lines 114 and 117 of
+NiTSimpleMultArray.inl, behind Realloc's (62 and 77).
+================
+*/
+// (out of line at 0x83A680, the NiBezierTriangle2 unit's copy)
+// FUNCTION: STBC 0x83A680 ?Reset@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierTriangle2
+template <class T> inline void NiTSimpleMultArray<T>::Reset( unsigned int setCount_ ) {
+	if ( setCount_ )
+		setCount = setCount_;
+	delete [] base;
+	base = new T[maxSize * setCount];
+	assert( base );
+	delete [] sizes;
+	sizes = new unsigned int[setCount];
+	assert( sizes );
+	memset( sizes, 0, setCount * sizeof( unsigned int ) );
 }
 
 #endif /* !__NITSIMPLEMULTARRAY_H__ */

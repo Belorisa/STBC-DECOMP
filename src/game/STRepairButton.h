@@ -37,8 +37,8 @@ class TGObject;
 // The damage icon's place among the button's children, after STButton's (invented name).
 #define STREPAIRBUTTON_ICON		6
 
-// FUNCTION: STBC 0x0052c900 ??_GSTRepairButton@@UAEPAXI@Z
-// FUNCTION: STBC 0x0052c930 ??1STRepairButton@@UAE@XZ
+// FUNCTION: STBC 0x0052c900 ??_GSTRepairButton@@UAEPAXI@Z @game/STRepairButton
+// FUNCTION: STBC 0x0052c930 ??1STRepairButton@@UAE@XZ @game/STRepairButton
 class STRepairButton : public STButton {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -51,20 +51,26 @@ public:
 	static STRepairButton *	Cast( TGObject *object );
 
 	// TGObject
-	// FUNCTION: STBC 0x0052c840 ?GetObjType@STRepairButton@@UAEHXZ
+	// FUNCTION: STBC 0x0052c840 ?GetObjType@STRepairButton@@UAEHXZ @game/STRepairButton
 	virtual int		GetObjType( void ) { return CT_ST_REPAIR_BUTTON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0052c850 ?IsTypeOf@STRepairButton@@UAE_NH@Z @game/STRepairButton
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_REPAIR_BUTTON ) {
+			return true;
+		}
+		return STButton::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0052c8c0 ?GetClassName@STRepairButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052c8c0 ?GetClassNameA@STRepairButton@@UAEPADXZ @game/STRepairButton
 	virtual char *	GetClassName( void ) { return "STRepairButton"; }
-	// FUNCTION: STBC 0x0052c8d0 ?GetSwigTypeName@STRepairButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052c8d0 ?GetSwigTypeName@STRepairButton@@UAEPADXZ @game/STRepairButton
 	virtual char *	GetSwigTypeName( void ) { return "_p_STRepairButton"; }
-	// FUNCTION: STBC 0x0052c8e0 ?GetPythonClassName@STRepairButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052c8e0 ?GetPythonClassName@STRepairButton@@UAEPADXZ @game/STRepairButton
 	virtual char *	GetPythonClassName( void ) { return "STRepairButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0052c8f0 ?GetClassHandlers@STRepairButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0052c8f0 ?GetClassHandlers@STRepairButton@@UAEPAVTGEventHandlerTable@@XZ @game/STRepairButton
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject

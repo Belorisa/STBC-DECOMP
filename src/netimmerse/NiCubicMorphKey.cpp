@@ -1,6 +1,6 @@
-// NiKeyType6FloatKey.cpp -- TCB float keys that pick a morph target
+// NiCubicMorphKey.cpp -- TCB float keys that pick a morph target
 
-#include "NiKeyType6FloatKey.h"
+#include "NiCubicMorphKey.h"
 #include "NiRTLib.h"
 #include <assert.h>
 #include <string.h>
@@ -31,44 +31,44 @@
 
 /*
 ================
-NiKeyType6FloatKey::RegisterLoader
+NiCubicMorphKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79DFD0
-int NiKeyType6FloatKey::RegisterLoader() {
+int NiCubicMorphKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;
 	}
 	registered = true;
-	createFunctions[KEYTYPE6] = Create;
-	saveFunctions[KEYTYPE6] = Save;
-	interpFunctions[KEYTYPE6] = Interpolate;
-	equalFunctions[KEYTYPE6] = Equal;
-	copyFunctions[KEYTYPE6] = Copy;
-	fillDerivedValuesFunctions[KEYTYPE6] = FillDerivedValues;
+	createFunctions[CUBICKEY] = Create;
+	saveFunctions[CUBICKEY] = Save;
+	interpFunctions[CUBICKEY] = Interpolate;
+	equalFunctions[CUBICKEY] = Equal;
+	copyFunctions[CUBICKEY] = Copy;
+	fillDerivedValuesFunctions[CUBICKEY] = FillDerivedValues;
 	return 1;
 }
 
 /*
 ================
-NiKeyType6FloatKey::FillDerivedValues
+NiCubicMorphKey::FillDerivedValues
 
 The TCB tangents of the target indices.
 ================
 */
 // FUNCTION: STBC 0x79E030
-void NiKeyType6FloatKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int unknown ) {
+void NiCubicMorphKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int unknown ) {
 	NiTCBFloatKey::FillDerivedValues( keys, numKeys, unknown );
 }
 
 /*
 ================
-NiKeyType6FloatKey::NiKeyType6FloatKey
+NiCubicMorphKey::NiCubicMorphKey
 ================
 */
 // FUNCTION: STBC 0x79E050
-NiKeyType6FloatKey::NiKeyType6FloatKey( float time_, float tension_, float continuity_, float bias_, int target ) {
+NiCubicMorphKey::NiCubicMorphKey( float time_, float tension_, float continuity_, float bias_, int target ) {
 	time = time_;
 	tension = tension_;
 	value = (float)target;
@@ -78,51 +78,51 @@ NiKeyType6FloatKey::NiKeyType6FloatKey( float time_, float tension_, float conti
 
 /*
 ================
-NiKeyType6FloatKey::Equal
+NiCubicMorphKey::Equal
 ================
 */
 // FUNCTION: STBC 0x79E080
-bool NiKeyType6FloatKey::Equal( NiFloatKey *key0, NiFloatKey *key1, int unknown ) {
-	return NiKeyType4FloatKey::Equal( key0, key1, unknown );
+bool NiCubicMorphKey::Equal( NiFloatKey *key0, NiFloatKey *key1, int unknown ) {
+	return NiMorphKey::Equal( key0, key1, unknown );
 }
 
 /*
 ================
-NiKeyType6FloatKey::Copy
+NiCubicMorphKey::Copy
 ================
 */
 // FUNCTION: STBC 0x79E0A0
-NiFloatKey *NiKeyType6FloatKey::Copy( NiFloatKey *key, int unknown ) {
-	NiKeyType6FloatKey *source = (NiKeyType6FloatKey *)key;
-	NiKeyType6FloatKey *copy = new NiKeyType6FloatKey( source->time, source->tension, source->continuity, source->bias, (int)source->value );
+NiFloatKey *NiCubicMorphKey::Copy( NiFloatKey *key, int unknown ) {
+	NiCubicMorphKey *source = (NiCubicMorphKey *)key;
+	NiCubicMorphKey *copy = new NiCubicMorphKey( source->time, source->tension, source->continuity, source->bias, (int)source->value );
 	return copy;
 }
 
 /*
 ================
-NiKeyType6FloatKey::Interpolate
+NiCubicMorphKey::Interpolate
 
 The target index does not interpolate as a float; InterpolateValues
 splits the weight instead.
 ================
 */
 // FUNCTION: STBC 0x79E0E0
-float NiKeyType6FloatKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
+float NiCubicMorphKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
 	assert( false );
 	return 0.0f;
 }
 
 /*
 ================
-NiKeyType6FloatKey::InterpolateValues
+NiCubicMorphKey::InterpolateValues
 ================
 */
 // FUNCTION: STBC 0x79E0F0
-float *NiKeyType6FloatKey::InterpolateValues( float t, NiFloatKey *key0, NiFloatKey *key1, unsigned int numValues ) {
+float *NiCubicMorphKey::InterpolateValues( float t, NiFloatKey *key0, NiFloatKey *key1, unsigned int numValues ) {
 	float *results = new float[numValues];
 	assert( results );
 	memset( results, 0, numValues * sizeof( float ) );
-	float weight = NiHermiteInterp( t, key0->value, ( (NiKeyType6FloatKey *)key0 )->dd, key1->value, ( (NiKeyType6FloatKey *)key1 )->ds );
+	float weight = NiHermiteInterp( t, key0->value, ( (NiCubicMorphKey *)key0 )->dd, key1->value, ( (NiCubicMorphKey *)key1 )->ds );
 	weight = ( weight - key0->value ) / ( key1->value - key0->value );
 	results[(int)key0->value] = 1.0f - weight;
 	results[(int)key1->value] = weight;
@@ -131,32 +131,32 @@ float *NiKeyType6FloatKey::InterpolateValues( float t, NiFloatKey *key0, NiFloat
 
 /*
 ================
-NiKeyType6FloatKey::Create
+NiCubicMorphKey::Create
 ================
 */
 // FUNCTION: STBC 0x79E170
-NiFloatKey *NiKeyType6FloatKey::Create( NiStream &stream, int unknown ) {
-	NiKeyType6FloatKey *key = new NiKeyType6FloatKey;
+NiFloatKey *NiCubicMorphKey::Create( NiStream &stream, int unknown ) {
+	NiCubicMorphKey *key = new NiCubicMorphKey;
 	key->LoadBinary( stream, unknown );
 	return key;
 }
 
 /*
 ================
-NiKeyType6FloatKey::LoadBinary
+NiCubicMorphKey::LoadBinary
 ================
 */
 // FUNCTION: STBC 0x79E1A0
-void NiKeyType6FloatKey::LoadBinary( NiStream &stream, int unknown ) {
-	NiKeyType4FloatKey::LoadBinary( stream, unknown );
+void NiCubicMorphKey::LoadBinary( NiStream &stream, int unknown ) {
+	NiMorphKey::LoadBinary( stream, unknown );
 }
 
 /*
 ================
-NiKeyType6FloatKey::Save
+NiCubicMorphKey::Save
 ================
 */
 // FUNCTION: STBC 0x79E1C0
-void NiKeyType6FloatKey::Save( NiStream &stream, NiFloatKey *key, int unknown ) {
-	NiKeyType4FloatKey::Save( stream, key, unknown );
+void NiCubicMorphKey::Save( NiStream &stream, NiFloatKey *key, int unknown ) {
+	NiMorphKey::Save( stream, key, unknown );
 }

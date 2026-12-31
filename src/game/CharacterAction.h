@@ -34,7 +34,7 @@ class TGObject;
 #define CT_CHARACTER_ACTION		0x8018
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00441db0 ??_GCharacterAction@@UAEPAXI@Z @game/CharacterAction
+// FUNCTION: STBC 0x00441db0 ??_GCharacterAction@@UAEPAXI@Z @game/UtopiaModule
 class CharacterAction : public TGAction {
 public:
 	// The action types.
@@ -86,13 +86,23 @@ public:
 	virtual			~CharacterAction( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00441d40 ?GetObjType@CharacterAction@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_CHARACTER_ACTION; }
+	// FUNCTION: STBC 0x00441d50 ?IsTypeOf@CharacterAction@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CHARACTER_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00441d80 ?GetClassNameA@CharacterAction@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "CharacterAction"; }
+	// FUNCTION: STBC 0x00441d90 ?GetSwigTypeName@CharacterAction@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_CharacterAction"; }
+	// FUNCTION: STBC 0x00441da0 ?GetPythonClassName@CharacterAction@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "CharacterActionPtr"; }
 
 	// TGAction
 	virtual void	Play( void );
@@ -136,58 +146,5 @@ protected:
 	char *			objectName;			// 0x40 owned copy; NULL at first (invented name, from UseNameAndSetInsteadOfObject)
 	char *			setName;			// 0x44 owned copy; NULL at first (invented name, from UseNameAndSetInsteadOfObject)
 };
-
-/*
-================
-CharacterAction::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00441d40 @game/CharacterAction
-inline int CharacterAction::GetObjType( void ) {
-	return CT_CHARACTER_ACTION;
-}
-
-/*
-================
-CharacterAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441d50 @game/CharacterAction
-inline bool CharacterAction::IsTypeOf( int type ) {
-	if ( type == CT_CHARACTER_ACTION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
-
-/*
-================
-CharacterAction::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00441d80 @game/CharacterAction
-inline char *CharacterAction::GetClassName( void ) {
-	return "CharacterAction";
-}
-
-/*
-================
-CharacterAction::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00441d90 @game/CharacterAction
-inline char *CharacterAction::GetSwigTypeName( void ) {
-	return "_p_CharacterAction";
-}
-
-/*
-================
-CharacterAction::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00441da0 @game/CharacterAction
-inline char *CharacterAction::GetPythonClassName( void ) {
-	return "CharacterActionPtr";
-}
 
 #endif /* !__CHARACTERACTION_H__ */

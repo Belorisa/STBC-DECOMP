@@ -59,6 +59,18 @@ last. Read `README.md` for how lever entries are written; this file has no lever
    (declaration-sensitive: never tune headers); when the residue is a `SetName`-style swap. A NetImmerse register
    wall is compared with its SDK debug copy first (`tools/sdkdebug.py`): several closed there. [walls.md, register, frame and schedule](walls.md#walls-that-are-bounded-register-frame-and-schedule).
 
+## Compiler-state walls
+
+The source is right and the bytes still differ: what the file compiled or declared before the function decides.
+
+1. **EH states only** (state stores or a frame dropped or kept around a call): which header inline the function calls out of line, and
+   whether retail compiled its copy before or after. Then how much code the file parses ahead against the inline's place in the shared
+   header list. [walls.md, EH frames and unit order](walls.md#walls-that-are-bounded-eh-frames-and-unit-order).
+2. **Two slots, two registers or two loads exchanged, nothing else:** a declaration count. `tools/ctxscan.py` tells; if it flips, report
+   it and stop. Never tune a header for it ([sibling.md](sibling.md)).
+3. Read `docs/tried.md` before a theory about a header: several are settled.
+4. **Stop and park** with the numbers; a change of the header list or of a build flag is reported, not made.
+
 ## x87 walls
 
 1. Loop and branch structure first: wrong-order `fadd`s can follow from a block difference.

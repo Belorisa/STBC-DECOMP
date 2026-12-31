@@ -33,8 +33,8 @@ class TGObject;
 #define CT_TACTICAL_WINDOW		0x8111
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0050b360 ??_GTacticalWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x0050b390 ??1TacticalWindow@@UAE@XZ
+// FUNCTION: STBC 0x0050b360 ??_GTacticalWindow@@UAEPAXI@Z @game/TacticalWindow
+// FUNCTION: STBC 0x0050b390 ??1TacticalWindow@@UAE@XZ @game/TacticalWindow
 class TacticalWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -49,14 +49,25 @@ public:
 	static void	SpaceCameraRotation( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0050b2b0 ?GetObjType@TacticalWindow@@UAEHXZ @game/TacticalWindow
+	virtual int		GetObjType( void ) { return CT_TACTICAL_WINDOW; }
+	// FUNCTION: STBC 0x0050b2c0 ?IsTypeOf@TacticalWindow@@UAE_NH@Z @game/TacticalWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TACTICAL_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0050b320 ?GetClassNameA@TacticalWindow@@UAEPADXZ @game/TacticalWindow
+	virtual char *	GetClassName( void ) { return "TacticalWindow"; }
+	// FUNCTION: STBC 0x0050b330 ?GetSwigTypeName@TacticalWindow@@UAEPADXZ @game/TacticalWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_TacticalWindow"; }
+	// FUNCTION: STBC 0x0050b340 ?GetPythonClassName@TacticalWindow@@UAEPADXZ @game/TacticalWindow
+	virtual char *	GetPythonClassName( void ) { return "TacticalWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0050b350 ?GetClassHandlers@TacticalWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TacticalWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotFocus( bool layout = true );

@@ -40,16 +40,27 @@ public:
 	static Backdrop **	GetClassObjects( SetClass *set, int *count );		// invented name
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0058b4f0 ?GetObjType@Backdrop@@UAEHXZ @game/Backdrop
+	virtual int		GetObjType( void ) { return CT_BACKDROP; }
+	// FUNCTION: STBC 0x0058b500 ?IsTypeOf@Backdrop@@UAE_NH@Z @game/Backdrop
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BACKDROP ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0058b560 ?GetClassNameA@Backdrop@@UAEPADXZ @game/Backdrop
+	virtual char *	GetClassName( void ) { return "Backdrop"; }
+	// FUNCTION: STBC 0x0058b570 ?GetSwigTypeName@Backdrop@@UAEPADXZ @game/Backdrop
+	virtual char *	GetSwigTypeName( void ) { return "_p_Backdrop"; }
+	// FUNCTION: STBC 0x0058b580 ?GetPythonClassName@Backdrop@@UAEPADXZ @game/Backdrop
+	virtual char *	GetPythonClassName( void ) { return "BackdropPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0058b590 ?GetClassHandlers@Backdrop@@UAEPAVTGEventHandlerTable@@XZ @game/Backdrop
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -69,6 +80,11 @@ public:
 	// The backdrop of the name, through the class's map of every backdrop
 	// by name (0x58C2E0; invented name).
 	static Backdrop *	GetByName( char *name );
+	// Every backdrop, in drawing order, with their number, and each alone
+	// (invented names).
+	static Backdrop **	GetBackdrops( int *count );
+	static Backdrop **	GetBackdropList( void );
+	static int	GetNumBackdrops( void );
 	// Takes every backdrop out of its set and deletes it (invented name;
 	// the game's end, Game::ReallyTerminate, calls it).
 	static void	DeleteAll( void );
@@ -80,6 +96,14 @@ public:
 	// the file (0x58C1C0, 0x58C230; invented names).
 	static bool	SaveAll( FILE *file );
 	static bool	SaveSet( SetClass *set, FILE *file );
+
+	// Register the class's handler methods by name, and add them to its
+	// table; a backdrop has none, and nothing in retail calls them (invented
+	// names). They are empty: what names them is the pair, side by side as in
+	// nearly every class of the game with a handler table (PhaserBank's and
+	// TorpedoTube's are empty too).
+	static void		RegisterHandlerNames( void );
+	static void		RegisterHandlers( void );
 
 	// The background editor's "Move Frwd" and "Move Back": the backdrop
 	// changes places with the one before or after it, in its set's scene
@@ -114,18 +138,5 @@ protected:
 	// ObjectClass's 0x68 bytes; the subclass constructor 0x58D2A0 starts at 0x6C.
 	char *			modelName;			// 0x68
 };
-
-/*
-================
-Backdrop::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0058b500
-inline bool Backdrop::IsTypeOf( int type ) {
-	if ( type == CT_BACKDROP ) {
-		return true;
-	}
-	return ObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__BACKDROP_H__ */

@@ -43,10 +43,10 @@ TriShapeParticlesData with a direction per particle and, optionally, a
 width and length per particle. Both arrays are owned.
 ================
 */
-// FUNCTION: STBC 0x004fa690 ??_GTriShapeOrientedParticlesData@@UAEPAXI@Z
+// FUNCTION: STBC 0x004fa690 ??_GTriShapeOrientedParticlesData@@UAEPAXI@Z @game/TriShapeParticles
 class TriShapeOrientedParticlesData : public TriShapeParticlesData {
 public:
-	// FUNCTION: STBC 0x004fa680 ?GetRTTI@TriShapeOrientedParticlesData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004fa680 ?GetRTTI@TriShapeOrientedParticlesData@@UBEPBVNiRTTI@@XZ @game/TriShapeParticles
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual					~TriShapeOrientedParticlesData();
@@ -64,7 +64,7 @@ public:
 TriShapeOrientedParticlesData::~TriShapeOrientedParticlesData
 ================
 */
-// FUNCTION: STBC 0x004fa6b0 ??1TriShapeOrientedParticlesData@@UAE@XZ
+// FUNCTION: STBC 0x004fa6b0 ??1TriShapeOrientedParticlesData@@UAE@XZ @game/TriShapeParticles
 inline TriShapeOrientedParticlesData::~TriShapeOrientedParticlesData() {
 	delete [] dimensions;
 	delete [] directions;
@@ -75,11 +75,11 @@ inline TriShapeOrientedParticlesData::~TriShapeOrientedParticlesData() {
 TriShapeOrientedParticles
 ================
 */
-// FUNCTION: STBC 0x004fb550 ??_GTriShapeOrientedParticles@@UAEPAXI@Z
-// FUNCTION: STBC 0x004fb570 ??1TriShapeOrientedParticles@@UAE@XZ
+// FUNCTION: STBC 0x004fb550 ??_GTriShapeOrientedParticles@@UAEPAXI@Z @game/TriShapeParticles
+// FUNCTION: STBC 0x004fb570 ??1TriShapeOrientedParticles@@UAE@XZ @game/TriShapeParticles
 class TriShapeOrientedParticles : public TriShapeParticles {
 public:
-	// FUNCTION: STBC 0x004fb540 ?GetRTTI@TriShapeOrientedParticles@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004fb540 ?GetRTTI@TriShapeOrientedParticles@@UBEPBVNiRTTI@@XZ @game/TriShapeParticles
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

@@ -56,12 +56,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0043f400 ?GetObjType@ProximityCheck@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_PROXIMITY_CHECK; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043f410 ?IsTypeOf@ProximityCheck@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PROXIMITY_CHECK ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// 0x5A6460
 	virtual bool	UnSerialize( TGStream *stream );		// 0x5A6600
 	virtual bool	FixUpPointers( void );					// 0x5A67B0
 	virtual void	PostFixUp( void );						// 0x5A6800
-	// FUNCTION: STBC 0x0043f470 ?GetClassName@ProximityCheck@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043f470 ?GetClassNameA@ProximityCheck@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ProximityCheck"; }
 	// FUNCTION: STBC 0x0043f480 ?GetSwigTypeName@ProximityCheck@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ProximityCheck"; }
@@ -97,7 +103,10 @@ public:
 	void	ClearCheckList( void );
 	void	CheckProximity( ObjectClass * );
 	void	RemoveAndDelete( void );
-	void	SendTriggerEvents( ObjectClass *object );		// invented name
+	// SWON's name: Tesla_pt.exe 0xADB2B0 (proximitycheck.cpp) builds the event and sends
+	// the copy of the other one as this does, and asserts "Couldn't create event in
+	// ProximityCheck::ThrowProximityEvent()!".
+	void	ThrowProximityEvent( ObjectClass *object );
 	// Updates at most maxChecks checks a call, round the list (0x5A59C0;
 	// invented name).
 	static void	UpdateChecks( int maxChecks );
@@ -146,18 +155,5 @@ protected:
 	// The frame UpdateChecks brings the checks up to (invented name; 0x8E5F54).
 	static int		currentFrame;
 };
-
-/*
-================
-ProximityCheck::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043f410 ?IsTypeOf@ProximityCheck@@UAE_NH@Z @game/UtopiaModule
-inline bool ProximityCheck::IsTypeOf( int type ) {
-	if ( type == CT_PROXIMITY_CHECK ) {
-		return true;
-	}
-	return ObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__PROXIMITYCHECK_H__ */

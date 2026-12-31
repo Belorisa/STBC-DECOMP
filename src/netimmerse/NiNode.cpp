@@ -11,45 +11,45 @@
 #include "NiAVObject.h"
 #include "NiClusterAccumulator.h"
 #include "NiNode.h"
-#include "NiCollisionRecord.h"
+#include "NiCollisionGroup.h"
 #include "NiPick.h"
 #include "NiDynamicEffect.h"
 #include "NiStream.h"
-#include "NiCloneExtraData.h"
 #include "NiDynamicEffectState.h"
 #include "NiTriBasedGeom.h"
+#include "NiCloneExtraData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e5d50 _$E53
-// FUNCTION: STBC 0x007e5d60 _$E57
-// FUNCTION: STBC 0x007e5d70 _$E61
-// FUNCTION: STBC 0x007e5de0 _$E65
-// FUNCTION: STBC 0x007e5f30 _$E69
-// FUNCTION: STBC 0x007e60b0 _$E74
-// FUNCTION: STBC 0x007e6510 _$E96
-// FUNCTION: STBC 0x007e6650 _$E100
-// FUNCTION: STBC 0x007e6770 _$E107
-// FUNCTION: STBC 0x007e6780 _$E120
-// FUNCTION: STBC 0x007e6790 _$E125
-// FUNCTION: STBC 0x007e67c0 _$E132
-// FUNCTION: STBC 0x007e67f0 _$E136
-// FUNCTION: STBC 0x007e6800 _$E140
-// FUNCTION: STBC 0x007e6850 _$E147
-// FUNCTION: STBC 0x007e6860 _$E157
-// FUNCTION: STBC 0x007e6870 _$E170
-// FUNCTION: STBC 0x007e6880 _$E174
-// FUNCTION: STBC 0x007e6890 _$E178
-// FUNCTION: STBC 0x007e68a0 _$E185
+// FUNCTION: STBC 0x007e5d50 _$E56
+// FUNCTION: STBC 0x007e5d60 _$E60
+// FUNCTION: STBC 0x007e5d70 _$E64
+// FUNCTION: STBC 0x007e5de0 _$E68
+// FUNCTION: STBC 0x007e5f30 _$E72
+// FUNCTION: STBC 0x007e60b0 _$E77
+// FUNCTION: STBC 0x007e6510 _$E99
+// FUNCTION: STBC 0x007e6650 _$E103
+// FUNCTION: STBC 0x007e6770 _$E114
+// FUNCTION: STBC 0x007e6780 _$E128
+// FUNCTION: STBC 0x007e6790 _$E133
+// FUNCTION: STBC 0x007e67c0 _$E142
+// FUNCTION: STBC 0x007e67f0 _$E146
+// FUNCTION: STBC 0x007e6800 _$E153
+// FUNCTION: STBC 0x007e6850 _$E160
+// FUNCTION: STBC 0x007e6860 _$E170
+// FUNCTION: STBC 0x007e6870 _$E175
+// FUNCTION: STBC 0x007e6880 _$E184
+// FUNCTION: STBC 0x007e6890 _$E188
+// FUNCTION: STBC 0x007e68a0 _$E195
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e6660 _$E200
+// FUNCTION: STBC 0x007e6660 _$E212
 // FUNCTION: STBC 0x007e5cb0 _$E17
 // FUNCTION: STBC 0x007e5cd0 _$E15
 // FUNCTION: STBC 0x007e5ce0 _$E23
 // FUNCTION: STBC 0x007e5d00 _$E21
 
-// FUNCTION: STBC 0x007e3630 _$E191
-// FUNCTION: STBC 0x007e3650 _$E188
+// FUNCTION: STBC 0x007e3630 _$E202
+// FUNCTION: STBC 0x007e3650 _$E199
 // DATA: STBC 0x9A1870 ?rtti@NiNode@@2VNiRTTI@@B
 const NiRTTI NiNode::rtti( "NiNode", &NiAVObject::rtti );
 
@@ -652,10 +652,10 @@ otherwise the other object's tree is descended, or the bounds decide.
 ================
 */
 // FUNCTION: STBC 0x7E4B00
-bool NiNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiNode::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
+	NiCollisionGroup::Record childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
 
 	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return false;
@@ -691,18 +691,18 @@ and the collision goes to the roots' callbacks.
 ================
 */
 // FUNCTION: STBC 0x7E4BD0
-int NiNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+int NiNode::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
+	NiCollisionGroup::Record childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
 
 	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	if ( GetPropagationMode() == PROPAGATE_NONE ) {
 		if ( other->GetPropagationMode() == PROPAGATE_NONE ) {
-			NiCollisionIntersect intersect;
+			NiCollisionGroup::Intersect intersect;
 			if ( BoundingVolumeFindIntersect( deltaTime, other, intersect.time, intersect.point, true, intersect.normal0,
 									 intersect.normal1 ) ) {
 				intersect.root0 = record0.GetRoot();
@@ -719,13 +719,13 @@ int NiNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiColli
 			NiAVObject *child = children.GetAt( i );
 			if ( child ) {
 				childRecord.SetObject( child );
-				if ( child->FindCollisions( deltaTime, childRecord, record1 ) == TERMINATE_COLLISIONS ) {
-					return TERMINATE_COLLISIONS;
+				if ( child->FindCollisions( deltaTime, childRecord, record1 ) == NiCollisionGroup::TERMINATE_COLLISIONS ) {
+					return NiCollisionGroup::TERMINATE_COLLISIONS;
 				}
 			}
 		}
 	}
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }
 
 /*

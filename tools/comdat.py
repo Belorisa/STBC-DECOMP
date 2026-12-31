@@ -7,6 +7,7 @@ out against a retail gap.
     python tools/comdat.py layout game/SetManager 0x417E00    # ... fitted against retail from that address
     python tools/comdat.py order game/SetManager              # the unit's emission order against retail's
     python tools/comdat.py order game/SetManager --all        # ... every section, not only those out of order
+    python tools/comdat.py census [--json F]                  # the count of order mode over every game and engine unit
 
 Search mode: for each COMDAT function in the unit's object (build/obj/<unit>.obj), the bytes with their relocation
 fields masked are searched for in retail's .text at 16-byte function boundaries. A hit is a candidate
@@ -301,6 +302,52 @@ def order_rows(secs, run):
     return rows
 
 
+def out_of_order(secs):
+    """(how many of a unit's [(name, address or None)] in object order have a retail address, the names and addresses
+    of those off the longest rising run)."""
+    run = set(rising_run([a for _, a in secs]))
+    return (sum(1 for _, a in secs if a is not None),
+            [(n, a) for i, (n, a) in enumerate(secs) if a is not None and i not in run])
+
+
+def cmd_census(argv):
+    """Order mode's functions line over every game/ and netimmerse/ unit, in one process, on the objects of the last
+    whole-tree build. A report: it always exits 0 when it could count."""
+    import argparse
+    import json
+    ap = argparse.ArgumentParser(prog="comdat.py census")
+    ap.add_argument("--json", metavar="F", help="write {unit: [[name, address], ...]} of the functions out of order")
+    a = ap.parse_args(argv)
+    src = decomp.source_files()
+    objs = {u: decomp.BUILD / "obj" / (u + ".obj") for u in src if u.startswith(("game/", "netimmerse/"))}
+    objs = {u: p for u, p in objs.items() if p.exists()}
+    if not objs:
+        sys.exit("no objects: run `python tools/decomp.py build` first")
+    placed, out = 0, {}
+    for unit in decomp.load_units(objs, src).values():
+        if unit.name not in objs:
+            continue
+        by_name = {}
+        for e in unit.entries:
+            if Path(e.path) == src[unit.name] or getattr(e, "bind", None) == unit.name:
+                by_name.setdefault(e.decorated or e.name, []).append(e.addr)
+        secs = []
+        for sec, sym in code_sections(load_obj(unit.name)[1]):
+            if sym is None or sec.size == 0 or kind_of(sec, sym) in ("funclet", "$E"):
+                continue
+            addrs = by_name.get(sym.name) or by_name.get(decomp.qualified(sym.name)) or []
+            secs.append((sym.name, min(addrs) if addrs else None))
+        n, bad = out_of_order(secs)
+        placed += n
+        if bad:
+            out[unit.name] = bad
+    if a.json:
+        Path(a.json).write_text(json.dumps(out, indent=0), encoding="utf-8")
+    print("function order: %d of %d functions out of retail's order, in %d units" % (
+        sum(map(len, out.values())), placed, len(out)))
+    return 0
+
+
 def cmd_order(argv):
     import argparse
     ap = argparse.ArgumentParser(prog="comdat.py order")
@@ -419,6 +466,8 @@ def main(argv):
         sys.exit(__doc__)
     if argv[0] == "order":
         return cmd_order(argv[1:])
+    if argv[0] == "census":
+        return cmd_census(argv[1:])
     if argv[0] == "layout":
         if len(argv) < 2:
             sys.exit(__doc__)

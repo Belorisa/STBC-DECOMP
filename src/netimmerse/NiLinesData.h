@@ -26,6 +26,12 @@
 
 class NiLinesData : public NiGeometryData {
 public:
+	// FUNCTION: STBC 0x7FE900 ?GetRTTI@NiLinesData@@UBEPBVNiRTTI@@XZ @netimmerse/NiLinesData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiLinesData );
+public:
+
 	/*
 	================
 	NiLinesData::LinkRecord
@@ -34,15 +40,10 @@ public:
 	vtable of its own (0x899D80). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x007FE560 ??_GLinkRecord@NiLinesData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007FE560 ??_GLinkRecord@NiLinesData@@UAEPAXI@Z @netimmerse/NiLinesData
+	// FUNCTION: STBC 0x7FE580 ??1LinkRecord@NiLinesData@@UAE@XZ @netimmerse/NiLinesData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7FE900 ?GetRTTI@NiLinesData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -74,12 +75,21 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiLinesData *dest );
-
 	unsigned char *			flags;		// per vertex: connected to the next
 };
 
 NiRegisterStream( NiLinesData );
+
+/*
+================
+NiLinesData::CalculateNormals
+
+Lines have no normals.
+================
+*/
+// FUNCTION: STBC 0x7FE940 ?CalculateNormals@NiLinesData@@UAEXXZ @netimmerse/NiLinesData
+inline void NiLinesData::CalculateNormals() {
+}
 
 /*
 ================

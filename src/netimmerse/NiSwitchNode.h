@@ -31,6 +31,12 @@
 // FUNCTION: STBC 0x7FCE70 ??1NiSwitchNode@@UAE@XZ @netimmerse/NiSwitchNode
 class NiSwitchNode : public NiNode {
 public:
+	// FUNCTION: STBC 0x7FCE40 ?GetRTTI@NiSwitchNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiSwitchNode
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSwitchNode );
+public:
+
 	/*
 	================
 	NiSwitchNode::LinkRecord
@@ -42,16 +48,10 @@ public:
 	record and stores the vptr 0x899C84 last.
 	================
 	*/
-	// FUNCTION: STBC 0x7FC9B0 ??_GLinkRecord@NiSwitchNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FC9D0 ??1LinkRecord@NiSwitchNode@@UAE@XZ
+	// FUNCTION: STBC 0x7FC9B0 ??_GLinkRecord@NiSwitchNode@@UAEPAXI@Z @netimmerse/NiSwitchNode
+	// FUNCTION: STBC 0x7FC9D0 ??1LinkRecord@NiSwitchNode@@UAE@XZ @netimmerse/NiSwitchNode
 	class LinkRecord : public NiNode::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7FCE40 ?GetRTTI@NiSwitchNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiSwitchNode
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -63,8 +63,8 @@ public:
 
 	virtual void			UpdateDownwardPass( float time );
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 protected:
 	virtual void			OnPreDisplay( NiCamera *camera );
@@ -80,8 +80,14 @@ public:
 
 							NiSwitchNode();
 
-	// the active child; -1 for none
-	void					SetIndex( int index_ ) { index = index_; }
+	// the active child; -1 for none, and an index past the children is ignored
+	// (Gamebryo 1.1.2's text). Retail has no caller; the SDK's STBCExporter.dlu
+	// expands it (0x100294C0)
+	void					SetIndex( int index_ ) {
+								if ( index_ >= -1 && index_ < (int)children.GetSize() ) {
+									index = index_;
+								}
+							}
 	int						GetIndex() const { return index; }
 	// the child at the index, or NULL when the index is out of range
 	// (Gamebryo lineage name). Retail compares the size against the index
@@ -109,8 +115,6 @@ protected:
 		UPDATE_ONLY_ACTIVE_MASK	= 0x0020,
 		UPDATE_ONLY_ACTIVE_POS	= 5
 	};
-
-	void					CopyMembers( NiSwitchNode *dest );
 
 	// the children's bound in the node's model space (name invented)
 	void					UpdateModelBound();

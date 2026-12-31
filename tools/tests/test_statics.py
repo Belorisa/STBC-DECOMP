@@ -138,6 +138,96 @@ class RenumberRefresh(unittest.TestCase):
         self.assertEqual(asked, [])
 
 
+class Symbol:
+    def __init__(self, name, section, storage=2, function=False):
+        self.name, self.section, self.storage, self.is_function = name, section, storage, function
+        self.value, self.defined = 0, section > 0
+
+
+class Section:
+    def __init__(self, name=".text", relocs=(), code=False, flags=0):
+        self.name, self.relocs, self.is_code, self.flags = name, list(relocs), code, flags
+
+
+class Initialisers:
+    """An object of three initialisers: NiNode's registration (a stub entering its body), the unit's own class static
+    and a file static, their `.CRT$XCU` entries in that order."""
+
+    def __init__(self):
+        self.symbols = {
+            0: Symbol("_$E1", 1, 3, True), 1: Symbol("_$E2", 2, 3, True),
+            2: Symbol("?RegisterLoader@NiNode@@SAHXZ", 0, 2, True), 3: Symbol("_NiNoderegisterloaderreturn", 5, 3),
+            4: Symbol("_$E7", 3, 3, True), 5: Symbol("_$S6", 5, 3), 6: Symbol("?handlers@Game@@1VTable@@A", 5),
+            7: Symbol("_$E9", 4, 3, True), 8: Symbol("_pool", 5, 3)}
+        self.sections = [Section(relocs=[(1, 1, 20)], code=True), Section(relocs=[(1, 2, 20), (6, 3, 6)], code=True),
+                         Section(relocs=[(1, 5, 6), (6, 6, 6)], code=True), Section(relocs=[(1, 8, 6)], code=True),
+                         Section(".bss"), Section(".CRT$XCU", [(0, 0, 6), (4, 4, 6)]), Section(".CRT$XCU", [(0, 7, 6)])]
+
+    def section(self, number):
+        return self.sections[number - 1]
+
+    def function_extent(self, sym):
+        return 0, 16
+
+
+class Order(unittest.TestCase):
+    """order: a unit's `.CRT$XCU` entries against retail's table."""
+
+    PLACES = {0x401000 + 16 * k: k for k in range(8)}
+
+    def entries(self, *places):
+        return [("_$E%d" % k, None if p is None else 0x401000 + 16 * p, "Ni%d" % p if p is not None else "NiX",
+                 statics.HEADER) for k, p in enumerate(places)]
+
+    def test_entries_are_read_in_the_order_they_run(self):
+        obj = Initialisers()
+        self.assertEqual([s.name for s in statics.xcu_entries(obj)], ["_$E1", "_$E7", "_$E9"])
+
+    def test_what_an_entry_registers_and_whose_it_is(self):
+        obj = Initialisers()
+        stub, own, file_static = statics.xcu_entries(obj)
+        self.assertEqual(statics.registers(obj, stub), ("NiNode", statics.HEADER))
+        self.assertEqual(statics.registers(obj, own), ("Game::handlers", statics.OWN))
+        self.assertEqual(statics.registers(obj, file_static, "static Pool\tpool;\n"), ("pool", statics.OWN))
+        self.assertEqual(statics.registers(obj, file_static, "\tpool.Clear();\n"), ("pool", statics.HEADER))
+
+    def test_a_unit_in_order(self):
+        rep = statics.order_report(self.entries(0, 1, None, 4), self.PLACES)
+        self.assertEqual((rep["out"], rep["cause"], rep["lacking"]), ([], "", 2))
+        self.assertEqual(rep["unplaced"], ["_$E2 (NiX)"])
+
+    def test_a_unit_put_out_of_order(self):
+        rep = statics.order_report(self.entries(0, 5, 1, 2), self.PLACES)
+        self.assertEqual([(o["entry"], o["registers"]) for o in rep["out"]], [("_$E1", "Ni5")])
+        self.assertEqual(rep["out"][0]["place"], "retail: after Ni2, before (end)")
+        self.assertEqual(rep["cause"], "header")
+
+    def test_an_entry_without_a_place_hides_no_disorder(self):
+        self.assertTrue(statics.order_report(self.entries(5, None, 1, 2), self.PLACES)["out"])
+
+    def test_check_fails_on_a_new_unit_only(self):
+        bad = statics.order_report(self.entries(0, 5, 1, 2), self.PLACES)
+        good = statics.order_report(self.entries(0, 1), self.PLACES)
+        listed = statics.read_order_list("# heading\n\ngame/A: Ni5  # header\n")
+        self.assertEqual(statics.order_check({"game/A": bad, "game/B": good}, listed), ([], []))
+        self.assertEqual(statics.order_check({"game/A": bad, "game/B": bad}, listed)[0], ["game/B"])
+
+    def test_check_only_mentions_a_listed_unit_that_changed(self):
+        bad = statics.order_report(self.entries(0, 5, 1, 2), self.PLACES)
+        good = statics.order_report(self.entries(0, 1), self.PLACES)
+        listed = {"game/A": "game/A: NiOther  # header", "game/B": "game/B: Ni5  # header", "game/C": "game/C: Ni5"}
+        new, notes = statics.order_check({"game/A": bad, "game/B": good}, listed, {"game/C": "no object"})
+        self.assertEqual(new, [])
+        self.assertEqual([n.split(":")[0] for n in notes], ["other entries out of place than listed",
+                                                             "in order now, take its line out"])
+
+    def test_the_committed_list_reads(self):
+        listed = statics.read_order_list(statics.INCLUDE_ORDER.read_text(encoding="utf-8"))
+        self.assertTrue(listed)
+        for unit, line in listed.items():
+            self.assertRegex(line, r"^%s: .+  # (own static|header|own static and header)$" % unit)
+
+
 if __name__ == "__main__":
     unittest.main()
 

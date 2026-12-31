@@ -25,24 +25,30 @@
 #define CT_TG_OBJ_PTR_EVENT		0x10C
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00403320 ??_GTGObjPtrEvent@@UAEPAXI@Z @game/Game
-// FUNCTION: STBC 0x00403350 ??1TGObjPtrEvent@@UAE@XZ @game/Game
+// FUNCTION: STBC 0x00403320 ??_GTGObjPtrEvent@@UAEPAXI@Z @game/LoadEpisodeAction
+// FUNCTION: STBC 0x00403350 ??1TGObjPtrEvent@@UAE@XZ @game/LoadEpisodeAction
 class TGObjPtrEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x00403290 ??0TGObjPtrEvent@@QAE@J@Z @game/Game
+	// FUNCTION: STBC 0x00403290 ??0TGObjPtrEvent@@QAE@J@Z @game/LoadEpisodeAction
 					TGObjPtrEvent( long id = 0 ) : TGEvent( id ) { objectID = 0; }
 
 	// TGObject
-	// FUNCTION: STBC 0x004032b0 ?GetObjType@TGObjPtrEvent@@UAEHXZ @game/Game
+	// FUNCTION: STBC 0x004032b0 ?GetObjType@TGObjPtrEvent@@UAEHXZ @game/LoadEpisodeAction
 	virtual int		GetObjType( void ) { return CT_TG_OBJ_PTR_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004032c0 ?IsTypeOf@TGObjPtrEvent@@UAE_NH@Z @game/LoadEpisodeAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_OBJ_PTR_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x004032f0 ?GetClassName@TGObjPtrEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x004032f0 ?GetClassNameA@TGObjPtrEvent@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetClassName( void ) { return "TGObjPtrEvent"; }
-	// FUNCTION: STBC 0x00403300 ?GetSwigTypeName@TGObjPtrEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x00403300 ?GetSwigTypeName@TGObjPtrEvent@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGObjPtrEvent"; }
-	// FUNCTION: STBC 0x00403310 ?GetPythonClassName@TGObjPtrEvent@@UAEPADXZ @game/Game
+	// FUNCTION: STBC 0x00403310 ?GetPythonClassName@TGObjPtrEvent@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetPythonClassName( void ) { return "TGObjPtrEventPtr"; }
 
 	// TGEvent
@@ -59,18 +65,5 @@ public:
 protected:
 	long			objectID;				// 0x28
 };
-
-/*
-================
-TGObjPtrEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004032c0 ?IsTypeOf@TGObjPtrEvent@@UAE_NH@Z @game/Game
-inline bool TGObjPtrEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_OBJ_PTR_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGOBJPTREVENT_H__ */

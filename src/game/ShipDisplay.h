@@ -28,7 +28,7 @@ class STFillGauge;
 #define CT_SHIP_DISPLAY		0x811D
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00546bf0 ??_GShipDisplay@@UAEPAXI@Z
+// FUNCTION: STBC 0x00546bf0 ??_GShipDisplay@@UAEPAXI@Z @game/ShipDisplay
 class ShipDisplay : public STStylizedWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -40,26 +40,32 @@ public:
 					ShipDisplay( void );
 	// The script-side constructor (the SWIG wrapper ShipDisplay_Create expands it).
 	static ShipDisplay *	Create( void ) { return new ShipDisplay; }
-	// FUNCTION: STBC 0x00546c20 ??1ShipDisplay@@UAE@XZ
+	// FUNCTION: STBC 0x00546c20 ??1ShipDisplay@@UAE@XZ @game/ShipDisplay
 	virtual			~ShipDisplay( void ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x00546b30 ?GetObjType@ShipDisplay@@UAEHXZ
+	// FUNCTION: STBC 0x00546b30 ?GetObjType@ShipDisplay@@UAEHXZ @game/ShipDisplay
 	virtual int		GetObjType( void ) { return CT_SHIP_DISPLAY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00546b40 ?IsTypeOf@ShipDisplay@@UAE_NH@Z @game/ShipDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIP_DISPLAY ) {
+			return true;
+		}
+		return STStylizedWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00546bb0 ?GetClassName@ShipDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00546bb0 ?GetClassNameA@ShipDisplay@@UAEPADXZ @game/ShipDisplay
 	virtual char *	GetClassName( void ) { return "ShipDisplay"; }
-	// FUNCTION: STBC 0x00546bc0 ?GetSwigTypeName@ShipDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00546bc0 ?GetSwigTypeName@ShipDisplay@@UAEPADXZ @game/ShipDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_ShipDisplay"; }
-	// FUNCTION: STBC 0x00546bd0 ?GetPythonClassName@ShipDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00546bd0 ?GetPythonClassName@ShipDisplay@@UAEPADXZ @game/ShipDisplay
 	virtual char *	GetPythonClassName( void ) { return "ShipDisplayPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00546be0 ?GetClassHandlers@ShipDisplay@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00546be0 ?GetClassHandlers@ShipDisplay@@UAEPAVTGEventHandlerTable@@XZ @game/ShipDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static void		RegisterHandlerNames( void );		// invented name
@@ -91,18 +97,5 @@ protected:
 	DamageDisplay *	damageDisplay;			// 0xB4
 	STFillGauge *	healthGauge;			// 0xB8
 };
-
-/*
-================
-ShipDisplay::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00546b40 ?IsTypeOf@ShipDisplay@@UAE_NH@Z
-inline bool ShipDisplay::IsTypeOf( int type ) {
-	if ( type == CT_SHIP_DISPLAY ) {
-		return true;
-	}
-	return STStylizedWindow::IsTypeOf( type );
-}
 
 #endif /* !__SHIPDISPLAY_H__ */

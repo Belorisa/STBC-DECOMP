@@ -13,7 +13,7 @@ kinds, and the difference matters:
 
 A function counts as matched only when it compiles to exactly the original bytes, so a matched function's own
 instructions are right. It can still hide a mistake in what the bytes don't show, such as which object a variable
-belongs to: some of the bugs found by playing, below, were of that kind. And a few functions (29 on 2026-12-28) are not matched yet:
+belongs to: some of the bugs found by playing, below, were of that kind. And a few functions (the count is in [project-status.md](project-status.md)) are not matched yet:
 their source is written and compiles to *almost* the original
 code. "Almost" usually means the compiler made a different choice (a register, an order), but sometimes it means the
 source really says something different. The byte check can't tell those two apart, so two other checks look for
@@ -58,8 +58,8 @@ an order, a sign. That is exactly the kind of difference a reader would never no
 The last row is a lesson of its own: changes made only to get closer to the original bytes can quietly change
 behaviour. The behaviour checker now runs after every round of work.
 
-On 2026-12-28 the checker found no difference in any of the 29 functions still not matched. Its trials reached less
-than a third of the code in four of them, so for those it says little. In some others most trials ended early on both
+The checker found no difference in any of the functions that were still not matched when it last ran over all of them. Its trials
+reached less than a third of the code in four, so for those it says little. In some others most trials ended early on both
 sides (a fault, or the step limit): in `MetaVolumePolygonizer::FloodGroup` only 1 of 40 ran to the end.
 
 ## Our mistakes, found by playing the rebuilt game
@@ -103,7 +103,7 @@ These are described in full, with how to reproduce them, in [original-bugs.md](o
 
 While rebuilding the code we found many smaller defects, too small to notice in play or harmless in practice. Each one
 is kept exactly as the original has it and marked in the source with a comment starting `// BUG:`, so anyone can find
-them with a search. There are 398 such notes in 201 files. 68 of them mark code that is merely redundant (the
+them with a search. There are about 400 such notes in 200 files. Some 70 of them mark code that is merely redundant (the
 original does the same thing twice); the rest are real defects, for example:
 
 - memory that is never freed on an error path (a directory listing, a dialogue line, a copied key);

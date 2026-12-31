@@ -57,8 +57,8 @@ struct PrecreatedShip {
 #define ET_FIRST_MISSION_SCRIPT_EVENT	0x80C001
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004082d0 ??_GMission@@UAEPAXI@Z
-// FUNCTION: STBC 0x00408300 ??1Mission@@UAE@XZ
+// FUNCTION: STBC 0x004082d0 ??_GMission@@UAEPAXI@Z @game/Mission
+// FUNCTION: STBC 0x00408300 ??1Mission@@UAE@XZ @game/Mission
 class Mission : public ScriptObject {
 public:
 					Mission( char *script );
@@ -67,18 +67,29 @@ public:
 	virtual			~Mission( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00408230 ?GetObjType@Mission@@UAEHXZ @game/Mission
+	virtual int		GetObjType( void ) { return CT_MISSION; }
+	// FUNCTION: STBC 0x00408240 ?IsTypeOf@Mission@@UAE_NH@Z @game/Mission
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MISSION ) {
+			return true;
+		}
+		return ScriptObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00408290 ?GetClassNameA@Mission@@UAEPADXZ @game/Mission
+	virtual char *	GetClassName( void ) { return "Mission"; }
+	// FUNCTION: STBC 0x004082a0 ?GetSwigTypeName@Mission@@UAEPADXZ @game/Mission
+	virtual char *	GetSwigTypeName( void ) { return "_p_Mission"; }
+	// FUNCTION: STBC 0x004082b0 ?GetPythonClassName@Mission@@UAEPADXZ @game/Mission
+	virtual char *	GetPythonClassName( void ) { return "MissionPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004082c0 ?GetClassHandlers@Mission@@UAEPAVTGEventHandlerTable@@XZ @game/Mission
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

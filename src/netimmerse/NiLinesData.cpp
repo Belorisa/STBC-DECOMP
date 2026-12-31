@@ -5,19 +5,19 @@
 #include "NiLinesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fe860 _$E89
+// FUNCTION: STBC 0x007fe860 _$E92
 // FUNCTION: STBC 0x007fe880 _$E17
 // FUNCTION: STBC 0x007fe8a0 _$E15
 // FUNCTION: STBC 0x007fe8b0 _$E23
 // FUNCTION: STBC 0x007fe8d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe8e0 _$E64
-// FUNCTION: STBC 0x007fe8f0 _$E72
-// FUNCTION: STBC 0x007fe930 _$E76
+// FUNCTION: STBC 0x007fe8e0 _$E67
+// FUNCTION: STBC 0x007fe8f0 _$E75
+// FUNCTION: STBC 0x007fe930 _$E79
 
-// FUNCTION: STBC 0x007fe1f0 _$E82
-// FUNCTION: STBC 0x007fe210 _$E79
+// FUNCTION: STBC 0x007fe1f0 _$E85
+// FUNCTION: STBC 0x007fe210 _$E82
 // DATA: STBC 0x9A2100 ?rtti@NiLinesData@@2VNiRTTI@@B
 const NiRTTI NiLinesData::rtti( "NiLinesData", &NiGeometryData::rtti );
 
@@ -215,15 +215,4 @@ void NiLinesData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiGeometryData::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
 	strings->Add( NiGetViewerString( "m_pFlags", flags ) );
-}
-
-/*
-================
-NiLinesData::CalculateNormals
-
-Lines have no normals.
-================
-*/
-// FUNCTION: STBC 0x7FE940
-void NiLinesData::CalculateNormals() {
 }

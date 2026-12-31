@@ -22,9 +22,15 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F44E0 ??_GNiAmbientLight@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F44E0 ??_GNiAmbientLight@@UAEPAXI@Z @netimmerse/NiAmbientLight
 class NiAmbientLight : public NiLight {
 public:
+	// FUNCTION: STBC 0x007F44D0 ?GetRTTI@NiAmbientLight@@UBEPBVNiRTTI@@XZ @netimmerse/NiAmbientLight
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAmbientLight );
+public:
+
 	/*
 	================
 	NiAmbientLight::LinkRecord
@@ -34,16 +40,10 @@ public:
 	class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7F4230 ??_GLinkRecord@NiAmbientLight@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F4250 ??1LinkRecord@NiAmbientLight@@UAE@XZ
+	// FUNCTION: STBC 0x7F4230 ??_GLinkRecord@NiAmbientLight@@UAEPAXI@Z @netimmerse/NiAmbientLight
+	// FUNCTION: STBC 0x7F4250 ??1LinkRecord@NiAmbientLight@@UAE@XZ @netimmerse/NiAmbientLight
 	class LinkRecord : public NiLight::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x007F44D0 ?GetRTTI@NiAmbientLight@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -55,8 +55,7 @@ public:
 
 	virtual					~NiAmbientLight();
 
-	// FUNCTION: STBC 0x007F4510 ?GetEffectType@NiAmbientLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
-	virtual EffectType		GetEffectType() const { return AMBIENT_LIGHT; }
+	virtual EffectType		GetEffectType() const;
 
 							NiAmbientLight();
 
@@ -65,11 +64,18 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiAmbientLight *dest );
 };
 
 NiRegisterStream( NiAmbientLight );
+
+/*
+================
+NiAmbientLight::GetEffectType
+================
+*/
+// FUNCTION: STBC 0x007F4510 ?GetEffectType@NiAmbientLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @netimmerse/NiAmbientLight
+inline NiDynamicEffect::EffectType NiAmbientLight::GetEffectType() const {
+	return AMBIENT_LIGHT;
+}
 
 #endif /* !__NIAMBIENTLIGHT_H__ */

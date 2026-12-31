@@ -47,31 +47,43 @@ public:
 	virtual			~ScriptObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00409dd0 ?GetObjType@ScriptObject@@UAEHXZ @game/ScriptObject
+	virtual int		GetObjType( void ) { return CT_SCRIPT_OBJECT; }
+	// Derived classes inline it into their own IsTypeOf.
+	// FUNCTION: STBC 0x00409de0 ?IsTypeOf@ScriptObject@@UAE_NH@Z @game/ScriptObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SCRIPT_OBJECT ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00409e20 ?GetClassNameA@ScriptObject@@UAEPADXZ @game/ScriptObject
+	virtual char *	GetClassName( void ) { return "ScriptObject"; }
+	// FUNCTION: STBC 0x00409e30 ?GetSwigTypeName@ScriptObject@@UAEPADXZ @game/ScriptObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_ScriptObject"; }
+	// FUNCTION: STBC 0x00409e40 ?GetPythonClassName@ScriptObject@@UAEPADXZ @game/ScriptObject
+	virtual char *	GetPythonClassName( void ) { return "ScriptObjectPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00409e50 ?GetClassHandlers@ScriptObject@@UAEPAVTGEventHandlerTable@@XZ @game/ScriptObject
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// The stages of the script's life, each a call of the module function
 	// of that name.
-	// FUNCTION: STBC 0x4040D0 ?PreLoadAssets@ScriptObject@@UAEXXZ
+	// FUNCTION: STBC 0x4040D0 ?PreLoadAssets@ScriptObject@@UAEXXZ @game/Episode
 	virtual void	PreLoadAssets( void ) { CallScriptFunction( "PreLoadAssets" ); }
 	virtual void	Initialize( TGEvent *event );
-	// FUNCTION: STBC 0x4040E0 ?Load@ScriptObject@@UAEXXZ
+	// FUNCTION: STBC 0x4040E0 ?Load@ScriptObject@@UAEXXZ @game/Episode
 	virtual void	Load( void ) { CallScriptFunction( "Load" ); }
-	// FUNCTION: STBC 0x408210 ?OnIdle@ScriptObject@@UAEXXZ
+	// FUNCTION: STBC 0x408210 ?OnIdle@ScriptObject@@UAEXXZ @game/Mission
 	virtual void	OnIdle( void ) { if ( onIdleFunc != NULL ) { CallScriptFunction( "OnIdle" ); } }
-	// FUNCTION: STBC 0x4040F0 ?Unload@ScriptObject@@UAEXXZ
+	// FUNCTION: STBC 0x4040F0 ?Unload@ScriptObject@@UAEXXZ @game/Episode
 	virtual void	Unload( void ) { CallScriptFunction( "Unload" ); }
 	virtual void	Terminate( TGEvent *event );
 	virtual void	AddPersistentModule( char *module );
@@ -110,20 +122,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-ScriptObject::IsTypeOf
-
-Derived classes inline it into their own IsTypeOf.
-================
-*/
-// FUNCTION: STBC 0x00409de0 @game/ScriptObject
-inline bool ScriptObject::IsTypeOf( int type ) {
-	if ( type == CT_SCRIPT_OBJECT ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 #endif /* !__SCRIPTOBJECT_H__ */

@@ -66,7 +66,7 @@ enum editorMenu_t {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004411d0 ??_GEditor@@UAEPAXI@Z
+// FUNCTION: STBC 0x004411d0 ??_GEditor@@UAEPAXI@Z @game/UtopiaModule
 class Editor : public MainWindow {
 public:
 	// FUNCTION: STBC 0x004410f0 ??0Editor@@QAE@J@Z @game/UtopiaModule
@@ -75,24 +75,24 @@ public:
 	virtual			~Editor( void );
 
 	// TGObject; the out-of-line copies are at 0x441120 to 0x4411C0
-	// FUNCTION: STBC 0x00441120 ?GetObjType@Editor@@UAEHXZ
+	// FUNCTION: STBC 0x00441120 ?GetObjType@Editor@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_EDITOR; }
-	// FUNCTION: STBC 0x00441130 ?IsTypeOf@Editor@@UAE_NH@Z
+	// FUNCTION: STBC 0x00441130 ?IsTypeOf@Editor@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
 		if ( type == CT_EDITOR ) {
 			return true;
 		}
 		return MainWindow::IsTypeOf( type );
 	}
-	// FUNCTION: STBC 0x00441190 ?GetClassName@Editor@@UAEPADXZ
+	// FUNCTION: STBC 0x00441190 ?GetClassNameA@Editor@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Editor"; }
-	// FUNCTION: STBC 0x004411a0 ?GetSwigTypeName@Editor@@UAEPADXZ
+	// FUNCTION: STBC 0x004411a0 ?GetSwigTypeName@Editor@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_Editor"; }
-	// FUNCTION: STBC 0x004411b0 ?GetPythonClassName@Editor@@UAEPADXZ
+	// FUNCTION: STBC 0x004411b0 ?GetPythonClassName@Editor@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "EditorPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x004411c0 ?GetClassHandlers@Editor@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x004411c0 ?GetClassHandlers@Editor@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }

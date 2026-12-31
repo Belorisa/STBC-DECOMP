@@ -36,10 +36,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0043f7d0 ?GetObjType@StartFiringEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_START_FIRING_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043f7e0 ?IsTypeOf@StartFiringEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_START_FIRING_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0043f810 ?GetClassName@StartFiringEvent@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043f810 ?GetClassNameA@StartFiringEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "StartFiringEvent"; }
 	// FUNCTION: STBC 0x0043f820 ?GetSwigTypeName@StartFiringEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_StartFiringEvent"; }
@@ -63,18 +69,5 @@ protected:
 	int				unknown2C;			// 0x2C cleared by the constructor; nothing reads it
 	NiPoint3		offset;				// 0x30 where on the target to fire (invented name)
 };
-
-/*
-================
-StartFiringEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043f7e0 ?IsTypeOf@StartFiringEvent@@UAE_NH@Z @game/UtopiaModule
-inline bool StartFiringEvent::IsTypeOf( int type ) {
-	if ( type == CT_START_FIRING_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__STARTFIRINGEVENT_H__ */

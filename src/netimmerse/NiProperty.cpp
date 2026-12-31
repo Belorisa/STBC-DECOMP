@@ -6,21 +6,21 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007dbe60 _$E82
+// FUNCTION: STBC 0x007dbe60 _$E85
 // FUNCTION: STBC 0x007dbe80 _$E17
 // FUNCTION: STBC 0x007dbea0 _$E15
 // FUNCTION: STBC 0x007dbeb0 _$E23
 // FUNCTION: STBC 0x007dbed0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dbee0 _$E53
-// FUNCTION: STBC 0x007dbef0 _$E57
-// FUNCTION: STBC 0x007dbf00 _$E61
-// FUNCTION: STBC 0x007dbf10 _$E65
-// FUNCTION: STBC 0x007dbf20 _$E69
+// FUNCTION: STBC 0x007dbee0 _$E56
+// FUNCTION: STBC 0x007dbef0 _$E60
+// FUNCTION: STBC 0x007dbf00 _$E64
+// FUNCTION: STBC 0x007dbf10 _$E68
+// FUNCTION: STBC 0x007dbf20 _$E72
 
-// FUNCTION: STBC 0x007dbac0 _$E75
-// FUNCTION: STBC 0x007dbae0 _$E72
+// FUNCTION: STBC 0x007dbac0 _$E78
+// FUNCTION: STBC 0x007dbae0 _$E75
 // DATA: STBC 0x9A1528 ?rtti@NiProperty@@2VNiRTTI@@B
 const NiRTTI NiProperty::rtti( "NiProperty", &NiObjectNET::rtti );
 

@@ -41,15 +41,25 @@ public:
 	virtual			~TGTimer( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006dd030 ?GetObjType@TGTimer@@UAEHXZ @game/TGTimer
+	virtual int		GetObjType( void ) { return CT_TGTIMER; }
+	// FUNCTION: STBC 0x006dd040 ?IsTypeOf@TGTimer@@UAE_NH@Z @game/TGTimer
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TGTIMER ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006dd060 ?GetClassNameA@TGTimer@@UAEPADXZ @game/TGTimer
+	virtual char *	GetClassName( void ) { return "TGTimer"; }
+	// FUNCTION: STBC 0x006dd070 ?GetSwigTypeName@TGTimer@@UAEPADXZ @game/TGTimer
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGTimer"; }
+	// FUNCTION: STBC 0x006dd080 ?GetPythonClassName@TGTimer@@UAEPADXZ @game/TGTimer
+	virtual char *	GetPythonClassName( void ) { return "TGTimerPtr"; }
 
 	static TGTimer *	Create( void ) { return new TGTimer; }
 
@@ -98,7 +108,7 @@ protected:
 	TGEvent *		event;					// 0x18 a reference held; an ID between UnSerialize and PostFixUp
 	TGTimer *		nextTimer;				// 0x1C (SWON's m_pNextTimer: Tesla_pt.exe 0xD374CD, TGTimer.cpp) the next timer due in the manager's list; an ID between UnSerialize and PostFixUp
 
-	friend class TGTimerList;
+	friend class TGTimerQueue;
 	friend class TGTimerManager;
 
 	// Every live timer, by ID.

@@ -35,7 +35,7 @@ class TGObject;
 class TGKeyboardEvent;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00550dd0 ??_GEngRepairPane@@UAEPAXI@Z
+// FUNCTION: STBC 0x00550dd0 ??_GEngRepairPane@@UAEPAXI@Z @game/EngRepairPane
 class EngRepairPane : public TGPane {
 public:
 	// The pane's children, in the order the constructor adds them (the SWIG
@@ -54,20 +54,26 @@ public:
 	virtual			~EngRepairPane( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00550d00 ?GetObjType@EngRepairPane@@UAEHXZ
+	// FUNCTION: STBC 0x00550d00 ?GetObjType@EngRepairPane@@UAEHXZ @game/EngRepairPane
 	virtual int		GetObjType( void ) { return CT_ENG_REPAIR_PANE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00550d10 ?IsTypeOf@EngRepairPane@@UAE_NH@Z @game/EngRepairPane
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ENG_REPAIR_PANE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00550d70 ?GetClassName@EngRepairPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00550d70 ?GetClassNameA@EngRepairPane@@UAEPADXZ @game/EngRepairPane
 	virtual char *	GetClassName( void ) { return "EngRepairPane"; }
-	// FUNCTION: STBC 0x00550d80 ?GetSwigTypeName@EngRepairPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00550d80 ?GetSwigTypeName@EngRepairPane@@UAEPADXZ @game/EngRepairPane
 	virtual char *	GetSwigTypeName( void ) { return "_p_EngRepairPane"; }
-	// FUNCTION: STBC 0x00550d90 ?GetPythonClassName@EngRepairPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00550d90 ?GetPythonClassName@EngRepairPane@@UAEPADXZ @game/EngRepairPane
 	virtual char *	GetPythonClassName( void ) { return "EngRepairPanePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00550da0 ?GetClassHandlers@EngRepairPane@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00550da0 ?GetClassHandlers@EngRepairPane@@UAEPAVTGEventHandlerTable@@XZ @game/EngRepairPane
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject

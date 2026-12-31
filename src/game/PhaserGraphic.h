@@ -73,7 +73,7 @@ The beam's tube: rings of numSides vertices along its length, its
 texture scrolled at the property's texture speed.
 ================
 */
-// FUNCTION: STBC 0x004e4e50 ??_GPhaserBeam@@UAEPAXI@Z
+// FUNCTION: STBC 0x004e4e50 ??_GPhaserBeam@@UAEPAXI@Z @game/PhaserGraphic
 class PhaserBeam : public NiTriShape {
 public:
 							PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerShellColor, const NiColorA &outerCoreColor, const NiColorA &innerCoreColor,
@@ -126,8 +126,8 @@ coloured from the property's colours, that picks against the ship's set.
 */
 // The implicit destructor only destroys the pick; the constructor emits it
 // with the vtable.
-// FUNCTION: STBC 0x004e67a0 ??_GPhaserGlow@@UAEPAXI@Z
-// FUNCTION: STBC 0x004e67c0 ??1PhaserGlow@@UAE@XZ
+// FUNCTION: STBC 0x004e67a0 ??_GPhaserGlow@@UAEPAXI@Z @game/PhaserGraphic
+// FUNCTION: STBC 0x004e67c0 ??1PhaserGlow@@UAE@XZ @game/PhaserGraphic
 class PhaserGlow : public NiBillboardNode {
 public:
 							PhaserGlow( SetClass *set_, ShipClass *ship_, float scale, const NiColorA &innerColor, const NiColorA &outerColor );
@@ -160,11 +160,11 @@ The beam, the lights at its ends and their glows, kept on the ship that
 fires them.
 ================
 */
-// FUNCTION: STBC 0x004e6e60 ??_GPhaserGraphic@@UAEPAXI@Z
-// FUNCTION: STBC 0x004e6e80 ??1PhaserGraphic@@UAE@XZ
+// FUNCTION: STBC 0x004e6e60 ??_GPhaserGraphic@@UAEPAXI@Z @game/PhaserGraphic
+// FUNCTION: STBC 0x004e6e80 ??1PhaserGraphic@@UAE@XZ @game/PhaserGraphic
 class PhaserGraphic : public NiNode {
 public:
-	// FUNCTION: STBC 0x004e6e50 ?GetRTTI@PhaserGraphic@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004e6e50 ?GetRTTI@PhaserGraphic@@UBEPBVNiRTTI@@XZ @game/PhaserGraphic
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 							PhaserGraphic( PhaserProperty *property_, ShipClass *ship_ );

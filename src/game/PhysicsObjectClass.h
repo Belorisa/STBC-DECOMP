@@ -67,16 +67,27 @@ class PlayerUpdateRecord;
 class PhysicsObjectClass : public ObjectClass {
 public:
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0059fe50 ?GetObjType@PhysicsObjectClass@@UAEHXZ @game/PhysicsObjectClass
+	virtual int		GetObjType( void ) { return CT_PHYSICS_OBJECT; }
+	// FUNCTION: STBC 0x0059fe60 ?IsTypeOf@PhysicsObjectClass@@UAE_NH@Z @game/PhysicsObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PHYSICS_OBJECT ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0059fec0 ?GetClassNameA@PhysicsObjectClass@@UAEPADXZ @game/PhysicsObjectClass
+	virtual char *	GetClassName( void ) { return "PhysicsObjectClass"; }
+	// FUNCTION: STBC 0x0059fed0 ?GetSwigTypeName@PhysicsObjectClass@@UAEPADXZ @game/PhysicsObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_PhysicsObjectClass"; }
+	// FUNCTION: STBC 0x0059fee0 ?GetPythonClassName@PhysicsObjectClass@@UAEPADXZ @game/PhysicsObjectClass
+	virtual char *	GetPythonClassName( void ) { return "PhysicsObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0059fef0 ?GetClassHandlers@PhysicsObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/PhysicsObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -147,7 +158,7 @@ public:
 	const TGPoint3 &	GetVelocityTG( void ) { return static_cast<const TGPoint3 &>( GetVelocity() ); }
 	const NiPoint3 &	GetAcceleration( void ) { return acceleration; }
 	const NiPoint3 &	GetAngularAcceleration( void ) { return angularAcceleration; }
-	// FUNCTION: STBC 0x00579a30 ?GetAngularVelocity@PhysicsObjectClass@@QAE?AVNiPoint3@@XZ @game/ShipClass
+	// FUNCTION: STBC 0x00579a30 ?GetAngularVelocity@PhysicsObjectClass@@QAE?AVNiPoint3@@XZ @game/Torpedo
 	NiPoint3		GetAngularVelocity( void ) { return angularAxis * angularSpeed; }
 	// Where a body starting at a position moves in a time under a constant velocity and acceleration (invented name).
 	NiPoint3		PredictPosition( const NiPoint3 &position, const NiPoint3 &velocity, const NiPoint3 &acceleration_, float time );
@@ -235,18 +246,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PhysicsObjectClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0059fe60
-inline bool PhysicsObjectClass::IsTypeOf( int type ) {
-	if ( type == CT_PHYSICS_OBJECT ) {
-		return true;
-	}
-	return ObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__PHYSICSOBJECTCLASS_H__ */

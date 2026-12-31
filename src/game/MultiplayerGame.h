@@ -109,8 +109,17 @@ public:
 	// FUNCTION: STBC 0x00442890 ?GetObjType@MultiplayerGame@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_MULTIPLAYER_GAME; }
 	// Tests its own type, then Game's, with ScriptObject's chain inline.
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00442900 ?GetClassName@MultiplayerGame@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x004428a0 ?IsTypeOf@MultiplayerGame@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MULTIPLAYER_GAME ) {
+			return true;
+		}
+		if ( type == CT_GAME ) {
+			return true;
+		}
+		return ScriptObject::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00442900 ?GetClassNameA@MultiplayerGame@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "MultiplayerGame"; }
 	// FUNCTION: STBC 0x00442910 ?GetSwigTypeName@MultiplayerGame@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_MultiplayerGame"; }

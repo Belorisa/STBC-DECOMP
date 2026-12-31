@@ -26,8 +26,8 @@
 
 #include "NiOBBNode.h"
 
-// FUNCTION: STBC 0x826530 ??_GNiOBBLeaf@@UAEPAXI@Z
-// FUNCTION: STBC 0x826550 ??1NiOBBLeaf@@UAE@XZ
+// FUNCTION: STBC 0x826530 ??_GNiOBBLeaf@@UAEPAXI@Z @netimmerse/NiOBBLeaf
+// FUNCTION: STBC 0x826550 ??1NiOBBLeaf@@UAE@XZ @netimmerse/NiOBBLeaf
 class NiOBBLeaf : public NiOBBNode {
 public:
 							NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices,

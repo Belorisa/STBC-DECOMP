@@ -14,15 +14,14 @@
 
 #include "WeaponSystemProperty.h"
 #include "TorpedoAmmoType.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type TorpedoSystemProperty::Cast (0x693ED0) checks.
 #define CT_TORPEDO_SYSTEM_PROPERTY		0x8133
 
-// FUNCTION: STBC 0x00694170 ??_GTorpedoSystemProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00694170 ??_GTorpedoSystemProperty@@UAEPAXI@Z @game/TorpedoSystemProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TorpedoSystemProperty : public WeaponSystemProperty {
 public:
@@ -30,20 +29,47 @@ public:
 	virtual			~TorpedoSystemProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00693fe0 ?GetObjType@TorpedoSystemProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00693fe0 ?GetObjType@TorpedoSystemProperty@@UAEHXZ @game/TorpedoSystemProperty
 	virtual int		GetObjType( void ) { return CT_TORPEDO_SYSTEM_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00693ff0 ?IsTypeOf@TorpedoSystemProperty@@UAE_NH@Z @game/TorpedoSystemProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORPEDO_SYSTEM_PROPERTY ) {
+			return true;
+		}
+		return WeaponSystemProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00694040 ?GetClassName@TorpedoSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00694040 ?GetClassNameA@TorpedoSystemProperty@@UAEPADXZ @game/TorpedoSystemProperty
 	virtual char *	GetClassName( void ) { return "TorpedoSystemProperty"; }
-	// FUNCTION: STBC 0x00694050 ?GetSwigTypeName@TorpedoSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00694050 ?GetSwigTypeName@TorpedoSystemProperty@@UAEPADXZ @game/TorpedoSystemProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_TorpedoSystemProperty"; }
-	// FUNCTION: STBC 0x00694060 ?GetPythonClassName@TorpedoSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00694060 ?GetPythonClassName@TorpedoSystemProperty@@UAEPADXZ @game/TorpedoSystemProperty
 	virtual char *	GetPythonClassName( void ) { return "TorpedoSystemPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.TorpedoSystemProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00694070 ?WriteScript@TorpedoSystemProperty@@UAEXPAVTGStream@@@Z @game/TorpedoSystemProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.TorpedoSystemProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -63,18 +89,5 @@ protected:
 	TorpedoAmmoType	ammoTypes[MAX_AMMO_TYPES];	// 0x64
 	int				numAmmoTypes;			// 0xA4
 };
-
-/*
-================
-TorpedoSystemProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00693ff0
-inline bool TorpedoSystemProperty::IsTypeOf( int type ) {
-	if ( type == CT_TORPEDO_SYSTEM_PROPERTY ) {
-		return true;
-	}
-	return WeaponSystemProperty::IsTypeOf( type );
-}
 
 #endif /* !__TORPEDOSYSTEMPROPERTY_H__ */

@@ -33,9 +33,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x00794680 ??_GNiFlipController@@UAEPAXI@Z @netimmerse/NiFlipController
-// FUNCTION: STBC 0x7946A0 ??1NiFlipController@@UAE@XZ
+// FUNCTION: STBC 0x7946A0 ??1NiFlipController@@UAE@XZ @netimmerse/NiFlipController
 class NiFlipController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x794670 ?GetRTTI@NiFlipController@@UBEPBVNiRTTI@@XZ @netimmerse/NiFlipController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiFlipController );
+public:
+
 	/*
 	================
 	NiFlipController::LinkRecord
@@ -49,18 +55,12 @@ public:
 	pointer type the IDs stand for, as NiNode::LinkRecord's are.
 	================
 	*/
-	// FUNCTION: STBC 0x793FF0 ??_GLinkRecord@NiFlipController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x794010 ??1LinkRecord@NiFlipController@@UAE@XZ
+	// FUNCTION: STBC 0x793FF0 ??_GLinkRecord@NiFlipController@@UAEPAXI@Z @netimmerse/NiFlipController
+	// FUNCTION: STBC 0x794010 ??1LinkRecord@NiFlipController@@UAE@XZ @netimmerse/NiFlipController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 		NiTArray<NiImage *>		imageLinkIDs;
 	};
-
-	// FUNCTION: STBC 0x794670 ?GetRTTI@NiFlipController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -71,10 +71,7 @@ public:
 
 	virtual void			Update( float time );
 protected:
-	// FUNCTION: STBC 0x794780 ?TargetIsRequiredType@NiFlipController@@MBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiTextureProperty, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 public:
 
 							NiFlipController();
@@ -89,8 +86,7 @@ public:
 
 	// the image at the current index (not inlined, for the smart pointer
 	// temporary's unwind state)
-	// FUNCTION: STBC 0x794740 ?GetImage@NiFlipController@@QBEPAVNiImage@@XZ
-	NiImage *				GetImage() const { return images.GetAt( currentIndex ); }
+	NiImage *				GetImage() const;
 
 protected:
 	// the duration and the high key time follow the image count and rate
@@ -112,8 +108,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiFlipController *dest );
-
 	NiTArray<NiPointer<NiImage> >	images;
 	unsigned int			currentIndex;
 	float					startTime;		// FLT_MAX after construction
@@ -122,5 +116,25 @@ protected:
 };
 
 NiRegisterStream( NiFlipController );
+
+/*
+================
+NiFlipController::GetImage
+================
+*/
+// FUNCTION: STBC 0x794740 ?GetImage@NiFlipController@@QBEPAVNiImage@@XZ @netimmerse/NiFlipController
+inline NiImage *NiFlipController::GetImage() const {
+	return images.GetAt( currentIndex );
+}
+
+/*
+================
+NiFlipController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x794780 ?TargetIsRequiredType@NiFlipController@@MBE_NXZ @netimmerse/NiFlipController
+inline bool NiFlipController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiTextureProperty, target );
+}
 
 #endif /* !__NIFLIPCONTROLLER_H__ */

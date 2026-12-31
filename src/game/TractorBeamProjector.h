@@ -21,13 +21,13 @@
 
 #include "EnergyWeapon.h"
 #include "NiPointer.h"
-#include "TractorBeamGraphic.h"
 #include "WeaponPayload.h"
 
 class DamageableObject;
 class ObjectClass;
 class PhysicsObjectClass;
 class TGObject;
+class TractorBeamGraphic;
 
 // The fractions of the main battery's limit a tractor beam needs to keep
 // firing and to start (invented names).
@@ -87,16 +87,27 @@ public:
 	virtual			~TractorBeamProjector( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0057ecd0 ?GetObjType@TractorBeamProjector@@UAEHXZ @game/TractorBeamProjector
+	virtual int		GetObjType( void ) { return CT_TRACTOR_BEAM_PROJECTOR; }
+	// FUNCTION: STBC 0x0057ece0 ?IsTypeOf@TractorBeamProjector@@UAE_NH@Z @game/TractorBeamProjector
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TRACTOR_BEAM_PROJECTOR ) {
+			return true;
+		}
+		return EnergyWeapon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0057ed40 ?GetClassNameA@TractorBeamProjector@@UAEPADXZ @game/TractorBeamProjector
+	virtual char *	GetClassName( void ) { return "TractorBeamProjector"; }
+	// FUNCTION: STBC 0x0057ed50 ?GetSwigTypeName@TractorBeamProjector@@UAEPADXZ @game/TractorBeamProjector
+	virtual char *	GetSwigTypeName( void ) { return "_p_TractorBeamProjector"; }
+	// FUNCTION: STBC 0x0057ed60 ?GetPythonClassName@TractorBeamProjector@@UAEPADXZ @game/TractorBeamProjector
+	virtual char *	GetPythonClassName( void ) { return "TractorBeamProjectorPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0057ed70 ?GetClassHandlers@TractorBeamProjector@@UAEPAVTGEventHandlerTable@@XZ @game/TractorBeamProjector
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
 	virtual void	SetProperty( SubsystemProperty *property_ );
@@ -110,6 +121,11 @@ public:
 
 	static TractorBeamProjector *	Create( void ) { return new TractorBeamProjector; }
 	static TractorBeamProjector *	Cast( TGObject * );
+	// Register the class's handler methods by name, and add them to its
+	// table; a projector has none, and nothing in retail calls them (names
+	// invented, as PhaserBank's: the same empty pair behind StopFiring).
+	static void		RegisterHandlerNames( void );
+	static void		RegisterHandlers( void );
 	TractorBeamProperty *	GetProperty( void );
 	// The property's values, as PhaserBank's accessors of the same names
 	// give them (invented names: no SWIG wrapper calls these).
@@ -172,18 +188,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TractorBeamProjector::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0057ece0
-inline bool TractorBeamProjector::IsTypeOf( int type ) {
-	if ( type == CT_TRACTOR_BEAM_PROJECTOR ) {
-		return true;
-	}
-	return EnergyWeapon::IsTypeOf( type );
-}
 
 #endif /* !__TRACTORBEAMPROJECTOR_H__ */

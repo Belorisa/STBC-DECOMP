@@ -2,8 +2,8 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiMorphKey.h"
-#include "NiKeyType6FloatKey.h"
+#include "NiBaryMorphKey.h"
+#include "NiCubicMorphKey.h"
 #include "NiLinFloatKey.h"
 #include "NiBezFloatKey.h"
 #include "NiMorphData.h"
@@ -23,14 +23,14 @@
 // FUNCTION: STBC 0x007aabc0 _$E46
 // FUNCTION: STBC 0x007aabd0 _$E50
 // FUNCTION: STBC 0x007aabe0 _$E49
-// FUNCTION: STBC 0x007aabf0 _$E80
-// FUNCTION: STBC 0x007aac00 _$E79
-// FUNCTION: STBC 0x007aac40 _$E89
-// FUNCTION: STBC 0x007aac50 _$E88
+// FUNCTION: STBC 0x007aabf0 _$E83
+// FUNCTION: STBC 0x007aac00 _$E82
+// FUNCTION: STBC 0x007aac40 _$E92
+// FUNCTION: STBC 0x007aac50 _$E91
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007aaa60 _$E104
-// FUNCTION: STBC 0x007aaa80 _$E103
+// FUNCTION: STBC 0x007aaa60 _$E107
+// FUNCTION: STBC 0x007aaa80 _$E106
 // FUNCTION: STBC 0x007aaa90 _$E17
 // FUNCTION: STBC 0x007aaaa0 _$E14
 // FUNCTION: STBC 0x007aaab0 _$E16
@@ -40,10 +40,10 @@
 // FUNCTION: STBC 0x007aaaf0 _$E22
 // FUNCTION: STBC 0x007aab00 _$E21
 
-// FUNCTION: STBC 0x007a9e60 _$E95
-// FUNCTION: STBC 0x007a9e70 _$E91
-// FUNCTION: STBC 0x007a9e90 _$E94
-// FUNCTION: STBC 0x007a9ea0 _$E92
+// FUNCTION: STBC 0x007a9e60 _$E98
+// FUNCTION: STBC 0x007a9e70 _$E94
+// FUNCTION: STBC 0x007a9e90 _$E97
+// FUNCTION: STBC 0x007a9ea0 _$E95
 // DATA: STBC 0x9A05D0 ?rtti@NiMorphData@@2VNiRTTI@@B
 const NiRTTI NiMorphData::rtti( "NiMorphData", &NiObject::rtti );
 
@@ -189,6 +189,18 @@ NiMorphData::CreateClone
 // FUNCTION: STBC 0x7AA2C0
 NiObject *NiMorphData::CreateClone() {
 	return this;
+}
+
+/*
+================
+NiMorphData::CopyMembers
+
+Never called: the clone is the data itself (the assert: AnimOnly.exe 0x4985CB).
+================
+*/
+// FUNCTION: STBC 0x7AA2D0
+void NiMorphData::CopyMembers( NiMorphData *dest ) {
+	assert( false );
 }
 
 /*

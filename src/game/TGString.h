@@ -29,6 +29,8 @@ class TGStream;
 // FUNCTION: STBC 0x006016c0 ??0TGString@@QAE@ABV0@@Z @game/AppWrap
 class TGString : public std::wstring {
 public:
+	// the default constructor closure an array's constructor iterator takes
+	// FUNCTION: STBC 0x0053b830 ??_FTGString@@QAEXXZ @game/STToggle
 					TGString( char *string = "" );
 					~TGString( void );
 
@@ -82,7 +84,7 @@ far from TGString's): it appends with AppendString and destroys its copy
 with ~TGString, which the template operator+ of <string> would inline.
 ================
 */
-// FUNCTION: STBC 0x00416a60 ??H@YA?AVTGString@@ABV0@0@Z
+// FUNCTION: STBC 0x00416a60 ??H@YA?AVTGString@@ABV0@0@Z @game/SetClass
 inline TGString operator+( const TGString &left, const TGString &right ) {
 	TGString result( left );
 	result.AppendString( &right );
@@ -96,10 +98,14 @@ TGString::Append
 The string with string appended; this one is unchanged.
 ================
 */
-// FUNCTION: STBC 0x005c2270
+// FUNCTION: STBC 0x005c2270 @game/AppWrap
 inline TGString TGString::Append( TGString *string ) {
 	return *this + *string;
 }
+
+// Writes the string narrowed to chars (0x6F5740, whose only call is the C
+// string's operator<<); nothing in retail calls it.
+std::ostream &	operator<<( std::ostream &stream, const TGString &string );
 
 // The Python method TGString.GetCString: the string as a Python string
 // ("" when it narrows to nothing); NULL when the argument is not a TGString.

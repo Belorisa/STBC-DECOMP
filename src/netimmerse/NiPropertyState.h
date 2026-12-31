@@ -104,7 +104,7 @@ protected:
 	int						refCount;
 	NiPointer<NiProperty>	properties[NiProperty::MAX_TYPES];
 
-	static unsigned int		states;			// live NiPropertyStates
+	static unsigned int		objects;		// live NiPropertyStates (DamageTool.exe's ms_uiObjects)
 };
 
 /*

@@ -6,188 +6,178 @@
 ===============================================================================
 */
 
-#include <iostream>
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include "STMenu.h"
 #include "STSubPane.h"
 #include "STStylizedWindow.h"
 #include "STTopLevelMenu.h"
 #include "STButton.h"
 #include "InterfaceModule.h"
-#include "TGEvent.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGKeyboardEvent.h"
-#include "TGMouseEvent.h"
-#include "TGParagraph.h"
-#include "TGRootPane.h"
-#include "TGSound.h"
-#include "TGSoundManager.h"
 #include "GraphicsModeInfo.h"
 #include "PyEmbed.h"
-#include "TGIcon.h"
-#include "TGUIModule.h"
 #include "NiMath.h"
 #include "NiPoint2.h"
+#include "KeyboardBinding.h"
+#include "STFillGauge.h"
+#include <stdio.h>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005284b0 _$E507
-// FUNCTION: STBC 0x005284d0 _$E506
+// FUNCTION: STBC 0x005284b0 _$E599
+// FUNCTION: STBC 0x005284d0 _$E598
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005270a0 _$E68
-// FUNCTION: STBC 0x005270b0 _$E67
-// FUNCTION: STBC 0x00527150 _$E72
-// FUNCTION: STBC 0x00527160 _$E71
-// FUNCTION: STBC 0x00527d70 _$E76
-// FUNCTION: STBC 0x00527d80 _$E75
-// FUNCTION: STBC 0x00527d90 _$E80
-// FUNCTION: STBC 0x00527da0 _$E79
-// FUNCTION: STBC 0x00527db0 _$E84
-// FUNCTION: STBC 0x00527dc0 _$E83
-// FUNCTION: STBC 0x00527dd0 _$E88
-// FUNCTION: STBC 0x00527de0 _$E87
-// FUNCTION: STBC 0x00527df0 _$E110
-// FUNCTION: STBC 0x00527e00 _$E109
-// FUNCTION: STBC 0x00527e10 _$E117
-// FUNCTION: STBC 0x00527e20 _$E116
-// FUNCTION: STBC 0x00527e30 _$E130
-// FUNCTION: STBC 0x00527e40 _$E129
-// FUNCTION: STBC 0x00527e50 _$E135
-// FUNCTION: STBC 0x00527e60 _$E134
-// FUNCTION: STBC 0x00527e70 _$E142
-// FUNCTION: STBC 0x00527e80 _$E141
-// FUNCTION: STBC 0x00527e90 _$E146
-// FUNCTION: STBC 0x00527ea0 _$E145
-// FUNCTION: STBC 0x00527eb0 _$E150
-// FUNCTION: STBC 0x00527ec0 _$E149
-// FUNCTION: STBC 0x00527ed0 _$E157
-// FUNCTION: STBC 0x00527ee0 _$E156
-// FUNCTION: STBC 0x00527ef0 _$E167
-// FUNCTION: STBC 0x00527f00 _$E166
-// FUNCTION: STBC 0x00527f10 _$E171
-// FUNCTION: STBC 0x00527f20 _$E170
-// FUNCTION: STBC 0x00527f30 _$E176
-// FUNCTION: STBC 0x00527f40 _$E175
-// FUNCTION: STBC 0x00527f50 _$E188
-// FUNCTION: STBC 0x00527f60 _$E187
-// FUNCTION: STBC 0x00527f70 _$E192
-// FUNCTION: STBC 0x00527f80 _$E191
-// FUNCTION: STBC 0x00527f90 _$E196
-// FUNCTION: STBC 0x00527fa0 _$E195
-// FUNCTION: STBC 0x00527fb0 _$E203
-// FUNCTION: STBC 0x00527fc0 _$E202
-// FUNCTION: STBC 0x00527fd0 _$E207
-// FUNCTION: STBC 0x00527fe0 _$E206
-// FUNCTION: STBC 0x00527ff0 _$E213
-// FUNCTION: STBC 0x00528000 _$E212
-// FUNCTION: STBC 0x00528010 _$E217
-// FUNCTION: STBC 0x00528020 _$E216
-// FUNCTION: STBC 0x00528030 _$E221
-// FUNCTION: STBC 0x00528040 _$E220
-// FUNCTION: STBC 0x00528050 _$E225
-// FUNCTION: STBC 0x00528060 _$E224
-// FUNCTION: STBC 0x00528070 _$E229
-// FUNCTION: STBC 0x00528080 _$E228
-// FUNCTION: STBC 0x00528090 _$E233
-// FUNCTION: STBC 0x005280a0 _$E232
-// FUNCTION: STBC 0x005280b0 _$E237
-// FUNCTION: STBC 0x005280c0 _$E236
-// FUNCTION: STBC 0x005280d0 _$E241
-// FUNCTION: STBC 0x005280e0 _$E240
-// FUNCTION: STBC 0x005280f0 _$E245
-// FUNCTION: STBC 0x00528100 _$E244
-// FUNCTION: STBC 0x00528110 _$E249
-// FUNCTION: STBC 0x00528120 _$E248
-// FUNCTION: STBC 0x00528130 _$E253
-// FUNCTION: STBC 0x00528140 _$E252
-// FUNCTION: STBC 0x00528150 _$E258
-// FUNCTION: STBC 0x00528160 _$E257
-// FUNCTION: STBC 0x00528170 _$E262
-// FUNCTION: STBC 0x00528180 _$E261
-// FUNCTION: STBC 0x00528190 _$E267
-// FUNCTION: STBC 0x005281a0 _$E266
-// FUNCTION: STBC 0x005281b0 _$E271
-// FUNCTION: STBC 0x005281c0 _$E270
-// FUNCTION: STBC 0x005281d0 _$E275
-// FUNCTION: STBC 0x005281e0 _$E274
-// FUNCTION: STBC 0x005281f0 _$E279
-// FUNCTION: STBC 0x00528200 _$E278
-// FUNCTION: STBC 0x00528210 _$E283
-// FUNCTION: STBC 0x00528220 _$E282
-// FUNCTION: STBC 0x00528230 _$E288
-// FUNCTION: STBC 0x00528240 _$E287
-// FUNCTION: STBC 0x00528250 _$E292
-// FUNCTION: STBC 0x00528260 _$E291
-// FUNCTION: STBC 0x00528270 _$E296
-// FUNCTION: STBC 0x00528280 _$E295
-// FUNCTION: STBC 0x00528290 _$E300
-// FUNCTION: STBC 0x005282a0 _$E299
-// FUNCTION: STBC 0x005282b0 _$E306
-// FUNCTION: STBC 0x005282c0 _$E305
-// FUNCTION: STBC 0x005282d0 _$E311
-// FUNCTION: STBC 0x005282e0 _$E310
-// FUNCTION: STBC 0x005282f0 _$E316
-// FUNCTION: STBC 0x00528300 _$E315
-// FUNCTION: STBC 0x00528310 _$E320
-// FUNCTION: STBC 0x00528320 _$E319
-// FUNCTION: STBC 0x00528330 _$E325
-// FUNCTION: STBC 0x00528340 _$E324
-// FUNCTION: STBC 0x00528350 _$E329
-// FUNCTION: STBC 0x00528360 _$E328
-// FUNCTION: STBC 0x00528370 _$E333
-// FUNCTION: STBC 0x00528380 _$E332
-// FUNCTION: STBC 0x00528390 _$E338
-// FUNCTION: STBC 0x005283a0 _$E337
-// FUNCTION: STBC 0x005283b0 _$E342
-// FUNCTION: STBC 0x005283c0 _$E341
-// FUNCTION: STBC 0x005283d0 _$E347
-// FUNCTION: STBC 0x005283e0 _$E346
-// FUNCTION: STBC 0x005283f0 _$E351
-// FUNCTION: STBC 0x00528400 _$E350
-// FUNCTION: STBC 0x00528410 _$E355
-// FUNCTION: STBC 0x00528420 _$E354
-// FUNCTION: STBC 0x00528430 _$E360
-// FUNCTION: STBC 0x00528440 _$E359
-// FUNCTION: STBC 0x00528450 _$E365
-// FUNCTION: STBC 0x00528460 _$E364
-// FUNCTION: STBC 0x00528470 _$E369
-// FUNCTION: STBC 0x00528480 _$E368
-// FUNCTION: STBC 0x00528490 _$E373
-// FUNCTION: STBC 0x005284a0 _$E372
-// FUNCTION: STBC 0x005284e0 _$E377
-// FUNCTION: STBC 0x005284f0 _$E376
-// FUNCTION: STBC 0x00528500 _$E381
-// FUNCTION: STBC 0x00528510 _$E380
-// FUNCTION: STBC 0x00528520 _$E385
-// FUNCTION: STBC 0x00528530 _$E384
-// FUNCTION: STBC 0x00528540 _$E389
-// FUNCTION: STBC 0x00528550 _$E388
-// FUNCTION: STBC 0x00528560 _$E393
-// FUNCTION: STBC 0x00528570 _$E392
-// FUNCTION: STBC 0x00528580 _$E397
-// FUNCTION: STBC 0x00528590 _$E396
-// FUNCTION: STBC 0x005285a0 _$E402
-// FUNCTION: STBC 0x005285b0 _$E401
-// FUNCTION: STBC 0x005285c0 _$E406
-// FUNCTION: STBC 0x005285d0 _$E405
-// FUNCTION: STBC 0x005285e0 _$E411
-// FUNCTION: STBC 0x005285f0 _$E410
-// FUNCTION: STBC 0x00528600 _$E416
-// FUNCTION: STBC 0x00528610 _$E415
-// FUNCTION: STBC 0x00528620 _$E420
-// FUNCTION: STBC 0x00528630 _$E419
-// FUNCTION: STBC 0x00528640 _$E425
-// FUNCTION: STBC 0x00528650 _$E424
-// FUNCTION: STBC 0x00528660 _$E429
-// FUNCTION: STBC 0x00528670 _$E428
+// FUNCTION: STBC 0x005270a0 _$E87
+// FUNCTION: STBC 0x005270b0 _$E86
+// FUNCTION: STBC 0x00527150 _$E91
+// FUNCTION: STBC 0x00527160 _$E90
+// FUNCTION: STBC 0x00527d70 _$E111
+// FUNCTION: STBC 0x00527d80 _$E110
+// FUNCTION: STBC 0x00527d90 _$E115
+// FUNCTION: STBC 0x00527da0 _$E114
+// FUNCTION: STBC 0x00527db0 _$E119
+// FUNCTION: STBC 0x00527dc0 _$E118
+// FUNCTION: STBC 0x00527dd0 _$E123
+// FUNCTION: STBC 0x00527de0 _$E122
+// FUNCTION: STBC 0x00527df0 _$E129
+// FUNCTION: STBC 0x00527e00 _$E128
+// FUNCTION: STBC 0x00527e10 _$E140
+// FUNCTION: STBC 0x00527e20 _$E139
+// FUNCTION: STBC 0x00527e30 _$E154
+// FUNCTION: STBC 0x00527e40 _$E153
+// FUNCTION: STBC 0x00527e50 _$E159
+// FUNCTION: STBC 0x00527e60 _$E158
+// FUNCTION: STBC 0x00527e70 _$E168
+// FUNCTION: STBC 0x00527e80 _$E167
+// FUNCTION: STBC 0x00527e90 _$E172
+// FUNCTION: STBC 0x00527ea0 _$E171
+// FUNCTION: STBC 0x00527eb0 _$E179
+// FUNCTION: STBC 0x00527ec0 _$E178
+// FUNCTION: STBC 0x00527ed0 _$E186
+// FUNCTION: STBC 0x00527ee0 _$E185
+// FUNCTION: STBC 0x00527ef0 _$E196
+// FUNCTION: STBC 0x00527f00 _$E195
+// FUNCTION: STBC 0x00527f10 _$E200
+// FUNCTION: STBC 0x00527f20 _$E199
+// FUNCTION: STBC 0x00527f30 _$E205
+// FUNCTION: STBC 0x00527f40 _$E204
+// FUNCTION: STBC 0x00527f50 _$E210
+// FUNCTION: STBC 0x00527f60 _$E209
+// FUNCTION: STBC 0x00527f70 _$E219
+// FUNCTION: STBC 0x00527f80 _$E218
+// FUNCTION: STBC 0x00527f90 _$E223
+// FUNCTION: STBC 0x00527fa0 _$E222
+// FUNCTION: STBC 0x00527fb0 _$E230
+// FUNCTION: STBC 0x00527fc0 _$E229
+// FUNCTION: STBC 0x00527fd0 _$E234
+// FUNCTION: STBC 0x00527fe0 _$E233
+// FUNCTION: STBC 0x00527ff0 _$E240
+// FUNCTION: STBC 0x00528000 _$E239
+// FUNCTION: STBC 0x00528010 _$E244
+// FUNCTION: STBC 0x00528020 _$E243
+// FUNCTION: STBC 0x00528030 _$E248
+// FUNCTION: STBC 0x00528040 _$E247
+// FUNCTION: STBC 0x00528050 _$E252
+// FUNCTION: STBC 0x00528060 _$E251
+// FUNCTION: STBC 0x00528070 _$E256
+// FUNCTION: STBC 0x00528080 _$E255
+// FUNCTION: STBC 0x00528090 _$E260
+// FUNCTION: STBC 0x005280a0 _$E259
+// FUNCTION: STBC 0x005280b0 _$E264
+// FUNCTION: STBC 0x005280c0 _$E263
+// FUNCTION: STBC 0x005280d0 _$E268
+// FUNCTION: STBC 0x005280e0 _$E267
+// FUNCTION: STBC 0x005280f0 _$E272
+// FUNCTION: STBC 0x00528100 _$E271
+// FUNCTION: STBC 0x00528110 _$E276
+// FUNCTION: STBC 0x00528120 _$E275
+// FUNCTION: STBC 0x00528130 _$E281
+// FUNCTION: STBC 0x00528140 _$E280
+// FUNCTION: STBC 0x00528150 _$E286
+// FUNCTION: STBC 0x00528160 _$E285
+// FUNCTION: STBC 0x00528170 _$E290
+// FUNCTION: STBC 0x00528180 _$E289
+// FUNCTION: STBC 0x00528190 _$E295
+// FUNCTION: STBC 0x005281a0 _$E294
+// FUNCTION: STBC 0x005281b0 _$E299
+// FUNCTION: STBC 0x005281c0 _$E298
+// FUNCTION: STBC 0x005281d0 _$E303
+// FUNCTION: STBC 0x005281e0 _$E302
+// FUNCTION: STBC 0x005281f0 _$E307
+// FUNCTION: STBC 0x00528200 _$E306
+// FUNCTION: STBC 0x00528210 _$E311
+// FUNCTION: STBC 0x00528220 _$E310
+// FUNCTION: STBC 0x00528230 _$E316
+// FUNCTION: STBC 0x00528240 _$E315
+// FUNCTION: STBC 0x00528250 _$E320
+// FUNCTION: STBC 0x00528260 _$E319
+// FUNCTION: STBC 0x00528270 _$E324
+// FUNCTION: STBC 0x00528280 _$E323
+// FUNCTION: STBC 0x00528290 _$E328
+// FUNCTION: STBC 0x005282a0 _$E327
+// FUNCTION: STBC 0x005282b0 _$E334
+// FUNCTION: STBC 0x005282c0 _$E333
+// FUNCTION: STBC 0x005282d0 _$E339
+// FUNCTION: STBC 0x005282e0 _$E338
+// FUNCTION: STBC 0x005282f0 _$E344
+// FUNCTION: STBC 0x00528300 _$E343
+// FUNCTION: STBC 0x00528310 _$E348
+// FUNCTION: STBC 0x00528320 _$E347
+// FUNCTION: STBC 0x00528330 _$E353
+// FUNCTION: STBC 0x00528340 _$E352
+// FUNCTION: STBC 0x00528350 _$E357
+// FUNCTION: STBC 0x00528360 _$E356
+// FUNCTION: STBC 0x00528370 _$E361
+// FUNCTION: STBC 0x00528380 _$E360
+// FUNCTION: STBC 0x00528390 _$E366
+// FUNCTION: STBC 0x005283a0 _$E365
+// FUNCTION: STBC 0x005283b0 _$E370
+// FUNCTION: STBC 0x005283c0 _$E369
+// FUNCTION: STBC 0x005283d0 _$E375
+// FUNCTION: STBC 0x005283e0 _$E374
+// FUNCTION: STBC 0x005283f0 _$E379
+// FUNCTION: STBC 0x00528400 _$E378
+// FUNCTION: STBC 0x00528410 _$E383
+// FUNCTION: STBC 0x00528420 _$E382
+// FUNCTION: STBC 0x00528430 _$E388
+// FUNCTION: STBC 0x00528440 _$E387
+// FUNCTION: STBC 0x00528450 _$E393
+// FUNCTION: STBC 0x00528460 _$E392
+// FUNCTION: STBC 0x00528470 _$E397
+// FUNCTION: STBC 0x00528480 _$E396
+// FUNCTION: STBC 0x00528490 _$E401
+// FUNCTION: STBC 0x005284a0 _$E400
+// FUNCTION: STBC 0x005284e0 _$E406
+// FUNCTION: STBC 0x005284f0 _$E405
+// FUNCTION: STBC 0x00528500 _$E410
+// FUNCTION: STBC 0x00528510 _$E409
+// FUNCTION: STBC 0x00528520 _$E414
+// FUNCTION: STBC 0x00528530 _$E413
+// FUNCTION: STBC 0x00528540 _$E418
+// FUNCTION: STBC 0x00528550 _$E417
+// FUNCTION: STBC 0x00528560 _$E422
+// FUNCTION: STBC 0x00528570 _$E421
+// FUNCTION: STBC 0x00528580 _$E431
+// FUNCTION: STBC 0x00528590 _$E430
+// FUNCTION: STBC 0x005285a0 _$E436
+// FUNCTION: STBC 0x005285b0 _$E435
+// FUNCTION: STBC 0x005285c0 _$E440
+// FUNCTION: STBC 0x005285d0 _$E439
+// FUNCTION: STBC 0x005285e0 _$E445
+// FUNCTION: STBC 0x005285f0 _$E444
+// FUNCTION: STBC 0x00528600 _$E450
+// FUNCTION: STBC 0x00528610 _$E449
+// FUNCTION: STBC 0x00528620 _$E520
+// FUNCTION: STBC 0x00528630 _$E519
+// FUNCTION: STBC 0x00528640 _$E525
+// FUNCTION: STBC 0x00528650 _$E524
+// FUNCTION: STBC 0x00528660 _$E529
+// FUNCTION: STBC 0x00528670 _$E528
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x00525590 _$E499
-// FUNCTION: STBC 0x005255a0 _$E498
+// FUNCTION: STBC 0x00525590 _$E588
+// FUNCTION: STBC 0x005255a0 _$E587
 
 // DATA: STBC 0x008e2ffc
 float DEFAULT_ST_INDENT_HORIZ = 0.003f;
@@ -209,20 +199,20 @@ int STMenu::colorStates[2][2][2][2] = {
 };
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00526760 _$E32
-// FUNCTION: STBC 0x00526770 _$E29
-// FUNCTION: STBC 0x00526780 _$E31
-// FUNCTION: STBC 0x00526790 _$E30
-// FUNCTION: STBC 0x005267a0 _$E38
-// FUNCTION: STBC 0x005267b0 _$E35
-// FUNCTION: STBC 0x005267c0 _$E37
-// FUNCTION: STBC 0x005267d0 _$E36
+// FUNCTION: STBC 0x00526760 _$E36
+// FUNCTION: STBC 0x00526770 _$E33
+// FUNCTION: STBC 0x00526780 _$E35
+// FUNCTION: STBC 0x00526790 _$E34
+// FUNCTION: STBC 0x005267a0 _$E42
+// FUNCTION: STBC 0x005267b0 _$E39
+// FUNCTION: STBC 0x005267c0 _$E41
+// FUNCTION: STBC 0x005267d0 _$E40
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00525510 _$E496
-// FUNCTION: STBC 0x00525520 _$E492
-// FUNCTION: STBC 0x00525530 _$E495
-// FUNCTION: STBC 0x00525540 _$E493
+// FUNCTION: STBC 0x00525510 _$E585
+// FUNCTION: STBC 0x00525520 _$E581
+// FUNCTION: STBC 0x00525530 _$E584
+// FUNCTION: STBC 0x00525540 _$E582
 // DATA: STBC 0x009891a0
 TGEventHandlerTable STMenu::classHandlers;
 
@@ -1243,6 +1233,519 @@ void STMenu::SetFocus( TGUIObject *child, bool layout ) {
 	TGWindow::SetFocus( child, false );
 	PlaceTitleRow();
 	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::GotFocus
+================
+*/
+// FUNCTION: STBC 0x005270c0
+void STMenu::GotFocus( bool layout ) {
+	TGWindow::GotFocus( false );
+	PlaceTitleRow();
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::GotTrueFocusPath
+================
+*/
+// FUNCTION: STBC 0x005270f0
+void STMenu::GotTrueFocusPath( bool layout ) {
+	TGWindow::GotTrueFocusPath( layout );
+	PlaceTitleRow();
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::LostFocus
+================
+*/
+// FUNCTION: STBC 0x00527120
+void STMenu::LostFocus( bool layout ) {
+	TGWindow::LostFocus( false );
+	PlaceTitleRow();
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::LostTrueFocusPath
+
+Forgets the first of two clicks.
+================
+*/
+// FUNCTION: STBC 0x00527170
+void STMenu::LostTrueFocusPath( bool layout ) {
+	TGWindow::LostTrueFocusPath( false );
+	ClearClickedOnce();
+	PlaceTitleRow();
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::RemoveChild
+
+Removes the child from the sub pane and resizes to the contents.
+================
+*/
+// FUNCTION: STBC 0x005271b0
+void STMenu::RemoveChild( TGUIObject *child, bool layout ) {
+	TGWindow::RemoveChild( child, false );
+	STSubPane *subPane = STSubPane::Cast( GetSubPane() );
+	if ( subPane != NULL ) {
+		subPane->ResizeToContents( layout );
+	} else {
+		ResizeToContents( layout );
+	}
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::DeleteChild
+================
+*/
+// FUNCTION: STBC 0x00527210
+void STMenu::DeleteChild( TGUIObject *child, bool layout ) {
+	TGWindow::DeleteChild( child, false );
+	STSubPane *subPane = STSubPane::Cast( GetSubPane() );
+	if ( subPane != NULL ) {
+		subPane->ResizeToContents( layout );
+	} else {
+		ResizeToContents( layout );
+	}
+	if ( layout == true ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::SetStateColors
+
+Colours the name, the end caps, the title bar and the arrows from the
+colour scheme's colours of the state. The marker shows the default
+colour while the menu is in the true focus path, and gray while its
+window is not but the window's focus is the menu or within it.
+================
+*/
+// FUNCTION: STBC 0x00527270
+void STMenu::SetStateColors( int state ) {
+	TGParagraph *text = (TGParagraph *)TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
+	TGIcon *leftEndCap = (TGIcon *)TGPane::GetNthChild( STMENU_LEFT_END_CAP );
+	TGUIObject *titleBar = TGPane::GetNthChild( STMENU_TITLE_BAR );
+	TGIcon *rightEndCap = (TGIcon *)TGPane::GetNthChild( STMENU_RIGHT_END_CAP );
+	TGIcon *marker = (TGIcon *)TGPane::GetNthChild( STMENU_MARKER );
+	TGIcon *openedArrow = (TGIcon *)TGPane::GetNthChild( STMENU_OPENED_ARROW );
+	TGIcon *closedArrow = (TGIcon *)TGPane::GetNthChild( STMENU_CLOSED_ARROW );
+
+	text->SetColor( colorScheme->states[state].text );
+	NiColorA *base = colorScheme->states[state].base;
+	if ( IsInTrueFocusPath() ) {
+		marker->SetColor( &g_kSTButtonMarkerDefault );
+	} else {
+		STStylizedWindow *window = GetContainingWindow();
+		if ( window != NULL && !window->IsInTrueFocusPath() ) {
+			TGUIObject *focus = window->GetFocusLeaf();
+			if ( focus != NULL && ( focus->HasAncestor( this ) || focus == this ) ) {
+				marker->SetColor( &g_kSTButtonMarkerGray );
+			}
+		}
+	}
+	leftEndCap->SetColor( base );
+	openedArrow->SetColor( &g_kSTMenuArrowColor );
+	closedArrow->SetColor( &g_kSTMenuArrowColor );
+	if ( titleBar->IsTypeOf( TGICON_TYPE ) ) {
+		( (TGIcon *)titleBar )->SetColor( base );
+	} else if ( titleBar->IsTypeOf( CT_ST_FILL_GAUGE ) ) {
+		( (STFillGauge *)titleBar )->SetFillColor( *base );
+	}
+	rightEndCap->SetColor( base );
+}
+
+/*
+================
+STMenu::UpdateStateColors
+
+Takes the colours of the menu's state: selected, or by the openable,
+enabled, opened and highlighted flags.
+================
+*/
+// FUNCTION: STBC 0x005273f0
+void STMenu::UpdateStateColors( void ) {
+	int state = colorStates[IsOpenable()][flags & TGUIO_ENABLED][IsOpened()][( flags & TGUIO_HIGHLIGHTED ) != 0];
+	if ( flags & TGUIO_SELECTED ) {
+		state = STMENU_STATE_SELECTED;
+	}
+	SetStateColors( state );
+}
+
+/*
+================
+STMenu::ResetColorScheme
+
+Takes the colour scheme of the menu's depth, when the menu follows it.
+================
+*/
+// FUNCTION: STBC 0x00527440
+void STMenu::ResetColorScheme( void ) {
+	if ( useUIHeight == true ) {
+		int height = GetUIHeight();
+		if ( height < 0 ) {
+			height = 0;
+		} else if ( height >= STMENU_NUM_UI_HEIGHTS ) {
+			height = STMENU_NUM_UI_HEIGHTS - 1;
+		}
+		uiHeight = height;
+		colorScheme = g_kSTMenuColors[height];
+		UpdateStateColors();
+	}
+}
+
+/*
+================
+STMenu::Activate
+
+Activates the menu: sends the activation event, toggles an auto-chosen
+menu, takes the parent's focus, and opens or closes it. A menu that
+wants two clicks only remembers the first click while it did not have
+the focus.
+================
+*/
+// FUNCTION: STBC 0x00527480
+void STMenu::Activate( void ) {
+	TGPane *parentPane = GetParent();
+	SendActivationEvent();
+	if ( IsOpened() == true ) {
+		if ( !IsCloseable() ) {
+			return;
+		}
+	}
+	if ( !IsOpened() && !IsOpenable() ) {
+		return;
+	}
+	if ( IsAutoChoose() == true ) {
+		if ( !IsChosen() ) {
+			SetChosen( true, true );
+		} else {
+			SetChosen( false, true );
+		}
+	}
+	bool hadFocus = HasFocus();
+	parentPane->SetFocus( this, true );
+	if ( ( GetFlags() & STMF_TWO_CLICKS ) && hadFocus != true && !IsClickedOnce() && !IsOpened() ) {
+		SetClickedOnce();
+		return;
+	}
+	if ( IsOpened() ) {
+		Close( true );
+	} else {
+		Open( true );
+	}
+	parentPane->Layout();
+	if ( IsClickedOnce() ) {
+		ClearClickedOnce();
+	}
+}
+
+/*
+================
+STMenu::MouseHandler
+
+A left button event over the sub pane goes to the items. Elsewhere,
+the press selects the menu and takes the mouse, and the release over
+the title row activates it.
+================
+*/
+// FUNCTION: STBC 0x00527570
+void STMenu::MouseHandler( TGMouseEvent *event ) {
+	if ( !IsCompletelyVisible() || !( flags & TGUIO_ENABLED ) ) {
+		if ( g_kRootWindow.GetMouseGrabOwner() == this ) {
+			SetNotSelected( true );
+			g_kRootWindow.ReleaseMouse( this );
+		}
+		CallNextHandler( event );
+		event->SetHandled();
+		return;
+	}
+
+	if ( ( event->GetFlags() & MEF_BUTTON_MASK ) && ( event->GetFlags() & MEF_BUTTON_LEFT ) ) {
+		g_kRootWindow.SetMouseObject( this );
+		TGPane *subPane = GetSubPane();
+		// MATCH-PENDING: R17, point's zero initialiser and the invented TGRect::IsWithin( NiPoint2 * ) are shown only by point += position's operand order
+		NiPoint2 position;
+		NiPoint2 point( 0.0f, 0.0f );
+		event->GetPosition( &point );
+		subPane->GetPosition( &position );
+		point -= position;
+		if ( !subPane->IsWithin( &point )
+				|| g_kRootWindow.GetMouseGrabOwner() == this ) {
+			if ( event->GetFlags() & MEF_BUTTON_DOWN ) {
+				SetSelected( true );
+				g_kRootWindow.GrabMouse( this );
+			}
+			if ( event->GetFlags() & MEF_BUTTON_UP ) {
+				SetNotSelected( true );
+				g_kRootWindow.ReleaseMouse( this );
+				point += position;
+				TGUIObject *leftEndCap = TGPane::GetNthChild( STMENU_LEFT_END_CAP );
+				TGUIObject *rightEndCap = TGPane::GetNthChild( STMENU_RIGHT_END_CAP );
+				// The title row, from the left end cap's corner; the right
+				// end cap's right and bottom edges are passed as the size.
+				TGRect titleRow( leftEndCap->GetLeft(), leftEndCap->GetTop(), rightEndCap->GetRight(), rightEndCap->GetBottom() );
+				if ( titleRow.IsWithin( &point ) ) {
+					Activate();
+				}
+			}
+		} else {
+			CallNextHandler( event );
+		}
+	} else if ( g_kRootWindow.GetMouseGrabOwner() != this ) {
+		CallNextHandler( event );
+	}
+	event->SetHandled();
+}
+
+/*
+================
+STMenu::KeyboardHandler
+
+Enter presses a closed enabled menu: down selects it, up activates it.
+Other keys run their binding for the menu. An open menu passes what is
+left to the sub pane.
+================
+*/
+// FUNCTION: STBC 0x005277a0
+void STMenu::KeyboardHandler( TGKeyboardEvent *event ) {
+	unsigned short unicode = event->GetUnicode();
+	int keyState = event->GetKeyState();
+	if ( unicode == '\r' && !IsOpened() && ( GetFlags() & TGUIO_ENABLED ) ) {
+		if ( keyState == KS_KEYDOWN ) {
+			SetSelected( true );
+		} else if ( keyState == KS_KEYUP ) {
+			SetNotSelected( true );
+			Activate();
+		}
+		event->SetHandled();
+	} else if ( ( GetFlags() & TGUIO_ENABLED ) && g_kKeyboardBinding.LaunchEvent( event->GetUnicode(), keyState, this ) ) {
+		event->SetHandled();
+	}
+	if ( IsOpened() && ( GetFlags() & TGUIO_ENABLED ) && !event->EventHandled() ) {
+		event->SetDestination( GetSubPane() );
+		GetSubPane()->ProcessEvent( event );
+	}
+}
+
+/*
+================
+STMenu::HandleSelectOption
+
+Closes the menu the focus is on (or, from one level down, the menu
+holding it) inside a sub pane; highlights or activates it when it has
+the focus; an open menu passes the rest to the sub pane. A used event
+is taken from its destination.
+================
+*/
+// FUNCTION: STBC 0x00527860
+void STMenu::HandleSelectOption( TGIntEvent *event ) {
+	int height = FocusHeight();
+	TGPane *parentPane = GetParent();
+	if ( event->GetEventType() == ET_INPUT_CLOSE_MENU ) {
+		if ( height == 0 ) {
+			if ( parentPane->IsTypeOf( CT_ST_SUB_PANE ) ) {
+				Close( false );
+				SetHighlighted( false );
+				parentPane->Layout();
+				event->SetDestination( NULL );
+			}
+		} else {
+			event->SetDestination( GetSubPane() );
+			GetSubPane()->ProcessEvent( event );
+			if ( height == 1 && event->GetDestination() != NULL && parentPane->IsTypeOf( CT_ST_SUB_PANE ) ) {
+				Close( false );
+				SetHighlighted( false );
+				parentPane->Layout();
+				event->SetDestination( NULL );
+			}
+		}
+		return;
+	}
+	if ( event->GetEventType() == ET_INPUT_PRE_SELECT_OPTION && height == 0 ) {
+		SetHighlighted( false );
+		event->SetDestination( NULL );
+	}
+	if ( event->GetEventType() == ET_INPUT_SELECT_OPTION && height == 0 ) {
+		Activate();
+		event->SetDestination( NULL );
+	}
+	if ( IsOpened() && event->GetDestination() != NULL ) {
+		event->SetDestination( GetSubPane() );
+		GetSubPane()->ProcessEvent( event );
+	}
+}
+
+/*
+================
+STMenu::WriteColorSchemes
+
+Writes the colour schemes' addresses, for the menus that point to them.
+================
+*/
+// FUNCTION: STBC 0x005279d0
+bool STMenu::WriteColorSchemes( TGStream *stream ) {
+	for ( int i = 0; i < STMENU_NUM_UI_HEIGHTS; i++ ) {
+		stream->WritePointer( (long)g_kSTMenuColors[i] );
+	}
+	return true;
+}
+
+/*
+================
+STMenu::ReadColorSchemes
+
+Files each colour scheme under the address it had when the game was
+saved.
+================
+*/
+// FUNCTION: STBC 0x00527a00
+bool STMenu::ReadColorSchemes( TGStream *stream ) {
+	for ( int i = 0; i < STMENU_NUM_UI_HEIGHTS; i++ ) {
+		g_kTGPointerMap.Add( stream->ReadPointer(), g_kSTMenuColors[i] );
+	}
+	return true;
+}
+
+/*
+================
+STMenu::Serialize
+
+The activation event is written as its ID, the colour scheme as its
+address.
+================
+*/
+// FUNCTION: STBC 0x00527ae0
+bool STMenu::Serialize( TGStream *stream ) {
+	if ( !TGWindow::Serialize( stream ) ) {
+		return false;
+	}
+	stream->WriteID( activationEvent != NULL ? activationEvent->GetObjID() : 0 );
+	stream->WritePointer( (long)colorScheme );
+	stream->WriteInt( uiHeight );
+	stream->WriteBool( useUIHeight );
+	stream->WriteBool( fullTitleBar );
+	return true;
+}
+
+/*
+================
+STMenu::UnSerialize
+
+The activation event and the colour scheme are read as the ID and the
+address PostFixUp turns back into pointers.
+================
+*/
+// FUNCTION: STBC 0x00527b50
+bool STMenu::UnSerialize( TGStream *stream ) {
+	if ( !TGWindow::UnSerialize( stream ) ) {
+		return false;
+	}
+	activationEvent = (TGEvent *)stream->ReadID();
+	colorScheme = (STMenuColorScheme *)stream->ReadPointer();
+	uiHeight = stream->ReadInt();
+	useUIHeight = stream->ReadBool();
+	fullTitleBar = stream->ReadBool();
+	return true;
+}
+
+/*
+================
+STMenu::FixUpPointers
+
+Fails until the activation event and the colour scheme are loaded.
+================
+*/
+// FUNCTION: STBC 0x00527bb0
+bool STMenu::FixUpPointers( void ) {
+	char message[256];
+	if ( !TGWindow::FixUpPointers() ) {
+		return false;
+	}
+	// The activation event holds the ID UnSerialize read.
+	long eventID = (long)activationEvent;
+	if ( eventID != 0 ) {
+		long id = GetObjID();
+		char *className = GetClassName();
+		sprintf( message, "ActivationEvent %d, checking to fixup for %s (%d)\n", eventID, className, id );
+		TGObject::Log( message );
+		if ( TGObject::GetTGObjectPtr( eventID ) == NULL ) {
+			return false;
+		}
+	}
+	if ( colorScheme != NULL && g_kTGPointerMap.Find( (long)colorScheme ) == NULL ) {
+		return false;
+	}
+	return true;
+}
+
+/*
+================
+STMenu::PostFixUp
+
+Replaces the activation event's ID and the colour scheme's address with
+the pointers.
+================
+*/
+// FUNCTION: STBC 0x00527c80
+void STMenu::PostFixUp( void ) {
+	char message[256];
+	TGWindow::PostFixUp();
+	if ( activationEvent != NULL ) {
+		sprintf( message, "ActivationEvent %d, attempting to fixup for %s\n", activationEvent, GetClassName() );
+		TGObject::Log( message );
+	}
+	activationEvent = (TGEvent *)TGObject::GetSavedObject( (long)activationEvent );
+	colorScheme = (STMenuColorScheme *)g_kTGPointerMap.Find( (long)colorScheme );
+}
+
+/*
+================
+STMenu::UseFullTitleBar
+================
+*/
+// FUNCTION: STBC 0x00527d30
+void STMenu::UseFullTitleBar( bool layout ) {
+	fullTitleBar = true;
+	if ( layout ) {
+		Layout();
+	}
+}
+
+/*
+================
+STMenu::DisableFullTitleBar
+================
+*/
+// FUNCTION: STBC 0x00527d50
+void STMenu::DisableFullTitleBar( bool layout ) {
+	fullTitleBar = false;
+	if ( layout ) {
 		Layout();
 	}
 }

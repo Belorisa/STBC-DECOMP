@@ -45,7 +45,7 @@ GlowPass. The vtable 0x88D264 keeps NiAccumulator's slots and RTTI and
 overrides the destructor (0x4DF1B0) and RegisterObject (0x4DF290).
 ================
 */
-// FUNCTION: STBC 0x004df190 ??_GGlowAccumulator@@UAEPAXI@Z
+// FUNCTION: STBC 0x004df190 ??_GGlowAccumulator@@UAEPAXI@Z @game/Glow
 class GlowAccumulator : public NiAccumulator {
 public:
 							GlowAccumulator();
@@ -66,7 +66,7 @@ glow's cameras through RenderPass, ends the pass and composites the
 result.
 ================
 */
-// FUNCTION: STBC 0x004e1730 ??_GGlowRenderer@@UAEPAXI@Z
+// FUNCTION: STBC 0x004e1730 ??_GGlowRenderer@@UAEPAXI@Z @game/Glow
 class GlowRenderer : public NiObject {
 public:
 	// a glow on the renderer, or NULL when it is not an NiD3DRender or a

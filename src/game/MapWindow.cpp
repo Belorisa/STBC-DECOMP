@@ -6,18 +6,10 @@
 ===============================================================================
 */
 
-#include <iostream>
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include "MapWindow.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGMouseEvent.h"
-#include "TGKeyboardEvent.h"
-#include "TGStream.h"
-#include "TGIcon.h"
 #include "TacticalWindow.h"
 #include "PyEmbed.h"
 #include "NiNode.h"
@@ -25,7 +17,6 @@
 #include "NiTriShape.h"
 #include "NiMath.h"
 #include "NiMatrix3.h"
-#include "TGPoint3.h"
 #include <math.h>
 #include "ImageManagerClass.h"
 #include "NiZBufferProperty.h"
@@ -43,198 +34,202 @@
 #include "PlacementObject.h"
 #include "ReticleManagerWindow.h"
 #include "ReticleWindow.h"
-#include "TGObjPtrEvent.h"
-#include "TGTimerManager.h"
 #include "TopWindow.h"
 #include "SetClass.h"
 #include "CameraObjectClass.h"
 #include "NiCamera.h"
 #include "SubtitleWindow.h"
 #include "SetManager.h"
-#include "TGTimer.h"
-#include "TGEvent.h"
 #include "UtopiaModule.h"
 #include "GraphicsModeInfo.h"
 #include "MultiplayerGame.h"
 #include "ObjectGroup.h"
 #include "STColors.h"
-#include "TGLocalizationDatabase.h"
-#include "TGLocalizationManager.h"
-#include "TGParagraph.h"
-#include "TGRect.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00502220 _$E609
-// FUNCTION: STBC 0x00502240 _$E608
+// FUNCTION: STBC 0x00502220 _$E674
+// FUNCTION: STBC 0x00502240 _$E673
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004fe300 _$E32
-// FUNCTION: STBC 0x004fe310 _$E29
-// FUNCTION: STBC 0x004fe320 _$E31
-// FUNCTION: STBC 0x004fe330 _$E30
-// FUNCTION: STBC 0x004fe340 _$E38
-// FUNCTION: STBC 0x004fe350 _$E35
-// FUNCTION: STBC 0x004fe360 _$E37
-// FUNCTION: STBC 0x004fe370 _$E36
+// FUNCTION: STBC 0x004fe300 _$E36
+// FUNCTION: STBC 0x004fe310 _$E33
+// FUNCTION: STBC 0x004fe320 _$E35
+// FUNCTION: STBC 0x004fe330 _$E34
+// FUNCTION: STBC 0x004fe340 _$E42
+// FUNCTION: STBC 0x004fe350 _$E39
+// FUNCTION: STBC 0x004fe360 _$E41
+// FUNCTION: STBC 0x004fe370 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004fe380 _$E68
-// FUNCTION: STBC 0x004fe390 _$E67
-// FUNCTION: STBC 0x004fe3a0 _$E72
-// FUNCTION: STBC 0x004fe3b0 _$E71
-// FUNCTION: STBC 0x004fe3c0 _$E76
-// FUNCTION: STBC 0x004fe3d0 _$E75
-// FUNCTION: STBC 0x004fe3e0 _$E80
-// FUNCTION: STBC 0x004fe3f0 _$E79
-// FUNCTION: STBC 0x004fe400 _$E84
-// FUNCTION: STBC 0x004fe410 _$E83
-// FUNCTION: STBC 0x004fe420 _$E88
-// FUNCTION: STBC 0x004fe430 _$E87
-// FUNCTION: STBC 0x004fe440 _$E110
-// FUNCTION: STBC 0x004fe450 _$E109
-// FUNCTION: STBC 0x004fe460 _$E117
-// FUNCTION: STBC 0x004fe470 _$E116
-// FUNCTION: STBC 0x004fe480 _$E130
-// FUNCTION: STBC 0x004fe490 _$E129
-// FUNCTION: STBC 0x004fe4a0 _$E135
-// FUNCTION: STBC 0x004fe4b0 _$E134
-// FUNCTION: STBC 0x004fe4c0 _$E142
-// FUNCTION: STBC 0x004fe4d0 _$E141
-// FUNCTION: STBC 0x004fe8b0 _$E146
-// FUNCTION: STBC 0x004fe8c0 _$E145
-// FUNCTION: STBC 0x004fede0 _$E150
-// FUNCTION: STBC 0x004fedf0 _$E149
-// FUNCTION: STBC 0x005008f0 _$E157
-// FUNCTION: STBC 0x00500900 _$E156
-// FUNCTION: STBC 0x00500910 _$E167
-// FUNCTION: STBC 0x00500920 _$E166
-// FUNCTION: STBC 0x00500930 _$E171
-// FUNCTION: STBC 0x00500940 _$E170
-// FUNCTION: STBC 0x00500950 _$E176
-// FUNCTION: STBC 0x00500960 _$E175
-// FUNCTION: STBC 0x00500b80 _$E188
-// FUNCTION: STBC 0x00500b90 _$E187
-// FUNCTION: STBC 0x00501360 _$E192
-// FUNCTION: STBC 0x00501370 _$E191
-// FUNCTION: STBC 0x005018b0 _$E196
-// FUNCTION: STBC 0x005018c0 _$E195
-// FUNCTION: STBC 0x005018d0 _$E203
-// FUNCTION: STBC 0x005018e0 _$E202
-// FUNCTION: STBC 0x00501980 _$E207
-// FUNCTION: STBC 0x00501990 _$E206
-// FUNCTION: STBC 0x00501aa0 _$E213
-// FUNCTION: STBC 0x00501ab0 _$E212
-// FUNCTION: STBC 0x00501ac0 _$E217
-// FUNCTION: STBC 0x00501ad0 _$E216
-// FUNCTION: STBC 0x00501ae0 _$E221
-// FUNCTION: STBC 0x00501af0 _$E220
-// FUNCTION: STBC 0x00501b00 _$E225
-// FUNCTION: STBC 0x00501b10 _$E224
-// FUNCTION: STBC 0x00501b20 _$E229
-// FUNCTION: STBC 0x00501b30 _$E228
-// FUNCTION: STBC 0x00501b40 _$E233
-// FUNCTION: STBC 0x00501b50 _$E232
-// FUNCTION: STBC 0x00501b60 _$E237
-// FUNCTION: STBC 0x00501b70 _$E236
-// FUNCTION: STBC 0x00501b80 _$E241
-// FUNCTION: STBC 0x00501b90 _$E240
-// FUNCTION: STBC 0x00501ba0 _$E245
-// FUNCTION: STBC 0x00501bb0 _$E244
-// FUNCTION: STBC 0x00501bc0 _$E249
-// FUNCTION: STBC 0x00501bd0 _$E248
-// FUNCTION: STBC 0x00501be0 _$E253
-// FUNCTION: STBC 0x00501bf0 _$E252
-// FUNCTION: STBC 0x00501c00 _$E258
-// FUNCTION: STBC 0x00501c10 _$E257
-// FUNCTION: STBC 0x00501c20 _$E262
-// FUNCTION: STBC 0x00501c30 _$E261
-// FUNCTION: STBC 0x00501c40 _$E267
-// FUNCTION: STBC 0x00501c50 _$E266
-// FUNCTION: STBC 0x00501c60 _$E271
-// FUNCTION: STBC 0x00501c70 _$E270
-// FUNCTION: STBC 0x00501c80 _$E275
-// FUNCTION: STBC 0x00501c90 _$E274
-// FUNCTION: STBC 0x00501ca0 _$E279
-// FUNCTION: STBC 0x00501cb0 _$E278
-// FUNCTION: STBC 0x00501cc0 _$E283
-// FUNCTION: STBC 0x00501cd0 _$E282
-// FUNCTION: STBC 0x00501ce0 _$E288
-// FUNCTION: STBC 0x00501cf0 _$E287
-// FUNCTION: STBC 0x00501d00 _$E292
-// FUNCTION: STBC 0x00501d10 _$E291
-// FUNCTION: STBC 0x00501d20 _$E296
-// FUNCTION: STBC 0x00501d30 _$E295
-// FUNCTION: STBC 0x00501d40 _$E300
-// FUNCTION: STBC 0x00501d50 _$E299
-// FUNCTION: STBC 0x00501d60 _$E306
-// FUNCTION: STBC 0x00501d70 _$E305
-// FUNCTION: STBC 0x00501d80 _$E311
-// FUNCTION: STBC 0x00501d90 _$E310
-// FUNCTION: STBC 0x00501da0 _$E316
-// FUNCTION: STBC 0x00501db0 _$E315
-// FUNCTION: STBC 0x00501dc0 _$E320
-// FUNCTION: STBC 0x00501dd0 _$E319
-// FUNCTION: STBC 0x00501de0 _$E325
-// FUNCTION: STBC 0x00501df0 _$E324
-// FUNCTION: STBC 0x00501e00 _$E329
-// FUNCTION: STBC 0x00501e10 _$E328
-// FUNCTION: STBC 0x00501e20 _$E333
-// FUNCTION: STBC 0x00501e30 _$E332
-// FUNCTION: STBC 0x00501e40 _$E338
-// FUNCTION: STBC 0x00501e50 _$E337
-// FUNCTION: STBC 0x00501e60 _$E342
-// FUNCTION: STBC 0x00501e70 _$E341
-// FUNCTION: STBC 0x00501e80 _$E347
-// FUNCTION: STBC 0x00501e90 _$E346
-// FUNCTION: STBC 0x00501ea0 _$E351
-// FUNCTION: STBC 0x00501eb0 _$E350
-// FUNCTION: STBC 0x00501ec0 _$E355
-// FUNCTION: STBC 0x00501ed0 _$E354
-// FUNCTION: STBC 0x00501ee0 _$E360
-// FUNCTION: STBC 0x00501ef0 _$E359
-// FUNCTION: STBC 0x00501f00 _$E365
-// FUNCTION: STBC 0x00501f10 _$E364
-// FUNCTION: STBC 0x00501f20 _$E369
-// FUNCTION: STBC 0x00501f30 _$E368
-// FUNCTION: STBC 0x00501f40 _$E373
-// FUNCTION: STBC 0x00501f50 _$E372
-// FUNCTION: STBC 0x00501f60 _$E377
-// FUNCTION: STBC 0x00501f70 _$E376
-// FUNCTION: STBC 0x00501f80 _$E381
-// FUNCTION: STBC 0x00501f90 _$E380
-// FUNCTION: STBC 0x00501fa0 _$E385
-// FUNCTION: STBC 0x00501fb0 _$E384
-// FUNCTION: STBC 0x00501fc0 _$E389
-// FUNCTION: STBC 0x00501fd0 _$E388
-// FUNCTION: STBC 0x00501fe0 _$E393
-// FUNCTION: STBC 0x00501ff0 _$E392
-// FUNCTION: STBC 0x00502000 _$E397
-// FUNCTION: STBC 0x00502010 _$E396
-// FUNCTION: STBC 0x00502020 _$E402
-// FUNCTION: STBC 0x00502030 _$E401
-// FUNCTION: STBC 0x00502040 _$E406
-// FUNCTION: STBC 0x00502050 _$E405
-// FUNCTION: STBC 0x00502060 _$E411
-// FUNCTION: STBC 0x00502070 _$E410
-// FUNCTION: STBC 0x00502080 _$E416
-// FUNCTION: STBC 0x00502090 _$E415
-// FUNCTION: STBC 0x00502280 _$E420
-// FUNCTION: STBC 0x00502290 _$E419
-// FUNCTION: STBC 0x005022a0 _$E425
-// FUNCTION: STBC 0x005022b0 _$E424
-// FUNCTION: STBC 0x005022c0 _$E429
-// FUNCTION: STBC 0x005022d0 _$E428
+// FUNCTION: STBC 0x004fe380 _$E87
+// FUNCTION: STBC 0x004fe390 _$E86
+// FUNCTION: STBC 0x004fe3a0 _$E91
+// FUNCTION: STBC 0x004fe3b0 _$E90
+// FUNCTION: STBC 0x004fe3c0 _$E111
+// FUNCTION: STBC 0x004fe3d0 _$E110
+// FUNCTION: STBC 0x004fe3e0 _$E115
+// FUNCTION: STBC 0x004fe3f0 _$E114
+// FUNCTION: STBC 0x004fe400 _$E119
+// FUNCTION: STBC 0x004fe410 _$E118
+// FUNCTION: STBC 0x004fe420 _$E123
+// FUNCTION: STBC 0x004fe430 _$E122
+// FUNCTION: STBC 0x004fe440 _$E129
+// FUNCTION: STBC 0x004fe450 _$E128
+// FUNCTION: STBC 0x004fe460 _$E140
+// FUNCTION: STBC 0x004fe470 _$E139
+// FUNCTION: STBC 0x004fe480 _$E154
+// FUNCTION: STBC 0x004fe490 _$E153
+// FUNCTION: STBC 0x004fe4a0 _$E159
+// FUNCTION: STBC 0x004fe4b0 _$E158
+// FUNCTION: STBC 0x004fe4c0 _$E168
+// FUNCTION: STBC 0x004fe4d0 _$E167
+// FUNCTION: STBC 0x004fe8b0 _$E172
+// FUNCTION: STBC 0x004fe8c0 _$E171
+// FUNCTION: STBC 0x004fede0 _$E179
+// FUNCTION: STBC 0x004fedf0 _$E178
+// FUNCTION: STBC 0x005008f0 _$E186
+// FUNCTION: STBC 0x00500900 _$E185
+// FUNCTION: STBC 0x00500910 _$E196
+// FUNCTION: STBC 0x00500920 _$E195
+// FUNCTION: STBC 0x00500930 _$E200
+// FUNCTION: STBC 0x00500940 _$E199
+// FUNCTION: STBC 0x00500950 _$E205
+// FUNCTION: STBC 0x00500960 _$E204
+// FUNCTION: STBC 0x00500b80 _$E210
+// FUNCTION: STBC 0x00500b90 _$E209
+// FUNCTION: STBC 0x00501360 _$E219
+// FUNCTION: STBC 0x00501370 _$E218
+// FUNCTION: STBC 0x005018b0 _$E223
+// FUNCTION: STBC 0x005018c0 _$E222
+// FUNCTION: STBC 0x005018d0 _$E230
+// FUNCTION: STBC 0x005018e0 _$E229
+// FUNCTION: STBC 0x00501980 _$E234
+// FUNCTION: STBC 0x00501990 _$E233
+// FUNCTION: STBC 0x00501aa0 _$E240
+// FUNCTION: STBC 0x00501ab0 _$E239
+// FUNCTION: STBC 0x00501ac0 _$E244
+// FUNCTION: STBC 0x00501ad0 _$E243
+// FUNCTION: STBC 0x00501ae0 _$E248
+// FUNCTION: STBC 0x00501af0 _$E247
+// FUNCTION: STBC 0x00501b00 _$E252
+// FUNCTION: STBC 0x00501b10 _$E251
+// FUNCTION: STBC 0x00501b20 _$E256
+// FUNCTION: STBC 0x00501b30 _$E255
+// FUNCTION: STBC 0x00501b40 _$E260
+// FUNCTION: STBC 0x00501b50 _$E259
+// FUNCTION: STBC 0x00501b60 _$E264
+// FUNCTION: STBC 0x00501b70 _$E263
+// FUNCTION: STBC 0x00501b80 _$E268
+// FUNCTION: STBC 0x00501b90 _$E267
+// FUNCTION: STBC 0x00501ba0 _$E272
+// FUNCTION: STBC 0x00501bb0 _$E271
+// FUNCTION: STBC 0x00501bc0 _$E276
+// FUNCTION: STBC 0x00501bd0 _$E275
+// FUNCTION: STBC 0x00501be0 _$E281
+// FUNCTION: STBC 0x00501bf0 _$E280
+// FUNCTION: STBC 0x00501c00 _$E286
+// FUNCTION: STBC 0x00501c10 _$E285
+// FUNCTION: STBC 0x00501c20 _$E290
+// FUNCTION: STBC 0x00501c30 _$E289
+// FUNCTION: STBC 0x00501c40 _$E295
+// FUNCTION: STBC 0x00501c50 _$E294
+// FUNCTION: STBC 0x00501c60 _$E299
+// FUNCTION: STBC 0x00501c70 _$E298
+// FUNCTION: STBC 0x00501c80 _$E303
+// FUNCTION: STBC 0x00501c90 _$E302
+// FUNCTION: STBC 0x00501ca0 _$E307
+// FUNCTION: STBC 0x00501cb0 _$E306
+// FUNCTION: STBC 0x00501cc0 _$E311
+// FUNCTION: STBC 0x00501cd0 _$E310
+// FUNCTION: STBC 0x00501ce0 _$E316
+// FUNCTION: STBC 0x00501cf0 _$E315
+// FUNCTION: STBC 0x00501d00 _$E320
+// FUNCTION: STBC 0x00501d10 _$E319
+// FUNCTION: STBC 0x00501d20 _$E324
+// FUNCTION: STBC 0x00501d30 _$E323
+// FUNCTION: STBC 0x00501d40 _$E328
+// FUNCTION: STBC 0x00501d50 _$E327
+// FUNCTION: STBC 0x00501d60 _$E334
+// FUNCTION: STBC 0x00501d70 _$E333
+// FUNCTION: STBC 0x00501d80 _$E339
+// FUNCTION: STBC 0x00501d90 _$E338
+// FUNCTION: STBC 0x00501da0 _$E344
+// FUNCTION: STBC 0x00501db0 _$E343
+// FUNCTION: STBC 0x00501dc0 _$E348
+// FUNCTION: STBC 0x00501dd0 _$E347
+// FUNCTION: STBC 0x00501de0 _$E353
+// FUNCTION: STBC 0x00501df0 _$E352
+// FUNCTION: STBC 0x00501e00 _$E357
+// FUNCTION: STBC 0x00501e10 _$E356
+// FUNCTION: STBC 0x00501e20 _$E361
+// FUNCTION: STBC 0x00501e30 _$E360
+// FUNCTION: STBC 0x00501e40 _$E366
+// FUNCTION: STBC 0x00501e50 _$E365
+// FUNCTION: STBC 0x00501e60 _$E370
+// FUNCTION: STBC 0x00501e70 _$E369
+// FUNCTION: STBC 0x00501e80 _$E375
+// FUNCTION: STBC 0x00501e90 _$E374
+// FUNCTION: STBC 0x00501ea0 _$E379
+// FUNCTION: STBC 0x00501eb0 _$E378
+// FUNCTION: STBC 0x00501ec0 _$E383
+// FUNCTION: STBC 0x00501ed0 _$E382
+// FUNCTION: STBC 0x00501ee0 _$E388
+// FUNCTION: STBC 0x00501ef0 _$E387
+// FUNCTION: STBC 0x00501f00 _$E393
+// FUNCTION: STBC 0x00501f10 _$E392
+// FUNCTION: STBC 0x00501f20 _$E397
+// FUNCTION: STBC 0x00501f30 _$E396
+// FUNCTION: STBC 0x00501f40 _$E401
+// FUNCTION: STBC 0x00501f50 _$E400
+// FUNCTION: STBC 0x00501f60 _$E406
+// FUNCTION: STBC 0x00501f70 _$E405
+// FUNCTION: STBC 0x00501f80 _$E410
+// FUNCTION: STBC 0x00501f90 _$E409
+// FUNCTION: STBC 0x00501fa0 _$E414
+// FUNCTION: STBC 0x00501fb0 _$E413
+// FUNCTION: STBC 0x00501fc0 _$E418
+// FUNCTION: STBC 0x00501fd0 _$E417
+// FUNCTION: STBC 0x00501fe0 _$E422
+// FUNCTION: STBC 0x00501ff0 _$E421
+// FUNCTION: STBC 0x00502000 _$E431
+// FUNCTION: STBC 0x00502010 _$E430
+// FUNCTION: STBC 0x00502020 _$E436
+// FUNCTION: STBC 0x00502030 _$E435
+// FUNCTION: STBC 0x00502040 _$E440
+// FUNCTION: STBC 0x00502050 _$E439
+// FUNCTION: STBC 0x00502060 _$E445
+// FUNCTION: STBC 0x00502070 _$E444
+// FUNCTION: STBC 0x00502080 _$E450
+// FUNCTION: STBC 0x00502090 _$E449
+// FUNCTION: STBC 0x00502280 _$E520
+// FUNCTION: STBC 0x00502290 _$E519
+// FUNCTION: STBC 0x005022a0 _$E525
+// FUNCTION: STBC 0x005022b0 _$E524
+// FUNCTION: STBC 0x005022c0 _$E529
+// FUNCTION: STBC 0x005022d0 _$E528
 
 // The handler table's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004fe4e0 _$E590
-// FUNCTION: STBC 0x004fe4f0 _$E586
-// FUNCTION: STBC 0x004fe500 _$E589
-// FUNCTION: STBC 0x004fe510 _$E587
+// FUNCTION: STBC 0x004fe4e0 _$E652
+// FUNCTION: STBC 0x004fe4f0 _$E648
+// FUNCTION: STBC 0x004fe500 _$E651
+// FUNCTION: STBC 0x004fe510 _$E649
 // DATA: STBC 0x00986fd8
 TGEventHandlerTable MapWindow::classHandlers;
 
 // The plain panel of the LCARS and System icon groups (invented name).
 #define INTERFERENCE_PANEL_ICON		200
+
+// DATA: STBC 0x0088e5e4
+const float MapWindow::TWO_PI = 6.2831855f;
+
+// DATA: STBC 0x0088e5e8
+const int MapWindow::RING_SEGMENTS = 32;
+
+// DATA: STBC 0x0088e5ec
+const float MapWindow::STALK_RANGE = 250.0f;
+
+// DATA: STBC 0x0088e5f0
+const float MapWindow::STALK_WIDTH = 1.25f;
 
 // DATA: STBC 0x0088e5f4
 const float MapWindow::PERIODIC_UPDATE_INTERVAL = 1.0f;
@@ -570,12 +565,12 @@ void MapWindow::UpdatePlayerOrientationGraphics( void ) {
 	if ( set == NULL ) {
 		return;
 	}
-	// Inside a nebula the graphics show only while the nebula's GetDistanceToBound
+	// Inside a nebula the graphics show only while the nebula's GetDistance
 	// for their bound is above zero.
 	bool visible = true;
 	if ( set->GetNebula() != NULL ) {
 		orientationRings->Update( 0.0f );
-		visible = set->GetNebula()->GetDistanceToBound( &orientationRings->GetWorldBound() ) > 0.0f;
+		visible = set->GetNebula()->GetDistance( &orientationRings->GetWorldBound() ) > 0.0f;
 	}
 	if ( visible ) {
 		HideSensorInterference();
@@ -651,9 +646,9 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 	discColors[0] = NiColorA( 0.375f, 0.375f, 0.375f, 0.5f );
 	discTextures[0] = NiPoint2::ZERO;
 
-	for ( int i = 0; i < 32; i++ ) {
+	for ( int i = 0; i < RING_SEGMENTS; i++ ) {
 		float angle = i * NI_TWO_PI;
-		angle /= 32.0f;
+		angle /= RING_SEGMENTS;
 
 		// The point of each ring: the horizontal one between forward and right, the vertical one between forward and up.
 		NiPoint3 flat = ( NiCos( angle ) * TGPoint3::GetModelForward() + TGPoint3::GetModelRight() * NiSin( angle ) ) * STALK_RANGE;
@@ -702,7 +697,7 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 		discVertices[i + 1] = flat;
 
 		// The colours brighten with the cosine of the segment.
-		float shade = ( NiCos( i * TWO_PI / 32.0f ) + 1.0f ) * 0.5f;
+		float shade = ( NiCos( i * TWO_PI / RING_SEGMENTS ) + 1.0f ) * 0.5f;
 		NiColorA color( shade, shade, 1.0f, 1.0f );
 		ringColors[i * 3] = color;
 		ringColors[i * 3 + 1] = color;
@@ -773,11 +768,11 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 
 		// The disc is a fan, drawn from both sides.
 		discTriangles[i * 6] = 0;
-		discTriangles[i * 6 + 1] = ( i + 1 ) % 32 + 1;
+		discTriangles[i * 6 + 1] = ( i + 1 ) % RING_SEGMENTS + 1;
 		discTriangles[i * 6 + 2] = i + 1;
 		discTriangles[i * 6 + 3] = 0;
 		discTriangles[i * 6 + 4] = i + 1;
-		discTriangles[i * 6 + 5] = ( i + 1 ) % 32 + 1;
+		discTriangles[i * 6 + 5] = ( i + 1 ) % RING_SEGMENTS + 1;
 	}
 
 	NiTriShape *ring = new NiTriShape( numRingVertices, ringVertices, NULL, ringColors, ringTextures, numRingTriangles, ringTriangles );
@@ -894,7 +889,6 @@ The list is emptied.
 ================
 */
 // FUNCTION: STBC 0x00500f50 ?CreateStalkLines@MapWindow@@SAPAVNiLines@@PAV?$NiTList@PAUMapStalk@@@@@Z
-// PARKED: declaration count: it flips with the declarations the unit sees (NiFrustum's constructors, which the debug engine doesn't have, moved it); source unchanged since it was exact
 NiLines *MapWindow::CreateStalkLines( NiTList<MapStalk *> *stalks ) {
 	int count = stalks->GetSize();
 	if ( count == 0 ) {
@@ -1184,12 +1178,3 @@ bool MapWindow::UnSerialize( TGStream *stream ) {
 	interferenceIconTime = stream->ReadFloat();
 	return true;
 }
-
-// DATA: STBC 0x0088e5e4
-const float MapWindow::TWO_PI = 6.2831855f;
-
-// DATA: STBC 0x0088e5ec
-const float MapWindow::STALK_RANGE = 250.0f;
-
-// DATA: STBC 0x0088e5f0
-const float MapWindow::STALK_WIDTH = 1.25f;

@@ -41,7 +41,7 @@ class TGObject;
 #define STCHECKBOX_ICON_CHECKMARK	0xBBD
 #define STCHECKBOX_ICON_BOX			0xBBA
 
-// FUNCTION: STBC 0x0051c2c0 ??_GSTCheckbox@@UAEPAXI@Z
+// FUNCTION: STBC 0x0051c2c0 ??_GSTCheckbox@@UAEPAXI@Z @game/STCheckbox
 class STCheckbox : public TGPane {
 public:
 					STCheckbox( long id );
@@ -49,16 +49,22 @@ public:
 	virtual			~STCheckbox( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0051c220 ?GetObjType@STCheckbox@@UAEHXZ
+	// FUNCTION: STBC 0x0051c220 ?GetObjType@STCheckbox@@UAEHXZ @game/STCheckbox
 	virtual int		GetObjType( void ) { return CT_ST_CHECKBOX; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0051c230 ?IsTypeOf@STCheckbox@@UAE_NH@Z @game/STCheckbox
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_CHECKBOX ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0051c290 ?GetClassName@STCheckbox@@UAEPADXZ
+	// FUNCTION: STBC 0x0051c290 ?GetClassNameA@STCheckbox@@UAEPADXZ @game/STCheckbox
 	virtual char *	GetClassName( void ) { return "STCheckbox"; }
-	// FUNCTION: STBC 0x0051c2a0 ?GetSwigTypeName@STCheckbox@@UAEPADXZ
+	// FUNCTION: STBC 0x0051c2a0 ?GetSwigTypeName@STCheckbox@@UAEPADXZ @game/STCheckbox
 	virtual char *	GetSwigTypeName( void ) { return "_p_STCheckbox"; }
-	// FUNCTION: STBC 0x0051c2b0 ?GetPythonClassName@STCheckbox@@UAEPADXZ
+	// FUNCTION: STBC 0x0051c2b0 ?GetPythonClassName@STCheckbox@@UAEPADXZ @game/STCheckbox
 	virtual char *	GetPythonClassName( void ) { return "STCheckboxPtr"; }
 
 	// TGUIObject
@@ -78,18 +84,5 @@ protected:
 	NiColorA		onColor;				// 0x50 the checkmark while checked
 	NiColorA		offColor;				// 0x60 the checkmark otherwise
 };
-
-/*
-================
-STCheckbox::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0051c230
-inline bool STCheckbox::IsTypeOf( int type ) {
-	if ( type == CT_ST_CHECKBOX ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STCHECKBOX_H__ */

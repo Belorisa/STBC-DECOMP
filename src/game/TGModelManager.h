@@ -39,7 +39,7 @@ class TGStream;
 
 class TGModelManager {
 public:
-	// FUNCTION: STBC 0x006c3240 ??0TGModelManager@@QAE@XZ
+	// FUNCTION: STBC 0x006c3240 ??0TGModelManager@@QAE@XZ @game/TGModelManager
 					TGModelManager( void ) : queue( 2 ) {}
 					~TGModelManager( void );
 

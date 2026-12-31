@@ -38,10 +38,12 @@ class TGAnimBlender;
 class TGAnimTrack;
 class TGNodeAnimation;
 
+// FUNCTION: STBC 0x006c8700 ??_GTGAnimationEntry@@QAEPAXI@Z @game/TGAnimationManagerClass
 class TGAnimationEntry {
 public:
 	TGPOOL_ALLOCATION
 
+					TGAnimationEntry( void );
 					TGAnimationEntry( char *name_ );
 					~TGAnimationEntry( void );
 
@@ -58,7 +60,7 @@ public:
 
 	// The order of the manager's array: by name.
 	int				Compare( TGAnimationEntry *entry ) { return strcmp( entry->name, name ); }
-	int				CompareKey( char *key ) { return strcmp( key, name ); }
+	int				Compare( char *key ) { return strcmp( key, name ); }
 
 	float			GetLength( void ) { return length; }
 	bool			IsSpecial( void ) { return special; }

@@ -33,30 +33,63 @@
 // FUNCTION: STBC 0x00451460 ??1?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAE@XZ @game/LODModel
 template <class T> class NiTSimpleList {
 public:
-							// FUNCTION: STBC 0x416EE0 ??0?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAE@V?$NiPointer@VNiProperty@@@@@Z @game/CharacterClass
-							NiTSimpleList( T item_ = 0 ) { item = item_; next = 0; }
+							NiTSimpleList( T item_ = 0 );
 
 	bool					IsEmpty() const { return !next && item == T( 0 ); }
-	// FUNCTION: STBC 0x4E11F0 ?GetItem@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QBE?AV?$NiPointer@VNiProperty@@@@XZ @netimmerse/NiAVObject
-	T						GetItem() const { return item; }
+	// the embedded node takes the item; NULL is ignored (name invented)
+	void					SetItem( T item_ );
+	T						GetItem() const;
 	// the SDK's debug NetImmerse 3.1 walks the lists through GetItem and
 	// GetNext (AnimOnly.exe 0x418690 and 0x41FA70; 0x412C20, 0x4186A0 and
 	// 0x41FA80); the name GetNext is invented
 	NiTSimpleList *			GetNext() const { return next; }
-	unsigned int			ItemsInList() const;
+	// IsInList first: retail keeps NiNode's copies in that order (0x7E6340,
+	// 0x7E6360), and a template's members come out as the class declares them
 	bool					IsInList( T item_ ) const;
+	unsigned int			ItemsInList() const;
 
 	void					AddHead( T item_ );
 	void					Remove( T item_ );
 	void					RemoveHead();
 	void					RemoveAll();
-	// the embedded node takes the item; NULL is ignored (name invented)
-	// FUNCTION: STBC 0x4E1160 ?SetItem@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/Glow
-	void					SetItem( T item_ ) { if ( !item_ ) { return; } item = item_; }
 
 	T						item;
 	NiTSimpleList *			next;
 };
+
+/*
+================
+NiTSimpleList::NiTSimpleList
+================
+*/
+// FUNCTION: STBC 0x416EE0 ??0?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAE@V?$NiPointer@VNiProperty@@@@@Z @game/SetClass
+template <class T> inline NiTSimpleList<T>::NiTSimpleList( T item_ ) {
+	item = item_;
+	next = 0;
+}
+
+/*
+================
+NiTSimpleList::SetItem
+================
+*/
+// FUNCTION: STBC 0x4E1160 ?SetItem@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/Glow
+template <class T> inline void NiTSimpleList<T>::SetItem( T item_ ) {
+	if ( !item_ ) {
+		return;
+	}
+	item = item_;
+}
+
+/*
+================
+NiTSimpleList::GetItem
+================
+*/
+// FUNCTION: STBC 0x4E11F0 ?GetItem@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QBE?AV?$NiPointer@VNiProperty@@@@XZ @game/Glow
+template <class T> inline T NiTSimpleList<T>::GetItem() const {
+	return item;
+}
 
 /*
 ================
@@ -65,9 +98,9 @@ NiTSimpleList::ItemsInList
 The number of items in the list.
 ================
 */
-// FUNCTION: STBC 0x7DDD90 ?ItemsInList@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QBEIXZ
-// FUNCTION: STBC 0x7E2820 ?ItemsInList@?$NiTSimpleList@PAVNiNode@@@@QBEIXZ
-// FUNCTION: STBC 0x7E6360 ?ItemsInList@?$NiTSimpleList@PAVNiDynamicEffect@@@@QBEIXZ
+// FUNCTION: STBC 0x7DDD90 ?ItemsInList@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QBEIXZ @netimmerse/NiAVObject
+// FUNCTION: STBC 0x7E2820 ?ItemsInList@?$NiTSimpleList@PAVNiNode@@@@QBEIXZ @netimmerse/NiDynamicEffect
+// FUNCTION: STBC 0x7E6360 ?ItemsInList@?$NiTSimpleList@PAVNiDynamicEffect@@@@QBEIXZ @netimmerse/NiNode
 template <class T> inline unsigned int NiTSimpleList<T>::ItemsInList() const {
 	unsigned int count = item ? 1 : 0;
 	if ( next ) {
@@ -101,7 +134,7 @@ node behind it. NULL is ignored. Written as the debug copy's statements
 (AnimOnly.exe 0x418780), which stores the item in each arm.
 ================
 */
-// FUNCTION: STBC 0x416DE0 ?AddHead@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/CharacterClass
+// FUNCTION: STBC 0x416DE0 ?AddHead@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/SetClass
 // FUNCTION: STBC 0x7E2840 ?AddHead@?$NiTSimpleList@PAVNiNode@@@@QAEXPAVNiNode@@@Z @netimmerse/NiDynamicEffect
 // FUNCTION: STBC 0x7E6380 ?AddHead@?$NiTSimpleList@PAVNiDynamicEffect@@@@QAEXPAVNiDynamicEffect@@@Z @netimmerse/NiNode
 // FUNCTION: STBC 0x7D78E0 ?AddHead@?$NiTSimpleList@PAVD3DTextureManager@@@@QAEXPAVD3DTextureManager@@@Z @netimmerse/renderer/D3DTextureManager

@@ -25,6 +25,7 @@
 #define __PRIORITYLISTAI_H__
 
 #include "ArtificialIntelligence.h"
+#include "PyEmbed.h"
 
 // An AI of the list and its priority (invented name).
 struct PriorityListEntry {
@@ -51,12 +52,15 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	CreatePythonInstance( void );
+	// FUNCTION: STBC 0x0048fce0 ?CreatePythonInstance@PriorityListAI@@UAEPAU_object@@XZ @game/PriorityListAI
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "PriorityListAI" ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x0048fcf0 ?GetAIType@PriorityListAI@@UAEHXZ @game/PriorityListAI
+	virtual int		GetAIType( void ) { return AI_TYPE_PRIORITY_LIST; }
+	// FUNCTION: STBC 0x0048fd00 ?IsAIType@PriorityListAI@@UAE_NH@Z @game/PriorityListAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_PRIORITY_LIST ? true : false; }
 
 	// Inserts the AI after the entries of the same or a lower priority;
 	// the list owns it.
@@ -68,7 +72,7 @@ public:
 	// The stream constructor, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper PriorityListAI_Create calls it).
-	// FUNCTION: STBC 0x00604620 ?Create@PriorityListAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z
+	// FUNCTION: STBC 0x00604620 ?Create@PriorityListAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z @game/AppWrap
 	static PriorityListAI *	Create( PhysicsObjectClass *object, char *name ) { return new PriorityListAI( object, name ); }
 
 protected:

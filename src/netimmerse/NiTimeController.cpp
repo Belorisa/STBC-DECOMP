@@ -7,32 +7,32 @@
 #include <string.h>
 
 #include "NiTimeController.h"
+#include "NiNode.h"
 #include "NiCloneExtraData.h"
 #include "NiMath.h"
 #include "NiObjectNET.h"
-#include "NiNode.h"
 #include "NiProperty.h"
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007daa30 _$E114
+// FUNCTION: STBC 0x007daa30 _$E118
 // FUNCTION: STBC 0x007da9d0 _$E17
 // FUNCTION: STBC 0x007da9f0 _$E15
 // FUNCTION: STBC 0x007daa00 _$E23
 // FUNCTION: STBC 0x007daa20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007daa50 _$E53
-// FUNCTION: STBC 0x007daa80 _$E57
-// FUNCTION: STBC 0x007daa90 _$E61
-// FUNCTION: STBC 0x007daaa0 _$E66
-// FUNCTION: STBC 0x007daab0 _$E70
-// FUNCTION: STBC 0x007daac0 _$E92
-// FUNCTION: STBC 0x007daae0 _$E101
-// FUNCTION: STBC 0x007daad0 _$E97
+// FUNCTION: STBC 0x007daa50 _$E56
+// FUNCTION: STBC 0x007daa80 _$E60
+// FUNCTION: STBC 0x007daa90 _$E80
+// FUNCTION: STBC 0x007daaa0 _$E84
+// FUNCTION: STBC 0x007daab0 _$E88
+// FUNCTION: STBC 0x007daac0 _$E94
+// FUNCTION: STBC 0x007daae0 _$E103
+// FUNCTION: STBC 0x007daad0 _$E99
 
-// FUNCTION: STBC 0x007d99d0 _$E107
-// FUNCTION: STBC 0x007d99f0 _$E104
+// FUNCTION: STBC 0x007d99d0 _$E110
+// FUNCTION: STBC 0x007d99f0 _$E107
 // DATA: STBC 0x9A14E0 ?rtti@NiTimeController@@2VNiRTTI@@B
 const NiRTTI NiTimeController::rtti( "NiTimeController", &NiObject::rtti );
 

@@ -19,48 +19,48 @@
 
 // The standard streams' initialisers and exit-time destructors (<iostream>),
 // and the locale-id pair: retail lays them out after the unit's code.
-// FUNCTION: STBC 0x006c9970 _$E32
-// FUNCTION: STBC 0x006c9980 _$E29
-// FUNCTION: STBC 0x006c9990 _$E31
-// FUNCTION: STBC 0x006c99a0 _$E30
-// FUNCTION: STBC 0x006c99b0 _$E38
-// FUNCTION: STBC 0x006c99c0 _$E35
-// FUNCTION: STBC 0x006c99d0 _$E37
-// FUNCTION: STBC 0x006c99e0 _$E36
-// FUNCTION: STBC 0x006c99f0 _$E167
-// FUNCTION: STBC 0x006c9a10 _$E166
+// FUNCTION: STBC 0x006c9970 _$E36
+// FUNCTION: STBC 0x006c9980 _$E33
+// FUNCTION: STBC 0x006c9990 _$E35
+// FUNCTION: STBC 0x006c99a0 _$E34
+// FUNCTION: STBC 0x006c99b0 _$E42
+// FUNCTION: STBC 0x006c99c0 _$E39
+// FUNCTION: STBC 0x006c99d0 _$E41
+// FUNCTION: STBC 0x006c99e0 _$E40
+// FUNCTION: STBC 0x006c99f0 _$E186
+// FUNCTION: STBC 0x006c9a10 _$E185
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c9a20 _$E68
-// FUNCTION: STBC 0x006c9a30 _$E67
-// FUNCTION: STBC 0x006c9a40 _$E72
-// FUNCTION: STBC 0x006c9a50 _$E71
-// FUNCTION: STBC 0x006c9a60 _$E76
-// FUNCTION: STBC 0x006c9a70 _$E75
-// FUNCTION: STBC 0x006c9a80 _$E80
-// FUNCTION: STBC 0x006c9a90 _$E79
-// FUNCTION: STBC 0x006c9aa0 _$E84
-// FUNCTION: STBC 0x006c9ab0 _$E83
-// FUNCTION: STBC 0x006c9ac0 _$E106
-// FUNCTION: STBC 0x006c9ad0 _$E105
-// FUNCTION: STBC 0x006c9b00 _$E115
-// FUNCTION: STBC 0x006c9b10 _$E114
-// FUNCTION: STBC 0x006c9b20 _$E120
-// FUNCTION: STBC 0x006c9b30 _$E119
-// FUNCTION: STBC 0x006c9b40 _$E127
-// FUNCTION: STBC 0x006c9b50 _$E126
-// FUNCTION: STBC 0x006c9b60 _$E140
-// FUNCTION: STBC 0x006c9b70 _$E139
-// FUNCTION: STBC 0x006c9b80 _$E147
-// FUNCTION: STBC 0x006c9b90 _$E146
-// FUNCTION: STBC 0x006c9ba0 _$E151
-// FUNCTION: STBC 0x006c9bb0 _$E150
-// FUNCTION: STBC 0x006c9bc0 _$E158
-// FUNCTION: STBC 0x006c9bd0 _$E157
+// FUNCTION: STBC 0x006c9a20 _$E91
+// FUNCTION: STBC 0x006c9a30 _$E90
+// FUNCTION: STBC 0x006c9a40 _$E95
+// FUNCTION: STBC 0x006c9a50 _$E94
+// FUNCTION: STBC 0x006c9a60 _$E99
+// FUNCTION: STBC 0x006c9a70 _$E98
+// FUNCTION: STBC 0x006c9a80 _$E103
+// FUNCTION: STBC 0x006c9a90 _$E102
+// FUNCTION: STBC 0x006c9aa0 _$E107
+// FUNCTION: STBC 0x006c9ab0 _$E106
+// FUNCTION: STBC 0x006c9ac0 _$E113
+// FUNCTION: STBC 0x006c9ad0 _$E112
+// FUNCTION: STBC 0x006c9b00 _$E122
+// FUNCTION: STBC 0x006c9b10 _$E121
+// FUNCTION: STBC 0x006c9b20 _$E127
+// FUNCTION: STBC 0x006c9b30 _$E126
+// FUNCTION: STBC 0x006c9b40 _$E138
+// FUNCTION: STBC 0x006c9b50 _$E137
+// FUNCTION: STBC 0x006c9b60 _$E152
+// FUNCTION: STBC 0x006c9b70 _$E151
+// FUNCTION: STBC 0x006c9b80 _$E161
+// FUNCTION: STBC 0x006c9b90 _$E160
+// FUNCTION: STBC 0x006c9ba0 _$E168
+// FUNCTION: STBC 0x006c9bb0 _$E167
+// FUNCTION: STBC 0x006c9bc0 _$E175
+// FUNCTION: STBC 0x006c9bd0 _$E174
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006c9ae0 _$E111
-// FUNCTION: STBC 0x006c9af0 _$E110
+// FUNCTION: STBC 0x006c9ae0 _$E118
+// FUNCTION: STBC 0x006c9af0 _$E117
 
 /*
 ================
@@ -237,7 +237,7 @@ bool TGModelContainer::ExtractModel( NiStream *stream_ ) {
 		return false;
 	}
 	if ( stream_->GetObjectCount() != 1 ) {
-		TGTrace( TGTRACE_TYPE_MODEL, "TGModelContainer::ExtractModel() expects only one object, others will be ignored.\n" );
+		TGTrace( TGANIMATION, "TGModelContainer::ExtractModel() expects only one object, others will be ignored.\n" );
 	}
 
 	NiAVObject *object = NiDynamicCast( NiAVObject, stream_->GetObjectAt( 0 ) );
@@ -286,18 +286,18 @@ Orders two entries by their files.
 */
 // FUNCTION: STBC 0x006c9780 ?Compare@TGModelContainer@@QAEHPAV1@@Z
 int TGModelContainer::Compare( TGModelContainer *other ) {
-	return CompareKey( other->GetFile() );
+	return Compare( other->GetFile() );
 }
 
 /*
 ================
-TGModelContainer::CompareKey
+TGModelContainer::Compare
 
 Orders the entry's file against a file name.
 ================
 */
-// FUNCTION: STBC 0x006c9790 ?CompareKey@TGModelContainer@@QAEHPAD@Z
-int TGModelContainer::CompareKey( char *key ) {
+// FUNCTION: STBC 0x006c9790 ?Compare@TGModelContainer@@QAEHPAD@Z
+int TGModelContainer::Compare( char *key ) {
 	return strcmp( key, file );
 }
 

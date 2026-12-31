@@ -8,27 +8,27 @@
 // FUNCTION: STBC 0x00835010 _$E15
 // FUNCTION: STBC 0x00835020 _$E23
 // FUNCTION: STBC 0x00835040 _$E21
-// FUNCTION: STBC 0x00835050 _$E155
+// FUNCTION: STBC 0x00835050 _$E159
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00834c20 _$E147
-// FUNCTION: STBC 0x00834c40 _$E144
-// FUNCTION: STBC 0x00835070 _$E53
-// FUNCTION: STBC 0x00835080 _$E57
-// FUNCTION: STBC 0x00835090 _$E68
-// FUNCTION: STBC 0x008350a0 _$E72
-// FUNCTION: STBC 0x008350b0 _$E76
-// FUNCTION: STBC 0x008350c0 _$E80
-// FUNCTION: STBC 0x008350d0 _$E95
-// FUNCTION: STBC 0x008350e0 _$E100
-// FUNCTION: STBC 0x008350f0 _$E104
-// FUNCTION: STBC 0x00835100 _$E116
-// FUNCTION: STBC 0x00835110 _$E120
-// FUNCTION: STBC 0x00835120 _$E124
-// FUNCTION: STBC 0x00835130 _$E128
-// FUNCTION: STBC 0x00835140 _$E133
-// FUNCTION: STBC 0x00835150 _$E137
-// FUNCTION: STBC 0x00835170 _$E141
+// FUNCTION: STBC 0x00834c20 _$E150
+// FUNCTION: STBC 0x00834c40 _$E147
+// FUNCTION: STBC 0x00835070 _$E56
+// FUNCTION: STBC 0x00835080 _$E60
+// FUNCTION: STBC 0x00835090 _$E69
+// FUNCTION: STBC 0x008350a0 _$E84
+// FUNCTION: STBC 0x008350b0 _$E88
+// FUNCTION: STBC 0x008350c0 _$E92
+// FUNCTION: STBC 0x008350d0 _$E98
+// FUNCTION: STBC 0x008350e0 _$E103
+// FUNCTION: STBC 0x008350f0 _$E107
+// FUNCTION: STBC 0x00835100 _$E119
+// FUNCTION: STBC 0x00835110 _$E123
+// FUNCTION: STBC 0x00835120 _$E127
+// FUNCTION: STBC 0x00835130 _$E131
+// FUNCTION: STBC 0x00835140 _$E136
+// FUNCTION: STBC 0x00835150 _$E140
+// FUNCTION: STBC 0x00835170 _$E144
 
 // DATA: STBC 0x9B2FE8 ?rtti@NiBezierSkinController@@2VNiRTTI@@B
 const NiRTTI NiBezierSkinController::rtti( "NiBezierSkinController", &NiSkinController::rtti );
@@ -40,6 +40,26 @@ NiBezierSkinController::RegisterLoader
 */
 // FUNCTION: STBC 0x834C60 ?RegisterLoader@NiBezierSkinController@@SAHXZ
 NiImplementRegister( NiBezierSkinController )
+
+/*
+================
+NiBezierSkinController::GetMaxVertexCount
+================
+*/
+// FUNCTION: STBC 0x834DB0
+unsigned short NiBezierSkinController::GetMaxVertexCount() const {
+	return ( (NiBezierMesh *)target )->GetVertexCount();
+}
+
+/*
+================
+NiBezierSkinController::AllocateClone
+================
+*/
+// FUNCTION: STBC 0x834DC0
+NiSkinController *NiBezierSkinController::AllocateClone() {
+	return new NiBezierSkinController;
+}
 
 /*
 ================

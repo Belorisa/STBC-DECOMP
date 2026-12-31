@@ -32,14 +32,16 @@
 #include "NiTArray.h"
 #include "BoneStateController.h"
 
-// FUNCTION: STBC 0x674B20 ??_GRotateBonesController@@UAEPAXI@Z
+// FUNCTION: STBC 0x674B20 ??_GRotateBonesController@@UAEPAXI@Z @game/RotateBonesController
 class RotateBonesController : public NiTimeController {
 public:
-	// FUNCTION: STBC 0x674B10 ?GetRTTI@RotateBonesController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x674B10 ?GetRTTI@RotateBonesController@@UBEPBVNiRTTI@@XZ @game/RotateBonesController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// The macro: retail keeps ??_G (0x674B20) right behind GetRTTI (0x674B10), after the
+	// unit's code, where only a body in the class puts it (NiClone.h).
+	NiDeclareClone( RotateBonesController );
+public:
 
 	virtual					~RotateBonesController();
 
@@ -63,7 +65,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( RotateBonesController *dest );
 	void					CopyFrom( RotateBonesController *source );
 
 	// the child controllers Start and Stop pass on (slot 20 and Stop are

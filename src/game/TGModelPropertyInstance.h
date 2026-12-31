@@ -21,7 +21,7 @@
 class TGModelProperty;
 class TGStream;
 
-// FUNCTION: STBC 0x006ed400 ??_GTGModelPropertyInstance@@UAEPAXI@Z
+// FUNCTION: STBC 0x006ed400 ??_GTGModelPropertyInstance@@UAEPAXI@Z @game/TGModelPropertyInstance
 class TGModelPropertyInstance {
 public:
 	// The load's (TGNamedModelPropertyList::UnSerialize) and the set's

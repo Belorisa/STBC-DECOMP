@@ -14,27 +14,33 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0082e010 _$E109
+// FUNCTION: STBC 0x0082e010 _$E118
 // FUNCTION: STBC 0x0082df80 _$E17
 // FUNCTION: STBC 0x0082dfa0 _$E15
 // FUNCTION: STBC 0x0082dfb0 _$E23
 // FUNCTION: STBC 0x0082dfd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0082dfe0 _$E62
-// FUNCTION: STBC 0x0082dff0 _$E66
-// FUNCTION: STBC 0x0082e000 _$E70
-// FUNCTION: STBC 0x0082e030 _$E74
-// FUNCTION: STBC 0x0082e040 _$E78
-// FUNCTION: STBC 0x0082e050 _$E93
-// FUNCTION: STBC 0x0082e060 _$E98
-// FUNCTION: STBC 0x0082e070 _$E102
+// FUNCTION: STBC 0x0082dfe0 _$E76
+// FUNCTION: STBC 0x0082dff0 _$E80
+// FUNCTION: STBC 0x0082e000 _$E84
+// FUNCTION: STBC 0x0082e030 _$E88
+// FUNCTION: STBC 0x0082e040 _$E92
+// FUNCTION: STBC 0x0082e050 _$E98
+// FUNCTION: STBC 0x0082e060 _$E103
+// FUNCTION: STBC 0x0082e070 _$E107
 
+// The two constants are the file's own, not NiOBBox's: DamageTool.exe's symbol table lists them as
+// statics of this object (FLOAT_EPSILON, FLOAT_MAX), and its initialiser numbers count no static
+// member in NiOBBox.h.
+
+// a ray direction closer than this to a face plane is parallel to it
 // DATA: STBC 0x89A7D4
-const float NiOBBox::PARALLEL_EPSILON = 1.0e-07f;
+static const float FLOAT_EPSILON = 1.0e-07f;
 
+// the bound of a ray's parameter interval before any slab narrows it
 // DATA: STBC 0x89A7D8
-const float NiOBBox::MAX_DISTANCE = 3.4e+38f;
+static const float FLOAT_MAX = 3.4e+38f;
 
 /*
 ================
@@ -786,8 +792,8 @@ Narrows the ray's parameter interval by each pair of face planes.
 // FUNCTION: STBC 0x82DBF0 ?TestIntersection@NiOBBox@@QAEHABVNiPoint3@@0@Z
 // Gamebryo 1.2.2: NiOBBox::TestIntersection (ray)
 int NiOBBox::TestIntersection( const NiPoint3 &origin, const NiPoint3 &direction ) {
-	float tMin = -MAX_DISTANCE;
-	float tMax = MAX_DISTANCE;
+	float tMin = -FLOAT_MAX;
+	float tMax = FLOAT_MAX;
 	const NiPoint3 *axes = GetWorldBasis();
 	float absExtent[3];
 	absExtent[0] = NiAbs( GetWorldExtent()[0] );
@@ -798,7 +804,7 @@ int NiOBBox::TestIntersection( const NiPoint3 &origin, const NiPoint3 &direction
 	for ( int i = 0; i < 3; i++ ) {
 		float e = axes[i] * diff;
 		float f = axes[i] * direction;
-		if ( NiAbs( f ) > PARALLEL_EPSILON ) {
+		if ( NiAbs( f ) > FLOAT_EPSILON ) {
 			float invF = 1.0f / f;
 			float t1 = ( e + absExtent[i] ) * invF;
 			float t2 = ( e - absExtent[i] ) * invF;
@@ -835,8 +841,8 @@ interval. A ray that starts inside the box leaves it through the far face.
 // Gamebryo 1.2.2: NiOBBox::FindIntersection (ray)
 int NiOBBox::FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
 								  NiPoint3 &normal ) {
-	float tMin = -MAX_DISTANCE;
-	float tMax = MAX_DISTANCE;
+	float tMin = -FLOAT_MAX;
+	float tMax = FLOAT_MAX;
 	float absExtent[3];
 	absExtent[0] = NiAbs( GetWorldExtent()[0] );
 	absExtent[1] = NiAbs( GetWorldExtent()[1] );
@@ -849,7 +855,7 @@ int NiOBBox::FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction
 	for ( int i = 0; i < 3; i++ ) {
 		float e = axes[i] * diff;
 		float f = axes[i] * direction;
-		if ( NiAbs( f ) > PARALLEL_EPSILON ) {
+		if ( NiAbs( f ) > FLOAT_EPSILON ) {
 			float invF = 1.0f / f;
 			float t1 = ( e + absExtent[i] ) * invF;
 			float t2 = ( e - absExtent[i] ) * invF;

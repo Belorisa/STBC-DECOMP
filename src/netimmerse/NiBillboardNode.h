@@ -29,6 +29,12 @@
 // FUNCTION: STBC 0x4D53D0 ??1NiBillboardNode@@UAE@XZ @game/WarpFlash
 class NiBillboardNode : public NiNode {
 public:
+	// FUNCTION: STBC 0x4D53A0 ?GetRTTI@NiBillboardNode@@UBEPBVNiRTTI@@XZ @game/WarpFlash
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiBillboardNode );
+public:
+
 	/*
 	================
 	NiBillboardNode::LinkRecord
@@ -40,16 +46,10 @@ public:
 	record and stores the vptr 0x8997B4 last.
 	================
 	*/
-	// FUNCTION: STBC 0x7F6E20 ??_GLinkRecord@NiBillboardNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F6E40 ??1LinkRecord@NiBillboardNode@@UAE@XZ
+	// FUNCTION: STBC 0x7F6E20 ??_GLinkRecord@NiBillboardNode@@UAEPAXI@Z @netimmerse/NiBillboardNode
+	// FUNCTION: STBC 0x7F6E40 ??1LinkRecord@NiBillboardNode@@UAE@XZ @netimmerse/NiBillboardNode
 	class LinkRecord : public NiNode::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x4D53A0 ?GetRTTI@NiBillboardNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiBillboardNode
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -90,8 +90,6 @@ protected:
 		MODE_BITS				= 0x0003,	// MODE_MASK unshifted, for SetField
 		MODE_POS				= 5
 	};
-
-	void					CopyMembers( NiBillboardNode *dest );
 
 	// rebuilds the world transform with the rotation that faces the camera
 	// for the mode and updates the children at savedTime (Gamebryo lineage

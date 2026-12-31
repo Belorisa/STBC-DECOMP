@@ -58,7 +58,7 @@ Only the user adds or changes a ruling; one that a later one replaces is removed
   NiTMap<__int64, VertexInfo>::GetAt's copy).
   Applied on 2026-12-24, on the user's word: MetaVolumePolygonizer::FloodGroup's row variables shared by its eight rows
   (63.3 -> 57.5; retail's first four frame slots have their read and write counts). PhaserGraphic::UpdateChargeUp's
-  correction waits on `lane/held-updatechargeup`: exact without the unit's `/YX`, which PhaserGlow's constructor needs.
+  correction waited on the build mode and is in since the shared header list.
   Applied on 2026-12-06, on the user's word for each: ShipClass::UpdateAcceleration through GetAngularVelocity (71.6 ->
   69.0), TGAnimationEntry::AddNode's key time through GetTime (79.6 -> 78.6), AtmosphereStreaks' triangle count in the
   unit's own spelling (93.1 -> 91.2, against the 12-04 lane's verdict); and GraphicsMenu::ChangeDisplayMode's new
@@ -213,7 +213,8 @@ The cases ruled so far:
 - `MATCH` on the file's habit (2026-11-23): a call's result held in a named local, where the register priorities
   need one more candidate in that block (`c2trace --why-retail`) and the same file spells the same call that way
   elsewhere: TGSoundManager::OpenReservedProviders (`soundSystem`, as six other functions of the file) and
-  TopWindow::ForceBridgeVisible (`cinematicWindow`, as ToggleCinematicWindow). Without such a habit the priorities
+  TopWindow::ForceBridgeVisible (`cinematicWindow`, as ToggleCinematicWindow). REPLACED on 2026-12-28: the habit alone is
+  `MATCH-PENDING` (docs/rulings.md, "Invented helpers and invented text"). Without such a habit the priorities
   alone don't show which reference the original had, and the local stays MATCH-PENDING (SetFloatVarEvent::SetName
   and ExplodeParticleController::SetSceneRoot's `length`, RestorePersistentTarget's `object` until 2026-12-25,
   TacticalControlWindow::Update's `target`).
@@ -326,8 +327,9 @@ The cases ruled so far:
   headers' new costs leave exact without their locals, empty elses or parentheses.
 - `MATCH-PENDING` (user's ruling, 2026-12-23): getters invented on ShipSubsystems under ShipClass's SWIG names
   (GetChecksum, in place of eight locals). (ChooseTorpType's `(float)` counts since 2026-12-25, "An ordinary spelling".)
-- `MATCH` for TorpedoTubeProperty::UpdateDisplayModel through the invented inline `MarkModelDataChanged( NiGeometry * )`
-  (GeometryHelpers.h; user's ruling, 2026-12-24, replacing the 2026-12-23 one that kept it pending): retail calls IncRevisionID and
+- `MATCH` for TorpedoTubeProperty::UpdateDisplayModel through an inline `MarkModelDataChanged` (then a free helper of
+  ours, now NiGeometry's member, which Dark Age of Camelot's game.dll has out of line at 0x43948B, name invented; user's ruling,
+  2026-12-24, replacing the 2026-12-23 one that kept it pending): retail calls IncRevisionID and
   then expands a release of the same cost, which only a call one level deeper gives, so the inline level existed (the
   compiler rule of 2026-12-06 above). WarpTrail's constructor, where the index's type also rests on the budget, stays
   `MATCH-PENDING`. The helper isn't applied to the callers that match without it. The voxel bit
@@ -518,7 +520,8 @@ The cases ruled so far:
 
 ## Build flags and precompiled headers
 
-- **Game units build without a precompiled header; NetImmerse keeps /YX** (user's ruling, 2026-11-20, replacing the
+- **SUPERSEDED for most game units on 2026-12-30 and 31 ("One shared header list for 224 game files", below): game units build
+  without a precompiled header; NetImmerse keeps /YX** (user's ruling, 2026-11-20, replacing the
   2026-11-18 ruling that put both on /YX): `auto_pch` off for src/game, on for src/netimmerse. Over the tree it puts 344 more
   game sections in retail's order and regains GetArcPosition, ServerListCallBack and DisableGlossMaps; the five
   functions it lost came back through their units' own /YX, below. A game unit may build with /YX on its own
@@ -537,7 +540,7 @@ The cases ruled so far:
   shows the inline copies were deferred, not that a PCH did it, nor where the original boundary sat; the build mode
   is inferred from a mechanism measured on scratch files. **It is not generalised:** each further unit needs both
   proofs of its own, named here; never /YX on a unit because a neighbour has it, or to move a score. MapWindow,
-  GameSpyServerList and PhaserBank stay without (their states, or a loss, say so).
+  GameSpyServerList (joined into GameSpy on 2026-12-29) and PhaserBank stay without (their states, or a loss, say so; all three have it since, behind the shared list).
   Admitted on the same two proofs, with the same doubt (user's ruling, 2026-11-27): game/PhaserGraphic
   (PhaserGlow::PhaserGlow 0x4E60C0) and game/TractorBeamGraphic (TractorBeamGlow::TractorBeamGlow 0x4F7BA0). Without
   /YX each constructor differs from retail only in EH state numbers: retail keeps a state for the body of each
@@ -552,17 +555,17 @@ The cases ruled so far:
   order 52/75 against 47/140). HullClass's size-optimisation pragma around its handler table (0x560400) is kept as
   MATCH-PENDING (bytes-only evidence), recorded in config/exceptions.md.
 - `/YX` for game/TGModelPropertySet (user's ruling, 2026-12-23): its constructor, defined first in the unit as retail places
-  it, is exact only under it; 16 of 16 functions, 15 instead of 14 in retail's order. Refused the same day for CameraMode
+  it, is exact only under it; 16 of 16 functions, 15 instead of 14 in retail's order. Refused the same day for CameraMode, which has it since with the shared list
   (TorpCameraMode::GetIdealDirection): the order gets worse and the precompiled block needed a dummy typedef to end it.
-- **The build mode stays as it is although the original's units probably shared one precompiled block** (user's ruling,
-  2026-12-24). Retail interleaves a unit's `_$E` stubs with its functions, which neither of our two modes does; one shared
+- **SUPERSEDED on 2026-12-30 and 31 by the rulings below ("One shared header list for 224 game files"): the build mode stays as it is
+  although the original's units probably shared one precompiled block** (user's ruling, 2026-12-24). Retail interleaves a unit's `_$E` stubs with its functions, which neither of our two modes does; one shared
   `/YX` block that ends partway through each include list (`<iostream>`, NiMain.h, the audio headers, UtopiaApp and some
   framework headers) puts about 1,700 of 4,616 such stubs at retail's exact place, against 10 today. Over 234 units it gains
   one function (TorpCameraMode::GetIdealDirection 0x427550) and loses six (PhaserGlow's, TractorBeamGlow's and MetaNebula::
   CreateExterior's EH states, ServerListCallBack, SelectServerHandler, SaveModuleState), four of which come back when the
   units' include lists are moved toward retail's stub places. So it costs matches until those lists are corrected, and it
   explains almost none of the open functions. GetIdealDirection and PhaserGraphic::UpdateChargeUp
-  (`lane/held-updatechargeup`) wait on it: don't look for a spelling.
+  waited on it; both are exact since the switch.
   Kept again on a second measurement (user's ruling, 2026-12-27; study buildmode-170). One block fits 235 of the 396 game units: with it
   about 2,300 of 6,244 stubs between functions stand at retail's exact place, 40 today; 90 units show no block at all, so it was not
   one mode for the whole game. GetIdealDirection is exact with its source unchanged and UpdateChargeUp with the held text; ServerListCallBack,
@@ -577,6 +580,31 @@ The cases ruled so far:
 - `/YX` for game/NiBinaryVoxelData (user's ruling, 2026-12-26): NiBinaryVoxelData::CreateEdgeLines (0x4A9A40) is exact with its
   source unchanged only under it, a full `MATCH`; 79 of 81 functions instead of 78, none lost. Static initialisers in
   retail's order go from 34 to 38 of 52, functions stay 60 of 63.
+- **Own `/YX` for 36 TG framework units** (user's ruling, 2026-12-30; study buildstudy-232). Retail shows one setting per framework library: none
+  for Movie, App, Localization, Event, Input, Object, Action and UI; a precompiled header for Network, Model and Animation, ModelProperty,
+  Python, Sound and System. The user took it for these six libraries though it gains no match; it was applied to the 36 of their units whose own include list puts most of
+  their initialisers at retail's exact place (1 of the libraries' 2,912 stood there before). Left without it: 14 units whose own list
+  doesn't (the six TGMessage kinds' do under one shared list; TGNetworkModule and TGSoundModule would have functions put out of order)
+  and five without header initialisers, which show nothing. TGModelPropertySet keeps the flag it had by its own proof.
+- **One shared header list for 224 game files** (the user's ruling with the merge; studies 223 and 232). Retail's header initialisers and
+  the header copies among them stand where one agreed list, in one precompiled header, puts them: the engine, framework and audio
+  headers in one order, ended before the file's own headers. `src/game/GameHeaders.h` holds the list (whether the original had it
+  in a header is not known; the name is invented). TorpCameraMode::GetIdealDirection shows it apart from the order: its EH state wants
+  NiPoint3's out-of-line constructor not yet compiled, which no spelling gave. Lost: PhaserGlow's and TractorBeamGlow's constructors
+  and, pending, MetaNebula::CreateExterior (EH states: probably header code NetImmerse had and ours lacks), SelectServerHandler (a
+  declaration count). Three short-list files, four with one initialiser and 14 framework units stay as they were.
+- **`<windows.h>` in NiSystem.h** (user's ruling, 2026-12-31; lanes 245 to 249). DamageTool.exe's symbol numbers show that NiMain's files
+  read the whole of it and NiFile's and NiMemStream's don't; that NiSystem.h holds it is inferred from Gamebryo. NiTMap.h, NiTList.h and
+  NiTArray.h read NiSystem.h, chosen before the count of matches: TGObject.h reading it instead would have kept D3DMaterialState's
+  constructor and shows no more. Gained PhaserGlow's constructor and NiMultiTextureProperty::CreateClone; accepted losses
+  Nebula::CreateOverlay (pending), TGAnimationEntry::AddNode and D3DMaterialState's constructor. 211 to 195 functions out of retail's order.
+- **Own `/YX` for 20 game files with short include lists** (user's ruling, 2026-12-30): ImageManagerClass, TGDimmerController, TGFuzzyTriShape,
+  TGOverlayController, ImageUtils, ModelHelpers, GraphicsModeInfo, ModelMerge, Voxelizer, VisibleDamage, MetaVolume, DamageVoxelGrid,
+  DisruptorGraphic, Glow, GlowPass, TextureAnimManager, BoneState, BoneStateController, RotateBonesController and DisplayModelExtraData. No
+  match is gained; 583 of their 647 initialisers stand at retail's exact place with it, none without. Left without it: TGGeomUtils,
+  BezierCurve, DistanceModifier and DamageMesh, whose one initialiser can't tell, and OBBRoot, TorpedoGraphic and
+  TriShapeParticles, where most initialisers stay out of place and functions are put wrong (their include lists come
+  first). DisableGlossMaps, in ModelHelpers, may stand in its other known state.
 - **SpecularPass stays without /YX** (user's ruling, 2026-12-04): under it CreateShape reaches 99.6, not exact, so the
   unit gains no match to justify the flag.
 - **NiPointer.h's `operator=( T * )` takes the reference through the member** (user's ruling, 2026-12-23, replacing the
@@ -603,7 +631,7 @@ The cases ruled so far:
   three GetViewerStrings match and nothing is lost.
 - **NiFrustum has no constructor** (user's ruling, 2026-12-28): the debug engine calls none (AnimOnly 0x42571E) and retail has no
   initialiser for the game's static one (0x97EFE8), so its users fill a named frustum. SetClass::Render (pending when exact),
-  MapWindow::CreateStalkLines and PyEmbed::SaveModuleState are accepted losses. The Bezier array templates (NiTSimpleArray.h,
+  MapWindow::CreateStalkLines and PyEmbed::SaveModuleState were accepted losses (the last two are exact again). The Bezier array templates (NiTSimpleArray.h,
   NiTSimpleMultArray.h) return early and assert as their debug copies, and they and NiBezierHash have unbraced one-statement
   tests like NiTArray and NiTList; NiBezierCylinder::RefineStrip counts with four unbraced bodies of its own under a
   `RULE-EXCEPTION` (R35).
@@ -620,7 +648,7 @@ The cases ruled so far:
   flip is accepted at merge like the declaration-sensitive losses above.
 - **NiQuaternion's SetX, SetY and SetZ are taken from Gamebryo 1.1.2** (user's ruling, 2026-12-24), declared in the class and
   defined below it as NIQUATERNION.INL does; SetW and the getters stay where they were (all eight below the class cost two more
-  functions). PhysicsObjectClass::ReadNetState and SaveBMPFile are `MATCH` with them; the listed NiMorphController::CreateFromStream
+  functions). PhysicsObjectClass::ReadNetState and SaveBMPFile became `MATCH` with them (later headers cost SaveBMPFile again); the listed NiMorphController::CreateFromStream
   goes to its other known state. MultiplayerWindow::SelectServerHandler loads its database in a statement of its own, as the
   file's six other loads of Multiplayer.tgl, and keeps its match.
 - **Gamebryo's NiTimeController::GetStartTime is added** (user's ruling, 2026-11-18): NiMultiTextureProperty::CreateClone's

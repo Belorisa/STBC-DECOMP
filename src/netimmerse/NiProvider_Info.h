@@ -23,10 +23,10 @@
 #include "NiObject.h"
 #include "NiMilesImports.h"
 
-// FUNCTION: STBC 0x790D80 ??_GNiProvider_Info@@UAEPAXI@Z
+// FUNCTION: STBC 0x790D80 ??_GNiProvider_Info@@UAEPAXI@Z @netimmerse/NiProvider_Info
 class NiProvider_Info : public NiObject {
 public:
-	// FUNCTION: STBC 0x791000 ?GetRTTI@NiProvider_Info@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x791000 ?GetRTTI@NiProvider_Info@@UBEPBVNiRTTI@@XZ @netimmerse/NiProvider_Info
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual					~NiProvider_Info();

@@ -11,8 +11,11 @@
 	Evidence for the names: the NiRTTI at 0x986628 is named "SpecularPass"
 	(0x8E1040), with NiNode's as its base. Nothing names the other classes:
 	ModelPass, MotionBlurPass and the three shape records are invented
-	names. The third pass tests LODModelManager::motionBlurEnabled before
-	it does anything, as SpecularPass tests specularMapsEnabled.
+	names. The third pass tests motionBlurEnabled before it does anything,
+	as SpecularPass tests specularMapsEnabled. Retail keeps the two flags in
+	this unit's data (0x8E103C, 0x8E103D), apart from LODModelManager's, whose
+	accessors read and set them; that they are statics of the two passes is
+	inferred from that place and from their readers.
 
 	The unit's code is 0x4EC9E0-0x4EFA20:
 
@@ -53,11 +56,11 @@
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004ecf40 ??_GPassShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ecf40 ??_GPassShape@@UAEPAXI@Z @game/SpecularPass
 class PassShape {
 public:
 							PassShape( NiTriShape *shape_ );
-	// FUNCTION: STBC 0x004ecf10 ??1PassShape@@UAE@XZ
+	// FUNCTION: STBC 0x004ecf10 ??1PassShape@@UAE@XZ @game/SpecularPass
 	virtual					~PassShape() {}
 
 	NiPointer<NiTriShape>	shape;			// 0x04 the model's shape
@@ -81,7 +84,7 @@ inline PassShape::PassShape( NiTriShape *shape_ ) : shape( shape_ ), revisionID(
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004ecf60 ??_GSpecularPassShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ecf60 ??_GSpecularPassShape@@UAEPAXI@Z @game/SpecularPass
 class SpecularPassShape : public PassShape {
 public:
 							SpecularPassShape( NiTriShape *shape_ ) : PassShape( shape_ ) {}
@@ -90,7 +93,7 @@ public:
 	NiPointer<NiTriShape>	passShape;		// 0x10
 };
 
-// FUNCTION: STBC 0x004ee520 ??_GMotionBlurPassShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ee520 ??_GMotionBlurPassShape@@UAEPAXI@Z @game/SpecularPass
 class MotionBlurPassShape : public PassShape {
 public:
 							MotionBlurPassShape( NiTriShape *shape_ ) : PassShape( shape_ ) {}
@@ -110,7 +113,7 @@ typedef NiTMap<NiTriShape *, PassShape *>	PassShapeMap;
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004ecbb0 ??_GModelPass@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ecbb0 ??_GModelPass@@UAEPAXI@Z @game/SpecularPass
 class ModelPass : public NiNode {
 public:
 							ModelPass( NiAVObject *model_ ) : shapes( 37 ), model( model_ ) {}
@@ -120,9 +123,11 @@ public:
 
 	// the record for a shape found in the model, or NULL to leave it out
 	// (invented name)
-	virtual PassShape *		CreatePassShape( NiTriShape *shape );
+	// FUNCTION: STBC 0x004ecb90 ?CreatePassShape@ModelPass@@UAEPAVPassShape@@PAVNiTriShape@@@Z @game/SpecularPass
+	virtual PassShape *		CreatePassShape( NiTriShape *shape ) { return NULL; }
 	// called when a watched shape's data has changed (invented name)
-	virtual void			UpdatePassShape( PassShape *passShape );
+	// FUNCTION: STBC 0x004ecba0 ?UpdatePassShape@ModelPass@@UAEXPAVPassShape@@@Z @game/SpecularPass
+	virtual void			UpdatePassShape( PassShape *passShape ) {}
 
 protected:
 	void					CopyMembers( ModelPass *dest );
@@ -142,13 +147,13 @@ protected:
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004ed350 ??_GSpecularPass@@UAEPAXI@Z
-// FUNCTION: STBC 0x004ed370 ??1SpecularPass@@UAE@XZ
+// FUNCTION: STBC 0x004ed350 ??_GSpecularPass@@UAEPAXI@Z @game/SpecularPass
+// FUNCTION: STBC 0x004ed370 ??1SpecularPass@@UAE@XZ @game/SpecularPass
 class SpecularPass : public ModelPass {
 public:
 							SpecularPass( NiAVObject *model_, float ks, float power );
 
-	// FUNCTION: STBC 0x004ed340 ?GetRTTI@SpecularPass@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004ed340 ?GetRTTI@SpecularPass@@UBEPBVNiRTTI@@XZ @game/SpecularPass
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual NiObject *		CreateClone();
@@ -165,6 +170,9 @@ public:
 	static void				SetSpecularKs( NiAVObject *object, float ks );
 
 	static const NiRTTI		rtti;
+
+	// public: LODModelManager's accessors read and set it directly (0x452A70, 0x452A80)
+	static bool				specularMapsEnabled;
 
 protected:
 	void					CopyMembers( SpecularPass *dest );
@@ -189,19 +197,26 @@ protected:
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004ee610 ??_GMotionBlurPass@@UAEPAXI@Z
-// FUNCTION: STBC 0x004ee630 ??1MotionBlurPass@@UAE@XZ
+// FUNCTION: STBC 0x004ee610 ??_GMotionBlurPass@@UAEPAXI@Z @game/SpecularPass
+// FUNCTION: STBC 0x004ee630 ??1MotionBlurPass@@UAE@XZ @game/SpecularPass
 class MotionBlurPass : public ModelPass {
 public:
 							MotionBlurPass( NiAVObject *model_ );
 
 	virtual NiObject *		CreateClone();
 
-	virtual void			UpdateDownwardPass( float time_ );
+	// FUNCTION: STBC 0x004ee5f0 ?UpdateDownwardPass@MotionBlurPass@@UAEXM@Z @game/SpecularPass
+	virtual void			UpdateDownwardPass( float time_ ) {
+		time = time_;
+		NiNode::UpdateDownwardPass( time_ );
+	}
 	virtual void			Display( NiCamera *camera );
 
 	virtual PassShape *		CreatePassShape( NiTriShape *shape );
 	virtual void			UpdatePassShape( PassShape *passShape );
+
+	// public: LODModelManager's accessors read and set it directly (0x452A90, 0x452AA0)
+	static bool				motionBlurEnabled;
 
 protected:
 	void					CopyMembers( MotionBlurPass *dest );

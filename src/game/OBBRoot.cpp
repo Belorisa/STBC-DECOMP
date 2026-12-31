@@ -12,14 +12,18 @@
 */
 
 #include <iostream>
-#include "OBBRoot.h"
+// IntersectionModifier.h (VisibleDamageBuilder.h) first: retail registers NiTriShape
+// (0x46C370) ahead of NiNode (0x46C530), keeps ~OBBForest (0x46C3A0) between the two
+// and NiPointer<NiTriShape>'s copies (0x46C440) ahead of NiPointer<NiAVObject>'s (0x46C4C0)
+#include "IntersectionModifier.h"
 #include "OBBForest.h"
+#include "OBBRoot.h"
 // retail's registration run has only these engine classes, in this order: no NiMain.h
+#include "NiTriShape.h"
 #include "NiNode.h"
 #include "NiPick.h"
 #include "NiPlane.h"
 #include "NiTriShapeData.h"
-#include "NiTriShape.h"
 #include "NiWireframeProperty.h"
 #include "NiVertexColorProperty.h"
 #include "NiMaterialProperty.h"
@@ -29,7 +33,6 @@
 #include "NiPoint3.h"
 #include "TGModelUtils.h"
 #include "ObjectClass.h"
-#include "VisibleDamage.h"
 #include "CollisionRecorder.h"
 #include "DamageBitArray.h"
 
@@ -38,54 +41,54 @@
 #include <string.h>
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00467a30 _$E32
-// FUNCTION: STBC 0x00467a40 _$E29
-// FUNCTION: STBC 0x00467a50 _$E31
-// FUNCTION: STBC 0x00467a60 _$E30
-// FUNCTION: STBC 0x00467a70 _$E38
-// FUNCTION: STBC 0x00467a80 _$E35
-// FUNCTION: STBC 0x00467a90 _$E37
-// FUNCTION: STBC 0x00467aa0 _$E36
+// FUNCTION: STBC 0x00467a30 _$E36
+// FUNCTION: STBC 0x00467a40 _$E33
+// FUNCTION: STBC 0x00467a50 _$E35
+// FUNCTION: STBC 0x00467a60 _$E34
+// FUNCTION: STBC 0x00467a70 _$E42
+// FUNCTION: STBC 0x00467a80 _$E39
+// FUNCTION: STBC 0x00467a90 _$E41
+// FUNCTION: STBC 0x00467aa0 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0046ac40 _$E68
-// FUNCTION: STBC 0x0046ac50 _$E67
-// FUNCTION: STBC 0x0046b000 _$E72
-// FUNCTION: STBC 0x0046b010 _$E71
-// FUNCTION: STBC 0x0046b560 _$E83
-// FUNCTION: STBC 0x0046b570 _$E82
-// FUNCTION: STBC 0x0046b580 _$E87
-// FUNCTION: STBC 0x0046b590 _$E86
-// FUNCTION: STBC 0x0046c210 _$E91
-// FUNCTION: STBC 0x0046c220 _$E90
-// FUNCTION: STBC 0x0046c230 _$E106
-// FUNCTION: STBC 0x0046c240 _$E105
-// FUNCTION: STBC 0x0046c2c0 _$E119
-// FUNCTION: STBC 0x0046c2d0 _$E118
-// FUNCTION: STBC 0x0046c2e0 _$E123
-// FUNCTION: STBC 0x0046c2f0 _$E122
-// FUNCTION: STBC 0x0046c300 _$E127
-// FUNCTION: STBC 0x0046c310 _$E126
-// FUNCTION: STBC 0x0046c320 _$E134
-// FUNCTION: STBC 0x0046c330 _$E133
-// FUNCTION: STBC 0x0046c340 _$E138
-// FUNCTION: STBC 0x0046c350 _$E137
-// FUNCTION: STBC 0x0046c360 _$E144
-// FUNCTION: STBC 0x0046c370 _$E143
-// FUNCTION: STBC 0x0046c420 _$E151
-// FUNCTION: STBC 0x0046c430 _$E150
-// FUNCTION: STBC 0x0046c520 _$E155
-// FUNCTION: STBC 0x0046c530 _$E154
-// FUNCTION: STBC 0x0046c5f0 _$E160
-// FUNCTION: STBC 0x0046c600 _$E159
-// FUNCTION: STBC 0x0046c660 _$E165
-// FUNCTION: STBC 0x0046c670 _$E164
-// FUNCTION: STBC 0x0046c6b0 _$E171
-// FUNCTION: STBC 0x0046c6c0 _$E170
+// FUNCTION: STBC 0x0046ac40 _$E75
+// FUNCTION: STBC 0x0046ac50 _$E74
+// FUNCTION: STBC 0x0046b000 _$E95
+// FUNCTION: STBC 0x0046b010 _$E94
+// FUNCTION: STBC 0x0046b560 _$E99
+// FUNCTION: STBC 0x0046b570 _$E98
+// FUNCTION: STBC 0x0046b580 _$E103
+// FUNCTION: STBC 0x0046b590 _$E102
+// FUNCTION: STBC 0x0046c210 _$E107
+// FUNCTION: STBC 0x0046c220 _$E106
+// FUNCTION: STBC 0x0046c230 _$E113
+// FUNCTION: STBC 0x0046c240 _$E112
+// FUNCTION: STBC 0x0046c2c0 _$E129
+// FUNCTION: STBC 0x0046c2d0 _$E128
+// FUNCTION: STBC 0x0046c2e0 _$E139
+// FUNCTION: STBC 0x0046c2f0 _$E138
+// FUNCTION: STBC 0x0046c300 _$E143
+// FUNCTION: STBC 0x0046c310 _$E142
+// FUNCTION: STBC 0x0046c320 _$E150
+// FUNCTION: STBC 0x0046c330 _$E149
+// FUNCTION: STBC 0x0046c340 _$E154
+// FUNCTION: STBC 0x0046c350 _$E153
+// FUNCTION: STBC 0x0046c360 _$E160
+// FUNCTION: STBC 0x0046c370 _$E159
+// FUNCTION: STBC 0x0046c420 _$E165
+// FUNCTION: STBC 0x0046c430 _$E164
+// FUNCTION: STBC 0x0046c520 _$E169
+// FUNCTION: STBC 0x0046c530 _$E168
+// FUNCTION: STBC 0x0046c5f0 _$E179
+// FUNCTION: STBC 0x0046c600 _$E178
+// FUNCTION: STBC 0x0046c660 _$E184
+// FUNCTION: STBC 0x0046c670 _$E183
+// FUNCTION: STBC 0x0046c6b0 _$E190
+// FUNCTION: STBC 0x0046c6c0 _$E189
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0046c7e0 _$E208
-// FUNCTION: STBC 0x0046c800 _$E207
+// FUNCTION: STBC 0x0046c7e0 _$E226
+// FUNCTION: STBC 0x0046c800 _$E225
 
 /*
 ================
@@ -151,10 +154,10 @@ NiPointer<NiTriShape> BuildVolume( const NiBox &box ) {
 }
 
 // The run-time type's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00463f60 _$E197
-// FUNCTION: STBC 0x00463f70 _$E193
-// FUNCTION: STBC 0x00463f90 _$E196
-// FUNCTION: STBC 0x00463fa0 _$E194
+// FUNCTION: STBC 0x00463f60 _$E214
+// FUNCTION: STBC 0x00463f70 _$E210
+// FUNCTION: STBC 0x00463f90 _$E213
+// FUNCTION: STBC 0x00463fa0 _$E211
 
 // DATA: STBC 0x00981330
 const NiRTTI OBBRoot::rtti( "OBBRoot", &NiExtraData::rtti );
@@ -293,8 +296,8 @@ void OBBForest::BuildBox( NiAVObject *root_ ) {
 
 	box.CreateFromData( total, vertices );
 
-	NiPoint3 min( NI_INFINITY, NI_INFINITY, NI_INFINITY );
-	NiPoint3 max( -NI_INFINITY, -NI_INFINITY, -NI_INFINITY );
+	NiPoint3 min = NiPoint3( NI_INFINITY, NI_INFINITY, NI_INFINITY );
+	NiPoint3 max = NiPoint3( -NI_INFINITY, -NI_INFINITY, -NI_INFINITY );
 	for ( i = 0; i < total; i++ ) {
 		if ( vertices[i].x < min.x ) {
 			min.x = vertices[i].x;
@@ -617,10 +620,10 @@ the world ray is passed on for the hits' records.
 ================
 */
 // FUNCTION: STBC 0x00464f50
-bool OBBRoot::FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback ) {
+bool OBBRoot::FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback ) {
 	NiPoint3 localOrigin = ( origin - shape->GetWorldTranslate() ) * shape->GetWorldRotate() / shape->GetWorldScale();
 	NiPoint3 localDirection = direction * shape->GetWorldRotate() / shape->GetWorldScale();
-	TriShapeInfo *piece = NULL;
+	MetaSurfacePolygonizer::TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindRayIntersections( shape, localOrigin, localDirection, origin, direction, pick, callback, piece );
 }
 
@@ -630,10 +633,10 @@ OBBRoot::FindSegmentIntersections
 ================
 */
 // FUNCTION: STBC 0x00465050
-bool OBBRoot::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback ) {
+bool OBBRoot::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback ) {
 	NiPoint3 localOrigin = ( origin - shape->GetWorldTranslate() ) * shape->GetWorldRotate() / shape->GetWorldScale();
 	NiPoint3 localDirection = direction * shape->GetWorldRotate() / shape->GetWorldScale();
-	TriShapeInfo *piece = NULL;
+	MetaSurfacePolygonizer::TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindSegmentIntersections( shape, localOrigin, localDirection, origin, direction, pick, callback, piece );
 }
 
@@ -657,8 +660,8 @@ OBBRoot::FindRoughOBBIntersections
 ================
 */
 // FUNCTION: STBC 0x00465210
-bool OBBRoot::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage ) {
-	return tree->GetRoot()->FindRoughOBBIntersections( shape, otherShape, other->tree->GetRoot(), recorder, damage, otherDamage );
+bool OBBRoot::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, IntersectionModifier *callback, IntersectionModifier *otherCallback ) {
+	return tree->GetRoot()->FindRoughOBBIntersections( shape, otherShape, other->tree->GetRoot(), recorder, callback, otherCallback );
 }
 
 /*
@@ -668,7 +671,7 @@ OBBRoot::FindBoxIntersections
 */
 // FUNCTION: STBC 0x00465250
 bool OBBRoot::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
-							 Damage *callback ) {
+							 IntersectionModifier *callback ) {
 	if ( depth <= 0 ) {
 		if ( shape->GetShapeData()->GetTriangleCount() != 0 ) {
 			TriCollection *list = new TriCollection( shape );
@@ -689,7 +692,7 @@ bool OBBRoot::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArra
 	localBox.axis[0] = box.axis[0] * shape->GetWorldRotate();
 	localBox.axis[1] = box.axis[1] * shape->GetWorldRotate();
 	localBox.axis[2] = box.axis[2] * shape->GetWorldRotate();
-	TriShapeInfo *piece = NULL;
+	MetaSurfacePolygonizer::TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindBoxIntersections( shape, localBox, lists, depth - 1, callback, piece );
 }
 
@@ -1298,9 +1301,9 @@ shape's, and its extents scaled by the ratio of the shapes' scales. The
 tests are written as in BoxIntersectsBox( const NiBox & ).
 ================
 */
-// FUNCTION: STBC 0x00466e40 ?BoxIntersectsBox@OBBNode@@IAE_NPAVNiAVObject@@0PAV1@@Z
+// FUNCTION: STBC 0x00466e40 ?BoxIntersectsBox@OBBNode@@IAE_NPBVNiAVObject@@0PAV1@@Z
 // PARKED: register: calls, frame and statements agree; three x87 operand orders are left (0x466F6D and 0x466F8A sum z before x, 0x4672A6 loads diff.x before the third axis's x), decided by symbol numbers
-bool OBBNode::BoxIntersectsBox( NiAVObject *shape, NiAVObject *otherShape, OBBNode *other ) {
+bool OBBNode::BoxIntersectsBox( const NiAVObject *shape, const NiAVObject *otherShape, OBBNode *other ) {
 	const NiPoint3 *axisA = axis;
 	const float *extentA = extent;
 	const NiMatrix3 &rotate = shape->GetWorldRotate();
@@ -1466,7 +1469,7 @@ Descends into both subnodes when the ray passes the box.
 */
 // FUNCTION: STBC 0x00467670
 bool OBBNode::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	if ( RayIntersectsBox( localOrigin, localDirection ) ) {
 		bool hitLeft = false;
 		if ( left != NULL ) {
@@ -1488,7 +1491,7 @@ OBBNode::FindSegmentIntersections
 */
 // FUNCTION: STBC 0x00467730
 bool OBBNode::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	if ( SegmentIntersectsBox( localOrigin, localDirection ) ) {
 		bool hitLeft = false;
 		if ( left != NULL ) {
@@ -1574,19 +1577,19 @@ nodes is divided further.
 ================
 */
 // FUNCTION: STBC 0x00467ab0
-bool OBBNode::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage ) {
+bool OBBNode::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, IntersectionModifier *callback, IntersectionModifier *otherCallback ) {
 	bool hit = false;
 	if ( left == NULL && right != NULL ) {
-		return right->FindRoughOBBIntersections( shape, otherShape, other, recorder, damage, otherDamage );
+		return right->FindRoughOBBIntersections( shape, otherShape, other, recorder, callback, otherCallback );
 	}
 	if ( left != NULL && right == NULL ) {
-		return left->FindRoughOBBIntersections( shape, otherShape, other, recorder, damage, otherDamage );
+		return left->FindRoughOBBIntersections( shape, otherShape, other, recorder, callback, otherCallback );
 	}
 	if ( other->left == NULL && other->right != NULL ) {
-		return FindRoughOBBIntersections( shape, otherShape, other->right, recorder, damage, otherDamage );
+		return FindRoughOBBIntersections( shape, otherShape, other->right, recorder, callback, otherCallback );
 	}
 	if ( other->left != NULL && other->right == NULL ) {
-		return FindRoughOBBIntersections( shape, otherShape, other->left, recorder, damage, otherDamage );
+		return FindRoughOBBIntersections( shape, otherShape, other->left, recorder, callback, otherCallback );
 	}
 	if ( BoxIntersectsBox( shape, otherShape, other ) ) {
 		// BUG: the box is never filled in, so the volume compared is garbage
@@ -1596,12 +1599,12 @@ bool OBBNode::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 		bool otherSplit = other->left != NULL && other->right != NULL;
 		if ( volume < otherVolume && otherSplit ) {
 			if ( other->left != NULL && other->right != NULL ) {
-				hit = FindRoughOBBIntersections( shape, otherShape, other->left, recorder, damage, otherDamage );
-				hit |= FindRoughOBBIntersections( shape, otherShape, other->right, recorder, damage, otherDamage );
+				hit = FindRoughOBBIntersections( shape, otherShape, other->left, recorder, callback, otherCallback );
+				hit |= FindRoughOBBIntersections( shape, otherShape, other->right, recorder, callback, otherCallback );
 			}
 		} else if ( left != NULL && right != NULL ) {
-			hit = left->FindRoughOBBIntersections( shape, otherShape, other, recorder, damage, otherDamage );
-			hit |= right->FindRoughOBBIntersections( shape, otherShape, other, recorder, damage, otherDamage );
+			hit = left->FindRoughOBBIntersections( shape, otherShape, other, recorder, callback, otherCallback );
+			hit |= right->FindRoughOBBIntersections( shape, otherShape, other, recorder, callback, otherCallback );
 		}
 	}
 	return hit;
@@ -1614,7 +1617,7 @@ OBBNode::FindBoxIntersections
 */
 // FUNCTION: STBC 0x00467c90
 bool OBBNode::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
-							 Damage *callback, TriShapeInfo *&piece ) {
+							 IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	if ( depth > 0 && !BoxIntersectsBox( box ) ) {
 		return false;
 	}
@@ -1905,7 +1908,7 @@ keeps the first hit stops at it.
 */
 // FUNCTION: STBC 0x00468cb0
 bool OBBLeaf::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	if ( !RayIntersectsBox( localOrigin, localDirection ) ) {
 		return false;
 	}
@@ -1921,7 +1924,7 @@ bool OBBLeaf::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrig
 		unsigned short corner2 = triList[corner];
 		bool taken = false;
 		if ( callback != NULL ) {
-			taken = callback->Preprocess( shape, indices[i], &corner0, &corner1, &corner2, &piece );
+			taken = callback->Preprocess( shape, indices[i], corner0, corner1, corner2, &piece );
 		}
 
 		NiPoint3 point;
@@ -2016,7 +2019,7 @@ through its slot 2.
 */
 // FUNCTION: STBC 0x00469640
 bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	if ( !SegmentIntersectsBox( localOrigin, localDirection ) ) {
 		return false;
 	}
@@ -2032,7 +2035,7 @@ bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &local
 		unsigned short corner2 = triList[corner];
 		bool taken = false;
 		if ( callback != NULL ) {
-			taken = callback->Preprocess( shape, indices[i], &corner0, &corner1, &corner2, &piece );
+			taken = callback->Preprocess( shape, indices[i], corner0, corner1, corner2, &piece );
 		}
 
 		NiPoint3 point;
@@ -2218,18 +2221,18 @@ centre of the six corners, in world space, to the recorder.
 ================
 */
 // FUNCTION: STBC 0x0046a420
-bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage ) {
+bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, IntersectionModifier *callback, IntersectionModifier *otherCallback ) {
 	bool hit = false;
 	if ( other->left == NULL && other->right != NULL ) {
-		return FindRoughOBBIntersections( shape, otherShape, other->right, recorder, damage, otherDamage );
+		return FindRoughOBBIntersections( shape, otherShape, other->right, recorder, callback, otherCallback );
 	}
 	if ( other->left != NULL && other->right == NULL ) {
-		return FindRoughOBBIntersections( shape, otherShape, other->left, recorder, damage, otherDamage );
+		return FindRoughOBBIntersections( shape, otherShape, other->left, recorder, callback, otherCallback );
 	}
 	if ( BoxIntersectsBox( shape, otherShape, other ) ) {
 		if ( other->left != NULL && other->right != NULL ) {
-			hit = FindRoughOBBIntersections( shape, otherShape, other->left, recorder, damage, otherDamage );
-			hit |= FindRoughOBBIntersections( shape, otherShape, other->right, recorder, damage, otherDamage );
+			hit = FindRoughOBBIntersections( shape, otherShape, other->left, recorder, callback, otherCallback );
+			hit |= FindRoughOBBIntersections( shape, otherShape, other->right, recorder, callback, otherCallback );
 		} else {
 			OBBLeaf *otherLeaf = static_cast<OBBLeaf *>( other );
 			obbLeafTests++;
@@ -2240,10 +2243,10 @@ bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 			DamageBitArray *removedVertices = NULL;
 			const NiPoint3 *vertices = shape->GetShapeData()->GetVertices();
 			const unsigned short *triList;
-			if ( damage != NULL ) {
-				triList = damage->GetTriList( shape );
-				removedTriangles = damage->GetRemovedTriangles( shape );
-				removedVertices = damage->GetRemovedVertices( shape );
+			if ( callback != NULL ) {
+				triList = callback->GetTriList( shape );
+				removedTriangles = callback->GetRemovedTriangles( shape );
+				removedVertices = callback->GetRemovedVertices( shape );
 			} else {
 				triList = shape->GetTriList();
 			}
@@ -2254,10 +2257,10 @@ bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 			DamageBitArray *otherRemovedTriangles = NULL;
 			DamageBitArray *otherRemovedVertices = NULL;
 			const unsigned short *otherTriList;
-			if ( otherDamage != NULL ) {
-				otherTriList = otherDamage->GetTriList( otherShape );
-				otherRemovedTriangles = otherDamage->GetRemovedTriangles( otherShape );
-				otherRemovedVertices = otherDamage->GetRemovedVertices( otherShape );
+			if ( otherCallback != NULL ) {
+				otherTriList = otherCallback->GetTriList( otherShape );
+				otherRemovedTriangles = otherCallback->GetRemovedTriangles( otherShape );
+				otherRemovedVertices = otherCallback->GetRemovedVertices( otherShape );
 			} else {
 				otherTriList = otherShape->GetTriList();
 			}
@@ -2315,7 +2318,7 @@ renumber, against the box.
 */
 // FUNCTION: STBC 0x0046ac60
 bool OBBLeaf::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
-							 Damage *callback, TriShapeInfo *&piece ) {
+							 IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece ) {
 	bool hit = false;
 	if ( depth <= 0 ) {
 		TriCollection *list = NULL;
@@ -2344,7 +2347,7 @@ bool OBBLeaf::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArra
 			unsigned short corner1 = triList[first++];
 			unsigned short corner2 = triList[first];
 			if ( callback != NULL ) {
-				callback->Preprocess( shape, indices[i], &corner0, &corner1, &corner2, &piece );
+				callback->Preprocess( shape, indices[i], corner0, corner1, corner2, &piece );
 			}
 			if ( BoxIntersectsTri( box, vertices[corner0], vertices[corner1], vertices[corner2] ) ) {
 				if ( list == NULL ) {

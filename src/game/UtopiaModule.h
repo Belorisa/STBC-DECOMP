@@ -83,7 +83,7 @@ char	FindCDDrive( void );
 
 // The implicit destructor: releases the camera and the captain's name (no
 // vptr store; TGModule's destructor is not virtual).
-// FUNCTION: STBC 0x0043aab0 ??1UtopiaModule@@QAE@XZ
+// FUNCTION: STBC 0x0043aab0 ??1UtopiaModule@@QAE@XZ @game/UtopiaModule
 class UtopiaModule : public TGModule {
 public:
 					UtopiaModule( void );
@@ -385,7 +385,7 @@ public:
 	int		GetCurrentStarbaseTorpedoLoad( int type ) { return currentStarbaseTorpedoLoad[type]; }
 	// The SWIG wrapper UtopiaModule_GetCaptainName calls it out of line, building
 	// the copy straight into the string it allocates.
-	// FUNCTION: STBC 0x005e9f80 ?GetCaptainName@UtopiaModule@@QAE?AVTGString@@XZ
+	// FUNCTION: STBC 0x005e9f80 ?GetCaptainName@UtopiaModule@@QAE?AVTGString@@XZ @game/AppWrap
 	TGString	GetCaptainName( void ) { return captainName; }
 	void	SetCaptainName( TGString *name ) { captainName = *name; }	// the SWIG wrapper UtopiaModule_SetCaptainName expands it
 	int	InitializeNetwork( char *, TGString *, int );	// retail 0x445D90: the SWIG wrapper UtopiaModule_InitializeNetwork calls it

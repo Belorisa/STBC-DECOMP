@@ -51,8 +51,8 @@ class TGString;
 #define BACKGROUND_ICON			120
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00507b30 ??_GSubtitleWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x00507b60 ??1SubtitleWindow@@UAE@XZ
+// FUNCTION: STBC 0x00507b30 ??_GSubtitleWindow@@UAEPAXI@Z @game/SubtitleWindow
+// FUNCTION: STBC 0x00507b60 ??1SubtitleWindow@@UAE@XZ @game/SubtitleWindow
 class SubtitleWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -73,18 +73,29 @@ public:
 	static SubtitleWindow *	Create( void ) { return new SubtitleWindow; }	// the SWIG wrapper SubtitleWindow_Create expands it
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00507a80 ?GetObjType@SubtitleWindow@@UAEHXZ @game/SubtitleWindow
+	virtual int		GetObjType( void ) { return CT_SUBTITLE_WINDOW; }
+	// FUNCTION: STBC 0x00507a90 ?IsTypeOf@SubtitleWindow@@UAE_NH@Z @game/SubtitleWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SUBTITLE_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00507af0 ?GetClassNameA@SubtitleWindow@@UAEPADXZ @game/SubtitleWindow
+	virtual char *	GetClassName( void ) { return "SubtitleWindow"; }
+	// FUNCTION: STBC 0x00507b00 ?GetSwigTypeName@SubtitleWindow@@UAEPADXZ @game/SubtitleWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_SubtitleWindow"; }
+	// FUNCTION: STBC 0x00507b10 ?GetPythonClassName@SubtitleWindow@@UAEPADXZ @game/SubtitleWindow
+	virtual char *	GetPythonClassName( void ) { return "SubtitleWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00507b20 ?GetClassHandlers@SubtitleWindow@@UAEPAVTGEventHandlerTable@@XZ @game/SubtitleWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	SetVisible( bool layout = true );

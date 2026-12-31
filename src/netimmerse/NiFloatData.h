@@ -26,6 +26,14 @@
 // FUNCTION: STBC 0x00794f10 ??_GNiFloatData@@UAEPAXI@Z @netimmerse/NiFloatController
 class NiFloatData : public NiObject {
 public:
+	// FUNCTION: STBC 0x794F00 ?GetRTTI@NiFloatData@@UBEPBVNiRTTI@@XZ @netimmerse/NiFloatController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// cloning: the object itself, as NiObject's; the class keeps its own
+	// copy (AnimOnly.exe 0x479817)
+	NiDeclareClone( NiFloatData );
+public:
+
 	/*
 	================
 	NiFloatData::LinkRecord
@@ -35,15 +43,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007952f0 ??_GLinkRecord@NiFloatData@@UAEPAXI@Z @netimmerse/NiFloatData
+	// FUNCTION: STBC 0x795310 ??1LinkRecord@NiFloatData@@UAE@XZ @netimmerse/NiFloatData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x794F00 ?GetRTTI@NiFloatData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning: the object itself, as NiObject's; the class keeps its own
-	// copy (AnimOnly.exe 0x479817)
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

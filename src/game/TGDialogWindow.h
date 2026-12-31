@@ -46,7 +46,7 @@ class TGMouseEvent;
 #define ET_DIALOG_RESULT		0x10003
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x007261c0 ??_GTGDialogWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x007261c0 ??_GTGDialogWindow@@UAEPAXI@Z @game/TGUIModule
 class TGDialogWindow : public TGFrameWindow {
 public:
 	// The dialog's flags (the SWIG constants TGDialogWindow_DFT_*): the
@@ -77,29 +77,35 @@ public:
 		DFT_FEATUREMASK			= 0xFFFF0000
 	};
 
-	// FUNCTION: STBC 0x007260e0 ??0TGDialogWindow@@QAE@J@Z
+	// FUNCTION: STBC 0x007260e0 ??0TGDialogWindow@@QAE@J@Z @game/TGUIModule
 					TGDialogWindow( long id = 0 ) : TGFrameWindow( id ) {}
 					TGDialogWindow( float width, float height, char *message, char *frameName, float frameSize,
 						char *buttonFrameName, float buttonFrameSize, int dialogFlags, TGEventHandlerObject *destination );
 	virtual			~TGDialogWindow( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00726100 ?GetObjType@TGDialogWindow@@UAEHXZ
+	// FUNCTION: STBC 0x00726100 ?GetObjType@TGDialogWindow@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGDIALOGWINDOW_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00726110 ?IsTypeOf@TGDialogWindow@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGDIALOGWINDOW_TYPE ) {
+			return true;
+		}
+		return TGFrameWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00726180 ?GetClassName@TGDialogWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00726180 ?GetClassNameA@TGDialogWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGDialogWindow"; }
-	// FUNCTION: STBC 0x00726190 ?GetSwigTypeName@TGDialogWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00726190 ?GetSwigTypeName@TGDialogWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGDialogWindow"; }
-	// FUNCTION: STBC 0x007261a0 ?GetPythonClassName@TGDialogWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x007261a0 ?GetPythonClassName@TGDialogWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGDialogWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x007261b0 ?GetClassHandlers@TGDialogWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x007261b0 ?GetClassHandlers@TGDialogWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -140,18 +146,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGDialogWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00726110
-inline bool TGDialogWindow::IsTypeOf( int type ) {
-	if ( type == TGDIALOGWINDOW_TYPE ) {
-		return true;
-	}
-	return TGFrameWindow::IsTypeOf( type );
-}
 
 #endif /* !__TGDIALOGWINDOW_H__ */

@@ -35,30 +35,41 @@ class PlacementObject;
 #define CT_WAYPOINT_EVENT		0x8120
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00441f70 ??_GWaypointEvent@@UAEPAXI@Z
-// FUNCTION: STBC 0x00441fa0 ??1WaypointEvent@@UAE@XZ
+// FUNCTION: STBC 0x00441f70 ??_GWaypointEvent@@UAEPAXI@Z @game/UtopiaModule
+// FUNCTION: STBC 0x00441fa0 ??1WaypointEvent@@UAE@XZ @game/UtopiaModule
 class WaypointEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x00606120 ??0WaypointEvent@@QAE@XZ
+	// FUNCTION: STBC 0x00606120 ??0WaypointEvent@@QAE@XZ @game/AppWrap
 					WaypointEvent( void ) { placement = NULL; }
-	// FUNCTION: STBC 0x00441ec0 ??0WaypointEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x00441ec0 ??0WaypointEvent@@QAE@J@Z @game/UtopiaModule
 					WaypointEvent( long id ) : TGEvent( id ) {}
 
 	static WaypointEvent *	Create( void ) { return new WaypointEvent; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00441ee0 ?GetObjType@WaypointEvent@@UAEHXZ
+	// FUNCTION: STBC 0x00441ee0 ?GetObjType@WaypointEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_WAYPOINT_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00441f20 ?GetClassName@WaypointEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00441ef0 ?IsTypeOf@WaypointEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WAYPOINT_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00441f20 ?GetClassNameA@WaypointEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "WaypointEvent"; }
-	// FUNCTION: STBC 0x00441f30 ?GetSwigTypeName@WaypointEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00441f30 ?GetSwigTypeName@WaypointEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_WaypointEvent"; }
-	// FUNCTION: STBC 0x00441f40 ?GetPythonClassName@WaypointEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00441f40 ?GetPythonClassName@WaypointEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "WaypointEventPtr"; }
 
 	// TGEvent
-	virtual bool	Copy( TGEvent *event );
+	// Copies the placement; the event is taken to be a WaypointEvent.
+	// FUNCTION: STBC 0x00441f50 ?Copy@WaypointEvent@@UAE_NPAVTGEvent@@@Z @game/UtopiaModule
+	virtual bool	Copy( TGEvent *event ) {
+		placement = ( (WaypointEvent *)event )->placement;
+		return TGEvent::Copy( event );
+	}
 
 	void			SetPlacement( PlacementObject *placement_ ) { placement = placement_; }
 	PlacementObject *	GetPlacement( void ) { return placement; }
@@ -66,31 +77,5 @@ public:
 protected:
 	PlacementObject *	placement;			// 0x28 not saved
 };
-
-/*
-================
-WaypointEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441ef0 ?IsTypeOf@WaypointEvent@@UAE_NH@Z
-inline bool WaypointEvent::IsTypeOf( int type ) {
-	if ( type == CT_WAYPOINT_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
-
-/*
-================
-WaypointEvent::Copy
-
-Copies the placement; the event is taken to be a WaypointEvent.
-================
-*/
-// FUNCTION: STBC 0x00441f50 ?Copy@WaypointEvent@@UAE_NPAVTGEvent@@@Z
-inline bool WaypointEvent::Copy( TGEvent *event ) {
-	placement = ( (WaypointEvent *)event )->placement;
-	return TGEvent::Copy( event );
-}
 
 #endif /* !__WAYPOINTEVENT_H__ */

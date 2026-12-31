@@ -40,23 +40,19 @@
 #define __NIAPPLICATION_H__
 
 #include <windows.h>
-#include "NiPointer.h"
-#include "NiColor.h"
-#include "NiNode.h"
-#include "NiCamera.h"
-#include "renderer/NiRender.h"
+// Gamebryo 1.1.2's list (NiInputSystem.h took the three input devices' place):
+// DamageTool.exe's initialiser numbers count the static members of NiCommand, NiAppWindow,
+// NiKeyboard, NiFrameRate and NiApplication, 14 in all, in each of its six objects that read
+// this header, NiKeyboard's and NiGamePad's too
+#include "NiMain.h"
+#include "NiSystem.h"
+#include "NiCommand.h"
+#include "NiAppWindow.h"
+#include "NiEventHandler.h"
 #include "NiKeyboard.h"
 #include "NiMouse.h"
 #include "NiGamePad.h"
-
-// winbase.h's GetCurrentTime() macro (GetTickCount) would rename the
-// accessor below
-#undef GetCurrentTime
-
-class NiAppWindow;
-class NiCommand;
-class NiEventHandler;
-class NiFrameRate;
+#include "NiFrameRate.h"
 
 // a window message as the window procedure hands it to the application
 // (Gamebryo lineage name and layout)
@@ -135,13 +131,13 @@ public:
 	// the command line, parsed for the options
 	// the camera the application draws with (name invented; out of line,
 	// as a class returned by value under /GX)
-	// FUNCTION: STBC 0x0042e330 ?GetCamera@NiApplication@@QBE?AV?$NiPointer@VNiCamera@@@@XZ
+	// FUNCTION: STBC 0x0042e330 ?GetCamera@NiApplication@@QBE?AV?$NiPointer@VNiCamera@@@@XZ @game/CameraObjectClass
 	NiPointer<NiCamera>		GetCamera() const { return camera; }
 	NiAppWindow *			GetAppWindow() const { return appWindow; }
 	NiKeyboard *			GetKeyboard() const { return keyboard; }
 	NiMouse *				GetMouse() const { return mouse; }
 	// the event handler's loop and quit (Gamebryo lineage: NiApplication.inl's
-	// inline wrappers, defined in NiEventHandler.h)
+	// inline wrappers, defined behind the class)
 	inline long				MainLoop();
 	inline void				QuitApplication();
 	unsigned int			GetMenuID() const { return menuID; }
@@ -155,12 +151,17 @@ public:
 
 	// the main window's and the render window's handles (Gamebryo lineage:
 	// NiApplication.inl's GetWindowReference and GetRenderWindowReference,
-	// the app window's own accessors wrapped; defined in NiAppWindow.h)
+	// the app window's own accessors wrapped; defined behind the class)
 	inline HWND				GetWindowReference() const;
 	inline HWND				GetRenderWindowReference() const;
 	// the module handle the windows are created with (Gamebryo lineage name)
 	static HINSTANCE		GetInstanceReference() { return instance; }
 	static void				SetInstanceReference( HINSTANCE instance_ ) { instance = instance_; }
+
+	// the mouse pointer, one ShowCursor call each (DamageTool.exe's names,
+	// 0x420D30 and 0x420D40, the same bytes)
+	void					HidePointer();
+	void					ShowPointer();
 
 	static void				SetCommandLine( char *commandLine );
 	// creates the application: the program defines it (Gamebryo lineage
@@ -171,8 +172,9 @@ public:
 	static NiApplication *	application;		// the one instance
 	static HINSTANCE		instance;
 	static NiCommand *		command;
-	static HACCEL			accelerator;		// the message loop's accelerator table
-	static bool				unknown9A09CC;		// TODO identity: set by CreateRenderer for Direct3D (and by the game's own renderer setup, 0x438290); never read
+	static HACCEL			accel;				// the message loop's accelerator table (DamageTool.exe's ms_pAccel, which Process passes there too)
+	static int				winMode;			// DamageTool.exe's ms_iWinMode, right behind command in both builds; nothing in retail reads or writes it
+	static bool				direct3DCreated;	// DamageTool.exe's ms_bDirect3DCreated: set by CreateRenderer for Direct3D (and by the game's own renderer setup, 0x438290); never read
 
 protected:
 	NiPointer<NiNode>		scene;					// 0x04
@@ -189,7 +191,7 @@ protected:
 	bool					hardware;				// 0x2D the default device is the hardware one; set from the renderer's flag 8 (name invented)
 	bool					stencil;				// 0x2E asks for stencil bits (Gamebryo lineage: m_bStencil; NiD3DSelect's argument)
 	bool					unknown2F;				// 0x2F cleared by the constructor; nothing reads it
-	bool					multitexture;			// 0x30 false adds RENDER_NO_MULTITEXTURE (name invented)
+	bool					multitexture;			// 0x30 false adds USE_NO_MULTITEXTURE (name invented)
 	bool					rendererDialog;			// 0x31 the renderer comes from NiD3DSelect's dialog (Gamebryo lineage: m_bRendererDialog, true by default)
 	unsigned int			bitDepth;				// 0x34
 	NiColor					backgroundColor;		// 0x38 half grey (Gamebryo lineage name)
@@ -208,5 +210,22 @@ protected:
 	float					minFramePeriod;			// 0x74 seconds
 	float					lastFrame;				// 0x78 accumTime of the last frame rendered
 };
+
+// the wrappers around the window and the event handler (Gamebryo lineage: NiApplication.inl)
+inline HWND NiApplication::GetWindowReference() const {
+	return appWindow->GetWindow();
+}
+
+inline HWND NiApplication::GetRenderWindowReference() const {
+	return appWindow->GetRenderWindow();
+}
+
+inline long NiApplication::MainLoop() {
+	return eventHandler->MainLoop();
+}
+
+inline void NiApplication::QuitApplication() {
+	eventHandler->QuitApplication();
+}
 
 #endif /* !__NIAPPLICATION_H__ */

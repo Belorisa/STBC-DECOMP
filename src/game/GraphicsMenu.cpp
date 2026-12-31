@@ -6,13 +6,12 @@
 ===============================================================================
 */
 
-#include <iostream>
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include "GraphicsMenu.h"
 #include "Game.h"
 #include "InterfaceModule.h"
-#include "TGIcon.h"
-#include "TGIconManager.h"
-#include "TGRootPane.h"
 #include "UtopiaModule.h"
 #include "PyEmbed.h"
 #include "STButton.h"
@@ -21,189 +20,179 @@
 #include "STToggle.h"
 #include "ModalDialogWindow.h"
 #include "TopWindow.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGIntEvent.h"
-#include "TGLocalizationDatabase.h"
-#include "TGLocalizationManager.h"
-#include "UtopiaApp.h"
 #include "NiApplication.h"
 #include "NiAppWindow.h"
 #include "renderer/NiDirect3D.h"
 #include <stdio.h>
 #include <string.h>
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005550f0 _$E539
-// FUNCTION: STBC 0x00555110 _$E538
+// FUNCTION: STBC 0x005550f0 _$E608
+// FUNCTION: STBC 0x00555110 _$E607
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005549f0 _$E80
-// FUNCTION: STBC 0x00554a00 _$E79
-// FUNCTION: STBC 0x00554a10 _$E84
-// FUNCTION: STBC 0x00554a20 _$E83
-// FUNCTION: STBC 0x00554a30 _$E88
-// FUNCTION: STBC 0x00554a40 _$E87
-// FUNCTION: STBC 0x00554a50 _$E92
-// FUNCTION: STBC 0x00554a60 _$E91
-// FUNCTION: STBC 0x00554a70 _$E96
-// FUNCTION: STBC 0x00554a80 _$E95
-// FUNCTION: STBC 0x00554a90 _$E100
-// FUNCTION: STBC 0x00554aa0 _$E99
-// FUNCTION: STBC 0x00554ab0 _$E122
-// FUNCTION: STBC 0x00554ac0 _$E121
-// FUNCTION: STBC 0x00554ad0 _$E129
-// FUNCTION: STBC 0x00554ae0 _$E128
-// FUNCTION: STBC 0x00554af0 _$E142
-// FUNCTION: STBC 0x00554b00 _$E141
-// FUNCTION: STBC 0x00554b10 _$E147
-// FUNCTION: STBC 0x00554b20 _$E146
-// FUNCTION: STBC 0x00554b30 _$E154
-// FUNCTION: STBC 0x00554b40 _$E153
-// FUNCTION: STBC 0x00554b50 _$E158
-// FUNCTION: STBC 0x00554b60 _$E157
-// FUNCTION: STBC 0x00554b70 _$E162
-// FUNCTION: STBC 0x00554b80 _$E161
-// FUNCTION: STBC 0x00554b90 _$E169
-// FUNCTION: STBC 0x00554ba0 _$E168
-// FUNCTION: STBC 0x00554bb0 _$E267
-// FUNCTION: STBC 0x00554bc0 _$E266
-// FUNCTION: STBC 0x00554bd0 _$E271
-// FUNCTION: STBC 0x00554be0 _$E270
-// FUNCTION: STBC 0x00554bf0 _$E276
-// FUNCTION: STBC 0x00554c00 _$E275
-// FUNCTION: STBC 0x00554c10 _$E281
-// FUNCTION: STBC 0x00554c20 _$E280
-// FUNCTION: STBC 0x00554c30 _$E285
-// FUNCTION: STBC 0x00554c40 _$E284
-// FUNCTION: STBC 0x00554c50 _$E289
-// FUNCTION: STBC 0x00554c60 _$E288
-// FUNCTION: STBC 0x00554c70 _$E296
-// FUNCTION: STBC 0x00554c80 _$E295
-// FUNCTION: STBC 0x00554c90 _$E300
-// FUNCTION: STBC 0x00554ca0 _$E299
-// FUNCTION: STBC 0x00554cb0 _$E306
-// FUNCTION: STBC 0x00554cc0 _$E305
-// FUNCTION: STBC 0x00554cd0 _$E310
-// FUNCTION: STBC 0x00554ce0 _$E309
-// FUNCTION: STBC 0x00554cf0 _$E314
-// FUNCTION: STBC 0x00554d00 _$E313
-// FUNCTION: STBC 0x00554d10 _$E318
-// FUNCTION: STBC 0x00554d20 _$E317
-// FUNCTION: STBC 0x00554d30 _$E322
-// FUNCTION: STBC 0x00554d40 _$E321
-// FUNCTION: STBC 0x00554d50 _$E326
-// FUNCTION: STBC 0x00554d60 _$E325
-// FUNCTION: STBC 0x00554d70 _$E330
-// FUNCTION: STBC 0x00554d80 _$E329
-// FUNCTION: STBC 0x00554d90 _$E334
-// FUNCTION: STBC 0x00554da0 _$E333
-// FUNCTION: STBC 0x00554db0 _$E338
-// FUNCTION: STBC 0x00554dc0 _$E337
-// FUNCTION: STBC 0x00554dd0 _$E342
-// FUNCTION: STBC 0x00554de0 _$E341
-// FUNCTION: STBC 0x00554df0 _$E346
-// FUNCTION: STBC 0x00554e00 _$E345
-// FUNCTION: STBC 0x00554e10 _$E351
-// FUNCTION: STBC 0x00554e20 _$E350
-// FUNCTION: STBC 0x00554e30 _$E355
-// FUNCTION: STBC 0x00554e40 _$E354
-// FUNCTION: STBC 0x00554e50 _$E360
-// FUNCTION: STBC 0x00554e60 _$E359
-// FUNCTION: STBC 0x00554e70 _$E364
-// FUNCTION: STBC 0x00554e80 _$E363
-// FUNCTION: STBC 0x00554e90 _$E368
-// FUNCTION: STBC 0x00554ea0 _$E367
-// FUNCTION: STBC 0x00554eb0 _$E372
-// FUNCTION: STBC 0x00554ec0 _$E371
-// FUNCTION: STBC 0x00554ed0 _$E376
-// FUNCTION: STBC 0x00554ee0 _$E375
-// FUNCTION: STBC 0x00554ef0 _$E381
-// FUNCTION: STBC 0x00554f00 _$E380
-// FUNCTION: STBC 0x00554f10 _$E385
-// FUNCTION: STBC 0x00554f20 _$E384
-// FUNCTION: STBC 0x00554f30 _$E389
-// FUNCTION: STBC 0x00554f40 _$E388
-// FUNCTION: STBC 0x00554f50 _$E393
-// FUNCTION: STBC 0x00554f60 _$E392
-// FUNCTION: STBC 0x00554f70 _$E399
-// FUNCTION: STBC 0x00554f80 _$E398
-// FUNCTION: STBC 0x00554f90 _$E404
-// FUNCTION: STBC 0x00554fa0 _$E403
-// FUNCTION: STBC 0x00554fb0 _$E409
-// FUNCTION: STBC 0x00554fc0 _$E408
-// FUNCTION: STBC 0x00555010 _$E413
-// FUNCTION: STBC 0x00555020 _$E412
-// FUNCTION: STBC 0x00555030 _$E418
-// FUNCTION: STBC 0x00555040 _$E417
-// FUNCTION: STBC 0x00555050 _$E422
-// FUNCTION: STBC 0x00555060 _$E421
-// FUNCTION: STBC 0x00555070 _$E426
-// FUNCTION: STBC 0x00555080 _$E425
-// FUNCTION: STBC 0x00555090 _$E431
-// FUNCTION: STBC 0x005550a0 _$E430
-// FUNCTION: STBC 0x005550b0 _$E435
-// FUNCTION: STBC 0x005550c0 _$E434
-// FUNCTION: STBC 0x005550d0 _$E440
-// FUNCTION: STBC 0x005550e0 _$E439
-// FUNCTION: STBC 0x00555120 _$E444
-// FUNCTION: STBC 0x00555130 _$E443
-// FUNCTION: STBC 0x00555140 _$E448
-// FUNCTION: STBC 0x00555150 _$E447
-// FUNCTION: STBC 0x00555160 _$E453
-// FUNCTION: STBC 0x00555170 _$E452
-// FUNCTION: STBC 0x00555180 _$E458
-// FUNCTION: STBC 0x00555190 _$E457
-// FUNCTION: STBC 0x005551a0 _$E462
-// FUNCTION: STBC 0x005551b0 _$E461
-// FUNCTION: STBC 0x005551c0 _$E466
-// FUNCTION: STBC 0x005551d0 _$E465
-// FUNCTION: STBC 0x005551e0 _$E470
-// FUNCTION: STBC 0x005551f0 _$E469
-// FUNCTION: STBC 0x00555200 _$E474
-// FUNCTION: STBC 0x00555210 _$E473
-// FUNCTION: STBC 0x00555220 _$E478
-// FUNCTION: STBC 0x00555230 _$E477
-// FUNCTION: STBC 0x00555240 _$E482
-// FUNCTION: STBC 0x00555250 _$E481
-// FUNCTION: STBC 0x00555260 _$E486
-// FUNCTION: STBC 0x00555270 _$E485
-// FUNCTION: STBC 0x00555280 _$E490
-// FUNCTION: STBC 0x00555290 _$E489
-// FUNCTION: STBC 0x005552a0 _$E495
-// FUNCTION: STBC 0x005552b0 _$E494
-// FUNCTION: STBC 0x005552c0 _$E499
-// FUNCTION: STBC 0x005552d0 _$E498
-// FUNCTION: STBC 0x005552e0 _$E504
-// FUNCTION: STBC 0x005552f0 _$E503
-// FUNCTION: STBC 0x00555300 _$E509
-// FUNCTION: STBC 0x00555310 _$E508
-// FUNCTION: STBC 0x00555320 _$E513
-// FUNCTION: STBC 0x00555330 _$E512
-// FUNCTION: STBC 0x00555340 _$E518
-// FUNCTION: STBC 0x00555350 _$E517
-// FUNCTION: STBC 0x00555360 _$E522
-// FUNCTION: STBC 0x00555370 _$E521
+// FUNCTION: STBC 0x005549f0 _$E87
+// FUNCTION: STBC 0x00554a00 _$E86
+// FUNCTION: STBC 0x00554a10 _$E91
+// FUNCTION: STBC 0x00554a20 _$E90
+// FUNCTION: STBC 0x00554a30 _$E111
+// FUNCTION: STBC 0x00554a40 _$E110
+// FUNCTION: STBC 0x00554a50 _$E115
+// FUNCTION: STBC 0x00554a60 _$E114
+// FUNCTION: STBC 0x00554a70 _$E119
+// FUNCTION: STBC 0x00554a80 _$E118
+// FUNCTION: STBC 0x00554a90 _$E123
+// FUNCTION: STBC 0x00554aa0 _$E122
+// FUNCTION: STBC 0x00554ab0 _$E129
+// FUNCTION: STBC 0x00554ac0 _$E128
+// FUNCTION: STBC 0x00554ad0 _$E140
+// FUNCTION: STBC 0x00554ae0 _$E139
+// FUNCTION: STBC 0x00554af0 _$E154
+// FUNCTION: STBC 0x00554b00 _$E153
+// FUNCTION: STBC 0x00554b10 _$E159
+// FUNCTION: STBC 0x00554b20 _$E158
+// FUNCTION: STBC 0x00554b30 _$E168
+// FUNCTION: STBC 0x00554b40 _$E167
+// FUNCTION: STBC 0x00554b50 _$E172
+// FUNCTION: STBC 0x00554b60 _$E171
+// FUNCTION: STBC 0x00554b70 _$E179
+// FUNCTION: STBC 0x00554b80 _$E178
+// FUNCTION: STBC 0x00554b90 _$E186
+// FUNCTION: STBC 0x00554ba0 _$E185
+// FUNCTION: STBC 0x00554bb0 _$E196
+// FUNCTION: STBC 0x00554bc0 _$E195
+// FUNCTION: STBC 0x00554bd0 _$E200
+// FUNCTION: STBC 0x00554be0 _$E199
+// FUNCTION: STBC 0x00554bf0 _$E205
+// FUNCTION: STBC 0x00554c00 _$E204
+// FUNCTION: STBC 0x00554c10 _$E210
+// FUNCTION: STBC 0x00554c20 _$E209
+// FUNCTION: STBC 0x00554c30 _$E219
+// FUNCTION: STBC 0x00554c40 _$E218
+// FUNCTION: STBC 0x00554c50 _$E223
+// FUNCTION: STBC 0x00554c60 _$E222
+// FUNCTION: STBC 0x00554c70 _$E230
+// FUNCTION: STBC 0x00554c80 _$E229
+// FUNCTION: STBC 0x00554c90 _$E234
+// FUNCTION: STBC 0x00554ca0 _$E233
+// FUNCTION: STBC 0x00554cb0 _$E240
+// FUNCTION: STBC 0x00554cc0 _$E239
+// FUNCTION: STBC 0x00554cd0 _$E244
+// FUNCTION: STBC 0x00554ce0 _$E243
+// FUNCTION: STBC 0x00554cf0 _$E248
+// FUNCTION: STBC 0x00554d00 _$E247
+// FUNCTION: STBC 0x00554d10 _$E252
+// FUNCTION: STBC 0x00554d20 _$E251
+// FUNCTION: STBC 0x00554d30 _$E256
+// FUNCTION: STBC 0x00554d40 _$E255
+// FUNCTION: STBC 0x00554d50 _$E260
+// FUNCTION: STBC 0x00554d60 _$E259
+// FUNCTION: STBC 0x00554d70 _$E264
+// FUNCTION: STBC 0x00554d80 _$E263
+// FUNCTION: STBC 0x00554d90 _$E268
+// FUNCTION: STBC 0x00554da0 _$E267
+// FUNCTION: STBC 0x00554db0 _$E272
+// FUNCTION: STBC 0x00554dc0 _$E271
+// FUNCTION: STBC 0x00554dd0 _$E276
+// FUNCTION: STBC 0x00554de0 _$E275
+// FUNCTION: STBC 0x00554df0 _$E281
+// FUNCTION: STBC 0x00554e00 _$E280
+// FUNCTION: STBC 0x00554e10 _$E286
+// FUNCTION: STBC 0x00554e20 _$E285
+// FUNCTION: STBC 0x00554e30 _$E290
+// FUNCTION: STBC 0x00554e40 _$E289
+// FUNCTION: STBC 0x00554e50 _$E295
+// FUNCTION: STBC 0x00554e60 _$E294
+// FUNCTION: STBC 0x00554e70 _$E299
+// FUNCTION: STBC 0x00554e80 _$E298
+// FUNCTION: STBC 0x00554e90 _$E303
+// FUNCTION: STBC 0x00554ea0 _$E302
+// FUNCTION: STBC 0x00554eb0 _$E307
+// FUNCTION: STBC 0x00554ec0 _$E306
+// FUNCTION: STBC 0x00554ed0 _$E311
+// FUNCTION: STBC 0x00554ee0 _$E310
+// FUNCTION: STBC 0x00554ef0 _$E316
+// FUNCTION: STBC 0x00554f00 _$E315
+// FUNCTION: STBC 0x00554f10 _$E320
+// FUNCTION: STBC 0x00554f20 _$E319
+// FUNCTION: STBC 0x00554f30 _$E324
+// FUNCTION: STBC 0x00554f40 _$E323
+// FUNCTION: STBC 0x00554f50 _$E328
+// FUNCTION: STBC 0x00554f60 _$E327
+// FUNCTION: STBC 0x00554f70 _$E334
+// FUNCTION: STBC 0x00554f80 _$E333
+// FUNCTION: STBC 0x00554f90 _$E339
+// FUNCTION: STBC 0x00554fa0 _$E338
+// FUNCTION: STBC 0x00554fb0 _$E344
+// FUNCTION: STBC 0x00554fc0 _$E343
+// FUNCTION: STBC 0x00555010 _$E348
+// FUNCTION: STBC 0x00555020 _$E347
+// FUNCTION: STBC 0x00555030 _$E353
+// FUNCTION: STBC 0x00555040 _$E352
+// FUNCTION: STBC 0x00555050 _$E357
+// FUNCTION: STBC 0x00555060 _$E356
+// FUNCTION: STBC 0x00555070 _$E361
+// FUNCTION: STBC 0x00555080 _$E360
+// FUNCTION: STBC 0x00555090 _$E366
+// FUNCTION: STBC 0x005550a0 _$E365
+// FUNCTION: STBC 0x005550b0 _$E370
+// FUNCTION: STBC 0x005550c0 _$E369
+// FUNCTION: STBC 0x005550d0 _$E375
+// FUNCTION: STBC 0x005550e0 _$E374
+// FUNCTION: STBC 0x00555120 _$E379
+// FUNCTION: STBC 0x00555130 _$E378
+// FUNCTION: STBC 0x00555140 _$E383
+// FUNCTION: STBC 0x00555150 _$E382
+// FUNCTION: STBC 0x00555160 _$E388
+// FUNCTION: STBC 0x00555170 _$E387
+// FUNCTION: STBC 0x00555180 _$E393
+// FUNCTION: STBC 0x00555190 _$E392
+// FUNCTION: STBC 0x005551a0 _$E397
+// FUNCTION: STBC 0x005551b0 _$E396
+// FUNCTION: STBC 0x005551c0 _$E401
+// FUNCTION: STBC 0x005551d0 _$E400
+// FUNCTION: STBC 0x005551e0 _$E406
+// FUNCTION: STBC 0x005551f0 _$E405
+// FUNCTION: STBC 0x00555200 _$E410
+// FUNCTION: STBC 0x00555210 _$E409
+// FUNCTION: STBC 0x00555220 _$E414
+// FUNCTION: STBC 0x00555230 _$E413
+// FUNCTION: STBC 0x00555240 _$E418
+// FUNCTION: STBC 0x00555250 _$E417
+// FUNCTION: STBC 0x00555260 _$E422
+// FUNCTION: STBC 0x00555270 _$E421
+// FUNCTION: STBC 0x00555280 _$E431
+// FUNCTION: STBC 0x00555290 _$E430
+// FUNCTION: STBC 0x005552a0 _$E436
+// FUNCTION: STBC 0x005552b0 _$E435
+// FUNCTION: STBC 0x005552c0 _$E440
+// FUNCTION: STBC 0x005552d0 _$E439
+// FUNCTION: STBC 0x005552e0 _$E445
+// FUNCTION: STBC 0x005552f0 _$E444
+// FUNCTION: STBC 0x00555300 _$E450
+// FUNCTION: STBC 0x00555310 _$E449
+// FUNCTION: STBC 0x00555320 _$E520
+// FUNCTION: STBC 0x00555330 _$E519
+// FUNCTION: STBC 0x00555340 _$E525
+// FUNCTION: STBC 0x00555350 _$E524
+// FUNCTION: STBC 0x00555360 _$E529
+// FUNCTION: STBC 0x00555370 _$E528
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00553bf0 _$E32
-// FUNCTION: STBC 0x00553c00 _$E29
-// FUNCTION: STBC 0x00553c10 _$E31
-// FUNCTION: STBC 0x00553c20 _$E30
-// FUNCTION: STBC 0x00553c30 _$E38
-// FUNCTION: STBC 0x00553c40 _$E35
-// FUNCTION: STBC 0x00553c50 _$E37
-// FUNCTION: STBC 0x00553c60 _$E36
+// FUNCTION: STBC 0x00553bf0 _$E36
+// FUNCTION: STBC 0x00553c00 _$E33
+// FUNCTION: STBC 0x00553c10 _$E35
+// FUNCTION: STBC 0x00553c20 _$E34
+// FUNCTION: STBC 0x00553c30 _$E42
+// FUNCTION: STBC 0x00553c40 _$E39
+// FUNCTION: STBC 0x00553c50 _$E41
+// FUNCTION: STBC 0x00553c60 _$E40
 
 // The handler table, its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00552940 _$E528
-// FUNCTION: STBC 0x00552950 _$E524
-// FUNCTION: STBC 0x00552960 _$E527
-// FUNCTION: STBC 0x00552970 _$E525
+// FUNCTION: STBC 0x00552940 _$E594
+// FUNCTION: STBC 0x00552950 _$E590
+// FUNCTION: STBC 0x00552960 _$E593
+// FUNCTION: STBC 0x00552970 _$E591
 // DATA: STBC 0x0098b228
 TGEventHandlerTable GraphicsMenu::classHandlers;
 
@@ -223,8 +212,8 @@ GraphicsMenu *GraphicsMenu::Cast( TGObject *object ) {
 }
 
 // The graphics options' state and its dynamic initialiser.
-// FUNCTION: STBC 0x005529c0 _$E531
-// FUNCTION: STBC 0x005529d0 _$E530
+// FUNCTION: STBC 0x005529c0 _$E597
+// FUNCTION: STBC 0x005529d0 _$E596
 // DATA: STBC 0x0098b220
 GraphicsMenuInfo *graphicsMenuInfo = new GraphicsMenuInfo;
 
@@ -287,7 +276,7 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 	}
 
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
-	Ni3DDeviceDesc *current = renderer->GetCurrentDeviceDesc();
+	const Ni3DDeviceDesc *current = renderer->GetCurrentDeviceDesc();
 	if ( graphicsMenuInfo->detect ) {
 		mode->SetDevice( current->GetName() );
 	}
@@ -310,12 +299,12 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 	TGString title( buffer );
 	STMenu *menu = new STMenu( &( *graphicsMenuInfo->database->GetString( "Display Device" ) + title ), STMF_DEFAULTS, NULL, NULL );
 
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
+	const NiTList<const Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	if ( devices != NULL ) {
 		NiTListIterator pos = devices->GetHeadPos();
 		unsigned int index = 0;
 		while ( pos ) {
-			Ni3DDeviceDesc *device = devices->GetNext( pos );
+			const Ni3DDeviceDesc *device = devices->GetNext( pos );
 			if ( device->IsHardware() ) {
 				TGIntEvent *event = new TGIntEvent;
 				event->SetEventType( ET_GRAPHICS_DEVICE_CHANGE );
@@ -376,7 +365,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	}
 
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
-	Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
+	const Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 	int maxWidth = 1600;
 	PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "GetMaxRez", "i", &maxWidth, "(s)", mode->GetDevice() );
 	if ( maxWidth == 0 ) {
@@ -401,7 +390,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	unsigned int index = 0;
 	NiTListIterator pos = device->modes->GetHeadPos();
 	while ( pos ) {
-		Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
+		const Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
 		if ( displayMode->bitDepth == (unsigned int)mode->GetColorDepth() && displayMode->width >= 640 && displayMode->height >= 480
 			 && ( ( displayMode->width == 640 && displayMode->height == 480 ) || ( displayMode->width == 800 && displayMode->height == 600 )
 				  || ( displayMode->width == 1024 && displayMode->height == 768 ) || ( displayMode->width == 1280 && displayMode->height == 1024 )
@@ -453,7 +442,7 @@ STToggle *GraphicsMenu::GetColorDepthToggle( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
+		const Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device != NULL && ( device->flags & DEVICE_DESC_RENDERS_32_BIT ) ) {
 			int state;
 			if ( graphicsMenuInfo->detect ) {
@@ -494,7 +483,7 @@ STToggle *GraphicsMenu::GetSizeToggle( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
+		const Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device != NULL && device->windowed ) {
 			int state = mode->IsWindowed() == true;
 			TGIntEvent *event = new TGIntEvent;
@@ -622,14 +611,14 @@ void GraphicsMenu::DeviceChangeHandler( TGEvent *event ) {
 	}
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	renderer->GetCurrentDeviceDesc();
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
+	const NiTList<const Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	if ( devices == NULL ) {
 		return;
 	}
 	int index = 0;
 	NiTListIterator pos = devices->GetHeadPos();
 	while ( pos ) {
-		Ni3DDeviceDesc *device = devices->GetNext( pos );
+		const Ni3DDeviceDesc *device = devices->GetNext( pos );
 		if ( ( ( mode->IsWindowed() && device->IsWindowed() ) || !mode->IsWindowed() )
 			 && ( ( mode->GetColorDepth() == 32 && ( device->GetFlags() & DEVICE_DESC_RENDERS_32_BIT ) ) || mode->GetColorDepth() == 16 )
 			 && device->IsHardware() ) {
@@ -740,7 +729,7 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 	}
 
 	g_kUtopiaModule.ReleaseRenderer();
-	NiD3DRender *renderer = NiD3DRender::Create( fullScreen, width, height, flags, window,
+	NiD3DRender *renderer = NiD3DRender::Create( (NiD3DRender::ModeType)fullScreen, width, height, (NiD3DRender::FlagType)flags, window,
 		NiApplication::application->GetWindowReference(), desc );
 	graphicsMenuInfo->modeWasChanged = true;
 	graphicsMenuInfo->detect = true;
@@ -755,9 +744,9 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 			g_kEventManager.AddEvent( quitEvent );
 			return false;
 		}
-		renderer = NiD3DRender::Create( 1, width, height, flags, window, NiApplication::application->GetWindowReference(), desc );
+		renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, width, height, (NiD3DRender::FlagType)flags, window, NiApplication::application->GetWindowReference(), desc );
 		if ( renderer == NULL ) {
-			renderer = NiD3DRender::Create( 1, width, height, 8, window, NiApplication::application->GetWindowReference(), desc );
+			renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, width, height, NiD3DRender::USE_16BITBUFFERS, window, NiApplication::application->GetWindowReference(), desc );
 			if ( renderer == NULL ) {
 				graphicsMenuInfo->weAreUndoing = true;
 				ChangeDisplayMode();
@@ -796,7 +785,7 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 	g_kIconManager.ReloadIconGroups();
 	graphicsMenuInfo->undoMode = *mode;
 	g_kRootWindow.ReleasePolys();
-	Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
+	const Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 	if ( device != NULL && device->GetName() != NULL ) {
 		PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "ResChanged", NULL, NULL, "(s)", device->GetName() );
 	}
@@ -1020,7 +1009,7 @@ void GraphicsMenu::UpdateToggles( GraphicsMenu *menu ) {
 	STToggle *colorDepthToggle = graphicsMenuInfo->colorDepthToggle;
 	int state;
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
+		const Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device == NULL || !device->windowed ) {
 			if ( sizeToggle != NULL ) {
 				sizeToggle->SetState( 0, true );

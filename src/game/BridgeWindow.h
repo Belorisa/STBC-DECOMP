@@ -32,8 +32,8 @@ class TGObject;
 #define CT_BRIDGE_WINDOW		0x8110
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004fb830 ??_GBridgeWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x004fb860 ??1BridgeWindow@@UAE@XZ
+// FUNCTION: STBC 0x004fb830 ??_GBridgeWindow@@UAEPAXI@Z @game/BridgeWindow
+// FUNCTION: STBC 0x004fb860 ??1BridgeWindow@@UAE@XZ @game/BridgeWindow
 class BridgeWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -47,14 +47,25 @@ public:
 	static BridgeWindow *	Cast( TGObject * );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004fb780 ?GetObjType@BridgeWindow@@UAEHXZ @game/BridgeWindow
+	virtual int		GetObjType( void ) { return CT_BRIDGE_WINDOW; }
+	// FUNCTION: STBC 0x004fb790 ?IsTypeOf@BridgeWindow@@UAE_NH@Z @game/BridgeWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BRIDGE_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x004fb7f0 ?GetClassNameA@BridgeWindow@@UAEPADXZ @game/BridgeWindow
+	virtual char *	GetClassName( void ) { return "BridgeWindow"; }
+	// FUNCTION: STBC 0x004fb800 ?GetSwigTypeName@BridgeWindow@@UAEPADXZ @game/BridgeWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_BridgeWindow"; }
+	// FUNCTION: STBC 0x004fb810 ?GetPythonClassName@BridgeWindow@@UAEPADXZ @game/BridgeWindow
+	virtual char *	GetPythonClassName( void ) { return "BridgeWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004fb820 ?GetClassHandlers@BridgeWindow@@UAEPAVTGEventHandlerTable@@XZ @game/BridgeWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotFocus( bool layout = true );

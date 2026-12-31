@@ -27,11 +27,16 @@
 #include "NiStreamMacros.h"
 
 class NiOBBRoot;
-struct NiCollisionIntersect;
 
-// FUNCTION: STBC 0x007F1230 ??_GNiTriBasedGeom@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F1230 ??_GNiTriBasedGeom@@UAEPAXI@Z @netimmerse/NiTriBasedGeom
 class NiTriBasedGeom : public NiGeometry {
 public:
+	// FUNCTION: STBC 0x007F1220 ?GetRTTI@NiTriBasedGeom@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriBasedGeom
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriBasedGeom );
+public:
+
 	/*
 	================
 	NiTriBasedGeom::LinkRecord
@@ -50,11 +55,6 @@ public:
 	class LinkRecord : public NiGeometry::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x007F1220 ?GetRTTI@NiTriBasedGeom@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 public:
@@ -74,8 +74,8 @@ public:
 
 	// the collision tests against another object, through the bounding box
 	// trees or the triangles (DamageTool.exe's names)
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 
 	// new data deletes the bounding box tree
@@ -87,8 +87,7 @@ public:
 	// a triangle's three vertex indices: DamageTool.exe's name and its
 	// non-const declaration (UAE), which NiTriStrips's copy (0x80EF80, whose
 	// local statics' names carry the function's) needs to match
-	// FUNCTION: STBC 0x007F1260 ?GetPickInfo@NiTriBasedGeom@@UAEXGAAG00@Z
-	virtual void			GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {}
+	virtual void			GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 );
 
 protected:
 							NiTriBasedGeom( NiTriBasedGeomData *data );
@@ -115,12 +114,11 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	// what the Display functions have drawn (names invented from their use)
-	static unsigned int		shapesDrawn;
+	// what the Display functions have drawn (the first is
+	// DamageTool.exe's ms_uiObjectsDrawn, 0x4D43BC)
+	static unsigned int		objectsDrawn;
 	static unsigned int		trianglesDrawn;
 	static unsigned int		verticesDrawn;
-
-	void					CopyMembers( NiTriBasedGeom *dest );
 
 	NiTriBasedGeomData *	GetTriData() const { return (NiTriBasedGeomData *)(NiGeometryData *)modelData; }
 
@@ -143,15 +141,24 @@ public:
 	// against the other object's triangles, or against its world volume
 	bool					TriTriTestIntersect( float deltaTime, NiTriBasedGeom *other );
 	int						TriTriFindIntersect( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
-										   NiCollisionIntersect &intersect );
+										   NiCollisionGroup::Intersect &intersect );
 	bool					TriToBndVolTestIntersect( float deltaTime, NiAVObject *other );
 	int						TriToBndVolFindIntersect( float deltaTime, NiAVObject *other, bool calcNormals,
-												 NiCollisionIntersect &intersect );
+												 NiCollisionGroup::Intersect &intersect );
 protected:
 
 	NiOBBRoot *				obbRoot;		// owned, or NULL
 };
 
 NiRegisterStream( NiTriBasedGeom );
+
+/*
+================
+NiTriBasedGeom::GetPickInfo
+================
+*/
+// FUNCTION: STBC 0x007F1260 ?GetPickInfo@NiTriBasedGeom@@UAEXGAAG00@Z @netimmerse/NiTriBasedGeom
+inline void NiTriBasedGeom::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
+}
 
 #endif /* !__NITRIBASEDGEOM_H__ */

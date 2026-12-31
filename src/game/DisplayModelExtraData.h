@@ -25,10 +25,10 @@
 
 #include "NiExtraData.h"
 
-// FUNCTION: STBC 0x00681020 ??_GDisplayModelExtraData@@UAEPAXI@Z
+// FUNCTION: STBC 0x00681020 ??_GDisplayModelExtraData@@UAEPAXI@Z @game/DisplayModelExtraData
 class DisplayModelExtraData : public NiExtraData {
 public:
-	// FUNCTION: STBC 0x00681140 ?GetRTTI@DisplayModelExtraData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x00681140 ?GetRTTI@DisplayModelExtraData@@UBEPBVNiRTTI@@XZ @game/DisplayModelExtraData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual					~DisplayModelExtraData();

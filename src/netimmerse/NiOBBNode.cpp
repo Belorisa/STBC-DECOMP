@@ -2,30 +2,30 @@
 
 #include "NiRTLib.h"
 #include <math.h>
+#include "NiAVObject.h"
 #include "NiOBBNode.h"
 #include "NiOBBLeaf.h"
 #include "NiOBBRoot.h"
-#include "NiAVObject.h"
-#include "NiCollisionRecord.h"
+#include "NiCollisionGroup.h"
 #include "NiDynamicEffect.h"
 #include "NiNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00829680 _$E110
+// FUNCTION: STBC 0x00829680 _$E119
 // FUNCTION: STBC 0x00829620 _$E17
 // FUNCTION: STBC 0x00829640 _$E15
 // FUNCTION: STBC 0x00829650 _$E23
 // FUNCTION: STBC 0x00829670 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008296a0 _$E53
-// FUNCTION: STBC 0x008296b0 _$E57
-// FUNCTION: STBC 0x008296c0 _$E61
-// FUNCTION: STBC 0x008296d0 _$E65
-// FUNCTION: STBC 0x008296e0 _$E69
-// FUNCTION: STBC 0x008296f0 _$E91
-// FUNCTION: STBC 0x00829700 _$E98
-// FUNCTION: STBC 0x00829710 _$E102
+// FUNCTION: STBC 0x008296a0 _$E72
+// FUNCTION: STBC 0x008296b0 _$E76
+// FUNCTION: STBC 0x008296c0 _$E80
+// FUNCTION: STBC 0x008296d0 _$E84
+// FUNCTION: STBC 0x008296e0 _$E88
+// FUNCTION: STBC 0x008296f0 _$E94
+// FUNCTION: STBC 0x00829700 _$E103
+// FUNCTION: STBC 0x00829710 _$E107
 
 /*
 ================
@@ -329,7 +329,7 @@ Each object's callback sees the collision from its own side.
 ================
 */
 // FUNCTION: STBC 0x828F10
-int NiOBBNode::CollisionCallback( NiCollisionIntersect &intersect ) {
+int NiOBBNode::CollisionCallback( NiCollisionGroup::Intersect &intersect ) {
 	int result0 = 0;
 	int result1 = 0;
 
@@ -370,7 +370,7 @@ Boxes at rest meet at the middle of their centers.
 // Gamebryo 1.2.2: NiOBBNode::BoxBoxCollision
 int NiOBBNode::BoxBoxCollision( NiOBBNode *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,
 						   NiAVObject *object1 ) {
-	NiCollisionIntersect intersect;
+	NiCollisionGroup::Intersect intersect;
 	intersect.root0 = root0;
 	intersect.root1 = root1;
 	intersect.object0 = object0;
@@ -461,7 +461,7 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 							   NiAVObject *object1, int depth, int otherDepth, unsigned int stamp_,
 							   unsigned int otherStamp ) {
 	if ( !other ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	if ( stamp_ != stamp ) {
@@ -475,7 +475,7 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 	}
 
 	if ( !box.TestIntersection( other->box ) ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 	if ( depth == 0 || otherDepth == 0 ) {
 		return BoxBoxCollision( other, root0, root1, object0, object1 );
@@ -486,17 +486,17 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 	if ( IsLeaf() ) {
 		if ( other->IsLeaf() || !other->HasChildren() ) {
 			result = BoxBoxCollision( other, root0, root1, object0, object1 );
-			if ( result == TERMINATE_COLLISIONS ) {
+			if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 				return result;
 			}
 		} else {
 			int otherDepthLess = otherDepth - 1;
 			result = FindCollisions( other->left, root0, root1, object0, object1, depth, otherDepthLess, stamp_, otherStamp );
-			if ( result == TERMINATE_COLLISIONS ) {
+			if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 				return result;
 			}
 			result = FindCollisions( other->right, root0, root1, object0, object1, depth, otherDepthLess, stamp_, otherStamp );
-			if ( result == TERMINATE_COLLISIONS ) {
+			if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 				return result;
 			}
 		}
@@ -505,11 +505,11 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 			if ( left && right ) {
 				int depthLess = depth - 1;
 				result = left->FindCollisions( other, root0, root1, object0, object1, depthLess, otherDepth, stamp_, otherStamp );
-				if ( result == TERMINATE_COLLISIONS ) {
+				if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 					return result;
 				}
 				result = right->FindCollisions( other, root0, root1, object0, object1, depthLess, otherDepth, stamp_, otherStamp );
-				if ( result == TERMINATE_COLLISIONS ) {
+				if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 					return result;
 				}
 			} else {
@@ -520,11 +520,11 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 			int depthLess = depth - 1;
 			if ( left && right ) {
 				result = left->FindCollisions( other, root0, root1, object0, object1, depthLess, otherDepth, stamp_, otherStamp );
-				if ( result == TERMINATE_COLLISIONS ) {
+				if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 					return result;
 				}
 				result = right->FindCollisions( other, root0, root1, object0, object1, depthLess, otherDepth, stamp_, otherStamp );
-				if ( result == TERMINATE_COLLISIONS ) {
+				if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 					return result;
 				}
 			} else {
@@ -533,7 +533,7 @@ int NiOBBNode::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 		}
 	}
 
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }
 
 /*
@@ -553,23 +553,23 @@ int NiOBBNode::FindIntersections( const NiPoint3 &origin, const NiPoint3 &direct
 	}
 
 	if ( !box.TestIntersection( origin, direction ) ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	int result;
 
 	if ( left ) {
 		result = left->FindIntersections( origin, direction, pick, found, object, stamp_ );
-		if ( result == TERMINATE_COLLISIONS ) {
+		if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 			return result;
 		}
 	}
 	if ( right ) {
 		result = right->FindIntersections( origin, direction, pick, found, object, stamp_ );
-		if ( result == TERMINATE_COLLISIONS ) {
+		if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
 			return result;
 		}
 	}
 
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }

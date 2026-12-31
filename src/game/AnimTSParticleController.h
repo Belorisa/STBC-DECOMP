@@ -29,15 +29,16 @@
 #define __ANIMTSPARTICLECONTROLLER_H__
 
 #include "EmitterController.h"
+#include "AnimatedTriShapeParticles.h"
 
 class TextureAnimContainer;
 class TextureAnimTrack;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004c6fb0 ??_GAnimTSParticleController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004c6fb0 ??_GAnimTSParticleController@@UAEPAXI@Z @game/AnimTSParticleController
 class AnimTSParticleController : public EmitterController {
 public:
-	// FUNCTION: STBC 0x004c6f70 ?GetRTTI@AnimTSParticleController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004c6f70 ?GetRTTI@AnimTSParticleController@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -46,7 +47,13 @@ public:
 	virtual					~AnimTSParticleController();
 
 	virtual void			Update( float time );
-	virtual bool			TargetIsRequiredType() const;
+	// FUNCTION: STBC 0x004c6f80 ?TargetIsRequiredType@AnimTSParticleController@@UBE_NXZ @game/AnimTSParticleController
+	virtual bool			TargetIsRequiredType() const {
+		if ( !target ) {
+			return false;
+		}
+		return target->IsKindOf( &AnimatedTriShapeParticles::rtti );
+	}
 
 	virtual void			CreateTarget( char *textureAnimName );
 

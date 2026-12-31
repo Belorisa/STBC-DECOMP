@@ -70,7 +70,7 @@ struct TGLoadSizes {										// invented name
 #define INDENT_WIDTH			4
 #define MAX_INDENT_LEVEL		64
 
-// FUNCTION: STBC 0x006f0b70 ??_GTGObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x006f0b70 ??_GTGObject@@UAEPAXI@Z @game/TGObject
 class TGObject {
 public:
 	TGPOOL_ALLOCATION
@@ -78,8 +78,17 @@ public:
 					TGObject( long id = 0 );
 	virtual			~TGObject( void );
 
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006f0b60 ?GetObjType@TGObject@@UAEHXZ @game/TGObject
+	virtual int		GetObjType( void ) { return TGOBJECT_TYPE; }
+	// Derived classes inline it into their own IsTypeOf. Several units emit an
+	// out-of-line copy, of which the linker kept one.
+	// FUNCTION: STBC 0x00518ab0 ?IsTypeOf@TGObject@@UAE_NH@Z @game/SortedRegionMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGOBJECT_TYPE ) {
+			return true;
+		}
+		return false;
+	}
 	virtual void	Print( int indent = 0, int depth = -1 );
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream ) = 0;
@@ -145,21 +154,5 @@ protected:
 	static bool		incrementID;			// an object created with an ID raises nextID past it
 	static bool		keepObjectTable;		// cleared at shutdown: the table is deleted once empty
 };
-
-/*
-================
-TGObject::IsTypeOf
-
-Derived classes inline it into their own IsTypeOf. Several units emit an
-out-of-line copy, of which the linker kept one.
-================
-*/
-// FUNCTION: STBC 0x00518ab0
-inline bool TGObject::IsTypeOf( int type ) {
-	if ( type == TGOBJECT_TYPE ) {
-		return true;
-	}
-	return false;
-}
 
 #endif /* !__TGOBJECT_H__ */

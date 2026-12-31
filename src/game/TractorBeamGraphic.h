@@ -68,7 +68,7 @@ TractorBeamShape
 The beam's tube, its texture scrolled with time.
 ================
 */
-// FUNCTION: STBC 0x004f6bc0 ??_GTractorBeamShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x004f6bc0 ??_GTractorBeamShape@@UAEPAXI@Z @game/TractorBeamGraphic
 class TractorBeamShape : public NiTriShape {
 public:
 							TractorBeamShape( const NiColorA &color0, const NiColorA &color1, const NiColorA &color2, const NiColorA &color3,
@@ -82,6 +82,8 @@ public:
 
 	// points the beam along direction, length long
 	void					SetDirection( const NiPoint3 &direction_, float length_ );
+	// the texture starts unscrolled (name invented, as PhaserBeam's)
+	void					ResetTextureOffset();
 	// scrolls the texture to where it is time seconds after the start
 	void					SetTextureTime( float time );
 
@@ -119,8 +121,8 @@ set.
 */
 // The implicit destructor only destroys the pick; the constructor emits it
 // with the vtable.
-// FUNCTION: STBC 0x004f8270 ??_GTractorBeamGlow@@UAEPAXI@Z
-// FUNCTION: STBC 0x004f8290 ??1TractorBeamGlow@@UAE@XZ
+// FUNCTION: STBC 0x004f8270 ??_GTractorBeamGlow@@UAEPAXI@Z @game/TractorBeamGraphic
+// FUNCTION: STBC 0x004f8290 ??1TractorBeamGlow@@UAE@XZ @game/TractorBeamGraphic
 class TractorBeamGlow : public NiBillboardNode {
 public:
 							TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColorA &innerColor, const NiColorA &outerColor );
@@ -147,11 +149,11 @@ The beam, the lights at its ends and the glow where it hits, kept on the
 ship that fires them.
 ================
 */
-// FUNCTION: STBC 0x004f8830 ??_GTractorBeamGraphic@@UAEPAXI@Z
-// FUNCTION: STBC 0x004f8850 ??1TractorBeamGraphic@@UAE@XZ
+// FUNCTION: STBC 0x004f8830 ??_GTractorBeamGraphic@@UAEPAXI@Z @game/TractorBeamGraphic
+// FUNCTION: STBC 0x004f8850 ??1TractorBeamGraphic@@UAE@XZ @game/TractorBeamGraphic
 class TractorBeamGraphic : public NiNode {
 public:
-	// FUNCTION: STBC 0x004f8800 ?GetRTTI@TractorBeamGraphic@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004f8800 ?GetRTTI@TractorBeamGraphic@@UBEPBVNiRTTI@@XZ @game/TractorBeamGraphic
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 							TractorBeamGraphic( TractorBeamProperty *property, ShipClass *ship_ );

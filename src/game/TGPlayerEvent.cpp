@@ -11,18 +11,18 @@
 #include "TGStream.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006bb8e0 _$E54
-// FUNCTION: STBC 0x006bb900 _$E53
+// FUNCTION: STBC 0x006bb8e0 _$E61
+// FUNCTION: STBC 0x006bb900 _$E60
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006bb910 _$E32
-// FUNCTION: STBC 0x006bb920 _$E29
-// FUNCTION: STBC 0x006bb930 _$E31
-// FUNCTION: STBC 0x006bb940 _$E30
-// FUNCTION: STBC 0x006bb950 _$E38
-// FUNCTION: STBC 0x006bb960 _$E35
-// FUNCTION: STBC 0x006bb970 _$E37
-// FUNCTION: STBC 0x006bb980 _$E36
+// FUNCTION: STBC 0x006bb910 _$E36
+// FUNCTION: STBC 0x006bb920 _$E33
+// FUNCTION: STBC 0x006bb930 _$E35
+// FUNCTION: STBC 0x006bb940 _$E34
+// FUNCTION: STBC 0x006bb950 _$E42
+// FUNCTION: STBC 0x006bb960 _$E39
+// FUNCTION: STBC 0x006bb970 _$E41
+// FUNCTION: STBC 0x006bb980 _$E40
 
 /*
 ================

@@ -45,29 +45,33 @@
 #define CT_SORT_SERVER_LIST_EVENT	0x80D9
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00442aa0 ??_GServerListEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x00442aa0 ??_GServerListEvent@@UAEPAXI@Z @game/UtopiaModule
 class ServerListEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x00442a10 ??0ServerListEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x00442a10 ??0ServerListEvent@@QAE@J@Z @game/UtopiaModule
 					ServerListEvent( long id = 0 ) : TGEvent( id ) { server = NULL; }
-	// FUNCTION: STBC 0x00442ad0 ??1ServerListEvent@@UAE@XZ
+	// FUNCTION: STBC 0x00442ad0 ??1ServerListEvent@@UAE@XZ @game/UtopiaModule
 	virtual			~ServerListEvent( void ) { server = NULL; }
 
 	static ServerListEvent *	Create( void ) { return new ServerListEvent; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00442a30 ?GetObjType@ServerListEvent@@UAEHXZ
+	// FUNCTION: STBC 0x00442a30 ?GetObjType@ServerListEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_SERVER_LIST_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00442af0 ?Serialize@ServerListEvent@@UAE_NPAVTGStream@@@Z
-	virtual bool	Serialize( TGStream *stream ) { TGEvent::Serialize( stream ); return true; }
-	// FUNCTION: STBC 0x00442b00 ?UnSerialize@ServerListEvent@@UAE_NPAVTGStream@@@Z
-	virtual bool	UnSerialize( TGStream *stream ) { TGEvent::UnSerialize( stream ); return true; }
-	// FUNCTION: STBC 0x00442a70 ?GetClassName@ServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442a40 ?IsTypeOf@ServerListEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SERVER_LIST_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// FUNCTION: STBC 0x00442a70 ?GetClassNameA@ServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ServerListEvent"; }
-	// FUNCTION: STBC 0x00442a80 ?GetSwigTypeName@ServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442a80 ?GetSwigTypeName@ServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ServerListEvent"; }
-	// FUNCTION: STBC 0x00442a90 ?GetPythonClassName@ServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442a90 ?GetPythonClassName@ServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "ServerListEventPtr"; }
 
 	// TGEvent
@@ -133,15 +137,24 @@ protected:
 
 /*
 ================
-ServerListEvent::IsTypeOf
+ServerListEvent::Serialize
 ================
 */
-// FUNCTION: STBC 0x00442a40 ?IsTypeOf@ServerListEvent@@UAE_NH@Z
-inline bool ServerListEvent::IsTypeOf( int type ) {
-	if ( type == CT_SERVER_LIST_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
+// FUNCTION: STBC 0x00442af0 ?Serialize@ServerListEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool ServerListEvent::Serialize( TGStream *stream ) {
+	TGEvent::Serialize( stream );
+	return true;
+}
+
+/*
+================
+ServerListEvent::UnSerialize
+================
+*/
+// FUNCTION: STBC 0x00442b00 ?UnSerialize@ServerListEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool ServerListEvent::UnSerialize( TGStream *stream ) {
+	TGEvent::UnSerialize( stream );
+	return true;
 }
 
 /*
@@ -151,20 +164,20 @@ ServerListEvent::Copy
 The event is taken to be a ServerListEvent.
 ================
 */
-// FUNCTION: STBC 0x00442b50 ?Copy@ServerListEvent@@UAE_NPAVTGEvent@@@Z
+// FUNCTION: STBC 0x00442b50 ?Copy@ServerListEvent@@UAE_NPAVTGEvent@@@Z @game/UtopiaModule
 inline bool ServerListEvent::Copy( TGEvent *event ) {
 	TGEvent::Copy( event );
 	server = ( (ServerListEvent *)event )->server;
 	return true;
 }
 
-// FUNCTION: STBC 0x00442c80 ??_GSortServerListEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x00442c80 ??_GSortServerListEvent@@UAEPAXI@Z @game/UtopiaModule
 class SortServerListEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x00442bc0 ??0SortServerListEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x00442bc0 ??0SortServerListEvent@@QAE@J@Z @game/UtopiaModule
 					SortServerListEvent( long id = 0 ) : TGEvent( id ) { sortBy = NULL; stringField = true; }
 	// Deletes the sort key.
-	// FUNCTION: STBC 0x00442cb0 ??1SortServerListEvent@@UAE@XZ
+	// FUNCTION: STBC 0x00442cb0 ??1SortServerListEvent@@UAE@XZ @game/UtopiaModule
 	virtual			~SortServerListEvent( void ) {
 						if ( sortBy != NULL ) {
 							delete sortBy;
@@ -175,16 +188,22 @@ public:
 	static SortServerListEvent *	Create( void ) { return new SortServerListEvent; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00442bf0 ?GetObjType@SortServerListEvent@@UAEHXZ
+	// FUNCTION: STBC 0x00442bf0 ?GetObjType@SortServerListEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_SORT_SERVER_LIST_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00442c00 ?IsTypeOf@SortServerListEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SORT_SERVER_LIST_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00442c30 ?GetClassName@SortServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442c30 ?GetClassNameA@SortServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "SortServerListEvent"; }
-	// FUNCTION: STBC 0x00442c40 ?GetSwigTypeName@SortServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442c40 ?GetSwigTypeName@SortServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_SortServerListEvent"; }
-	// FUNCTION: STBC 0x00442c50 ?GetPythonClassName@SortServerListEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00442c50 ?GetPythonClassName@SortServerListEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "SortServerListEventPtr"; }
 
 	// TGEvent
@@ -212,23 +231,10 @@ protected:
 
 /*
 ================
-SortServerListEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00442c00 ?IsTypeOf@SortServerListEvent@@UAE_NH@Z
-inline bool SortServerListEvent::IsTypeOf( int type ) {
-	if ( type == CT_SORT_SERVER_LIST_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
-
-/*
-================
 SortServerListEvent::Serialize
 ================
 */
-// FUNCTION: STBC 0x00442ce0 ?Serialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z
+// FUNCTION: STBC 0x00442ce0 ?Serialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
 inline bool SortServerListEvent::Serialize( TGStream *stream ) {
 	TGEvent::Serialize( stream );
 	stream->WriteAllocatedString( sortBy );
@@ -241,7 +247,7 @@ inline bool SortServerListEvent::Serialize( TGStream *stream ) {
 SortServerListEvent::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00442d10 ?UnSerialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z
+// FUNCTION: STBC 0x00442d10 ?UnSerialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
 inline bool SortServerListEvent::UnSerialize( TGStream *stream ) {
 	TGEvent::UnSerialize( stream );
 	sortBy = stream->ReadAllocatedString( -1 );
@@ -256,7 +262,7 @@ SortServerListEvent::Copy
 The event is taken to be a SortServerListEvent.
 ================
 */
-// FUNCTION: STBC 0x00442d40 ?Copy@SortServerListEvent@@UAE_NPAVTGEvent@@@Z
+// FUNCTION: STBC 0x00442d40 ?Copy@SortServerListEvent@@UAE_NPAVTGEvent@@@Z @game/UtopiaModule
 inline bool SortServerListEvent::Copy( TGEvent *event ) {
 	TGEvent::Copy( event );
 	SetSortBy( ( (SortServerListEvent *)event )->sortBy );

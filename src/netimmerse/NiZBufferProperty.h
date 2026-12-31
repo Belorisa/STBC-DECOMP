@@ -22,10 +22,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x416520 ??_GNiZBufferProperty@@UAEPAXI@Z @game/AnimTSParticleController
-// FUNCTION: STBC 0x416540 ??1NiZBufferProperty@@UAE@XZ @game/AnimTSParticleController
+// FUNCTION: STBC 0x416520 ??_GNiZBufferProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x416540 ??1NiZBufferProperty@@UAE@XZ @game/SetClass
 class NiZBufferProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x416510 ?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiZBufferProperty );
+public:
+
 	/*
 	================
 	NiZBufferProperty::LinkRecord
@@ -35,14 +41,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x00811240 ??_GLinkRecord@NiZBufferProperty@@UAEPAXI@Z @netimmerse/NiZBufferProperty
+	// FUNCTION: STBC 0x811260 ??1LinkRecord@NiZBufferProperty@@UAE@XZ @netimmerse/NiZBufferProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x416510 ?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -52,23 +53,21 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x416570 ?Type@NiZBufferProperty@@UAEHXZ @game/AnimTSParticleController
-	virtual int				Type() { return ZBUFFER; }
-	static int				GetType() { return ZBUFFER; }
+	virtual int				Type();
+	static int				GetType();
 
 							NiZBufferProperty() {
 								SetZBufferTest( false );
 								SetZBufferWrite( false );
 							}
 
-	void					SetZBufferTest( bool test ) { SetBit( test, ZBUFFER_TEST_POS ); }
-	bool					GetZBufferTest() const { return GetBit( ZBUFFER_TEST_POS ); }
-	void					SetZBufferWrite( bool write ) { SetBit( write, ZBUFFER_WRITE_POS ); }
-	bool					GetZBufferWrite() const { return GetBit( ZBUFFER_WRITE_POS ); }
+	void					SetZBufferTest( bool test );
+	bool					GetZBufferTest() const;
+	void					SetZBufferWrite( bool write );
+	bool					GetZBufferWrite() const;
 
 	// the zbuffer property of objects without one
-	// FUNCTION: STBC 0x820D10 ?GetDefault@NiZBufferProperty@@SA?AV?$NiPointer@VNiZBufferProperty@@@@XZ
-	static NiPointer<NiZBufferProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiZBufferProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -77,11 +76,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiZBufferProperty>	defaultProperty;	// name invented
+	static NiPointer<NiZBufferProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiZBufferProperty *dest );
-
 	// the fields of the flags
 	enum {
 		ZBUFFER_TEST_POS	= 0,
@@ -90,5 +87,70 @@ protected:
 };
 
 NiRegisterStream( NiZBufferProperty );
+
+/*
+================
+NiZBufferProperty::GetType
+================
+*/
+inline int NiZBufferProperty::GetType() {
+	return ZBUFFER;
+}
+
+/*
+================
+NiZBufferProperty::SetZBufferTest
+================
+*/
+inline void NiZBufferProperty::SetZBufferTest( bool test ) {
+	SetBit( test, ZBUFFER_TEST_POS );
+}
+
+/*
+================
+NiZBufferProperty::GetZBufferTest
+================
+*/
+inline bool NiZBufferProperty::GetZBufferTest() const {
+	return GetBit( ZBUFFER_TEST_POS );
+}
+
+/*
+================
+NiZBufferProperty::SetZBufferWrite
+================
+*/
+inline void NiZBufferProperty::SetZBufferWrite( bool write ) {
+	SetBit( write, ZBUFFER_WRITE_POS );
+}
+
+/*
+================
+NiZBufferProperty::GetZBufferWrite
+================
+*/
+inline bool NiZBufferProperty::GetZBufferWrite() const {
+	return GetBit( ZBUFFER_WRITE_POS );
+}
+
+/*
+================
+NiZBufferProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820D10 ?GetDefault@NiZBufferProperty@@SA?AV?$NiPointer@VNiZBufferProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiZBufferProperty> NiZBufferProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiZBufferProperty::Type
+================
+*/
+// FUNCTION: STBC 0x416570 ?Type@NiZBufferProperty@@UAEHXZ @game/SetClass
+inline int NiZBufferProperty::Type() {
+	return ZBUFFER;
+}
 
 #endif /* !__NIZBUFFERPROPERTY_H__ */

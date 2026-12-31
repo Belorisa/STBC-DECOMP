@@ -23,8 +23,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007b4420 ??_GNiRollController@@UAEPAXI@Z @netimmerse/NiRollController
+// FUNCTION: STBC 0x7B4440 ??1NiRollController@@UAE@XZ @netimmerse/NiRollController
 class NiRollController : public NiFloatController {
 public:
+	// FUNCTION: STBC 0x7B4410 ?GetRTTI@NiRollController@@UBEPBVNiRTTI@@XZ @netimmerse/NiRollController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiRollController );
+public:
+
 	/*
 	================
 	NiRollController::LinkRecord
@@ -34,14 +41,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007b40c0 ??_GLinkRecord@NiRollController@@UAEPAXI@Z @netimmerse/NiRollController
+	// FUNCTION: STBC 0x7B40E0 ??1LinkRecord@NiRollController@@UAE@XZ @netimmerse/NiRollController
 	class LinkRecord : public NiFloatController::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7B4410 ?GetRTTI@NiRollController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -52,10 +54,7 @@ public:
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x7B4470 ?TargetIsRequiredType@NiRollController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiAVObject, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							// the data defaults to none (Gamebryo lineage; CreateClone
 							// passes the default, AnimOnly.exe 0x4A5498)
@@ -69,11 +68,18 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiRollController *dest );
 };
 
 NiRegisterStream( NiRollController );
+
+/*
+================
+NiRollController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7B4470 ?TargetIsRequiredType@NiRollController@@UBE_NXZ @netimmerse/NiRollController
+inline bool NiRollController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIROLLCONTROLLER_H__ */

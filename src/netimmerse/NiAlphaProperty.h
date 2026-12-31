@@ -25,10 +25,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x40DB70 ??_GNiAlphaProperty@@UAEPAXI@Z @game/AnimTSParticleController
-// FUNCTION: STBC 0x40DB90 ??1NiAlphaProperty@@UAE@XZ @game/AnimTSParticleController
+// FUNCTION: STBC 0x40DB70 ??_GNiAlphaProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x40DB90 ??1NiAlphaProperty@@UAE@XZ @game/SetClass
 class NiAlphaProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x40DB60 ?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAlphaProperty );
+public:
+
 	/*
 	================
 	NiAlphaProperty::LinkRecord
@@ -41,14 +47,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007ec490 ??_GLinkRecord@NiAlphaProperty@@UAEPAXI@Z @netimmerse/NiAlphaProperty
+	// FUNCTION: STBC 0x7EC4B0 ??1LinkRecord@NiAlphaProperty@@UAE@XZ @netimmerse/NiAlphaProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x40DB60 ?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -58,9 +59,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x40DBA0 ?Type@NiAlphaProperty@@UAEHXZ @game/AnimTSParticleController
-	virtual int				Type() { return ALPHA; }
-	static int				GetType() { return ALPHA; }
+	virtual int				Type();
+	static int				GetType();
 
 	// the blend factors, as the viewer strings name them
 	enum AlphaFunction {
@@ -102,27 +102,26 @@ public:
 								SetTestRef( 0 );
 							}
 
-	void					SetAlphaBlending( bool blend ) { SetBit( blend, ALPHA_BLEND_POS ); }
-	bool					GetAlphaBlending() const { return GetBit( ALPHA_BLEND_POS ); }
-	void					SetSrcBlendMode( AlphaFunction mode ) { SetField( (unsigned short)mode, SRC_BLEND_MASK, SRC_BLEND_POS ); }
-	AlphaFunction			GetSrcBlendMode() const { return (AlphaFunction)GetField( SRC_BLEND_MASK, SRC_BLEND_POS ); }
-	void					SetDestBlendMode( AlphaFunction mode ) { SetField( (unsigned short)mode, DEST_BLEND_MASK, DEST_BLEND_POS ); }
-	AlphaFunction			GetDestBlendMode() const { return (AlphaFunction)GetField( DEST_BLEND_MASK, DEST_BLEND_POS ); }
-	void					SetAlphaTesting( bool test ) { SetBit( test, TEST_ENABLE_POS ); }
-	bool					GetAlphaTesting() const { return GetBit( TEST_ENABLE_POS ); }
+	void					SetAlphaBlending( bool blend );
+	bool					GetAlphaBlending() const;
+	void					SetSrcBlendMode( AlphaFunction mode );
+	AlphaFunction			GetSrcBlendMode() const;
+	void					SetDestBlendMode( AlphaFunction mode );
+	AlphaFunction			GetDestBlendMode() const;
+	void					SetAlphaTesting( bool test );
+	bool					GetAlphaTesting() const;
 	// the getter returns the enumeration (AnimOnly.exe 0x42C810)
-	void					SetTestMode( TestFunction mode ) { SetField( (unsigned short)mode, TEST_FUNC_MASK, TEST_FUNC_POS ); }
-	TestFunction			GetTestMode() const { return (TestFunction)GetField( TEST_FUNC_MASK, TEST_FUNC_POS ); }
+	void					SetTestMode( TestFunction mode );
+	TestFunction			GetTestMode() const;
 	// objects drawn with the property skip the alpha sorter (Gamebryo
 	// lineage name; NiAlphaAccumulator's RegisterObject tests it)
-	void					SetNoSorter( bool noSorter ) { SetBit( noSorter, NO_SORTER_POS ); }
-	bool					GetNoSorter() const { return GetBit( NO_SORTER_POS ); }
-	void					SetTestRef( unsigned char ref ) { testRef = ref; }
-	unsigned char			GetTestRef() const { return testRef; }
+	void					SetNoSorter( bool noSorter );
+	bool					GetNoSorter() const;
+	void					SetTestRef( unsigned char ref );
+	unsigned char			GetTestRef() const;
 
 	// the alpha property of objects without one
-	// FUNCTION: STBC 0x820B60 ?GetDefault@NiAlphaProperty@@SA?AV?$NiPointer@VNiAlphaProperty@@@@XZ
-	static NiPointer<NiAlphaProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiAlphaProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -131,10 +130,7 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiAlphaProperty>	defaultProperty;	// name invented
-
-protected:
-	void					CopyMembers( NiAlphaProperty *dest );
+	static NiPointer<NiAlphaProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 public:
 	// "<prefix> = ALPHA_..." in a new string that the caller deletes
@@ -158,5 +154,160 @@ protected:
 };
 
 NiRegisterStream( NiAlphaProperty );
+
+/*
+================
+NiAlphaProperty::GetType
+================
+*/
+inline int NiAlphaProperty::GetType() {
+	return ALPHA;
+}
+
+/*
+================
+NiAlphaProperty::SetAlphaBlending
+================
+*/
+inline void NiAlphaProperty::SetAlphaBlending( bool blend ) {
+	SetBit( blend, ALPHA_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetAlphaBlending
+================
+*/
+inline bool NiAlphaProperty::GetAlphaBlending() const {
+	return GetBit( ALPHA_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetSrcBlendMode
+================
+*/
+inline void NiAlphaProperty::SetSrcBlendMode( AlphaFunction mode ) {
+	SetField( (unsigned short)mode, SRC_BLEND_MASK, SRC_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetSrcBlendMode
+================
+*/
+inline NiAlphaProperty::AlphaFunction NiAlphaProperty::GetSrcBlendMode() const {
+	return (AlphaFunction)GetField( SRC_BLEND_MASK, SRC_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetDestBlendMode
+================
+*/
+inline void NiAlphaProperty::SetDestBlendMode( AlphaFunction mode ) {
+	SetField( (unsigned short)mode, DEST_BLEND_MASK, DEST_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetDestBlendMode
+================
+*/
+inline NiAlphaProperty::AlphaFunction NiAlphaProperty::GetDestBlendMode() const {
+	return (AlphaFunction)GetField( DEST_BLEND_MASK, DEST_BLEND_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetAlphaTesting
+================
+*/
+inline void NiAlphaProperty::SetAlphaTesting( bool test ) {
+	SetBit( test, TEST_ENABLE_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetAlphaTesting
+================
+*/
+inline bool NiAlphaProperty::GetAlphaTesting() const {
+	return GetBit( TEST_ENABLE_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetTestMode
+================
+*/
+inline void NiAlphaProperty::SetTestMode( TestFunction mode ) {
+	SetField( (unsigned short)mode, TEST_FUNC_MASK, TEST_FUNC_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetTestMode
+================
+*/
+inline NiAlphaProperty::TestFunction NiAlphaProperty::GetTestMode() const {
+	return (TestFunction)GetField( TEST_FUNC_MASK, TEST_FUNC_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetNoSorter
+================
+*/
+inline void NiAlphaProperty::SetNoSorter( bool noSorter ) {
+	SetBit( noSorter, NO_SORTER_POS );
+}
+
+/*
+================
+NiAlphaProperty::GetNoSorter
+================
+*/
+inline bool NiAlphaProperty::GetNoSorter() const {
+	return GetBit( NO_SORTER_POS );
+}
+
+/*
+================
+NiAlphaProperty::SetTestRef
+================
+*/
+inline void NiAlphaProperty::SetTestRef( unsigned char ref ) {
+	testRef = ref;
+}
+
+/*
+================
+NiAlphaProperty::GetTestRef
+================
+*/
+inline unsigned char NiAlphaProperty::GetTestRef() const {
+	return testRef;
+}
+
+/*
+================
+NiAlphaProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820B60 ?GetDefault@NiAlphaProperty@@SA?AV?$NiPointer@VNiAlphaProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiAlphaProperty> NiAlphaProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiAlphaProperty::Type
+================
+*/
+// FUNCTION: STBC 0x40DBA0 ?Type@NiAlphaProperty@@UAEHXZ @game/SetClass
+inline int NiAlphaProperty::Type() {
+	return ALPHA;
+}
 
 #endif /* !__NIALPHAPROPERTY_H__ */

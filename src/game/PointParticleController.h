@@ -27,11 +27,11 @@
 #include "EmitterController.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004d0f70 ??_GPointParticleController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004d0f70 ??_GPointParticleController@@UAEPAXI@Z @game/PointParticleController
 // FUNCTION: STBC 0x004cdee0 ??1PointParticleController@@UAE@XZ @game/ExplodeParticleController
 class PointParticleController : public EmitterController {
 public:
-	// FUNCTION: STBC 0x004d0f60 ?GetRTTI@PointParticleController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004d0f60 ?GetRTTI@PointParticleController@@UBEPBVNiRTTI@@XZ @game/PointParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual void			Update( float time );
@@ -46,6 +46,10 @@ public:
 							PointParticleController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 
 	static PointParticleController *	Create( float lifeTime, float emitLife, float emitFrequency );
+
+	// the type the target must have (name invented, as BoneStateController's;
+	// not a slot of the vtable here)
+	const NiRTTI *			GetTargetType();
 
 	// the first PointParticleController of the target's list (name invented)
 	static PointParticleController *	FindController( NiObjectNET *target );

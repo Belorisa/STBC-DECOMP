@@ -6,10 +6,10 @@
 // right before them (0x7D7B70) is the texture manager's last inline copy.
 
 #include "NiRTLib.h"
-#include "NiD3DPixelFormat.h"
+#include "NiDDPixelDesc.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d7ca0 _$E42
+// FUNCTION: STBC 0x007d7ca0 _$E45
 // FUNCTION: STBC 0x007d7cc0 _$E17
 // FUNCTION: STBC 0x007d7ce0 _$E15
 // FUNCTION: STBC 0x007d7cf0 _$E23
@@ -17,8 +17,8 @@
 
 // built by this unit's static initializer (0x7D7BB0); another of its initialisers
 // (0x7D7C20) registers the exit-time cleanup that deletes every entry
-// FUNCTION: STBC 0x007d7bb0 _$E30
-// FUNCTION: STBC 0x007d7bf0 _$E27
+// FUNCTION: STBC 0x007d7bb0 _$E33
+// FUNCTION: STBC 0x007d7bf0 _$E30
 // DATA: STBC 0x9A1430 ?descs@NiDDPixelDescTable@@1V?$NiTArray@PBVNiDDPixelDesc@@@@A
 NiTArray<const NiDDPixelDesc *> NiDDPixelDescTable::descs;
 
@@ -42,6 +42,6 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x007d7c20 _$E35
-// FUNCTION: STBC 0x007d7c30 _$E33
+// FUNCTION: STBC 0x007d7c20 _$E38
+// FUNCTION: STBC 0x007d7c30 _$E36
 static NiDDPixelDescTableCleanup cleanup;

@@ -37,7 +37,7 @@ class NiListener;
 class NiProvider_Info;
 class NiSource;
 
-// FUNCTION: STBC 0x0078D9C0 ??_GNiSoundSystem@@UAEPAXI@Z
+// FUNCTION: STBC 0x0078D9C0 ??_GNiSoundSystem@@UAEPAXI@Z @netimmerse/NiSoundSystem
 class NiSoundSystem : public NiObject {
 public:
 	/*
@@ -48,12 +48,12 @@ public:
 	its own (0x898058). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x78E720 ??_GLinkRecord@NiSoundSystem@@UAEPAXI@Z
-	// FUNCTION: STBC 0x78E740 ??1LinkRecord@NiSoundSystem@@UAE@XZ
+	// FUNCTION: STBC 0x78E720 ??_GLinkRecord@NiSoundSystem@@UAEPAXI@Z @netimmerse/NiSoundSystem
+	// FUNCTION: STBC 0x78E740 ??1LinkRecord@NiSoundSystem@@UAE@XZ @netimmerse/NiSoundSystem
 	class LinkRecord : public NiObject::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x0078F180 ?GetRTTI@NiSoundSystem@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x0078F180 ?GetRTTI@NiSoundSystem@@UBEPBVNiRTTI@@XZ @netimmerse/NiSoundSystem
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming

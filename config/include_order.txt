@@ -1,0 +1,8 @@
+# The units whose static initialisers stand out of the order of retail's .CRT$XCU table (docs/toolchain.md, "Static
+# initialisers"): `python tools/statics.py order --check` fails on a unit that is out of order and not here.
+#
+# A line: the unit, what each entry out of place registers (a header's streamable class, or a static), and the cause.
+# `header`: an #include read earlier or later than in retail; `own static`: the unit's own object, which no include
+# order moves. `statics.py order --lines` prints the lines as they are now. Take a line out when its unit is put in
+# order; add one only with the reason the unit is left out of order in the commit that adds it.
+game/TGModelPropertyModule: NiRawImageData, NiImage  # header

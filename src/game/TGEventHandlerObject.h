@@ -45,22 +45,34 @@ class TGEventHandlerTable;
 #define ET_DELETE_OBJECT_PRIVATE	2
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006d9030 ??_GTGEventHandlerObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x006d9030 ??_GTGEventHandlerObject@@UAEPAXI@Z @game/TGEventHandlerObject
 class TGEventHandlerObject : public TGTemplatedAttrObject {
 public:
 					TGEventHandlerObject( long id = 0 );
 	virtual			~TGEventHandlerObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006d8fb0 ?GetObjType@TGEventHandlerObject@@UAEHXZ @game/TGEventHandlerObject
+	virtual int		GetObjType( void ) { return CT_TGEVENTHANDLEROBJECT; }
+	// FUNCTION: STBC 0x006d8fc0 ?IsTypeOf@TGEventHandlerObject@@UAE_NH@Z @game/TGEventHandlerObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TGEVENTHANDLEROBJECT ) {
+			return true;
+		}
+		return TGTemplatedAttrObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006d8ff0 ?GetClassNameA@TGEventHandlerObject@@UAEPADXZ @game/TGEventHandlerObject
+	virtual char *	GetClassName( void ) { return "TGEventHandlerObject"; }
+	// FUNCTION: STBC 0x006d9000 ?GetSwigTypeName@TGEventHandlerObject@@UAEPADXZ @game/TGEventHandlerObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGEventHandlerObject"; }
+	// FUNCTION: STBC 0x006d9010 ?GetPythonClassName@TGEventHandlerObject@@UAEPADXZ @game/TGEventHandlerObject
+	virtual char *	GetPythonClassName( void ) { return "TGEventHandlerObjectPtr"; }
 
-	virtual TGEventHandlerTable *	GetClassHandlers( void );		// invented name
+	// The handlers of the class; every handler class returns its own static table.
+	// FUNCTION: STBC 0x006d9020 ?GetClassHandlers@TGEventHandlerObject@@UAEPAVTGEventHandlerTable@@XZ @game/TGEventHandlerObject
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }		// invented name
 	virtual bool	ProcessEvent( TGEvent *event );
 
 	static TGEventHandlerObject *	Cast( TGObject *object );
@@ -111,18 +123,5 @@ typedef void ( TGEventHandlerObject::*TGHandlerMethod )( TGEvent *event );	// in
 
 // A handler target that matches every object.
 extern TGEventHandlerObject *	ANY_TARGET;
-
-/*
-================
-TGEventHandlerObject::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006d8fc0
-inline bool TGEventHandlerObject::IsTypeOf( int type ) {
-	if ( type == CT_TGEVENTHANDLEROBJECT ) {
-		return true;
-	}
-	return TGTemplatedAttrObject::IsTypeOf( type );
-}
 
 #endif /* !__TGEVENTHANDLEROBJECT_H__ */

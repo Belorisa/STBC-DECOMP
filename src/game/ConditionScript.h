@@ -62,7 +62,7 @@ struct ConditionScriptCreator {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00442070 ??_GConditionScript@@UAEPAXI@Z
+// FUNCTION: STBC 0x00442070 ??_GConditionScript@@UAEPAXI@Z @game/UtopiaModule
 class ConditionScript : public TGCondition {
 public:
 	// FUNCTION: STBC 0x00441fe0 ??0ConditionScript@@QAE@J@Z @game/UtopiaModule
@@ -71,17 +71,17 @@ public:
 	virtual			~ConditionScript( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00442000 ?GetObjType@ConditionScript@@UAEHXZ
+	// FUNCTION: STBC 0x00442000 ?GetObjType@ConditionScript@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_CONDITION_SCRIPT; }
-	// FUNCTION: STBC 0x00442010 ?IsTypeOf@ConditionScript@@UAE_NH@Z
+	// FUNCTION: STBC 0x00442010 ?IsTypeOf@ConditionScript@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) { if ( type == CT_CONDITION_SCRIPT ) { return true; } return TGCondition::IsTypeOf( type ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00442040 ?GetClassName@ConditionScript@@UAEPADXZ
+	// FUNCTION: STBC 0x00442040 ?GetClassNameA@ConditionScript@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ConditionScript"; }
-	// FUNCTION: STBC 0x00442050 ?GetSwigTypeName@ConditionScript@@UAEPADXZ
+	// FUNCTION: STBC 0x00442050 ?GetSwigTypeName@ConditionScript@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ConditionScript"; }
-	// FUNCTION: STBC 0x00442060 ?GetPythonClassName@ConditionScript@@UAEPADXZ
+	// FUNCTION: STBC 0x00442060 ?GetPythonClassName@ConditionScript@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "ConditionScriptPtr"; }
 
 	// TGCondition

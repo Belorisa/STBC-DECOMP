@@ -29,15 +29,7 @@
 
 template <class TVAL> class NiTStringMap : public NiTMap<const char *, TVAL> {
 public:
-	// FUNCTION: STBC 0x70E860 ??0?$NiTStringMap@PAVTGSoundRegion@@@@QAE@I@Z @game/TGSoundRegion
-	// FUNCTION: STBC 0x58C6B0 ??0?$NiTStringMap@PAVBackdrop@@@@QAE@I@Z @game/Backdrop
-	// FUNCTION: STBC 0x4753E0 ??0?$NiTStringMap@PAUAILogScope@@@@QAE@I@Z @game/AILog
-// FUNCTION: STBC 0x428E90 ??0?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@QAE@I@Z @game/CameraMode
-// FUNCTION: STBC 0x70CFF0 ??0?$NiTStringMap@PAVTGSoundFile@@@@QAE@I@Z @game/TGSound
-// FUNCTION: STBC 0x719960 ??0?$NiTStringMap@PAUTGTimingSamples@@@@QAE@I@Z @game/TGProfilingInfo
-	// FUNCTION: STBC 0x723430 ??0?$NiTStringMap@_N@@QAE@I@Z @game/TGTraceStream
-	// FUNCTION: STBC 0x4A3820 ??0?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@QAE@I@Z @game/PlacementObject
-						NiTStringMap( unsigned int hashSize_ = 37 ) : NiTMap<const char *, TVAL>( hashSize_ ) {}
+						NiTStringMap( unsigned int hashSize_ = 37 );
 	virtual				~NiTStringMap();
 
 protected:
@@ -49,19 +41,35 @@ protected:
 
 /*
 ================
+NiTStringMap::NiTStringMap
+================
+*/
+// FUNCTION: STBC 0x70E860 ??0?$NiTStringMap@PAVTGSoundRegion@@@@QAE@I@Z @game/TGSoundRegion
+// FUNCTION: STBC 0x58C6B0 ??0?$NiTStringMap@PAVBackdrop@@@@QAE@I@Z @game/Backdrop
+// FUNCTION: STBC 0x4753E0 ??0?$NiTStringMap@PAUAILogScope@@@@QAE@I@Z @game/AILog
+// FUNCTION: STBC 0x428E90 ??0?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@QAE@I@Z @game/CameraMode
+// FUNCTION: STBC 0x70CFF0 ??0?$NiTStringMap@PAVTGSoundFile@@@@QAE@I@Z @game/TGSound
+// FUNCTION: STBC 0x719960 ??0?$NiTStringMap@PAUTGTimingSamples@@@@QAE@I@Z @game/TGProfilingInfo
+// FUNCTION: STBC 0x723430 ??0?$NiTStringMap@_N@@QAE@I@Z @game/TGTraceStream
+// FUNCTION: STBC 0x4A3820 ??0?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@QAE@I@Z @game/PlacementObject
+template <class TVAL> inline NiTStringMap<TVAL>::NiTStringMap( unsigned int hashSize_ ) : NiTMap<const char *, TVAL>( hashSize_ ) {
+}
+
+/*
+================
 NiTStringMap::~NiTStringMap
 
 Deletes the key copies; NiTMap's destructor then frees the items, calling
 its own ClearValue, which no longer reaches this class's.
 ================
 */
-// FUNCTION: STBC 0x4557A0 ??_G?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAEPAXI@Z
+// FUNCTION: STBC 0x4557A0 ??_G?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAEPAXI@Z @game/TGDimmerController
 // FUNCTION: STBC 0x42E2A0 ??_G?$NiTStringMap@PAVCameraMode@@@@UAEPAXI@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x7075A0 ??_G?$NiTStringMap@PAUTGOverlayEntry@@@@UAEPAXI@Z @game/TGOverlayManager
 // FUNCTION: STBC 0x58CB40 ??_G?$NiTStringMap@PAVBackdrop@@@@UAEPAXI@Z @game/Backdrop
 // FUNCTION: STBC 0x4547B0 ??_G?$NiTStringMap@PAVLODModel@@@@UAEPAXI@Z @game/LODModel
-// FUNCTION: STBC 0x42E1C0 ??_G?$NiTStringMap@PAD@@UAEPAXI@Z @game/TGAnimationManagerClass
-// FUNCTION: STBC 0x4557C0 ??1?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAE@XZ
+// FUNCTION: STBC 0x42E1C0 ??_G?$NiTStringMap@PAD@@UAEPAXI@Z @game/CameraObjectClass
+// FUNCTION: STBC 0x4557C0 ??1?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAE@XZ @game/TGDimmerController
 // FUNCTION: STBC 0x42DD50 ??1?$NiTStringMap@PAVCameraMode@@@@UAE@XZ @game/CameraObjectClass
 // FUNCTION: STBC 0x70AD40 ??1?$NiTStringMap@PAUTGMusicPeriod@@@@UAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x719A10 ??1?$NiTStringMap@PAUTGTimingSamples@@@@UAE@XZ @game/TGProfilingInfo
@@ -71,10 +79,10 @@ its own ClearValue, which no longer reaches this class's.
 // FUNCTION: STBC 0x428F40 ??1?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@UAE@XZ @game/CameraMode
 // FUNCTION: STBC 0x428CF0 ??1?$NiTStringMap@VNiPoint3@@@@UAE@XZ @game/CameraMode
 // FUNCTION: STBC 0x4289E0 ??1?$NiTStringMap@M@@UAE@XZ @game/CameraMode
-// FUNCTION: STBC 0x42D930 ??1?$NiTStringMap@PAD@@UAE@XZ @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42D930 ??1?$NiTStringMap@PAD@@UAE@XZ @game/CameraObjectClass
 // FUNCTION: STBC 0x71DDC0 ??1?$NiTStringMap@PAVTGConfigValue@@@@UAE@XZ @game/TGConfigMapping
-// FUNCTION: STBC 0x44F030 ??_G?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x44F050 ??1?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@UAE@XZ
+// FUNCTION: STBC 0x44F030 ??_G?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@UAEPAXI@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x44F050 ??1?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@UAE@XZ @game/ImageManagerClass
 // FUNCTION: STBC 0x70A5D0 ??1?$NiTStringMap@PAVTGSound@@@@UAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x70E910 ??1?$NiTStringMap@PAVTGSoundRegion@@@@UAE@XZ @game/TGSoundRegion
 // FUNCTION: STBC 0x70A8C0 ??_G?$NiTStringMap@PAVTGSound@@@@UAEPAXI@Z @game/TGSoundModule
@@ -97,7 +105,7 @@ its own ClearValue, which no longer reaches this class's.
 // FUNCTION: STBC 0x4291F0 ??_G?$NiTStringMap@VNiPoint3@@@@UAEPAXI@Z @game/CameraMode
 // FUNCTION: STBC 0x429150 ??_G?$NiTStringMap@M@@UAEPAXI@Z @game/CameraMode
 // FUNCTION: STBC 0x429290 ??_G?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@UAEPAXI@Z @game/CameraMode
-// FUNCTION: STBC 0x417970 ??_G?$NiTStringMap@J@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x417970 ??_G?$NiTStringMap@J@@UAEPAXI@Z @game/SetClass
 // FUNCTION: STBC 0x417340 ??1?$NiTStringMap@J@@UAE@XZ @game/SetClass
 // FUNCTION: STBC 0x47A540 ??1?$NiTStringMap@PAV?$NiTList@PAU_object@@@@@@UAE@XZ @game/ConditionalAI
 // FUNCTION: STBC 0x47A8F0 ??_G?$NiTStringMap@PAV?$NiTList@PAU_object@@@@@@UAEPAXI@Z @game/ConditionalAI
@@ -135,13 +143,13 @@ template <class TVAL> inline NiTStringMap<TVAL>::~NiTStringMap() {
 NiTStringMap::KeyToHashIndex
 ================
 */
-// FUNCTION: STBC 0x455610 ?KeyToHashIndex@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBEIPBD@Z
+// FUNCTION: STBC 0x455610 ?KeyToHashIndex@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBEIPBD@Z @game/TGDimmerController
 // FUNCTION: STBC 0x42DE50 ?KeyToHashIndex@?$NiTStringMap@PAVCameraMode@@@@MBEIPBD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C820 ?KeyToHashIndex@?$NiTStringMap@PAVBackdrop@@@@MBEIPBD@Z @game/Backdrop
 // FUNCTION: STBC 0x4543E0 ?KeyToHashIndex@?$NiTStringMap@PAVLODModel@@@@MBEIPBD@Z @game/LODModel
-// FUNCTION: STBC 0x42DA30 ?KeyToHashIndex@?$NiTStringMap@PAD@@MBEIPBD@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42DA30 ?KeyToHashIndex@?$NiTStringMap@PAD@@MBEIPBD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DE60 ?KeyToHashIndex@?$NiTStringMap@PAVTGConfigValue@@@@MBEIPBD@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x44EDB0 ?KeyToHashIndex@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MBEIPBD@Z
+// FUNCTION: STBC 0x44EDB0 ?KeyToHashIndex@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MBEIPBD@Z @game/ImageManagerClass
 // FUNCTION: STBC 0x70A670 ?KeyToHashIndex@?$NiTStringMap@PAVTGSound@@@@MBEIPBD@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E9B0 ?KeyToHashIndex@?$NiTStringMap@PAVTGSoundRegion@@@@MBEIPBD@Z @game/TGSoundRegion
 // FUNCTION: STBC 0x478030 ?KeyToHashIndex@?$NiTStringMap@PAUBuilderAIBlock@@@@MBEIPBD@Z @game/BuilderAI
@@ -151,7 +159,7 @@ NiTStringMap::KeyToHashIndex
 // FUNCTION: STBC 0x428D90 ?KeyToHashIndex@?$NiTStringMap@VNiPoint3@@@@MBEIPBD@Z @game/CameraMode
 // FUNCTION: STBC 0x428A80 ?KeyToHashIndex@?$NiTStringMap@M@@MBEIPBD@Z @game/CameraMode
 // FUNCTION: STBC 0x428FE0 ?KeyToHashIndex@?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MBEIPBD@Z @game/CameraMode
-// FUNCTION: STBC 0x4173E0 ?KeyToHashIndex@?$NiTStringMap@J@@MBEIPBD@Z @game/CameraMode
+// FUNCTION: STBC 0x4173E0 ?KeyToHashIndex@?$NiTStringMap@J@@MBEIPBD@Z @game/SetClass
 // FUNCTION: STBC 0x719AB0 ?KeyToHashIndex@?$NiTStringMap@PAUTGTimingSamples@@@@MBEIPBD@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665720 ?KeyToHashIndex@?$NiTStringMap@PAUBridgeTexture@@@@MBEIPBD@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475530 ?KeyToHashIndex@?$NiTStringMap@PAUAILogScope@@@@MBEIPBD@Z @game/AILog
@@ -173,13 +181,13 @@ template <class TVAL> inline unsigned int NiTStringMap<TVAL>::KeyToHashIndex( co
 NiTStringMap::IsKeysEqual
 ================
 */
-// FUNCTION: STBC 0x455640 ?IsKeysEqual@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBE_NPBD0@Z
+// FUNCTION: STBC 0x455640 ?IsKeysEqual@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBE_NPBD0@Z @game/TGDimmerController
 // FUNCTION: STBC 0x42DE80 ?IsKeysEqual@?$NiTStringMap@PAVCameraMode@@@@MBE_NPBD0@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C850 ?IsKeysEqual@?$NiTStringMap@PAVBackdrop@@@@MBE_NPBD0@Z @game/Backdrop
 // FUNCTION: STBC 0x454410 ?IsKeysEqual@?$NiTStringMap@PAVLODModel@@@@MBE_NPBD0@Z @game/LODModel
-// FUNCTION: STBC 0x42DA80 ?IsKeysEqual@?$NiTStringMap@PAD@@MBE_NPBD0@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42DA80 ?IsKeysEqual@?$NiTStringMap@PAD@@MBE_NPBD0@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DE90 ?IsKeysEqual@?$NiTStringMap@PAVTGConfigValue@@@@MBE_NPBD0@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x44EDE0 ?IsKeysEqual@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MBE_NPBD0@Z
+// FUNCTION: STBC 0x44EDE0 ?IsKeysEqual@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MBE_NPBD0@Z @game/ImageManagerClass
 // FUNCTION: STBC 0x70A6A0 ?IsKeysEqual@?$NiTStringMap@PAVTGSound@@@@MBE_NPBD0@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E9E0 ?IsKeysEqual@?$NiTStringMap@PAVTGSoundRegion@@@@MBE_NPBD0@Z @game/TGSoundRegion
 // FUNCTION: STBC 0x478080 ?IsKeysEqual@?$NiTStringMap@PAUBuilderAIBlock@@@@MBE_NPBD0@Z @game/BuilderAI
@@ -189,7 +197,7 @@ NiTStringMap::IsKeysEqual
 // FUNCTION: STBC 0x428DC0 ?IsKeysEqual@?$NiTStringMap@VNiPoint3@@@@MBE_NPBD0@Z @game/CameraMode
 // FUNCTION: STBC 0x428AB0 ?IsKeysEqual@?$NiTStringMap@M@@MBE_NPBD0@Z @game/CameraMode
 // FUNCTION: STBC 0x429010 ?IsKeysEqual@?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MBE_NPBD0@Z @game/CameraMode
-// FUNCTION: STBC 0x417410 ?IsKeysEqual@?$NiTStringMap@J@@MBE_NPBD0@Z @game/CameraMode
+// FUNCTION: STBC 0x417410 ?IsKeysEqual@?$NiTStringMap@J@@MBE_NPBD0@Z @game/SetClass
 // FUNCTION: STBC 0x719AE0 ?IsKeysEqual@?$NiTStringMap@PAUTGTimingSamples@@@@MBE_NPBD0@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665750 ?IsKeysEqual@?$NiTStringMap@PAUBridgeTexture@@@@MBE_NPBD0@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475560 ?IsKeysEqual@?$NiTStringMap@PAUAILogScope@@@@MBE_NPBD0@Z @game/AILog
@@ -209,13 +217,13 @@ NiTStringMap::SetValue
 Stores a copy of the key.
 ================
 */
-// FUNCTION: STBC 0x4556A0 ?SetValue@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@Z
+// FUNCTION: STBC 0x4556A0 ?SetValue@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@Z @game/TGDimmerController
 // FUNCTION: STBC 0x42DEE0 ?SetValue@?$NiTStringMap@PAVCameraMode@@@@MAEXPAV?$NiTMapItem@PBDPAVCameraMode@@@@PBDPAVCameraMode@@@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C8B0 ?SetValue@?$NiTStringMap@PAVBackdrop@@@@MAEXPAV?$NiTMapItem@PBDPAVBackdrop@@@@PBDPAVBackdrop@@@Z @game/Backdrop
 // FUNCTION: STBC 0x454490 ?SetValue@?$NiTStringMap@PAVLODModel@@@@MAEXPAV?$NiTMapItem@PBDPAVLODModel@@@@PBDPAVLODModel@@@Z @game/LODModel
-// FUNCTION: STBC 0x42DAE0 ?SetValue@?$NiTStringMap@PAD@@MAEXPAV?$NiTMapItem@PBDPAD@@PBDPAD@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42DAE0 ?SetValue@?$NiTStringMap@PAD@@MAEXPAV?$NiTMapItem@PBDPAD@@PBDPAD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DEF0 ?SetValue@?$NiTStringMap@PAVTGConfigValue@@@@MAEXPAV?$NiTMapItem@PBDPAVTGConfigValue@@@@PBDPAVTGConfigValue@@@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x44EE40 ?SetValue@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@PBDV?$NiPointer@VNiImage@@@@@Z
+// FUNCTION: STBC 0x44EE40 ?SetValue@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@PBDV?$NiPointer@VNiImage@@@@@Z @game/ImageManagerClass
 // FUNCTION: STBC 0x70A700 ?SetValue@?$NiTStringMap@PAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@PBDPAVTGSound@@@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70EA40 ?SetValue@?$NiTStringMap@PAVTGSoundRegion@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSoundRegion@@@@PBDPAVTGSoundRegion@@@Z @game/TGSoundRegion
 // FUNCTION: STBC 0x4780E0 ?SetValue@?$NiTStringMap@PAUBuilderAIBlock@@@@MAEXPAV?$NiTMapItem@PBDPAUBuilderAIBlock@@@@PBDPAUBuilderAIBlock@@@Z @game/BuilderAI
@@ -225,7 +233,7 @@ Stores a copy of the key.
 // FUNCTION: STBC 0x428E20 ?SetValue@?$NiTStringMap@VNiPoint3@@@@MAEXPAV?$NiTMapItem@PBDVNiPoint3@@@@PBDVNiPoint3@@@Z @game/CameraMode
 // FUNCTION: STBC 0x428B10 ?SetValue@?$NiTStringMap@M@@MAEXPAV?$NiTMapItem@PBDM@@PBDM@Z @game/CameraMode
 // FUNCTION: STBC 0x429070 ?SetValue@?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MAEXPAV?$NiTMapItem@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@Z @game/CameraMode
-// FUNCTION: STBC 0x417470 ?SetValue@?$NiTStringMap@J@@MAEXPAV?$NiTMapItem@PBDJ@@PBDJ@Z @game/CameraMode
+// FUNCTION: STBC 0x417470 ?SetValue@?$NiTStringMap@J@@MAEXPAV?$NiTMapItem@PBDJ@@PBDJ@Z @game/SetClass
 // FUNCTION: STBC 0x719B40 ?SetValue@?$NiTStringMap@PAUTGTimingSamples@@@@MAEXPAV?$NiTMapItem@PBDPAUTGTimingSamples@@@@PBDPAUTGTimingSamples@@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x6657B0 ?SetValue@?$NiTStringMap@PAUBridgeTexture@@@@MAEXPAV?$NiTMapItem@PBDPAUBridgeTexture@@@@PBDPAUBridgeTexture@@@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x4755C0 ?SetValue@?$NiTStringMap@PAUAILogScope@@@@MAEXPAV?$NiTMapItem@PBDPAUAILogScope@@@@PBDPAUAILogScope@@@Z @game/AILog
@@ -248,12 +256,12 @@ NiTStringMap::ClearValue
 Deletes the key copy.
 ================
 */
-// FUNCTION: STBC 0x4556F0 ?ClearValue@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@@Z
+// FUNCTION: STBC 0x4556F0 ?ClearValue@?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@@Z @game/TGDimmerController
 // FUNCTION: STBC 0x42DF50 ?ClearValue@?$NiTStringMap@PAVCameraMode@@@@MAEXPAV?$NiTMapItem@PBDPAVCameraMode@@@@@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C900 ?ClearValue@?$NiTStringMap@PAVBackdrop@@@@MAEXPAV?$NiTMapItem@PBDPAVBackdrop@@@@@Z @game/Backdrop
 // FUNCTION: STBC 0x4544E0 ?ClearValue@?$NiTStringMap@PAVLODModel@@@@MAEXPAV?$NiTMapItem@PBDPAVLODModel@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x42DB30 ?ClearValue@?$NiTStringMap@PAD@@MAEXPAV?$NiTMapItem@PBDPAD@@@Z @game/TGAnimationManagerClass
-// FUNCTION: STBC 0x44EF10 ?ClearValue@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@@Z
+// FUNCTION: STBC 0x42DB30 ?ClearValue@?$NiTStringMap@PAD@@MAEXPAV?$NiTMapItem@PBDPAD@@@Z @game/CameraObjectClass
+// FUNCTION: STBC 0x44EF10 ?ClearValue@?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@@Z @game/ImageManagerClass
 // FUNCTION: STBC 0x70A750 ?ClearValue@?$NiTStringMap@PAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70EA90 ?ClearValue@?$NiTStringMap@PAVTGSoundRegion@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSoundRegion@@@@@Z @game/TGSoundRegion
 // FUNCTION: STBC 0x478130 ?ClearValue@?$NiTStringMap@PAUBuilderAIBlock@@@@MAEXPAV?$NiTMapItem@PBDPAUBuilderAIBlock@@@@@Z @game/BuilderAI
@@ -263,7 +271,7 @@ Deletes the key copy.
 // FUNCTION: STBC 0x428E80 ?ClearValue@?$NiTStringMap@VNiPoint3@@@@MAEXPAV?$NiTMapItem@PBDVNiPoint3@@@@@Z @game/CameraMode
 // FUNCTION: STBC 0x428B60 ?ClearValue@?$NiTStringMap@M@@MAEXPAV?$NiTMapItem@PBDM@@@Z @game/CameraMode
 // FUNCTION: STBC 0x4290C0 ?ClearValue@?$NiTStringMap@P6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MAEXPAV?$NiTMapItem@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@@Z @game/CameraMode
-// FUNCTION: STBC 0x4174C0 ?ClearValue@?$NiTStringMap@J@@MAEXPAV?$NiTMapItem@PBDJ@@@Z @game/CameraMode
+// FUNCTION: STBC 0x4174C0 ?ClearValue@?$NiTStringMap@J@@MAEXPAV?$NiTMapItem@PBDJ@@@Z @game/SetClass
 // FUNCTION: STBC 0x719B90 ?ClearValue@?$NiTStringMap@PAUTGTimingSamples@@@@MAEXPAV?$NiTMapItem@PBDPAUTGTimingSamples@@@@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665800 ?ClearValue@?$NiTStringMap@PAUBridgeTexture@@@@MAEXPAV?$NiTMapItem@PBDPAUBridgeTexture@@@@@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475610 ?ClearValue@?$NiTStringMap@PAUAILogScope@@@@MAEXPAV?$NiTMapItem@PBDPAUAILogScope@@@@@Z @game/AILog

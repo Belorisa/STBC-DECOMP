@@ -5,6 +5,7 @@
     python tools/names.py ShipClass --direct     # only the placeholders with direct evidence
     python tools/names.py --summary              # the whole tree: placeholders by kind and by best evidence
     python tools/names.py --summary --list direct   # ... and every placeholder with that confidence, by class
+    python tools/names.py --damagetool [NiImage ...] [--json]   # DamageTool.exe's names our source doesn't use
 
 Placeholders (AGENTS.md, R7): `Unknown<ADDR>` functions, `unknown<OFFSET>` members, `VirtualSlot<NN>` slots and
 `UnknownClass<ADDR>` classes. Each is a (class, name) pair: `unknown1C` of ShipClass is not `unknown1C` of TGObject.
@@ -31,11 +32,21 @@ on stderr, once per run, so its missing evidence isn't read as none.
 
 A candidate that the class (or its bases) already declares under that name is reported as a conflict and drops to
 `weak`. Confidence: direct, lineage, weak; `none` when nothing was found.
+
+The other way round, `--damagetool` lists what the symbol table and RTTI of the SDK's DamageTool.exe (an earlier build
+of the damage code and NetImmerse) name and our game and engine source doesn't: classes and enums whose name our code
+has nowhere, and static members (with the project's spelling of the name) and methods of classes we have that our
+class doesn't. Each decorated name is undecorated whole (dbghelp, as sibling.py) and its types read from that text; the classes
+DamageTool names otherwise (sibling.py's CLASS_RENAMES) count as ours. MFC's, the C++ library's and Windows' names are
+left out and counted. `elsewhere`: the class lacks the name but other code of ours has it; `in a comment`: only a
+comment does. A class's report ends with its own such names. An address is DamageTool.exe's, not retail's: a name says
+that build had it, and which of ours it belongs to is still to be shown (docs/evidence.md).
 """
 
 import argparse
 import collections
 import hashlib
+import json
 import os
 import pickle
 import re
@@ -52,6 +63,7 @@ APPWRAP = SRC / "game" / "AppWrap.cpp"
 SCRIPT_SOURCES = [("game_scripts", "the game's scripts"), ("bcsdk", "the BC SDK 1.1")]
 GAMEBRYO_SOURCES = [("gamebryo_sdk", "the Gamebryo 1.1.2 SDK headers"),
                     ("gamebryo_appframeworks", "the Gamebryo 1.1.2 AppFrameworks headers")]
+DAMAGETOOL_SOURCE = ("damagetool", "the SDK's DamageTool.exe, with its COFF symbols")
 BSIM_SOURCE = ("gamebryo_bsim", "the BSim run against the Gamebryo 1.1.2 libraries")
 
 
@@ -62,6 +74,7 @@ def local_path(key):
 
 SCRIPT_DIRS = [local_path(k) for k, _ in SCRIPT_SOURCES]
 BSIM = local_path(BSIM_SOURCE[0])   # retail functions against the 1.1.2 libraries (BSim)
+DAMAGETOOL = local_path(DAMAGETOOL_SOURCE[0])
 GAMEBRYO_DIRS = [local_path(k) for k, _ in GAMEBRYO_SOURCES]
 CACHE = decomp.BUILD / "names.pkl"
 
@@ -69,8 +82,8 @@ CACHE = decomp.BUILD / "names.pkl"
 def warn_missing_sources():
     """One stderr line per external source that isn't there: its evidence (script counts, lineage, BSim) is absent
     from the report because the source is, not because there is none."""
-    for (key, what), path in zip(SCRIPT_SOURCES + GAMEBRYO_SOURCES + [BSIM_SOURCE],
-                                 SCRIPT_DIRS + GAMEBRYO_DIRS + [BSIM]):
+    for (key, what), path in zip(SCRIPT_SOURCES + GAMEBRYO_SOURCES + [BSIM_SOURCE, DAMAGETOOL_SOURCE],
+                                 SCRIPT_DIRS + GAMEBRYO_DIRS + [BSIM, DAMAGETOOL]):
         if not path.exists():
             localpaths.warn_missing(key, what, path)
 
@@ -115,6 +128,10 @@ def blank(text):
 
 
 CLASS_HEAD = re.compile(r"\b(class|struct|union)\s+(?:\w+_ENTRY\s+|__declspec\s*\([^)]*\)\s*)?(\w+)\s*(:[^{;()]*)?\{")
+
+
+# a nested class defined outside its class (`struct NiBinaryVoxelData::Slice {`)
+QUALIFIED_HEAD = re.compile(r"\b(?:class|struct|union)\s+(?:\w+\s*::\s*)+(\w+)\s*(?::[^{;()]*)?\{")
 
 
 def match_brace(text, i):
@@ -190,6 +207,30 @@ def members(body):
 
 def line_of(text, pos):
     return text.count("\n", 0, pos) + 1
+
+
+OURS = ("game/", "netimmerse/")     # the source DamageTool.exe's names are looked up in
+
+
+def scan_words():
+    """The words of the game and engine source: {"code": every identifier, "comments": the words of its comments,
+    "classes": {class: the words of its body, parameters aside, and those qualified with it (`Class::word`)}}."""
+    code_words, comments, classes = set(), set(), collections.defaultdict(set)
+    for p in sorted(SRC.rglob("*")):
+        if p.suffix.lower() not in SOURCE_SUFFIXES or not p.relative_to(SRC).as_posix().startswith(OURS):
+            continue
+        raw = p.read_text(encoding="latin-1")
+        code = blank(raw)
+        code_words.update(re.findall(r"\w+", code))
+        for m in re.finditer(r"//[^\n]*|/\*.*?\*/", raw, re.S):
+            comments.update(re.findall(r"\w+", m.group()))
+        nested = [(m.group(1), None, m.end(), match_brace(code, m.end() - 1)) for m in QUALIFIED_HEAD.finditer(code)]
+        for name, _, s, e in class_bodies(code) + nested:
+            # without the parameters (`Set( float level )` declares no `level`; `bool (*table)( int )` keeps table)
+            classes[name].update(re.findall(r"\w+", re.sub(r"(?<=\w)\([^()]*\)", " ", code[s:e])))
+        for m in re.finditer(r"\b(\w+)\s*::\s*(?=(\w+))", code):   # `A::B::c` gives B to A and c to B
+            classes[m.group(1)].add(m.group(2))
+    return {"code": code_words, "comments": comments, "classes": dict(classes)}
 
 
 def scan_source():
@@ -354,6 +395,76 @@ def scan_bsim():
     return dict(out)
 
 
+def type_names(text):
+    """[(class, struct, union or enum, (scopes..., name))] of the types an undecorated name mentions, template
+    arguments included: `class NiTList<struct A::B *>::Block` gives (NiTList, Block) and (A, B)."""
+    out = []
+    for m in re.finditer(r"\b(class|struct|union|enum) (?=\w)", text):
+        i, path = m.end(), []
+        while True:
+            name = re.compile(r"\w+").match(text, i)
+            if name is None:
+                break
+            path.append(name.group())
+            i = name.end()
+            if text[i:i + 1] == "<":
+                depth = 0
+                while i < len(text):
+                    depth += {"<": 1, ">": -1}.get(text[i], 0)
+                    i += 1
+                    if not depth:
+                        break
+            if text[i:i + 2] != "::":
+                break
+            i += 2
+        if path:
+            out.append((m.group(1), tuple(path)))
+    return out
+
+
+def decorated_items(symbols, types=(), renames=None):
+    """{(kind, scopes and name): (decorated name, address or None)} of what the decorated names say exists, kind one
+    of class, enum, static, method. symbols: {decorated name: address}; types: RTTI type descriptors (`.?AVFoo@@`);
+    renames: the build's classes under our names (sibling.CLASS_RENAMES). Constructors, destructors and operators name
+    no more than their class."""
+    import sibling
+    out = {}
+
+    def add(kind, q, symbol, addr):
+        out.setdefault((kind, sibling.renamed(q, renames or {})), (symbol, addr))
+
+    def add_types(text, symbol):
+        for word, q in type_names(text or ""):
+            # the class itself may be renamed, which `renamed` reads as the scope of a member
+            add("enum" if word == "enum" else "class", sibling.renamed(q + ("",), renames or {})[:-1], symbol, None)
+    for n, addr in sorted(symbols.items()):
+        q = sibling.qualified(n)
+        if q and len(q) > 1:
+            add("class", sibling.renamed(q, renames or {})[:-1], n, None)
+            code = n[n.index("@@") + 2:n.index("@@") + 3]
+            if not q[-1].startswith("{") and code:
+                add("static" if code in "012" else "method", q, n, addr)
+        add_types(sibling.undecorate(n), n)
+    for n in types:
+        add_types(sibling.undecorate("?x@@3%sA" % n[3:]), n)   # the type of a datum x
+    return out
+
+
+def scan_damagetool():
+    """decorated_items of DamageTool.exe: its functions, C++ data and RTTI."""
+    if not DAMAGETOOL.exists():
+        return {}
+    import pe
+    import sibling
+    img = pe.Image(DAMAGETOOL.read_bytes())
+    symbols = {n: a for a, names in sibling.coff_symbols(img).items() for n in names if not n.startswith("??_7")}
+    symbols.update(sibling.coff_data(img))
+    types = {m.group()[:-1].decode("latin-1") for m in sibling.TYPE_DESCRIPTOR.finditer(img.data)}
+    if sibling.undecorate("?x@@3HA") is None:
+        print("names.py: no dbghelp here: DamageTool.exe's types are missing from the report", file=sys.stderr)
+    return decorated_items(symbols, sorted(types), sibling.CLASS_RENAMES)
+
+
 def stamp(paths, deep=True):
     """A key over the paths' timestamps and sizes: every file under a directory when deep, else the directory's own
     (the external trees, the scripts and the Gamebryo SDK, don't change between runs)."""
@@ -380,13 +491,14 @@ def load_index():
     except Exception:
         cache = {}
     src_key = stamp([SRC])
-    ext_key = stamp(SCRIPT_DIRS + GAMEBRYO_DIRS + [BSIM], deep=False)
+    ext_key = stamp(SCRIPT_DIRS + GAMEBRYO_DIRS + [BSIM, DAMAGETOOL], deep=False)
     touched = False
     if cache.get("src_key") != src_key:
-        cache.update(src_key=src_key, source=scan_source(), wrappers=scan_wrappers())
+        cache.update(src_key=src_key, source=scan_source(), wrappers=scan_wrappers(), words=scan_words())
         touched = True
     if cache.get("ext_key") != ext_key:
-        cache.update(ext_key=ext_key, scripts=scan_scripts(), gamebryo=scan_gamebryo(), bsim=scan_bsim())
+        cache.update(ext_key=ext_key, scripts=scan_scripts(), gamebryo=scan_gamebryo(), bsim=scan_bsim(),
+                     damagetool=scan_damagetool())
         touched = True
     if touched:
         decomp.BUILD.mkdir(exist_ok=True)
@@ -585,6 +697,71 @@ def shadows(cls, tok, cand, src):
     return out
 
 
+# names of MFC, ATL, the C++ library and its exception handling, DirectX's interfaces and Windows' structures
+FOREIGN = re.compile(r"C[A-Z]|_|std$|type_info$|exception$|bad_|locale$|ios|basic_|ATL|AFX|I[A-Z][a-z]|tag|EH[A-Z]|"
+                     r"\w+__$|\w+GuardRN$")
+
+
+def unused_names(items, words):
+    """(what our source doesn't use of decorated_items, how many foreign names were left out): [{"kind", "name",
+    "ours", "where", "address", "symbol"}]; "ours" is a static member's name in the project's style, "where" says the
+    name is `elsewhere` in our code, only `in a comment`, or nowhere (""). A static or a method is looked for in its
+    class, one of ours; a static in either spelling, upper and lower case alike."""
+    out, foreign = [], 0
+    lower = {w.lower() for w in words["code"]}
+    for (kind, q), (symbol, addr) in sorted(items.items()):
+        name, known = q[-1], words["code"]
+        spelled = {name}
+        ours = None
+        if kind in ("static", "method"):
+            if q[-2] not in words["classes"]:
+                continue   # its class is the news
+            known = words["classes"][q[-2]]
+        if kind == "static":
+            ours = gamebryo_name(re.sub(r"^ms_", "m_", name))
+            spelled = {name.lower(), re.sub(r"^ms?_", "", name).lower(), ours.lower()}
+            known = {w.lower() for w in known}
+        if spelled & known:
+            continue
+        if FOREIGN.match(q[0]) or FOREIGN.match(name) and kind in ("class", "enum"):
+            foreign += 1
+            continue
+        where = "elsewhere" if spelled & (lower if kind == "static" else words["code"]) else \
+            "in a comment" if name in words["comments"] else ""
+        out.append({"kind": kind, "name": "::".join(q), "ours": ours, "where": where,
+                    "address": None if addr is None else "0x%X" % addr, "symbol": symbol})
+    return out, foreign
+
+
+def print_unused(rows):
+    import sibling
+    for r in rows:
+        text = sibling.undecorate(r["symbol"]) or r["symbol"]   # for a type, a name that mentions it
+        print("    %-52s %-22s %-12s %-9s %s" % (r["name"], r["ours"] or "", r["where"], r["address"] or "", text))
+
+
+def report_damagetool(index, targets, as_json):
+    """DamageTool.exe's names our source doesn't use, all or those of the targets (classes)."""
+    items = index.get("damagetool") or {}
+    if not items:
+        print("no names: DamageTool.exe isn't there (config/local_paths.json: damagetool)")
+        return 1
+    rows, foreign = unused_names(items, index["words"])
+    if targets:
+        rows = [r for r in rows if set(r["name"].split("::")) & set(targets)]
+    if as_json:
+        print(json.dumps(rows, indent=1))
+        return 0
+    for kind, title in (("class", "classes"), ("enum", "enums"), ("static", "static members"), ("method", "methods")):
+        some = [r for r in rows if r["kind"] == kind]
+        print("%s our source doesn't use: %d (%d named elsewhere in it, %d in a comment)" % (
+            title, len(some), sum(r["where"] == "elsewhere" for r in some),
+            sum(r["where"] == "in a comment" for r in some)))
+        print_unused(some)
+    print("left out as MFC's, the C++ library's or Windows': %d" % foreign)
+    return 0
+
+
 def report(target, index, ev, direct_only):
     src = index["source"]
     keys = placeholders_of(target, src)
@@ -647,18 +824,26 @@ def main(argv):
     ap.add_argument("targets", nargs="*", help="classes or units (game/ShipClass)")
     ap.add_argument("--direct", action="store_true", help="only placeholders with direct evidence")
     ap.add_argument("--summary", action="store_true", help="the whole tree, by kind and best evidence")
+    ap.add_argument("--damagetool", action="store_true", help="DamageTool.exe's names our source doesn't use")
+    ap.add_argument("--json", action="store_true", help="--damagetool: print the data")
     ap.add_argument("--list", choices=CONFIDENCE, help="with --summary: list every placeholder of this confidence")
     args = ap.parse_args(argv)
-    if not args.targets and not args.summary:
+    if not args.targets and not args.summary and not args.damagetool:
         ap.print_help()
         return 2
     index = load_index()
+    if args.damagetool:
+        return report_damagetool(index, args.targets, args.json)
     ev = evidence(index)
     if args.summary:
         summary(index, ev, args.list)
     rc = 0
     for t in args.targets:
         rc |= report(t, index, ev, args.direct)
+        rows = [r for r in unused_names(index["damagetool"], index["words"])[0] if t in r["name"].split("::")]
+        if rows and not args.direct:
+            print("DamageTool.exe's names %s has and ours doesn't (--damagetool):" % t)
+            print_unused(rows)
     return rc
 
 

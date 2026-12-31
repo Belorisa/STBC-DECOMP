@@ -33,20 +33,30 @@
 #define CT_COLLISION_EVENT		0x8124
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00586df0 ??_GCollisionEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x00586df0 ??_GCollisionEvent@@UAEPAXI@Z @game/CollisionEvent
 class CollisionEvent : public TGEvent {
 public:
 					CollisionEvent( long id = 0 );
 	virtual			~CollisionEvent( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00586d80 ?GetObjType@CollisionEvent@@UAEHXZ @game/CollisionEvent
+	virtual int		GetObjType( void ) { return CT_COLLISION_EVENT; }
+	// FUNCTION: STBC 0x00586d90 ?IsTypeOf@CollisionEvent@@UAE_NH@Z @game/CollisionEvent
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_COLLISION_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00586dc0 ?GetClassNameA@CollisionEvent@@UAEPADXZ @game/CollisionEvent
+	virtual char *	GetClassName( void ) { return "CollisionEvent"; }
+	// FUNCTION: STBC 0x00586dd0 ?GetSwigTypeName@CollisionEvent@@UAEPADXZ @game/CollisionEvent
+	virtual char *	GetSwigTypeName( void ) { return "_p_CollisionEvent"; }
+	// FUNCTION: STBC 0x00586de0 ?GetPythonClassName@CollisionEvent@@UAEPADXZ @game/CollisionEvent
+	virtual char *	GetPythonClassName( void ) { return "CollisionEventPtr"; }
 
 	// TGEvent
 	virtual bool	Copy( TGEvent *event );
@@ -62,7 +72,7 @@ public:
 	void			SetCollisionForce( float force ) { collisionForce = force; }	// invented name
 	// Adds a copy of a point of contact, which the event owns (invented name).
 	void			AddPoint( const NiPoint3 &point ) { points.Add( new NiPoint3( point ) ); }
-	// FUNCTION: STBC 0x00595410 ?GetPoint@CollisionEvent@@QAE?AVTGPoint3@@H@Z @game/ShipClass
+	// FUNCTION: STBC 0x00595410 ?GetPoint@CollisionEvent@@QAE?AVTGPoint3@@H@Z @game/DamageableObject
 	TGPoint3		GetPoint( int index ) { return *points.GetAt( index ); }
 
 protected:

@@ -24,6 +24,17 @@
 // FUNCTION: STBC 0x007d9970 ??_GNiExtraData@@UAEPAXI@Z @netimmerse/NiExtraData
 class NiExtraData : public NiObject {
 public:
+	// registers the class's loader once; every unit that includes this
+	// header calls it from a static initializer (0x7D9070)
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+
+	// FUNCTION: STBC 0x7D9960 ?GetRTTI@NiExtraData@@UBEPBVNiRTTI@@XZ @netimmerse/NiExtraData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiExtraData );
+public:
+
 	/*
 	================
 	NiExtraData::LinkRecord
@@ -36,24 +47,14 @@ public:
 	The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x007D9990 ??_GLinkRecord@NiExtraData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007D9990 ??_GLinkRecord@NiExtraData@@UAEPAXI@Z @netimmerse/NiExtraData
+	// FUNCTION: STBC 0x7D99B0 ??1LinkRecord@NiExtraData@@UAE@XZ @netimmerse/NiExtraData
 	class LinkRecord : public NiStream::LinkRecord {
 	public:
 		virtual				~LinkRecord() { nextLinkID = 0; }
 
 		NiExtraData *		nextLinkID;
 	};
-
-	// registers the class's loader once; every unit that includes this
-	// header calls it from a static initializer (0x7D9070)
-	static int				RegisterLoader();
-	static void				CreateFromStream( NiStream &stream, NiObject *&object );
-
-	// FUNCTION: STBC 0x7D9960 ?GetRTTI@NiExtraData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -79,9 +80,6 @@ public:
 	char *					GetChunk() const { return chunk; }
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiExtraData *dest );
 
 public:
 	unsigned int			size;

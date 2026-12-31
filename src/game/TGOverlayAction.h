@@ -46,12 +46,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd940 ?GetObjType@TGOverlayAction@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_OVERLAY_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd950 ?IsTypeOf@TGOverlayAction@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_OVERLAY_ACTION ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd990 ?GetClassName@TGOverlayAction@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd990 ?GetClassNameA@TGOverlayAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGOverlayAction"; }
 	// FUNCTION: STBC 0x006fd9a0 ?GetSwigTypeName@TGOverlayAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGOverlayAction"; }
@@ -67,18 +73,5 @@ protected:
 	char *			controller;				// 0x30 a copy of the controller's name
 	char *			overlay;				// 0x34 a copy of the overlay's name
 };
-
-/*
-================
-TGOverlayAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd950 @game/TGActionModule
-inline bool TGOverlayAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_OVERLAY_ACTION ) {
-		return true;
-	}
-	return TGTimedAction::IsTypeOf( type );
-}
 
 #endif /* !__TGOVERLAYACTION_H__ */

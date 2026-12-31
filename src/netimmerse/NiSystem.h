@@ -13,6 +13,10 @@
 #define __NISYSTEM_H__
 
 #include "NiRTLib.h"
+// as Gamebryo's NiSystem.h, through NiOS.h; DamageTool.exe's symbol numbers count the whole
+// of it in the library's objects, but not in NiFile's and NiMemStream's
+#include <windows.h>
+#include "NiFile.h"
 
 // the performance counter in seconds (QueryPerformanceCounter over
 // QueryPerformanceFrequency)

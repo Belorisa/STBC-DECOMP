@@ -4,35 +4,44 @@
 #include <math.h>
 #include <string.h>
 
+// ahead of NiCamera.h: retail registers the three property classes (0x7BC910,
+// 0x7BC940, 0x7BC950) before NiAVObject (0x7BC960)
+#include "NiAlphaProperty.h"
+#include "NiTextureModeProperty.h"
+#include "NiVertexColorProperty.h"
 #include "NiCamera.h"
+#include "NiScreenPolygon.h"
+// behind NiCamera.h: registered after NiCamera (0x7BCA00, 0x7BCF40)
+#include "NiTextureProperty.h"
+// behind the engine's headers: DamageTool.exe's initialiser numbers count NiFrameRate's two
+// static members after NiTextureProperty's registration
 #include "NiFrameRate.h"
-#include "NiPoint2.h"
 #include "NiSystem.h"
 #include "renderer/NiImage.h"
 #include "NiRawImageData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007bc8c0 _$E53
-// FUNCTION: STBC 0x007bc8d0 _$E61
-// FUNCTION: STBC 0x007bc8e0 _$E65
-// FUNCTION: STBC 0x007bc8f0 _$E69
-// FUNCTION: STBC 0x007bc900 _$E73
-// FUNCTION: STBC 0x007bc910 _$E147
-// FUNCTION: STBC 0x007bc940 _$E156
-// FUNCTION: STBC 0x007bc950 _$E166
-// FUNCTION: STBC 0x007bc960 _$E95
-// FUNCTION: STBC 0x007bc970 _$E57
-// FUNCTION: STBC 0x007bc980 _$E102
-// FUNCTION: STBC 0x007bc9b0 _$E115
-// FUNCTION: STBC 0x007bc9c0 _$E120
-// FUNCTION: STBC 0x007bc9d0 _$E127
-// FUNCTION: STBC 0x007bc9e0 _$E131
-// FUNCTION: STBC 0x007bc9f0 _$E135
-// FUNCTION: STBC 0x007bca00 _$E142
-// FUNCTION: STBC 0x007bcf40 _$E161
+// FUNCTION: STBC 0x007bc8c0 _$E56
+// FUNCTION: STBC 0x007bc8d0 _$E60
+// FUNCTION: STBC 0x007bc8e0 _$E64
+// FUNCTION: STBC 0x007bc8f0 _$E68
+// FUNCTION: STBC 0x007bc900 _$E72
+// FUNCTION: STBC 0x007bc910 _$E77
+// FUNCTION: STBC 0x007bc940 _$E82
+// FUNCTION: STBC 0x007bc950 _$E87
+// FUNCTION: STBC 0x007bc960 _$E109
+// FUNCTION: STBC 0x007bc970 _$E113
+// FUNCTION: STBC 0x007bc980 _$E124
+// FUNCTION: STBC 0x007bc9b0 _$E138
+// FUNCTION: STBC 0x007bc9c0 _$E143
+// FUNCTION: STBC 0x007bc9d0 _$E152
+// FUNCTION: STBC 0x007bc9e0 _$E156
+// FUNCTION: STBC 0x007bc9f0 _$E163
+// FUNCTION: STBC 0x007bca00 _$E170
+// FUNCTION: STBC 0x007bcf40 _$E175
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007bc920 _$E179
+// FUNCTION: STBC 0x007bc920 _$E189
 // FUNCTION: STBC 0x007bc840 _$E17
 // FUNCTION: STBC 0x007bc860 _$E15
 // FUNCTION: STBC 0x007bc870 _$E23
@@ -40,7 +49,7 @@
 
 // the glyphs' rows, top first; bit 0 is the left column
 // DATA: STBC 0x97654C
-static unsigned short digitGlyphs[NiFrameRate::GLYPHS][16] = {
+unsigned short NiFrameRate::numberBits[GLYPHS][16] = {
 	{ 0x003C, 0x007E, 0x00E7, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00C3, 0x00E7, 0x007E, 0x003C },
 	{ 0x0018, 0x0038, 0x0078, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x0018, 0x003C },
 	{ 0x001C, 0x003E, 0x00E7, 0x00C3, 0x0083, 0x0003, 0x0003, 0x0003, 0x0006, 0x000C, 0x001C, 0x0030, 0x0070, 0x00E0, 0x00FF, 0x00FF },
@@ -56,9 +65,9 @@ static unsigned short digitGlyphs[NiFrameRate::GLYPHS][16] = {
 
 // the texture coordinates of a polygon's corners; the glyphs' bit order
 // mirrors them
-// FUNCTION: STBC 0x007bb3e0 _$E172
+// FUNCTION: STBC 0x007bb3e0 _$E180
 // DATA: STBC 0x9A0C90
-static NiPoint2 digitTextureCoords[4] = {
+NiPoint2 NiFrameRate::screenUVs[4] = {
 	NiPoint2( 1.0f, 1.0f ),
 	NiPoint2( 0.0f, 1.0f ),
 	NiPoint2( 0.0f, 0.0f ),
@@ -279,12 +288,12 @@ Makes a texture of each glyph and the properties the polygons share.
 // FUNCTION: STBC 0x7BBD00
 void NiFrameRate::SetupProperties() {
 	for ( int i = 0; i < GLYPHS; i++ ) {
-		NiRawImageData *raw = CreateGlyphImage( digitGlyphs[i] );
+		NiRawImageData *raw = CreateGlyphImage( numberBits[i] );
 		NiTextureProperty *texture = NULL;
 		if ( raw ) {
 			texture = new NiTextureProperty;
 			if ( texture ) {
-				NiImage *image = NiImage::Create( raw, 0, 7, 2 );
+				NiImage *image = NiImage::Create( raw, NiImage::NO, NiImage::TEX_DEFAULT, NiImage::FLAG_DEFAULT );
 				if ( image ) {
 					texture->SetImage( image );
 				} else {
@@ -345,7 +354,7 @@ void NiFrameRate::CreateScreenPolys() {
 	}
 
 	for ( i = 0; i < DIGITS; i++ ) {
-		NiScreenPolygon *polygon = new NiScreenPolygon( 4, vertices[i], digitTextureCoords, colors );
+		NiScreenPolygon *polygon = new NiScreenPolygon( 4, vertices[i], screenUVs, colors );
 		if ( polygon ) {
 			polygon->GetPropertyState()->Reset();
 			polygon->GetPropertyState()->SetProperty( glyphs[BLANK_GLYPH] );

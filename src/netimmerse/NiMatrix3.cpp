@@ -10,14 +10,14 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008158d0 _$E66
+// FUNCTION: STBC 0x008158d0 _$E69
 // FUNCTION: STBC 0x00815870 _$E17
 // FUNCTION: STBC 0x00815890 _$E15
 // FUNCTION: STBC 0x008158a0 _$E23
 // FUNCTION: STBC 0x008158c0 _$E21
 
-// FUNCTION: STBC 0x00813360 _$E56
-// FUNCTION: STBC 0x008133c0 _$E59
+// FUNCTION: STBC 0x00813360 _$E59
+// FUNCTION: STBC 0x008133c0 _$E62
 // DATA: STBC 0x9A2900 ?ZERO@NiMatrix3@@2V1@B
 const NiMatrix3 NiMatrix3::ZERO( NiPoint3( 0.0f, 0.0f, 0.0f ), NiPoint3( 0.0f, 0.0f, 0.0f ), NiPoint3( 0.0f, 0.0f, 0.0f ) );
 // DATA: STBC 0x9A2928 ?IDENTITY@NiMatrix3@@2V1@B

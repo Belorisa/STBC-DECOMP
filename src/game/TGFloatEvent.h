@@ -33,10 +33,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x004a0ec0 ?GetObjType@TGFloatEvent@@UAEHXZ @game/PlacementEditor
 	virtual int		GetObjType( void ) { return CT_TG_FLOAT_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004a0ed0 ?IsTypeOf@TGFloatEvent@@UAE_NH@Z @game/PlacementEditor
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_FLOAT_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x004a0f00 ?GetClassName@TGFloatEvent@@UAEPADXZ @game/PlacementEditor
+	// FUNCTION: STBC 0x004a0f00 ?GetClassNameA@TGFloatEvent@@UAEPADXZ @game/PlacementEditor
 	virtual char *	GetClassName( void ) { return "TGFloatEvent"; }
 	// FUNCTION: STBC 0x004a0f10 ?GetSwigTypeName@TGFloatEvent@@UAEPADXZ @game/PlacementEditor
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGFloatEvent"; }
@@ -63,22 +69,9 @@ protected:
 TGFloatEvent::TGFloatEvent
 ================
 */
-// FUNCTION: STBC 0x004a0ea0
+// FUNCTION: STBC 0x004a0ea0 @game/PlacementEditor
 inline TGFloatEvent::TGFloatEvent( long id ) : TGEvent( id ) {
 	value = 0;
-}
-
-/*
-================
-TGFloatEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004a0ed0 @game/PlacementEditor
-inline bool TGFloatEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_FLOAT_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
 }
 
 #endif /* !__TGFLOATEVENT_H__ */

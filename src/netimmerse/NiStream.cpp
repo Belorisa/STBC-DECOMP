@@ -14,12 +14,12 @@
 #include <string.h>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00818de0 _$E53
-// FUNCTION: STBC 0x00818f00 _$E60
-// FUNCTION: STBC 0x00818f10 _$E73
+// FUNCTION: STBC 0x00818de0 _$E56
+// FUNCTION: STBC 0x00818f00 _$E63
+// FUNCTION: STBC 0x00818f10 _$E77
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00818ee0 _$E91
+// FUNCTION: STBC 0x00818ee0 _$E92
 // FUNCTION: STBC 0x00818d00 _$E17
 // FUNCTION: STBC 0x00818d20 _$E15
 // FUNCTION: STBC 0x00818d30 _$E23
@@ -73,7 +73,7 @@ const unsigned int NiStream::nifHeaderCount = 4;
 
 // The two hash constants are one declaration: retail initialises both in one
 // function (0x816BB0), which VC6 emits per declaration.
-// FUNCTION: STBC 0x00816bb0 _$E79
+// FUNCTION: STBC 0x00816bb0 _$E80
 // DATA: STBC 0x9A2A80
 double NiStream::doubleHashTableSize = NiStream::hashTableSize,
 // DATA: STBC 0x9A2978
@@ -110,8 +110,8 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x00816bf0 _$E84
-// FUNCTION: STBC 0x00816c40 _$E82
+// FUNCTION: STBC 0x00816bf0 _$E85
+// FUNCTION: STBC 0x00816c40 _$E83
 static NiStreamStatics streamStatics;
 
 // the size of the files' read and write buffers
@@ -180,13 +180,13 @@ skipped.
 ================
 */
 // FUNCTION: STBC 0x816F10 ?InsertObject@NiStream@@QAEXPAVNiObject@@@Z
+// RULE-EXCEPTION: R35, the one-statement test has no braces: its two units are what LoadStream (0x8176B0) needs to expand HashFunction
 void NiStream::InsertObject( NiObject *object ) {
 	if ( object ) {
 		unsigned int i;
 		for ( i = 0; i < topObjects.GetSize(); i++ ) {
-			if ( object == topObjects.GetAt( i ) ) {
+			if ( object == topObjects.GetAt( i ) )
 				break;
-			}
 		}
 		if ( i == topObjects.GetSize() ) {
 			object->IncRefCount();
@@ -220,12 +220,12 @@ NiStream::RemoveAllObjects
 ================
 */
 // FUNCTION: STBC 0x817070
+// RULE-EXCEPTION: R35, the one-statement test has no braces: its two units are what LoadStream (0x8176B0) needs to expand HashFunction
 void NiStream::RemoveAllObjects() {
 	for ( unsigned int i = 0; i < topObjects.GetSize(); i++ ) {
 		NiObject *object = topObjects.GetAt( i );
-		if ( object ) {
+		if ( object )
 			object->DecRefCount();
-		}
 	}
 	topObjects.RemoveAll();
 	linkIDs.RemoveAll();
@@ -255,8 +255,8 @@ NiStream::HashFunction
 ================
 */
 // FUNCTION: STBC 0x817120
-unsigned int NiStream::HashFunction( unsigned int linkID ) {
-	double fraction = fmod( linkID * hashMultiplier, 1.0 );
+unsigned int NiStream::HashFunction( NiObject *linkID ) {
+	double fraction = fmod( (unsigned int)linkID * hashMultiplier, 1.0 );
 	return (unsigned int)floor( doubleHashTableSize * fraction );
 }
 
@@ -271,7 +271,7 @@ when the link ID is already in the map.
 // FUNCTION: STBC 0x817170 ?InsertHashObject@NiStream@@QAE_NPAVNiObject@@0@Z
 bool NiStream::InsertHashObject( NiObject *linkID, NiObject *object ) {
 	assert( object );
-	unsigned int index = HashFunction( (unsigned int)linkID );
+	unsigned int index = HashFunction( linkID );
 	NiLinkIDItem *item = hash[index];
 	while ( item ) {
 		if ( linkID == item->linkID ) {
@@ -303,7 +303,7 @@ Replaces the object entered under linkID, which must be in the map.
 void NiStream::ChangeHashObject( NiObject *linkID, NiObject *object ) {
 	assert( object );
 	// (uiIndex: name invented; fits the /Od frame order; pItem is the debug copy's assert text)
-	unsigned int uiIndex = HashFunction( (unsigned int)linkID );
+	unsigned int uiIndex = HashFunction( linkID );
 	NiLinkIDItem *pItem = hash[uiIndex];
 	assert( pItem );
 	while ( linkID != pItem->linkID ) {
@@ -345,7 +345,7 @@ assert( pItem ), AnimOnly.exe 0x419DCB, NiStream.cpp).
 // FUNCTION: STBC 0x817320
 NiObject *NiStream::GetLinkObject( unsigned int index ) {
 	NiObject *linkID = linkIDs.GetAt( index );
-	unsigned int hashIndex = HashFunction( (unsigned int)linkID );
+	unsigned int hashIndex = HashFunction( linkID );
 	NiLinkIDItem *item = hash[hashIndex];
 	while ( item && item->linkID != linkID ) {
 		item = item->next;
@@ -364,7 +364,7 @@ The loaded object saved under linkID; NULL when there is none.
 */
 // FUNCTION: STBC 0x8173A0
 NiObject *NiStream::GetObjectFromLinkID( NiObject *linkID ) {
-	unsigned int index = HashFunction( (unsigned int)linkID );
+	unsigned int index = HashFunction( linkID );
 	NiLinkIDItem *item = hash[index];
 	while ( item ) {
 		if ( linkID == item->linkID ) {
@@ -1025,6 +1025,18 @@ void NiStream::SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map ) {
 		ownsImagePalette = true;
 		imagePalette = new NiTStringMap<NiPointer<NiImage> >;
 	}
+}
+
+/*
+================
+NiStream::GetImagePalette
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x818BD0
+const NiTStringMap<NiPointer<NiImage> > *NiStream::GetImagePalette() const {
+	return imagePalette;
 }
 
 /*

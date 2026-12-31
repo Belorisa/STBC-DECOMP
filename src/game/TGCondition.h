@@ -39,23 +39,35 @@ public:
 	virtual			~TGCondition( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00701090 ?GetObjType@TGCondition@@UAEHXZ @game/TGCondition
+	virtual int		GetObjType( void ) { return CT_TG_CONDITION; }
+	// Derived classes inline it into their own IsTypeOf (ConditionScript's,
+	// 0x442010).
+	// FUNCTION: STBC 0x007010a0 ?IsTypeOf@TGCondition@@UAE_NH@Z @game/TGCondition
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_CONDITION ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00442f90 ?FixUpPointers@TGCondition@@UAE_NXZ
+	// FUNCTION: STBC 0x00442f90 ?FixUpPointers@TGCondition@@UAE_NXZ @game/UtopiaModule
 	virtual bool	FixUpPointers( void ) { return true; }
-	// FUNCTION: STBC 0x00442fa0 ?PostFixUp@TGCondition@@UAEXXZ
+	// FUNCTION: STBC 0x00442fa0 ?PostFixUp@TGCondition@@UAEXXZ @game/UtopiaModule
 	virtual void	PostFixUp( void ) {}
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x007010c0 ?GetClassNameA@TGCondition@@UAEPADXZ @game/TGCondition
+	virtual char *	GetClassName( void ) { return "TGCondition"; }
+	// FUNCTION: STBC 0x007010d0 ?GetSwigTypeName@TGCondition@@UAEPADXZ @game/TGCondition
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGCondition"; }
+	// FUNCTION: STBC 0x007010e0 ?GetPythonClassName@TGCondition@@UAEPADXZ @game/TGCondition
+	virtual char *	GetPythonClassName( void ) { return "TGConditionPtr"; }
 
 	// Tells every handler when the status changes.
 	virtual void	SetStatus( bool status_ );
-	// FUNCTION: STBC 0x48CBC0 ?SetActive@TGCondition@@UAEXXZ
+	// FUNCTION: STBC 0x48CBC0 ?SetActive@TGCondition@@UAEXXZ @game/OptimizedTorpsReady
 	virtual void	SetActive( void ) { active = true; }
-	// FUNCTION: STBC 0x48CBD0 ?SetInactive@TGCondition@@UAEXXZ
+	// FUNCTION: STBC 0x48CBD0 ?SetInactive@TGCondition@@UAEXXZ @game/OptimizedTorpsReady
 	virtual void	SetInactive( void ) { active = false; }
 
 	static TGCondition *	Cast( TGObject * );
@@ -76,22 +88,8 @@ protected:
 	int				numHandlers;			// 0x0C
 	int				maxHandlers;			// 0x10 the array's size; doubles when full
 	TGConditionHandler **	handlers;		// 0x14 not owned; the handlers own the condition
+
+	static const int	INITIAL_HANDLERS;	// the array's first size; retail keeps it at 0x896778, unread (invented name)
 };
-
-/*
-================
-TGCondition::IsTypeOf
-
-Derived classes inline it into their own IsTypeOf (ConditionScript's,
-0x442010).
-================
-*/
-// FUNCTION: STBC 0x007010a0 @game/TGCondition
-inline bool TGCondition::IsTypeOf( int type ) {
-	if ( type == CT_TG_CONDITION ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGCONDITION_H__ */

@@ -6,3 +6,4 @@
 {"date": "2026-11-22", "kind": "score", "lane": "sub80-b2", "commit": "c743ec68c7", "from": 60.2, "to": 100.0, "status": "MATCH-PENDING"}
 {"date": "2026-11-25", "kind": "try", "lane": "pending-evidence", "by": "opus", "from": 100.0, "to": 100.0, "how": "pending-evidence-3: sibling fn --build all: demo and 1.0 byte-identical; as 0x6C3440. Would settle: a sibling calling AddUser out of line"}
 {"date": "2026-12-02", "kind": "rename", "lane": "names-tgsortedlist", "by": "opus", "from": 100.0, "to": 100.0, "how": "entries.GetItem (was SortedArray::Get; the template is TGSortedList)"}
+{"date": "2026-12-30", "kind": "try", "lane": "plaintests-236", "by": "opus", "from": 100.0, "to": 100.0, "how": "plaintests-236, plain pointer tests (2 own tuples less a test) with the pending element taken out: users++ in place 60.2; own cost 186, under the budget floor. 1 variant. Source unchanged, still pending.", "wall": "inline"}

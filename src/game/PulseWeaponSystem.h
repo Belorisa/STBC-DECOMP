@@ -31,14 +31,25 @@ public:
 	virtual			~PulseWeaponSystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005773d0 ?GetObjType@PulseWeaponSystem@@UAEHXZ @game/PulseWeaponSystem
+	virtual int		GetObjType( void ) { return CT_PULSE_WEAPON_SYSTEM; }
+	// FUNCTION: STBC 0x005773e0 ?IsTypeOf@PulseWeaponSystem@@UAE_NH@Z @game/PulseWeaponSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PULSE_WEAPON_SYSTEM ) {
+			return true;
+		}
+		return WeaponSystem::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00577440 ?GetClassNameA@PulseWeaponSystem@@UAEPADXZ @game/PulseWeaponSystem
+	virtual char *	GetClassName( void ) { return "PulseWeaponSystem"; }
+	// FUNCTION: STBC 0x00577450 ?GetSwigTypeName@PulseWeaponSystem@@UAEPADXZ @game/PulseWeaponSystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_PulseWeaponSystem"; }
+	// FUNCTION: STBC 0x00577460 ?GetPythonClassName@PulseWeaponSystem@@UAEPADXZ @game/PulseWeaponSystem
+	virtual char *	GetPythonClassName( void ) { return "PulseWeaponSystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00577470 ?GetClassHandlers@PulseWeaponSystem@@UAEPAVTGEventHandlerTable@@XZ @game/PulseWeaponSystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -50,18 +61,5 @@ public:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PulseWeaponSystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005773e0
-inline bool PulseWeaponSystem::IsTypeOf( int type ) {
-	if ( type == CT_PULSE_WEAPON_SYSTEM ) {
-		return true;
-	}
-	return WeaponSystem::IsTypeOf( type );
-}
 
 #endif /* !__PULSEWEAPONSYSTEM_H__ */

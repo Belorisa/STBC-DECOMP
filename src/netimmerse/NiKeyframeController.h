@@ -27,6 +27,12 @@
 // FUNCTION: STBC 0x007937d0 ??_GNiKeyframeController@@UAEPAXI@Z @netimmerse/NiKeyframeController
 class NiKeyframeController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x7937C0 ?GetRTTI@NiKeyframeController@@UBEPBVNiRTTI@@XZ @netimmerse/NiKeyframeController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiKeyframeController );
+public:
+
 	/*
 	================
 	NiKeyframeController::LinkRecord
@@ -37,18 +43,13 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007937f0 ??_GLinkRecord@NiKeyframeController@@UAEPAXI@Z @netimmerse/NiKeyframeController
+	// FUNCTION: STBC 0x793810 ??1LinkRecord@NiKeyframeController@@UAE@XZ @netimmerse/NiKeyframeController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
 		NiKeyframeData *		dataLinkID;
 	};
-
-	// FUNCTION: STBC 0x7937C0 ?GetRTTI@NiKeyframeController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -109,6 +110,13 @@ public:
 								return 0;
 							}
 
+	// the data's key counts, 0 without data (Gamebryo lineage names). Retail has
+	// no caller; the SDK's STBCExporter.dlu expands the three in one test, each
+	// asking for the data again (0x1001CC78)
+	unsigned int			GetNumRotKeys() const;
+	unsigned int			GetNumPosKeys() const;
+	unsigned int			GetNumScaleKeys() const;
+
 	// the key times bound the controller's time (Gamebryo lineage name)
 	void					ResetTimeExtrema();
 
@@ -130,8 +138,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiKeyframeController *dest );
-
 	unsigned int			lastRotIndex;	// the keys the last update found
 	unsigned int			lastPosIndex;
 	unsigned int			lastScaleIndex;
@@ -139,5 +145,46 @@ protected:
 };
 
 NiRegisterStream( NiKeyframeController );
+
+/*
+================
+NiKeyframeController::GetNumRotKeys
+================
+*/
+inline unsigned int NiKeyframeController::GetNumRotKeys() const {
+	return data ? data->GetNumRotKeys() : 0;
+}
+
+/*
+================
+NiKeyframeController::GetNumPosKeys
+================
+*/
+inline unsigned int NiKeyframeController::GetNumPosKeys() const {
+	return data ? data->GetNumPosKeys() : 0;
+}
+
+/*
+================
+NiKeyframeController::GetNumScaleKeys
+================
+*/
+inline unsigned int NiKeyframeController::GetNumScaleKeys() const {
+	return data ? data->GetNumScaleKeys() : 0;
+}
+
+/*
+================
+NiKeyframeController::TargetIsRequiredType
+
+The target must be an NiAVObject. The test is NetImmerse 3.1's
+NiIsKindOf( NiAVObject, target ), a null test around the member IsKindOf
+(AnimOnly.exe 0x4784A0).
+================
+*/
+// FUNCTION: STBC 0x793840 ?TargetIsRequiredType@NiKeyframeController@@UBE_NXZ @netimmerse/NiKeyframeController
+inline bool NiKeyframeController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIKEYFRAMECONTROLLER_H__ */

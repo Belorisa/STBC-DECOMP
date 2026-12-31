@@ -30,16 +30,16 @@ int		LineSphereIntersect( const NiPoint3 &start, const NiPoint3 &direction, cons
 
 class TGPoint3 : public NiPoint3 {
 public:
+	// FUNCTION: STBC 0x0045c190 ??0TGPoint3@@QAE@XZ @game/TGMatrix3
 				TGPoint3( void ) {}
 				TGPoint3( float x_, float y_, float z_ ) { x = x_; y = y_; z = z_; }
-	// Called out of line by the SWIG wrappers that pass a TGPoint3 by value and
-	// by TractorBeamProjector::CalculateRoughDirection's return.
-	// FUNCTION: STBC 0x00581f20 ??0TGPoint3@@QAE@ABV0@@Z @game/TractorBeamProjector
-				TGPoint3( const TGPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
-	// FUNCTION: STBC 0x00429650 ??0TGPoint3@@QAE@ABVNiPoint3@@@Z @game/TractorBeamProjector
-				TGPoint3( const NiPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
+				TGPoint3( const TGPoint3 &pt );
+	// The destructor stands before the conversion: retail keeps the copies in
+	// this order (0x429640, 0x429650).
 	// FUNCTION: STBC 0x00429640 ??1TGPoint3@@QAE@XZ @game/CameraMode
 				~TGPoint3( void ) {}
+	// FUNCTION: STBC 0x00429650 ??0TGPoint3@@QAE@ABVNiPoint3@@@Z @game/CameraMode
+				TGPoint3( const NiPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
 	// Written out member by member like the constructors: ShipClass::SetupProperty
 	// calls this copy out of line for the torpedo tube's axes where the implicit
 	// assignment (forwarding to NiPoint3's, a cheaper inline) would be expanded.
@@ -94,15 +94,16 @@ public:
 bool		TGPoint3_SaveInstance( struct _object *instance, struct _object **state );
 bool		TGPoint3_LoadInstance( struct _object *instance, struct _object *state );
 
-// The model axes GetModel* return; the names are invented. Their exit
-// destructors are unguarded, so they are namespace-scope constants, not
-// class statics.
-extern const TGPoint3	MODEL_FORWARD;
-extern const TGPoint3	MODEL_BACKWARD;
-extern const TGPoint3	MODEL_UP;
-extern const TGPoint3	MODEL_DOWN;
-extern const TGPoint3	MODEL_RIGHT;
-extern const TGPoint3	MODEL_LEFT;
+// The model axes GetModel* return, named after the SWIG strings
+// (TGPoint3_GetModelForward) in the scripts' g_k form; all six names fit
+// retail's .bss order. Their exit destructors are unguarded, so they are
+// namespace-scope constants, not class statics.
+extern const TGPoint3	g_kModelForward;
+extern const TGPoint3	g_kModelBackward;
+extern const TGPoint3	g_kModelUp;
+extern const TGPoint3	g_kModelDown;
+extern const TGPoint3	g_kModelRight;
+extern const TGPoint3	g_kModelLeft;
 
 /*
 ================
@@ -111,9 +112,9 @@ TGPoint3::GetModelForward
 Several units emit a copy; the linker kept one of another unit.
 ================
 */
-// FUNCTION: STBC 0x00434cd0
+// FUNCTION: STBC 0x00434cd0 @game/LightObjectClass
 inline TGPoint3 TGPoint3::GetModelForward( void ) {
-	return MODEL_FORWARD;
+	return g_kModelForward;
 }
 
 /*
@@ -121,9 +122,9 @@ inline TGPoint3 TGPoint3::GetModelForward( void ) {
 TGPoint3::GetModelBackward
 ================
 */
-// FUNCTION: STBC 0x005ed6d0
+// FUNCTION: STBC 0x005ed6d0 @game/AppWrap
 inline TGPoint3 TGPoint3::GetModelBackward( void ) {
-	return MODEL_BACKWARD;
+	return g_kModelBackward;
 }
 
 /*
@@ -133,9 +134,9 @@ TGPoint3::GetModelUp
 Several units emit a copy; the linker kept one of another unit.
 ================
 */
-// FUNCTION: STBC 0x005022e0
+// FUNCTION: STBC 0x005022e0 @game/MapWindow
 inline TGPoint3 TGPoint3::GetModelUp( void ) {
-	return MODEL_UP;
+	return g_kModelUp;
 }
 
 /*
@@ -143,9 +144,9 @@ inline TGPoint3 TGPoint3::GetModelUp( void ) {
 TGPoint3::GetModelDown
 ================
 */
-// FUNCTION: STBC 0x005ed7c0
+// FUNCTION: STBC 0x005ed7c0 @game/AppWrap
 inline TGPoint3 TGPoint3::GetModelDown( void ) {
-	return MODEL_DOWN;
+	return g_kModelDown;
 }
 
 /*
@@ -155,9 +156,9 @@ TGPoint3::GetModelRight
 Several units emit a copy; the linker kept one of another unit.
 ================
 */
-// FUNCTION: STBC 0x00502310
+// FUNCTION: STBC 0x00502310 @game/MapWindow
 inline TGPoint3 TGPoint3::GetModelRight( void ) {
-	return MODEL_RIGHT;
+	return g_kModelRight;
 }
 
 /*
@@ -165,9 +166,9 @@ inline TGPoint3 TGPoint3::GetModelRight( void ) {
 TGPoint3::GetModelLeft
 ================
 */
-// FUNCTION: STBC 0x005ed8b0
+// FUNCTION: STBC 0x005ed8b0 @game/AppWrap
 inline TGPoint3 TGPoint3::GetModelLeft( void ) {
-	return MODEL_LEFT;
+	return g_kModelLeft;
 }
 
 /*
@@ -175,10 +176,9 @@ inline TGPoint3 TGPoint3::GetModelLeft( void ) {
 TGPoint3::Cross
 ================
 */
-// FUNCTION: STBC 0x0045c1a0
+// FUNCTION: STBC 0x0045c1a0 @game/TGMatrix3
 inline TGPoint3 TGPoint3::Cross( const TGPoint3 &pt ) const {
-	TGPoint3 cross( y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x );
-	return cross;
+	return NiPoint3::Cross( pt );
 }
 
 /*
@@ -192,6 +192,22 @@ The cross product scaled to unit length, or zero when it is shorter than
 // FUNCTION: STBC 0x00581e60 ?UnitCross@TGPoint3@@QBE?AV1@ABV1@@Z @game/TractorBeamProjector
 inline TGPoint3 TGPoint3::UnitCross( const TGPoint3 &pt ) const {
 	return NiPoint3::UnitCross( pt );
+}
+
+/*
+================
+TGPoint3::TGPoint3
+
+Called out of line by the SWIG wrappers that pass a TGPoint3 by value and
+by TractorBeamProjector::CalculateRoughDirection's return. Defined last:
+retail keeps the copy behind UnitCross's (0x581E60, 0x581F20).
+================
+*/
+// FUNCTION: STBC 0x00581f20 ??0TGPoint3@@QAE@ABV0@@Z @game/TractorBeamProjector
+inline TGPoint3::TGPoint3( const TGPoint3 &pt ) {
+	x = pt.x;
+	y = pt.y;
+	z = pt.z;
 }
 
 #endif /* !__TGPOINT3_H__ */

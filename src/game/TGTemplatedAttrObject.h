@@ -25,22 +25,33 @@
 #define TGTEMPLATEDATTROBJECT_TYPE	4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006f2620 ??_GTGTemplatedAttrObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x006f2620 ??_GTGTemplatedAttrObject@@UAEPAXI@Z @game/TGTemplatedAttrObject
 class TGTemplatedAttrObject : public TGAttrObject {
 public:
 					TGTemplatedAttrObject( long id = 0 );
 	virtual			~TGTemplatedAttrObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006f25b0 ?GetObjType@TGTemplatedAttrObject@@UAEHXZ @game/TGTemplatedAttrObject
+	virtual int		GetObjType( void ) { return TGTEMPLATEDATTROBJECT_TYPE; }
+	// TGEventHandlerObject inlines it into its own.
+	// FUNCTION: STBC 0x006f25c0 ?IsTypeOf@TGTemplatedAttrObject@@UAE_NH@Z @game/TGTemplatedAttrObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGTEMPLATEDATTROBJECT_TYPE ) {
+			return true;
+		}
+		return TGAttrObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006f25f0 ?GetClassNameA@TGTemplatedAttrObject@@UAEPADXZ @game/TGTemplatedAttrObject
+	virtual char *	GetClassName( void ) { return "TGTemplatedAttrObject"; }
+	// FUNCTION: STBC 0x006f2600 ?GetSwigTypeName@TGTemplatedAttrObject@@UAEPADXZ @game/TGTemplatedAttrObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGTemplatedAttrObject"; }
+	// FUNCTION: STBC 0x006f2610 ?GetPythonClassName@TGTemplatedAttrObject@@UAEPADXZ @game/TGTemplatedAttrObject
+	virtual char *	GetPythonClassName( void ) { return "TGTemplatedAttrObjectPtr"; }
 
 	// TGAttrObject
 	virtual bool	LookupAttrValue( AttrType type, float *value );
@@ -54,20 +65,5 @@ public:
 protected:
 	TGAttrObject *	templateObject;			// 0x0C the object's ID between UnSerialize and PostFixUp
 };
-
-/*
-================
-TGTemplatedAttrObject::IsTypeOf
-
-TGEventHandlerObject inlines it into its own.
-================
-*/
-// FUNCTION: STBC 0x006f25c0
-inline bool TGTemplatedAttrObject::IsTypeOf( int type ) {
-	if ( type == TGTEMPLATEDATTROBJECT_TYPE ) {
-		return true;
-	}
-	return TGAttrObject::IsTypeOf( type );
-}
 
 #endif /* !__TGTEMPLATEDATTROBJECT_H__ */

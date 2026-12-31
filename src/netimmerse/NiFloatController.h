@@ -23,9 +23,15 @@
 #include "NiFloatData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004db140 ??_GNiFloatController@@UAEPAXI@Z @netimmerse/NiFloatController
+// FUNCTION: STBC 0x004db140 ??_GNiFloatController@@UAEPAXI@Z @game/BlinkingLightUnit
 class NiFloatController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x4DB130 ?GetRTTI@NiFloatController@@UBEPBVNiRTTI@@XZ @game/BlinkingLightUnit
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiFloatController );
+public:
+
 	/*
 	================
 	NiFloatController::LinkRecord
@@ -40,12 +46,6 @@ public:
 
 		NiFloatData *			dataLinkID;
 	};
-
-	// FUNCTION: STBC 0x4DB130 ?GetRTTI@NiFloatController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -83,8 +83,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiFloatController *dest );
-
 	unsigned int			lastIndex;	// the key the last update found
 	NiPointer<NiFloatData>	data;
 };

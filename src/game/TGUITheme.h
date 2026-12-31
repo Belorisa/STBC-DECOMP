@@ -31,7 +31,7 @@
 
 class TGStream;
 
-// FUNCTION: STBC 0x00745cb0 ??_GTGUITheme@@UAEPAXI@Z
+// FUNCTION: STBC 0x00745cb0 ??_GTGUITheme@@UAEPAXI@Z @game/TGUITheme
 class TGUITheme {
 public:
 					TGUITheme( void ) {}		// for UnSerialize, which sets every member

@@ -9,28 +9,28 @@
 #include "renderer/NiRender.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eda20 _$E64
-// FUNCTION: STBC 0x007eda60 _$E72
-// FUNCTION: STBC 0x007eda90 _$E76
-// FUNCTION: STBC 0x007edaa0 _$E83
-// FUNCTION: STBC 0x007edab0 _$E96
-// FUNCTION: STBC 0x007edac0 _$E100
-// FUNCTION: STBC 0x007edad0 _$E104
-// FUNCTION: STBC 0x007edae0 _$E108
-// FUNCTION: STBC 0x007edaf0 _$E112
-// FUNCTION: STBC 0x007edb00 _$E127
-// FUNCTION: STBC 0x007edb10 _$E132
-// FUNCTION: STBC 0x007edb20 _$E139
+// FUNCTION: STBC 0x007eda20 _$E67
+// FUNCTION: STBC 0x007eda60 _$E75
+// FUNCTION: STBC 0x007eda90 _$E79
+// FUNCTION: STBC 0x007edaa0 _$E86
+// FUNCTION: STBC 0x007edab0 _$E100
+// FUNCTION: STBC 0x007edac0 _$E113
+// FUNCTION: STBC 0x007edad0 _$E117
+// FUNCTION: STBC 0x007edae0 _$E121
+// FUNCTION: STBC 0x007edaf0 _$E125
+// FUNCTION: STBC 0x007edb00 _$E131
+// FUNCTION: STBC 0x007edb10 _$E136
+// FUNCTION: STBC 0x007edb20 _$E145
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eda00 _$E162
+// FUNCTION: STBC 0x007eda00 _$E168
 // FUNCTION: STBC 0x007ed9a0 _$E17
 // FUNCTION: STBC 0x007ed9c0 _$E15
 // FUNCTION: STBC 0x007ed9d0 _$E23
 // FUNCTION: STBC 0x007ed9f0 _$E21
 
-// FUNCTION: STBC 0x007ec9b0 _$E145
-// FUNCTION: STBC 0x007ec9d0 _$E142
+// FUNCTION: STBC 0x007ec9b0 _$E151
+// FUNCTION: STBC 0x007ec9d0 _$E148
 // DATA: STBC 0x9A1A60 ?rtti@NiGeometryData@@2VNiRTTI@@B
 const NiRTTI NiGeometryData::rtti( "NiGeometryData", &NiObject::rtti );
 

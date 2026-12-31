@@ -9,8 +9,9 @@
 	registers the handler names and the Python method
 	TGParagraph.GetCString, and points Python's output at the console; it
 	then adds the classes' handlers and makes the cursor timer. As the game
-	ends it empties the root window and the icon manager. The class and its
-	names are invented.
+	ends it empties the root window and the icon manager.
+	The name fits retail's .bss order as the instance's, g_kTGUIModule;
+	the class's other names are invented.
 
 	Evidence: the one instance at 0x99CF38 is built by 0x725620
 	(TGModule's constructor with the priority 0x80000000, then the vtable
@@ -31,11 +32,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x00725610 ??1TGUIModule@@QAE@XZ
+// FUNCTION: STBC 0x00725610 ??1TGUIModule@@QAE@XZ @game/TGUIModule
 class TGUIModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x00725620 ??0TGUIModule@@QAE@XZ
-					TGUIModule( void ) : TGModule( 0x80000000 ) {}
+					TGUIModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

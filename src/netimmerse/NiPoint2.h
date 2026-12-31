@@ -32,7 +32,7 @@ public:
 					// FUNCTION: STBC 0x46C2A0 ??0NiPoint2@@QAE@ABV0@@Z @game/OBBRoot
 					NiPoint2( const NiPoint2 &pt ) { x = pt.x; y = pt.y; }
 
-	// FUNCTION: STBC 0x4BAF30 ??4NiPoint2@@QAEAAV0@ABV0@@Z @game/FlareController
+	// FUNCTION: STBC 0x4BAF30 ??4NiPoint2@@QAEAAV0@ABV0@@Z @game/VisibleDamageBuilder
 	NiPoint2 &		operator=( const NiPoint2 &pt ) { x = pt.x; y = pt.y; return *this; }
 
 	bool			operator==( const NiPoint2 &pt ) const;
@@ -102,7 +102,7 @@ inline float NiPoint2::operator*( const NiPoint2 &pt ) const {
 	return x * pt.x + y * pt.y;
 }
 
-// FUNCTION: STBC 0x4BAFB0 ??DNiPoint2@@QBE?AV0@M@Z @netimmerse/NiTriBasedGeom
+// FUNCTION: STBC 0x4BAFB0 ??DNiPoint2@@QBE?AV0@M@Z @game/VisibleDamageBuilder
 inline NiPoint2 NiPoint2::operator*( float scalar ) const {
 	NiPoint2 result = *this;
 	result.x *= scalar;

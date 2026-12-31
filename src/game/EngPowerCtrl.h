@@ -38,7 +38,7 @@ class TGKeyboardEvent;
 #define CT_ENG_POWER_CTRL		0x8107
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0054d1f0 ??_GEngPowerCtrl@@UAEPAXI@Z
+// FUNCTION: STBC 0x0054d1f0 ??_GEngPowerCtrl@@UAEPAXI@Z @game/EngPowerCtrl
 class EngPowerCtrl : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -51,22 +51,28 @@ public:
 	virtual			~EngPowerCtrl( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0054d140 ?GetObjType@EngPowerCtrl@@UAEHXZ
+	// FUNCTION: STBC 0x0054d140 ?GetObjType@EngPowerCtrl@@UAEHXZ @game/EngPowerCtrl
 	virtual int		GetObjType( void ) { return CT_ENG_POWER_CTRL; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0054d150 ?IsTypeOf@EngPowerCtrl@@UAE_NH@Z @game/EngPowerCtrl
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ENG_POWER_CTRL ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0054d1b0 ?GetClassName@EngPowerCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x0054d1b0 ?GetClassNameA@EngPowerCtrl@@UAEPADXZ @game/EngPowerCtrl
 	virtual char *	GetClassName( void ) { return "EngPowerCtrl"; }
-	// FUNCTION: STBC 0x0054d1c0 ?GetSwigTypeName@EngPowerCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x0054d1c0 ?GetSwigTypeName@EngPowerCtrl@@UAEPADXZ @game/EngPowerCtrl
 	virtual char *	GetSwigTypeName( void ) { return "_p_EngPowerCtrl"; }
-	// FUNCTION: STBC 0x0054d1d0 ?GetPythonClassName@EngPowerCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x0054d1d0 ?GetPythonClassName@EngPowerCtrl@@UAEPADXZ @game/EngPowerCtrl
 	virtual char *	GetPythonClassName( void ) { return "EngPowerCtrlPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0054d1e0 ?GetClassHandlers@EngPowerCtrl@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0054d1e0 ?GetClassHandlers@EngPowerCtrl@@UAEPAVTGEventHandlerTable@@XZ @game/EngPowerCtrl
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -109,18 +115,5 @@ protected:
 public:
 	static EngPowerCtrl *	Create( float width ) { return new EngPowerCtrl( width ); }	// the SWIG wrapper EngPowerCtrl_Create expands it
 };
-
-/*
-================
-EngPowerCtrl::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0054d150 ?IsTypeOf@EngPowerCtrl@@UAE_NH@Z
-inline bool EngPowerCtrl::IsTypeOf( int type ) {
-	if ( type == CT_ENG_POWER_CTRL ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__ENGPOWERCTRL_H__ */

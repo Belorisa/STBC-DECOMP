@@ -142,7 +142,7 @@ public:
 	// The images loaded for the groups' textures, by path (invented name).
 	// FUNCTION: STBC 0x0072c250 ?GetImages@TGIconManager@@QAEPAV?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@XZ @game/TGIconGroup
 	NiTStringMap<NiPointer<NiImage> > *	GetImages( void ) { return &images; }
-	// FUNCTION: STBC 0x42E6C0 ?GetCamera@TGIconManager@@QAE?AV?$NiPointer@VNiCamera@@@@XZ
+	// FUNCTION: STBC 0x42E6C0 ?GetCamera@TGIconManager@@QAE?AV?$NiPointer@VNiCamera@@@@XZ @game/CameraObjectClass
 	NiPointer<NiCamera>	GetCamera( void ) { return camera; }
 	void	SetCamera( NiCamera *camera_ ) { if ( camera != camera_ ) { camera = camera_; } }
 

@@ -35,7 +35,7 @@ class TGStream;
 #define CT_VIEWSCREEN		0x801A
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00678650 ??_GViewScreenObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x00678650 ??_GViewScreenObject@@UAEPAXI@Z @game/ViewScreenObject
 class ViewScreenObject : public ObjectClass {
 public:
 					ViewScreenObject( char *name );
@@ -43,18 +43,29 @@ public:
 	virtual			~ViewScreenObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006785a0 ?GetObjType@ViewScreenObject@@UAEHXZ @game/ViewScreenObject
+	virtual int		GetObjType( void ) { return CT_VIEWSCREEN; }
+	// FUNCTION: STBC 0x006785b0 ?IsTypeOf@ViewScreenObject@@UAE_NH@Z @game/ViewScreenObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_VIEWSCREEN ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00678610 ?GetClassNameA@ViewScreenObject@@UAEPADXZ @game/ViewScreenObject
+	virtual char *	GetClassName( void ) { return "ViewScreenObject"; }
+	// FUNCTION: STBC 0x00678620 ?GetSwigTypeName@ViewScreenObject@@UAEPADXZ @game/ViewScreenObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_ViewScreenObject"; }
+	// FUNCTION: STBC 0x00678630 ?GetPythonClassName@ViewScreenObject@@UAEPADXZ @game/ViewScreenObject
+	virtual char *	GetPythonClassName( void ) { return "ViewScreenObjectPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00678640 ?GetClassHandlers@ViewScreenObject@@UAEPAVTGEventHandlerTable@@XZ @game/ViewScreenObject
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

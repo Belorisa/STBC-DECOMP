@@ -8,7 +8,7 @@
 #include "NiTriIntersect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0081fff0 _$E36
+// FUNCTION: STBC 0x0081fff0 _$E62
 // FUNCTION: STBC 0x0081ff90 _$E17
 // FUNCTION: STBC 0x0081ffb0 _$E15
 // FUNCTION: STBC 0x0081ffc0 _$E23

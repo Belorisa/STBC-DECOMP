@@ -8,22 +8,22 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe190 _$E57
-// FUNCTION: STBC 0x007fe1a0 _$E61
-// FUNCTION: STBC 0x007fe1b0 _$E65
-// FUNCTION: STBC 0x007fe1c0 _$E69
-// FUNCTION: STBC 0x007fe1d0 _$E73
-// FUNCTION: STBC 0x007fe1e0 _$E78
+// FUNCTION: STBC 0x007fe190 _$E60
+// FUNCTION: STBC 0x007fe1a0 _$E64
+// FUNCTION: STBC 0x007fe1b0 _$E68
+// FUNCTION: STBC 0x007fe1c0 _$E72
+// FUNCTION: STBC 0x007fe1d0 _$E76
+// FUNCTION: STBC 0x007fe1e0 _$E81
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fe110 _$E102
+// FUNCTION: STBC 0x007fe110 _$E105
 // FUNCTION: STBC 0x007fe130 _$E17
 // FUNCTION: STBC 0x007fe150 _$E15
 // FUNCTION: STBC 0x007fe160 _$E23
 // FUNCTION: STBC 0x007fe180 _$E21
 
-// FUNCTION: STBC 0x007fd890 _$E84
-// FUNCTION: STBC 0x007fd8b0 _$E81
+// FUNCTION: STBC 0x007fd890 _$E87
+// FUNCTION: STBC 0x007fd8b0 _$E84
 // DATA: STBC 0x9A20C8 ?rtti@NiFogProperty@@2VNiRTTI@@B
 const NiRTTI NiFogProperty::rtti( "NiFogProperty", &NiProperty::rtti );
 
@@ -35,15 +35,15 @@ NiFogProperty::RegisterLoader
 // FUNCTION: STBC 0x7FD8D0 ?RegisterLoader@NiFogProperty@@SAHXZ
 NiImplementRegister( NiFogProperty )
 
-// FUNCTION: STBC 0x007fda20 _$E90
-// FUNCTION: STBC 0x007fda40 _$E87
+// FUNCTION: STBC 0x007fda20 _$E93
+// FUNCTION: STBC 0x007fda40 _$E90
 // DATA: STBC 0x9A20D0
 NiPointer<NiFogProperty> NiFogProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiFogPropertyInit (DamageTool.exe's name)
+	_NiFogPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -57,9 +57,9 @@ public:
 	~_NiFogPropertyInit() { NiFogProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007fda80 _$E95
-// FUNCTION: STBC 0x007fdb60 _$E93
-static _NiFogPropertyInit init;
+// FUNCTION: STBC 0x007fda80 _$E98
+// FUNCTION: STBC 0x007fdb60 _$E96
+static _NiFogPropertyInit _NiFogPropertyInitObject;
 
 /*
 ================

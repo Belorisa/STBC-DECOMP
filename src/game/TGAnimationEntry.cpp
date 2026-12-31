@@ -23,56 +23,70 @@
 #include "TGAnimTrack.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006cc7e0 _$E192
-// FUNCTION: STBC 0x006cc800 _$E191
+// FUNCTION: STBC 0x006cc7e0 _$E201
+// FUNCTION: STBC 0x006cc800 _$E200
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cc940 _$E151
-// FUNCTION: STBC 0x006cc950 _$E150
+// FUNCTION: STBC 0x006cc940 _$E158
+// FUNCTION: STBC 0x006cc950 _$E157
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006cc5b0 _$E32
-// FUNCTION: STBC 0x006cc5c0 _$E29
-// FUNCTION: STBC 0x006cc5d0 _$E31
-// FUNCTION: STBC 0x006cc5e0 _$E30
-// FUNCTION: STBC 0x006cc5f0 _$E38
-// FUNCTION: STBC 0x006cc600 _$E35
-// FUNCTION: STBC 0x006cc610 _$E37
-// FUNCTION: STBC 0x006cc620 _$E36
+// FUNCTION: STBC 0x006cc5b0 _$E36
+// FUNCTION: STBC 0x006cc5c0 _$E33
+// FUNCTION: STBC 0x006cc5d0 _$E35
+// FUNCTION: STBC 0x006cc5e0 _$E34
+// FUNCTION: STBC 0x006cc5f0 _$E42
+// FUNCTION: STBC 0x006cc600 _$E39
+// FUNCTION: STBC 0x006cc610 _$E41
+// FUNCTION: STBC 0x006cc620 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cc6e0 _$E54
-// FUNCTION: STBC 0x006cc6f0 _$E53
-// FUNCTION: STBC 0x006cc700 _$E68
-// FUNCTION: STBC 0x006cc710 _$E67
-// FUNCTION: STBC 0x006cc7b0 _$E77
-// FUNCTION: STBC 0x006cc7c0 _$E76
-// FUNCTION: STBC 0x006cc810 _$E109
-// FUNCTION: STBC 0x006cc820 _$E108
-// FUNCTION: STBC 0x006cc830 _$E113
-// FUNCTION: STBC 0x006cc840 _$E112
-// FUNCTION: STBC 0x006cc880 _$E117
-// FUNCTION: STBC 0x006cc890 _$E116
-// FUNCTION: STBC 0x006cc8a0 _$E121
-// FUNCTION: STBC 0x006cc8b0 _$E120
-// FUNCTION: STBC 0x006cc8c0 _$E125
-// FUNCTION: STBC 0x006cc8d0 _$E124
-// FUNCTION: STBC 0x006cc8e0 _$E129
-// FUNCTION: STBC 0x006cc8f0 _$E128
-// FUNCTION: STBC 0x006cc900 _$E133
-// FUNCTION: STBC 0x006cc910 _$E132
-// FUNCTION: STBC 0x006cc920 _$E146
-// FUNCTION: STBC 0x006cc930 _$E145
-// FUNCTION: STBC 0x006cc960 _$E155
-// FUNCTION: STBC 0x006cc970 _$E154
-// FUNCTION: STBC 0x006cc980 _$E161
-// FUNCTION: STBC 0x006cc990 _$E160
-// FUNCTION: STBC 0x006cc9a0 _$E165
-// FUNCTION: STBC 0x006cc9b0 _$E164
-// FUNCTION: STBC 0x006cc9c0 _$E172
-// FUNCTION: STBC 0x006cc9d0 _$E171
-// FUNCTION: STBC 0x006cc9e0 _$E185
-// FUNCTION: STBC 0x006cc9f0 _$E184
+// FUNCTION: STBC 0x006cc6e0 _$E84
+// FUNCTION: STBC 0x006cc6f0 _$E83
+// FUNCTION: STBC 0x006cc700 _$E98
+// FUNCTION: STBC 0x006cc710 _$E97
+// FUNCTION: STBC 0x006cc7b0 _$E107
+// FUNCTION: STBC 0x006cc7c0 _$E106
+// FUNCTION: STBC 0x006cc810 _$E116
+// FUNCTION: STBC 0x006cc820 _$E115
+// FUNCTION: STBC 0x006cc830 _$E120
+// FUNCTION: STBC 0x006cc840 _$E119
+// FUNCTION: STBC 0x006cc880 _$E124
+// FUNCTION: STBC 0x006cc890 _$E123
+// FUNCTION: STBC 0x006cc8a0 _$E128
+// FUNCTION: STBC 0x006cc8b0 _$E127
+// FUNCTION: STBC 0x006cc8c0 _$E141
+// FUNCTION: STBC 0x006cc8d0 _$E140
+// FUNCTION: STBC 0x006cc8e0 _$E145
+// FUNCTION: STBC 0x006cc8f0 _$E144
+// FUNCTION: STBC 0x006cc900 _$E149
+// FUNCTION: STBC 0x006cc910 _$E148
+// FUNCTION: STBC 0x006cc920 _$E153
+// FUNCTION: STBC 0x006cc930 _$E152
+// FUNCTION: STBC 0x006cc960 _$E162
+// FUNCTION: STBC 0x006cc970 _$E161
+// FUNCTION: STBC 0x006cc980 _$E168
+// FUNCTION: STBC 0x006cc990 _$E167
+// FUNCTION: STBC 0x006cc9a0 _$E172
+// FUNCTION: STBC 0x006cc9b0 _$E171
+// FUNCTION: STBC 0x006cc9c0 _$E179
+// FUNCTION: STBC 0x006cc9d0 _$E178
+// FUNCTION: STBC 0x006cc9e0 _$E193
+// FUNCTION: STBC 0x006cc9f0 _$E192
+
+/*
+================
+TGAnimationEntry::TGAnimationEntry
+
+An entry without a name. Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x006ca860 ??0TGAnimationEntry@@QAE@XZ
+TGAnimationEntry::TGAnimationEntry( void ) {
+	name = NULL;
+	special = false;
+	movesPelvis = false;
+}
 
 /*
 ================
@@ -157,6 +171,7 @@ copied and that is named "Bip01" makes the animation move the pelvis.
 ================
 */
 // FUNCTION: STBC 0x006cab00 ?AddNode@TGAnimationEntry@@QAEXPAVNiAVObject@@@Z
+// PARKED: declaration count: moved by <windows.h> in NiSystem.h; source unchanged since it was exact
 void TGAnimationEntry::AddNode( NiAVObject *object ) {
 	TGNodeAnimation *node = NULL;
 	unsigned int i;

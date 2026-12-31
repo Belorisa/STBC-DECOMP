@@ -49,7 +49,7 @@ struct WeaponChargeChecks {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0054b040 ??_GWeaponsDisplay@@UAEPAXI@Z
+// FUNCTION: STBC 0x0054b040 ??_GWeaponsDisplay@@UAEPAXI@Z @game/WeaponsDisplay
 class WeaponsDisplay : public STStylizedWindow {
 public:
 					WeaponsDisplay( float width, float height );
@@ -61,20 +61,26 @@ public:
 	virtual			~WeaponsDisplay( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0054af80 ?GetObjType@WeaponsDisplay@@UAEHXZ
+	// FUNCTION: STBC 0x0054af80 ?GetObjType@WeaponsDisplay@@UAEHXZ @game/WeaponsDisplay
 	virtual int		GetObjType( void ) { return CT_WEAPONS_DISPLAY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0054af90 ?IsTypeOf@WeaponsDisplay@@UAE_NH@Z @game/WeaponsDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPONS_DISPLAY ) {
+			return true;
+		}
+		return STStylizedWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0054b000 ?GetClassName@WeaponsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054b000 ?GetClassNameA@WeaponsDisplay@@UAEPADXZ @game/WeaponsDisplay
 	virtual char *	GetClassName( void ) { return "WeaponsDisplay"; }
-	// FUNCTION: STBC 0x0054b010 ?GetSwigTypeName@WeaponsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054b010 ?GetSwigTypeName@WeaponsDisplay@@UAEPADXZ @game/WeaponsDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_WeaponsDisplay"; }
-	// FUNCTION: STBC 0x0054b020 ?GetPythonClassName@WeaponsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x0054b020 ?GetPythonClassName@WeaponsDisplay@@UAEPADXZ @game/WeaponsDisplay
 	virtual char *	GetPythonClassName( void ) { return "WeaponsDisplayPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0054b030 ?GetClassHandlers@WeaponsDisplay@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0054b030 ?GetClassHandlers@WeaponsDisplay@@UAEPAVTGEventHandlerTable@@XZ @game/WeaponsDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// The class's handler table, for the module that links the tables (invented name).

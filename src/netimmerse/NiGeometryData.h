@@ -35,11 +35,11 @@
 // FUNCTION: STBC 0x007eda40 ??_GNiGeometryData@@UAEPAXI@Z @netimmerse/NiGeometryData
 class NiGeometryData : public NiObject {
 public:
-	// FUNCTION: STBC 0x007EDA30 ?GetRTTI@NiGeometryData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x007EDA30 ?GetRTTI@NiGeometryData@@UBEPBVNiRTTI@@XZ @netimmerse/NiGeometryData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiGeometryData );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -53,14 +53,11 @@ public:
 
 	// the vertices in use (Gamebryo lineage names; no class here keeps a
 	// separate active count)
-	// FUNCTION: STBC 0x007EDA70 ?SetActiveVertexCount@NiGeometryData@@UAEXG@Z
-	virtual void			SetActiveVertexCount( unsigned short count ) {}
-	// FUNCTION: STBC 0x007EDA80 ?GetActiveVertexCount@NiGeometryData@@UBEGXZ
-	virtual unsigned short	GetActiveVertexCount() const { return vertexCount; }
+	virtual void			SetActiveVertexCount( unsigned short count );
+	virtual unsigned short	GetActiveVertexCount() const;
 	virtual void			CalculateNormals() = 0;	// Gamebryo lineage name: NiTriShapeData's (0x821440) builds the normals from the triangles
 	// (name: DamageTool.exe 0x445BC0)
-	// FUNCTION: STBC 0x4FB450 ?UpdateModelData@NiGeometryData@@UAEXXZ
-	virtual void			UpdateModelData() {}
+	virtual void			UpdateModelData();
 
 protected:
 							NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ );
@@ -69,19 +66,18 @@ public:
 
 	unsigned short			GetVertexCount() const;
 	unsigned short			GetTextureSets() const;
-	void					SetTextureSets( unsigned short sets ) { textureSets = sets; }
+	void					SetTextureSets( unsigned short sets );
 	unsigned short			GetID() const;
 	unsigned short			GetRevisionID() const;
-	void					SetRevisionID( unsigned short revisionID_ ) { revisionID = revisionID_; }	// Gamebryo lineage name
+	void					SetRevisionID( unsigned short revisionID_ );	// Gamebryo lineage name
 	// whether the data never changes: revision 0 (name invented, after
 	// Gamebryo's STATIC consistency; AnimOnly.exe 0x513FC0, which
 	// NiDirect3D.cpp's vertex buffer cache calls)
-	bool					IsStatic() const { return revisionID == 0; }
+	bool					IsStatic() const;
 	// marks the data changed: the next revision, skipping 0, which means
 	// the data never changes (name invented, after the Gamebryo lineage's
 	// revision ID)
-	// FUNCTION: STBC 0x004d9050 ?IncRevisionID@NiGeometryData@@QAEXXZ @game/AnimatedTriShapeParticles
-	void					IncRevisionID() { if ( ++revisionID == 0 ) { revisionID = 1; } }
+	void					IncRevisionID();
 	void					SetBound( const NiBound &bound_ );	// Gamebryo lineage name (AnimOnly.exe 0x4522C0)
 	const NiBound &			GetBound() const;
 	NiBound &				GetBound();
@@ -118,8 +114,6 @@ protected:
 	// bound's flag directly after building the shape
 	friend class DisruptorGraphic;
 
-	void					CopyMembers( NiGeometryData *dest );
-
 	unsigned short			vertexCount;
 	unsigned short			textureSets;	// texture coordinate sets: vertexCount coordinates each
 	NiBound					bound;			// model bound of the positions
@@ -137,6 +131,73 @@ protected:
 };
 
 NiRegisterStream( NiGeometryData );
+
+/*
+================
+NiGeometryData::SetActiveVertexCount
+================
+*/
+// FUNCTION: STBC 0x007EDA70 ?SetActiveVertexCount@NiGeometryData@@UAEXG@Z @netimmerse/NiGeometryData
+inline void NiGeometryData::SetActiveVertexCount( unsigned short count ) {
+}
+
+/*
+================
+NiGeometryData::GetActiveVertexCount
+================
+*/
+// FUNCTION: STBC 0x007EDA80 ?GetActiveVertexCount@NiGeometryData@@UBEGXZ @netimmerse/NiGeometryData
+inline unsigned short NiGeometryData::GetActiveVertexCount() const {
+	return vertexCount;
+}
+
+/*
+================
+NiGeometryData::UpdateModelData
+================
+*/
+// FUNCTION: STBC 0x4FB450 ?UpdateModelData@NiGeometryData@@UAEXXZ @game/TriShapeParticles
+inline void NiGeometryData::UpdateModelData() {
+}
+
+/*
+================
+NiGeometryData::SetTextureSets
+================
+*/
+inline void NiGeometryData::SetTextureSets( unsigned short sets ) {
+	textureSets = sets;
+}
+
+/*
+================
+NiGeometryData::SetRevisionID
+================
+*/
+inline void NiGeometryData::SetRevisionID( unsigned short revisionID_ ) {
+	revisionID = revisionID_;
+}
+
+/*
+================
+NiGeometryData::IsStatic
+================
+*/
+inline bool NiGeometryData::IsStatic() const {
+	return revisionID == 0;
+}
+
+/*
+================
+NiGeometryData::IncRevisionID
+================
+*/
+// FUNCTION: STBC 0x004d9050 ?IncRevisionID@NiGeometryData@@QAEXXZ @game/WarpTrail
+inline void NiGeometryData::IncRevisionID() {
+	if ( ++revisionID == 0 ) {
+		revisionID = 1;
+	}
+}
 
 /*
 ================

@@ -28,8 +28,7 @@ class TGStream;
 
 class TGAnimationManagerClass {
 public:
-	// FUNCTION: STBC 0x006c7e40 ??0TGAnimationManagerClass@@QAE@XZ
-					TGAnimationManagerClass( void ) {}
+					TGAnimationManagerClass( void );
 					~TGAnimationManagerClass( void );
 
 	// What an animation does to the model's root node (the SWIG constants

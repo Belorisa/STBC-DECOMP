@@ -79,7 +79,12 @@ public:
 
 	// The order of the player list: by net ID.
 	int		Compare( TGNetPlayer *other ) { return other->netID - netID; }
-	int		CompareKey( int key ) { return key - netID; }
+	int		Compare( int key ) { return key - netID; }
+	// TGSortedList's second key, which a player does not have: every player
+	// compares equal (its instance's copies 0x401880-0x401D30 have the 0
+	// folded in; the arguments' types are invented).
+	int		Compare( int key, void *otherKey ) { return 0; }
+	int		Compare( void *otherKey ) { return 0; }
 
 	TGString		name;				// 0x04 SetName stores it; GetName and GetCName of TGNetwork return it
 	int				connectAddress;		// 0x14 (TGNetPlayer_GetConnectAddress, SetConnectAddress)

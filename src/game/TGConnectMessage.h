@@ -21,7 +21,7 @@
 #define TGCONNECTMESSAGE_TYPE	3
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006be790 ??_GTGConnectMessage@@UAEPAXI@Z
+// FUNCTION: STBC 0x006be790 ??_GTGConnectMessage@@UAEPAXI@Z @game/TGConnectMessage
 class TGConnectMessage : public TGMessage {
 public:
 					TGConnectMessage( void );

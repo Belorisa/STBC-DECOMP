@@ -15,8 +15,7 @@
 #define __SHIPPROPERTY_H__
 
 #include "TGModelProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 // What kind of object a ship property describes (the SWIG constants
 // GENUS_*, 0x904C28).
@@ -34,7 +33,7 @@ enum genus_t {
 // The type ShipProperty::Cast (0x691190) checks.
 #define CT_SHIP_PROPERTY		0x812E
 
-// FUNCTION: STBC 0x00691470 ??_GShipProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00691470 ??_GShipProperty@@UAEPAXI@Z @game/ShipProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ShipProperty : public TGModelProperty {
 public:
@@ -42,20 +41,47 @@ public:
 	virtual			~ShipProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00691300 ?GetObjType@ShipProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00691300 ?GetObjType@ShipProperty@@UAEHXZ @game/ShipProperty
 	virtual int		GetObjType( void ) { return CT_SHIP_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00691310 ?IsTypeOf@ShipProperty@@UAE_NH@Z @game/ShipProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIP_PROPERTY ) {
+			return true;
+		}
+		return TGModelProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00691340 ?GetClassName@ShipProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00691340 ?GetClassNameA@ShipProperty@@UAEPADXZ @game/ShipProperty
 	virtual char *	GetClassName( void ) { return "ShipProperty"; }
-	// FUNCTION: STBC 0x00691350 ?GetSwigTypeName@ShipProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00691350 ?GetSwigTypeName@ShipProperty@@UAEPADXZ @game/ShipProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_ShipProperty"; }
-	// FUNCTION: STBC 0x00691360 ?GetPythonClassName@ShipProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00691360 ?GetPythonClassName@ShipProperty@@UAEPADXZ @game/ShipProperty
 	virtual char *	GetPythonClassName( void ) { return "ShipPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.ShipProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00691370 ?WriteScript@ShipProperty@@UAEXPAVTGStream@@@Z @game/ShipProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.ShipProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -101,18 +127,5 @@ protected:
 	char *			aiString;		// 0x40 owned, "" at first (ShipProperty_SetAIString)
 	char *			deathExplosionSound;	// 0x44 owned, "" at first (ShipProperty_SetDeathExplosionSound)
 };
-
-/*
-================
-ShipProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00691310
-inline bool ShipProperty::IsTypeOf( int type ) {
-	if ( type == CT_SHIP_PROPERTY ) {
-		return true;
-	}
-	return TGModelProperty::IsTypeOf( type );
-}
 
 #endif /* !__SHIPPROPERTY_H__ */

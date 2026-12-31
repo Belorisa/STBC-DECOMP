@@ -42,10 +42,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0070aef0 ?GetObjType@TGMusicFadeEvent@@UAEHXZ @game/TGSoundModule
 	virtual int		GetObjType( void ) { return CT_MUSIC_FADE_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0070af00 ?IsTypeOf@TGMusicFadeEvent@@UAE_NH@Z @game/TGSoundModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MUSIC_FADE_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0070af30 ?GetClassName@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
+	// FUNCTION: STBC 0x0070af30 ?GetClassNameA@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetClassName( void ) { return "TGMusicFadeEvent"; }
 	// FUNCTION: STBC 0x0070af40 ?GetSwigTypeName@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMusicFadeEvent"; }
@@ -77,18 +83,5 @@ protected:
 	float			startPosition;				// 0x38 (name invented, after the accessors)
 	bool			looping;				// 0x3C
 };
-
-/*
-================
-TGMusicFadeEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0070af00 ?IsTypeOf@TGMusicFadeEvent@@UAE_NH@Z @game/TGSoundModule
-inline bool TGMusicFadeEvent::IsTypeOf( int type ) {
-	if ( type == CT_MUSIC_FADE_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGMUSICFADEEVENT_H__ */

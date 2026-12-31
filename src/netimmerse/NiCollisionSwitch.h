@@ -22,10 +22,16 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7F9430 ??_GNiCollisionSwitch@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F9450 ??1NiCollisionSwitch@@UAE@XZ
+// FUNCTION: STBC 0x7F9430 ??_GNiCollisionSwitch@@UAEPAXI@Z @netimmerse/NiCollisionSwitch
+// FUNCTION: STBC 0x7F9450 ??1NiCollisionSwitch@@UAE@XZ @netimmerse/NiCollisionSwitch
 class NiCollisionSwitch : public NiNode {
 public:
+	// FUNCTION: STBC 0x7F9420 ?GetRTTI@NiCollisionSwitch@@UBEPBVNiRTTI@@XZ @netimmerse/NiCollisionSwitch
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiCollisionSwitch );
+public:
+
 	/*
 	================
 	NiCollisionSwitch::LinkRecord
@@ -37,16 +43,10 @@ public:
 	record and stores the vptr 0x8999D0 last.
 	================
 	*/
-	// FUNCTION: STBC 0x7F90B0 ??_GLinkRecord@NiCollisionSwitch@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F90D0 ??1LinkRecord@NiCollisionSwitch@@UAE@XZ
+	// FUNCTION: STBC 0x7F90B0 ??_GLinkRecord@NiCollisionSwitch@@UAEPAXI@Z @netimmerse/NiCollisionSwitch
+	// FUNCTION: STBC 0x7F90D0 ??1LinkRecord@NiCollisionSwitch@@UAE@XZ @netimmerse/NiCollisionSwitch
 	class LinkRecord : public NiNode::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7F9420 ?GetRTTI@NiCollisionSwitch@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -56,8 +56,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 
 							NiCollisionSwitch() { SetPropagate( true ); }
@@ -78,8 +78,6 @@ protected:
 		PROPAGATE_SWITCH_MASK	= 0x0020,
 		PROPAGATE_SWITCH_POS	= 5
 	};
-
-	void					CopyMembers( NiCollisionSwitch *dest );
 };
 
 NiRegisterStream( NiCollisionSwitch );

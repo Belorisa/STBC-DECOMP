@@ -28,11 +28,11 @@
 
 // FUNCTION: STBC 0x004ca980 ??_G?$KeyArray@VNiLinColorKey@@@@UAEPAXI@Z @game/EffectController
 // FUNCTION: STBC 0x004caa30 ??_G?$KeyArray@VNiLinFloatKey@@@@UAEPAXI@Z @game/EffectController
-// FUNCTION: STBC 0x004d3870 ??_G?$KeyArray@VNiLinPosKey@@@@UAEPAXI@Z @game/FlareController
+// FUNCTION: STBC 0x004d3870 ??_G?$KeyArray@VNiLinPosKey@@@@UAEPAXI@Z @game/SparkParticleController
 template <class T>
 class KeyArray {
 public:
-					// retail keeps an out-of-line NiLinFloatKey copy that takes the growth (0x4F35D0, FlareController's unit)
+					// FUNCTION: STBC 0x004f35d0 ??0?$KeyArray@VNiLinFloatKey@@@@QAE@I@Z @game/FlareController
 					KeyArray( unsigned int growBy_ = 1 ) : keys( NULL ), count( 0 ), size( 0 ), growBy( growBy_ ) {}
 					// FUNCTION: STBC 0x004ca900 ??1?$KeyArray@VNiLinColorKey@@@@UAE@XZ @game/EffectController
 					// FUNCTION: STBC 0x004ca930 ??1?$KeyArray@VNiLinFloatKey@@@@UAE@XZ @game/EffectController

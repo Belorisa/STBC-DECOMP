@@ -6,25 +6,25 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f7c20 _$E53
-// FUNCTION: STBC 0x007f7c30 _$E57
-// FUNCTION: STBC 0x007f7c40 _$E61
-// FUNCTION: STBC 0x007f7c70 _$E65
-// FUNCTION: STBC 0x007f7c80 _$E69
-// FUNCTION: STBC 0x007f7c90 _$E91
-// FUNCTION: STBC 0x007f7ca0 _$E96
-// FUNCTION: STBC 0x007f7cb0 _$E100
-// FUNCTION: STBC 0x007f7d00 _$E104
+// FUNCTION: STBC 0x007f7c20 _$E72
+// FUNCTION: STBC 0x007f7c30 _$E76
+// FUNCTION: STBC 0x007f7c40 _$E80
+// FUNCTION: STBC 0x007f7c70 _$E84
+// FUNCTION: STBC 0x007f7c80 _$E88
+// FUNCTION: STBC 0x007f7c90 _$E94
+// FUNCTION: STBC 0x007f7ca0 _$E99
+// FUNCTION: STBC 0x007f7cb0 _$E103
+// FUNCTION: STBC 0x007f7d00 _$E107
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f7c00 _$E118
+// FUNCTION: STBC 0x007f7c00 _$E122
 // FUNCTION: STBC 0x007f7ba0 _$E17
 // FUNCTION: STBC 0x007f7bc0 _$E15
 // FUNCTION: STBC 0x007f7bd0 _$E23
 // FUNCTION: STBC 0x007f7bf0 _$E21
 
-// FUNCTION: STBC 0x007f7280 _$E111
-// FUNCTION: STBC 0x007f72a0 _$E108
+// FUNCTION: STBC 0x007f7280 _$E114
+// FUNCTION: STBC 0x007f72a0 _$E111
 // DATA: STBC 0x9A1E08 ?rtti@NiBone@@2VNiRTTI@@B
 const NiRTTI NiBone::rtti( "NiBone", &NiNode::rtti );
 
@@ -55,13 +55,13 @@ NiBone::NiBone() {
 NiBone::IsRootBone
 
 Written as AnimOnly.exe's debug copy (0x43A319): the parent through
-GetParent and NiIsExactKindOf. The debug copy returns a bool; retail's
-returns an int (xor eax, eax / mov eax, 1 at 0x7F74A2), and its caller
-tests the whole register.
+GetParent and NiIsExactKindOf. It returns a bool there and in
+DamageTool.exe (?IsRootBone@NiBone@@QAE_NXZ, 0x44F5E0, whose bytes are
+retail's): the negation is an int, converted without an instruction.
 ================
 */
 // FUNCTION: STBC 0x7F7490
-int NiBone::IsRootBone() const {
+bool NiBone::IsRootBone() {
 	NiNode *parentNode = GetParent();
 	return !( parentNode && NiIsExactKindOf( NiBone, parentNode ) );
 }

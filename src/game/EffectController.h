@@ -45,11 +45,11 @@ destructor (0x4C9DE0). The member names are invented, after the SWIG
 names of the controller functions that fill them.
 ================
 */
-// FUNCTION: STBC 0x004c9dc0 ??_GEffectControllerData@@UAEPAXI@Z
-// FUNCTION: STBC 0x004c9de0 ??1EffectControllerData@@UAE@XZ
+// FUNCTION: STBC 0x004c9dc0 ??_GEffectControllerData@@UAEPAXI@Z @game/EffectController
+// FUNCTION: STBC 0x004c9de0 ??1EffectControllerData@@UAE@XZ @game/EffectController
 class EffectControllerData : public NiObject {
 public:
-	// FUNCTION: STBC 0x004c9d70 ?GetRTTI@EffectControllerData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004c9d70 ?GetRTTI@EffectControllerData@@UBEPBVNiRTTI@@XZ @game/EffectController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	static const NiRTTI		rtti;
@@ -59,10 +59,10 @@ public:
 	KeyArray<NiLinFloatKey>	sizeKeys;		// 0x30
 };
 
-// FUNCTION: STBC 0x004c9da0 ??_GEffectController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004c9da0 ??_GEffectController@@UAEPAXI@Z @game/EffectController
 class EffectController : public NiTimeController {
 public:
-	// FUNCTION: STBC 0x004c9d80 ?GetRTTI@EffectController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004c9d80 ?GetRTTI@EffectController@@UBEPBVNiRTTI@@XZ @game/EffectController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -79,7 +79,7 @@ public:
 	virtual void			RemoveSizeKey( float time );
 
 	// builds the effect's target; the base builds nothing
-	// FUNCTION: STBC 0x004c9d90 ?CreateTarget@EffectController@@UAEXPAD@Z
+	// FUNCTION: STBC 0x004c9d90 ?CreateTarget@EffectController@@UAEXPAD@Z @game/EffectController
 	virtual void			CreateTarget( char *name ) {}
 	virtual NiAVObject *	GetTargetCast();
 	virtual void			AttachEffect( NiNode *parent );

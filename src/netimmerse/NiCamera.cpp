@@ -5,6 +5,9 @@
 #include <string.h>
 #include <float.h>
 
+// first: retail registers NiAccumulator (0x7EAE40) ahead of NiExtraData
+// (0x7EAE80), and this header alone brings no more than it
+#include "NiAccumulator.h"
 #include "NiCamera.h"
 #include "NiNode.h"
 #include "NiStream.h"
@@ -12,30 +15,30 @@
 #include "NiPoint2.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eae30 _$E53
-// FUNCTION: STBC 0x007eae40 _$E57
-// FUNCTION: STBC 0x007eae80 _$E61
-// FUNCTION: STBC 0x007eaf00 _$E65
-// FUNCTION: STBC 0x007eaf30 _$E69
-// FUNCTION: STBC 0x007eaf40 _$E73
-// FUNCTION: STBC 0x007eb000 _$E95
-// FUNCTION: STBC 0x007eb190 _$E102
-// FUNCTION: STBC 0x007eb1a0 _$E115
-// FUNCTION: STBC 0x007eb1b0 _$E120
-// FUNCTION: STBC 0x007eb1c0 _$E127
-// FUNCTION: STBC 0x007eb1d0 _$E131
-// FUNCTION: STBC 0x007eb1e0 _$E135
-// FUNCTION: STBC 0x007eb270 _$E142
+// FUNCTION: STBC 0x007eae30 _$E56
+// FUNCTION: STBC 0x007eae40 _$E60
+// FUNCTION: STBC 0x007eae80 _$E80
+// FUNCTION: STBC 0x007eaf00 _$E84
+// FUNCTION: STBC 0x007eaf30 _$E88
+// FUNCTION: STBC 0x007eaf40 _$E92
+// FUNCTION: STBC 0x007eb000 _$E98
+// FUNCTION: STBC 0x007eb190 _$E109
+// FUNCTION: STBC 0x007eb1a0 _$E123
+// FUNCTION: STBC 0x007eb1b0 _$E128
+// FUNCTION: STBC 0x007eb1c0 _$E137
+// FUNCTION: STBC 0x007eb1d0 _$E141
+// FUNCTION: STBC 0x007eb1e0 _$E148
+// FUNCTION: STBC 0x007eb270 _$E155
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eb100 _$E162
+// FUNCTION: STBC 0x007eb100 _$E173
 // FUNCTION: STBC 0x007eadd0 _$E17
 // FUNCTION: STBC 0x007eadf0 _$E15
 // FUNCTION: STBC 0x007eae00 _$E23
 // FUNCTION: STBC 0x007eae20 _$E21
 
-// FUNCTION: STBC 0x007e7960 _$E154
-// FUNCTION: STBC 0x007e7980 _$E151
+// FUNCTION: STBC 0x007e7960 _$E164
+// FUNCTION: STBC 0x007e7980 _$E161
 // DATA: STBC 0x9A1908 ?rtti@NiCamera@@2VNiRTTI@@B
 const NiRTTI NiCamera::rtti( "NiCamera", &NiAVObject::rtti );
 
@@ -303,6 +306,18 @@ void NiCamera::UpdateWorldData() {
 	GetBottomPlane( frustum.bottom, planes.GetAt( BOTTOM_PLANE ) );
 
 	WorldToCameraMatrix();
+}
+
+/*
+================
+NiCamera::UpdateWorldBound
+
+The bound moves to the eye point.
+================
+*/
+// FUNCTION: STBC 0x7E8AF0
+void NiCamera::UpdateWorldBound() {
+	worldBound.SetCenter( worldTranslate );
 }
 
 /*

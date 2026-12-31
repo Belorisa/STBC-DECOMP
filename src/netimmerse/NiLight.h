@@ -21,13 +21,21 @@
 #ifndef __NILIGHT_H__
 #define __NILIGHT_H__
 
-#include "NiColor.h"
+// the effect first, as in Gamebryo 1.1.2's NiLight.h: DamageTool.exe's initialiser numbers
+// count NiColor.h's four static members between NiDynamicEffect's registration and NiLight's
 #include "NiDynamicEffect.h"
+#include "NiColor.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007f3db0 ??_GNiLight@@UAEPAXI@Z @netimmerse/NiLight
 class NiLight : public NiDynamicEffect {
 public:
+	// FUNCTION: STBC 0x7F3DA0 ?GetRTTI@NiLight@@UBEPBVNiRTTI@@XZ @netimmerse/NiLight
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiLight );
+public:
+
 	/*
 	================
 	NiLight::LinkRecord
@@ -46,12 +54,6 @@ public:
 	class LinkRecord : public NiDynamicEffect::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x7F3DA0 ?GetRTTI@NiLight@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
-
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
 	virtual void			LinkObject( NiStream &stream );
@@ -67,6 +69,7 @@ public:
 	float					GetDimmer() const { return dimmer; }
 	void					SetDimmer( float dimmer_ ) { dimmer = dimmer_; IncRevisionID(); }
 	const NiColor &			GetAmbientColor() const { return ambient; }
+	// FUNCTION: STBC 0x6623F0 ?SetAmbientColor@NiLight@@QAEXABVNiColor@@@Z @game/BridgeObjectClass
 	void					SetAmbientColor( const NiColor &color ) { ambient = color; IncRevisionID(); }
 	const NiColor &			GetDiffuseColor() const { return diffuse; }
 	void					SetDiffuseColor( const NiColor &color ) { diffuse = color; IncRevisionID(); }
@@ -80,8 +83,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiLight *dest );
-
 	float					dimmer;		// scales the colours
 	NiColor					ambient;
 	NiColor					diffuse;

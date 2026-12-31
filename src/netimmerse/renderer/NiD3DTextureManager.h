@@ -153,9 +153,7 @@ public:
 	int						currentStage;	// the texture stage: index of tables, lockedEntries-textureBytes and ids (AnimOnly.exe 0x531D29, D3DTextureManager.cpp: assert( iStage == m_iCurrentStage ))
 	_DPSetupTexture *		freeEntries;
 	NiTList<_DPSetupTexture *> *	entryBlocks;	// the blocks of 0x20 entries
-	unsigned int			ids[2];			// from nextId; an image keeps the id of its entry's table
-
-	static unsigned int		nextId;			// the next table id (name invented)
+	unsigned int			ids[2];			// from nextManagerID; an image keeps the id of its entry's table
 };
 
 #endif /* !__NID3DTEXTUREMANAGER_H__ */

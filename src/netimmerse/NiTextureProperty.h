@@ -28,6 +28,12 @@
 // FUNCTION: STBC 0x0080a8a0 ??_GNiTextureProperty@@UAEPAXI@Z @netimmerse/NiTextureProperty
 class NiTextureProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x80A890 ?GetRTTI@NiTextureProperty@@UBEPBVNiRTTI@@XZ @netimmerse/NiTextureProperty
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTextureProperty );
+public:
+
 	/*
 	================
 	NiTextureProperty::LinkRecord
@@ -38,16 +44,11 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x0080a450 ??_GLinkRecord@NiTextureProperty@@UAEPAXI@Z @netimmerse/NiTextureProperty
+	// FUNCTION: STBC 0x80A470 ??1LinkRecord@NiTextureProperty@@UAE@XZ @netimmerse/NiTextureProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	public:
 		NiImage *				imageLinkID;	// not cleared: LoadBinary always reads it
 	};
-
-	// FUNCTION: STBC 0x80A890 ?GetRTTI@NiTextureProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -57,9 +58,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x80A8D0 ?Type@NiTextureProperty@@UAEHXZ
-	virtual int				Type() { return TEXTURE; }
-	static int				GetType() { return TEXTURE; }
+	virtual int				Type();
+	static int				GetType();
 
 							NiTextureProperty();
 	// the image of the file, mipmapped in the default format
@@ -67,12 +67,11 @@ public:
 							NiTextureProperty( NiPointer<NiRawImageData> rawImage );
 	virtual					~NiTextureProperty();
 
-	NiImage *				GetImage() const { return image; }
-	void					SetImage( NiImage *image_ ) { image = image_; }	// NiFlipController::Update (0x793DC0)
+	NiImage *				GetImage() const;
+	void					SetImage( NiImage *image_ );	// NiFlipController::Update (0x793DC0)
 
 	// the texture property of objects without one
-	// FUNCTION: STBC 0x820C80 ?GetDefault@NiTextureProperty@@SA?AV?$NiPointer@VNiTextureProperty@@@@XZ
-	static NiPointer<NiTextureProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiTextureProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -81,14 +80,60 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiTextureProperty>	defaultProperty;	// name invented
+	static NiPointer<NiTextureProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiTextureProperty *dest );
-
 	NiPointer<NiImage>		image;
 };
 
 NiRegisterStream( NiTextureProperty );
+
+/*
+================
+NiTextureProperty::GetType
+================
+*/
+inline int NiTextureProperty::GetType() {
+	return TEXTURE;
+}
+
+/*
+================
+NiTextureProperty::GetImage
+================
+*/
+// FUNCTION: STBC 0x45E1C0 ?GetImage@NiTextureProperty@@QBEPAVNiImage@@XZ @game/ModelHelpers
+inline NiImage *NiTextureProperty::GetImage() const {
+	return image;
+}
+
+/*
+================
+NiTextureProperty::SetImage
+================
+*/
+inline void NiTextureProperty::SetImage( NiImage *image_ ) {
+	image = image_;
+}
+
+/*
+================
+NiTextureProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820C80 ?GetDefault@NiTextureProperty@@SA?AV?$NiPointer@VNiTextureProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiTextureProperty> NiTextureProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiTextureProperty::Type
+================
+*/
+// FUNCTION: STBC 0x80A8D0 ?Type@NiTextureProperty@@UAEHXZ @netimmerse/NiTextureProperty
+inline int NiTextureProperty::Type() {
+	return TEXTURE;
+}
 
 #endif /* !__NITEXTUREPROPERTY_H__ */

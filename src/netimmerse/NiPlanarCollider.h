@@ -30,10 +30,16 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7A13F0 ??_GNiPlanarCollider@@UAEPAXI@Z
-// FUNCTION: STBC 0x7A1410 ??1NiPlanarCollider@@UAE@XZ
+// FUNCTION: STBC 0x7A13F0 ??_GNiPlanarCollider@@UAEPAXI@Z @netimmerse/NiPlanarCollider
+// FUNCTION: STBC 0x7A1410 ??1NiPlanarCollider@@UAE@XZ @netimmerse/NiPlanarCollider
 class NiPlanarCollider : public NiForce {
 public:
+	// FUNCTION: STBC 0x7A13E0 ?GetRTTI@NiPlanarCollider@@UBEPBVNiRTTI@@XZ @netimmerse/NiPlanarCollider
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiPlanarCollider );
+public:
+
 	/*
 	================
 	NiPlanarCollider::LinkRecord
@@ -42,16 +48,10 @@ public:
 	of its own (0x898488). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x7A1050 ??_GLinkRecord@NiPlanarCollider@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7A1070 ??1LinkRecord@NiPlanarCollider@@UAE@XZ
+	// FUNCTION: STBC 0x7A1050 ??_GLinkRecord@NiPlanarCollider@@UAEPAXI@Z @netimmerse/NiPlanarCollider
+	// FUNCTION: STBC 0x7A1070 ??1LinkRecord@NiPlanarCollider@@UAE@XZ @netimmerse/NiPlanarCollider
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7A13E0 ?GetRTTI@NiPlanarCollider@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -66,6 +66,18 @@ public:
 
 							NiPlanarCollider();
 
+	// the setters (Gamebryo lineage names, SetBounce the collider base's there).
+	// Retail has no caller; the SDK's STBCExporter.dlu expands them (0x1003B961
+	// to 0x1003BA5D). The world copies are set with the model ones, until
+	// UpdateWorld comes
+	void					SetHeight( float height_ );
+	void					SetWidth( float width_ );
+	void					SetPos( const NiPoint3 &pos );
+	void					SetPlane( const NiPoint3 &normal_, float constant_ );
+	void					SetXVec( const NiPoint3 &axis );
+	void					SetYVec( const NiPoint3 &axis );
+	void					SetBounce( float bounce_ );
+
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
@@ -73,8 +85,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiPlanarCollider *dest );
-
 	float					height;			// the extent along yAxis
 	float					width;			// the extent along xAxis
 	float					bounce;			// the share of the velocity kept after a hit
@@ -91,5 +101,69 @@ protected:
 };
 
 NiRegisterStream( NiPlanarCollider );
+
+/*
+================
+NiPlanarCollider::SetHeight
+================
+*/
+inline void NiPlanarCollider::SetHeight( float height_ ) {
+	height = height_;
+}
+
+/*
+================
+NiPlanarCollider::SetWidth
+================
+*/
+inline void NiPlanarCollider::SetWidth( float width_ ) {
+	width = width_;
+}
+
+/*
+================
+NiPlanarCollider::SetPos
+================
+*/
+inline void NiPlanarCollider::SetPos( const NiPoint3 &pos ) {
+	position = worldPosition = pos;
+}
+
+/*
+================
+NiPlanarCollider::SetPlane
+================
+*/
+inline void NiPlanarCollider::SetPlane( const NiPoint3 &normal_, float constant_ ) {
+	normal = worldNormal = normal_;
+	constant = worldConstant = constant_;
+}
+
+/*
+================
+NiPlanarCollider::SetXVec
+================
+*/
+inline void NiPlanarCollider::SetXVec( const NiPoint3 &axis ) {
+	xAxis = worldXAxis = axis;
+}
+
+/*
+================
+NiPlanarCollider::SetYVec
+================
+*/
+inline void NiPlanarCollider::SetYVec( const NiPoint3 &axis ) {
+	yAxis = worldYAxis = axis;
+}
+
+/*
+================
+NiPlanarCollider::SetBounce
+================
+*/
+inline void NiPlanarCollider::SetBounce( float bounce_ ) {
+	bounce = bounce_;
+}
 
 #endif /* !__NIPLANARCOLLIDER_H__ */

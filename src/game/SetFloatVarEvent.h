@@ -25,7 +25,7 @@
 #define CT_SET_FLOAT_VAR_EVENT	0x8121
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00448d30 ??_GSetFloatVarEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x00448d30 ??_GSetFloatVarEvent@@UAEPAXI@Z @game/SetFloatVarEvent
 class SetFloatVarEvent : public TGEvent {
 public:
 					SetFloatVarEvent( void );
@@ -33,11 +33,21 @@ public:
 	virtual			~SetFloatVarEvent( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00448cc0 ?GetObjType@SetFloatVarEvent@@UAEHXZ @game/SetFloatVarEvent
+	virtual int		GetObjType( void ) { return CT_SET_FLOAT_VAR_EVENT; }
+	// FUNCTION: STBC 0x00448cd0 ?IsTypeOf@SetFloatVarEvent@@UAE_NH@Z @game/SetFloatVarEvent
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SET_FLOAT_VAR_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00448d00 ?GetClassNameA@SetFloatVarEvent@@UAEPADXZ @game/SetFloatVarEvent
+	virtual char *	GetClassName( void ) { return "SetFloatVarEvent"; }
+	// FUNCTION: STBC 0x00448d10 ?GetSwigTypeName@SetFloatVarEvent@@UAEPADXZ @game/SetFloatVarEvent
+	virtual char *	GetSwigTypeName( void ) { return "_p_SetFloatVarEvent"; }
+	// FUNCTION: STBC 0x00448d20 ?GetPythonClassName@SetFloatVarEvent@@UAEPADXZ @game/SetFloatVarEvent
+	virtual char *	GetPythonClassName( void ) { return "SetFloatVarEventPtr"; }
 
 	// TGEvent
 	virtual bool	Copy( TGEvent *event );

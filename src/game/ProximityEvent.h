@@ -35,33 +35,83 @@
 #define CT_PROXIMITY_EVENT		0x8126
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0043f6f0 ??_GProximityEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x0043f6f0 ??_GProximityEvent@@UAEPAXI@Z @game/UtopiaModule
 class ProximityEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x005a6430 ??0ProximityEvent@@QAE@XZ
+	// FUNCTION: STBC 0x005a6430 ??0ProximityEvent@@QAE@XZ @game/ProximityCheck
 					ProximityEvent( void ) : proximityCheck( NULL ), object( NULL ) {}
-	// FUNCTION: STBC 0x0043f510 ??0ProximityEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x0043f510 ??0ProximityEvent@@QAE@J@Z @game/UtopiaModule
 					ProximityEvent( long id ) : TGEvent( id ) {}
-	// FUNCTION: STBC 0x0043f720 ??1ProximityEvent@@UAE@XZ
+	// FUNCTION: STBC 0x0043f720 ??1ProximityEvent@@UAE@XZ @game/UtopiaModule
 	virtual			~ProximityEvent( void ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x0043f530 ?GetObjType@ProximityEvent@@UAEHXZ
+	// FUNCTION: STBC 0x0043f530 ?GetObjType@ProximityEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_PROXIMITY_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	virtual bool	Serialize( TGStream *stream );
-	virtual bool	UnSerialize( TGStream *stream );
-	virtual bool	FixUpPointers( void );
-	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0043f570 ?GetClassName@ProximityEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x0043f540 ?IsTypeOf@ProximityEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PROXIMITY_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0043f570 ?GetClassNameA@ProximityEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ProximityEvent"; }
-	// FUNCTION: STBC 0x0043f580 ?GetSwigTypeName@ProximityEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x0043f580 ?GetSwigTypeName@ProximityEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ProximityEvent"; }
-	// FUNCTION: STBC 0x0043f590 ?GetPythonClassName@ProximityEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x0043f590 ?GetPythonClassName@ProximityEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "ProximityEventPtr"; }
 
 	// TGEvent
-	virtual bool	Copy( TGEvent *event );
+	// The event is taken to be a ProximityEvent.
+	// FUNCTION: STBC 0x0043f5a0 ?Copy@ProximityEvent@@UAE_NPAVTGEvent@@@Z @game/UtopiaModule
+	virtual bool	Copy( TGEvent *event ) {
+		proximityCheck = ( (ProximityEvent *)event )->proximityCheck;
+		object = ( (ProximityEvent *)event )->object;
+		return TGEvent::Copy( event );
+	}
+
+	// TGObject again: behind Copy, where retail keeps the copies
+	// FUNCTION: STBC 0x0043f5c0 ?Serialize@ProximityEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+	virtual bool	Serialize( TGStream *stream ) {
+		if ( !TGEvent::Serialize( stream ) ) {
+			return false;
+		}
+		stream->WriteID( proximityCheck != NULL ? proximityCheck->GetObjID() : 0 );
+		stream->WriteID( object != NULL ? object->GetObjID() : 0 );
+		return true;
+	}
+	// FUNCTION: STBC 0x0043f620 ?UnSerialize@ProximityEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+	virtual bool	UnSerialize( TGStream *stream ) {
+		if ( !TGEvent::UnSerialize( stream ) ) {
+			return false;
+		}
+		proximityCheck = (ProximityCheck *)stream->ReadID();
+		object = (ObjectClass *)stream->ReadID();
+		return true;
+	}
+	// Fails while either saved ID has no object yet.
+	// FUNCTION: STBC 0x0043f660 ?FixUpPointers@ProximityEvent@@UAE_NXZ @game/UtopiaModule
+	virtual bool	FixUpPointers( void ) {
+		if ( !TGEvent::FixUpPointers() ) {
+			return false;
+		}
+		if ( proximityCheck != NULL && GetTGObjectPtr( (long)proximityCheck ) == NULL ) {
+			return false;
+		}
+		if ( object != NULL && GetTGObjectPtr( (long)object ) == NULL ) {
+			return false;
+		}
+		return true;
+	}
+	// FUNCTION: STBC 0x0043f6b0 ?PostFixUp@ProximityEvent@@UAEXXZ @game/UtopiaModule
+	virtual void	PostFixUp( void ) {
+		TGEvent::PostFixUp();
+		proximityCheck = (ProximityCheck *)GetSavedObject( (long)proximityCheck );
+		// BUG: the object is looked up by the check's new pointer, not by its
+		// own saved ID.
+		object = ( object == NULL ) ? NULL : (ObjectClass *)GetTGObjectPtr( (long)proximityCheck );
+	}
 
 	void			SetProximityCheck( ProximityCheck *check ) { proximityCheck = check; }
 	ProximityCheck *	GetProximityCheck( void ) { return proximityCheck; }
@@ -72,97 +122,5 @@ protected:
 	ProximityCheck *	proximityCheck;		// 0x28 IDs between UnSerialize and PostFixUp
 	ObjectClass *	object;					// 0x2C the object that crossed the trigger
 };
-
-/*
-================
-ProximityEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043f540 ?IsTypeOf@ProximityEvent@@UAE_NH@Z
-inline bool ProximityEvent::IsTypeOf( int type ) {
-	if ( type == CT_PROXIMITY_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
-
-/*
-================
-ProximityEvent::Copy
-
-The event is taken to be a ProximityEvent.
-================
-*/
-// FUNCTION: STBC 0x0043f5a0 ?Copy@ProximityEvent@@UAE_NPAVTGEvent@@@Z
-inline bool ProximityEvent::Copy( TGEvent *event ) {
-	proximityCheck = ( (ProximityEvent *)event )->proximityCheck;
-	object = ( (ProximityEvent *)event )->object;
-	return TGEvent::Copy( event );
-}
-
-/*
-================
-ProximityEvent::Serialize
-================
-*/
-// FUNCTION: STBC 0x0043f5c0 ?Serialize@ProximityEvent@@UAE_NPAVTGStream@@@Z
-inline bool ProximityEvent::Serialize( TGStream *stream ) {
-	if ( !TGEvent::Serialize( stream ) ) {
-		return false;
-	}
-	stream->WriteID( proximityCheck != NULL ? proximityCheck->GetObjID() : 0 );
-	stream->WriteID( object != NULL ? object->GetObjID() : 0 );
-	return true;
-}
-
-/*
-================
-ProximityEvent::UnSerialize
-================
-*/
-// FUNCTION: STBC 0x0043f620 ?UnSerialize@ProximityEvent@@UAE_NPAVTGStream@@@Z
-inline bool ProximityEvent::UnSerialize( TGStream *stream ) {
-	if ( !TGEvent::UnSerialize( stream ) ) {
-		return false;
-	}
-	proximityCheck = (ProximityCheck *)stream->ReadID();
-	object = (ObjectClass *)stream->ReadID();
-	return true;
-}
-
-/*
-================
-ProximityEvent::FixUpPointers
-
-Fails while either saved ID has no object yet.
-================
-*/
-// FUNCTION: STBC 0x0043f660 ?FixUpPointers@ProximityEvent@@UAE_NXZ
-inline bool ProximityEvent::FixUpPointers( void ) {
-	if ( !TGEvent::FixUpPointers() ) {
-		return false;
-	}
-	if ( proximityCheck != NULL && GetTGObjectPtr( (long)proximityCheck ) == NULL ) {
-		return false;
-	}
-	if ( object != NULL && GetTGObjectPtr( (long)object ) == NULL ) {
-		return false;
-	}
-	return true;
-}
-
-/*
-================
-ProximityEvent::PostFixUp
-================
-*/
-// FUNCTION: STBC 0x0043f6b0 ?PostFixUp@ProximityEvent@@UAEXXZ
-inline void ProximityEvent::PostFixUp( void ) {
-	TGEvent::PostFixUp();
-	proximityCheck = (ProximityCheck *)GetSavedObject( (long)proximityCheck );
-	// BUG: the object is looked up by the check's new pointer, not by its
-	// own saved ID.
-	object = ( object == NULL ) ? NULL : (ObjectClass *)GetTGObjectPtr( (long)proximityCheck );
-}
 
 #endif /* !__PROXIMITYEVENT_H__ */

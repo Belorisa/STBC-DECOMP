@@ -30,27 +30,33 @@ class TGKeyboardEvent;
 // GetObjType's value for a TGPrompt.
 #define TGPROMPT_TYPE			0x20A
 
-// FUNCTION: STBC 0x00726630 ??1TGPrompt@@UAE@XZ
-// FUNCTION: STBC 0x00726600 ??_GTGPrompt@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726630 ??1TGPrompt@@UAE@XZ @game/TGUIModule
+// FUNCTION: STBC 0x00726600 ??_GTGPrompt@@UAEPAXI@Z @game/TGUIModule
 class TGPrompt : public TGParagraph {
 public:
-	// FUNCTION: STBC 0x007264d0 ??0TGPrompt@@QAE@J@Z
+	// FUNCTION: STBC 0x007264d0 ??0TGPrompt@@QAE@J@Z @game/TGUIModule
 					TGPrompt( long id = 0 ) : TGParagraph( id ) {}
 					TGPrompt( float width, char *fontName, float fontSize );
 
 	// TGObject
-	// FUNCTION: STBC 0x00726550 ?GetObjType@TGPrompt@@UAEHXZ
+	// FUNCTION: STBC 0x00726550 ?GetObjType@TGPrompt@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGPROMPT_TYPE; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x007265c0 ?GetClassName@TGPrompt@@UAEPADXZ
+	// FUNCTION: STBC 0x00726560 ?IsTypeOf@TGPrompt@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGPROMPT_TYPE ) {
+			return true;
+		}
+		return TGParagraph::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x007265c0 ?GetClassNameA@TGPrompt@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGPrompt"; }
-	// FUNCTION: STBC 0x007265d0 ?GetSwigTypeName@TGPrompt@@UAEPADXZ
+	// FUNCTION: STBC 0x007265d0 ?GetSwigTypeName@TGPrompt@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGPrompt"; }
-	// FUNCTION: STBC 0x007265e0 ?GetPythonClassName@TGPrompt@@UAEPADXZ
+	// FUNCTION: STBC 0x007265e0 ?GetPythonClassName@TGPrompt@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGPromptPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x007265f0 ?GetClassHandlers@TGPrompt@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x007265f0 ?GetClassHandlers@TGPrompt@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGParagraph
@@ -66,18 +72,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGPrompt::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00726560
-inline bool TGPrompt::IsTypeOf( int type ) {
-	if ( type == TGPROMPT_TYPE ) {
-		return true;
-	}
-	return TGParagraph::IsTypeOf( type );
-}
 
 #endif /* !__TGPROMPT_H__ */

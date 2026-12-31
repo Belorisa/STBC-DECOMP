@@ -16,24 +16,24 @@
 
 // The options file's settings: g_kConfigMapping's initialiser and its
 // exit-time destructor.
-// FUNCTION: STBC 0x0071c690 _$E44
-// FUNCTION: STBC 0x0071c6a0 _$E41
-// FUNCTION: STBC 0x0071c6b0 _$E43
-// FUNCTION: STBC 0x0071c6c0 _$E42
+// FUNCTION: STBC 0x0071c690 _$E51
+// FUNCTION: STBC 0x0071c6a0 _$E48
+// FUNCTION: STBC 0x0071c6b0 _$E50
+// FUNCTION: STBC 0x0071c6c0 _$E49
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0071e280 _$E51
-// FUNCTION: STBC 0x0071e2a0 _$E50
+// FUNCTION: STBC 0x0071e280 _$E58
+// FUNCTION: STBC 0x0071e2a0 _$E57
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0071dce0 _$E32
-// FUNCTION: STBC 0x0071dcf0 _$E29
-// FUNCTION: STBC 0x0071dd00 _$E31
-// FUNCTION: STBC 0x0071dd10 _$E30
-// FUNCTION: STBC 0x0071dd20 _$E38
-// FUNCTION: STBC 0x0071dd30 _$E35
-// FUNCTION: STBC 0x0071dd40 _$E37
-// FUNCTION: STBC 0x0071dd50 _$E36
+// FUNCTION: STBC 0x0071dce0 _$E36
+// FUNCTION: STBC 0x0071dcf0 _$E33
+// FUNCTION: STBC 0x0071dd00 _$E35
+// FUNCTION: STBC 0x0071dd10 _$E34
+// FUNCTION: STBC 0x0071dd20 _$E42
+// FUNCTION: STBC 0x0071dd30 _$E39
+// FUNCTION: STBC 0x0071dd40 _$E41
+// FUNCTION: STBC 0x0071dd50 _$E40
 
 // The map instances this unit's sections and settings make, with their
 // hooks: the NiTMap and NiTStringMap of the sections (NiTMap.h,

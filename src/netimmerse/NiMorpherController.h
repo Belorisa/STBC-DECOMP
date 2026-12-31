@@ -27,9 +27,20 @@
 #include "NiMorphData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7ABC40 ??_GNiMorpherController@@UAEPAXI@Z
+// FUNCTION: STBC 0x7ABC40 ??_GNiMorpherController@@UAEPAXI@Z @netimmerse/NiMorpherController
 class NiMorpherController : public NiTimeController {
 public:
+	// flags, past NiTimeController's
+	enum {
+		UNKNOWN_10_POS		= 4		// an NiTriBasedGeom target's normals are recalculated after a morph
+	};
+
+	// FUNCTION: STBC 0x7ABC30 ?GetRTTI@NiMorpherController@@UBEPBVNiRTTI@@XZ @netimmerse/NiMorpherController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiMorpherController );
+public:
+
 	/*
 	================
 	NiMorpherController::LinkRecord
@@ -39,25 +50,14 @@ public:
 	DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x7ABC60 ??_GLinkRecord@NiMorpherController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7ABC80 ??1LinkRecord@NiMorpherController@@UAE@XZ
+	// FUNCTION: STBC 0x7ABC60 ??_GLinkRecord@NiMorpherController@@UAEPAXI@Z @netimmerse/NiMorpherController
+	// FUNCTION: STBC 0x7ABC80 ??1LinkRecord@NiMorpherController@@UAE@XZ @netimmerse/NiMorpherController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
 		NiMorphData *			dataLinkID;
 	};
-
-	// flags, past NiTimeController's
-	enum {
-		UNKNOWN_10_POS		= 4		// an NiTriBasedGeom target's normals are recalculated after a morph
-	};
-
-	// FUNCTION: STBC 0x7ABC30 ?GetRTTI@NiMorpherController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -72,12 +72,8 @@ public:
 	virtual void			Update( float time );
 	// morphs the target at the time Update noted
 	virtual void			OnPreDisplay();
-	// FUNCTION: STBC 0x7ABCB0 ?DisplayComplete@NiMorpherController@@UAEXXZ
-	virtual void			DisplayComplete() { NiTimeController::DisplayComplete(); updatePending = false; }
-	// FUNCTION: STBC 0x7ABCD0 ?TargetIsRequiredType@NiMorpherController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiAVObject, target );
-							}
+	virtual void			DisplayComplete();
+	virtual bool			TargetIsRequiredType() const;
 
 							NiMorpherController( NiMorphData *data_ = 0 );
 
@@ -109,7 +105,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiMorpherController *dest );
 	// sets the target's vertices to the weighted sum of the targets at time
 	void					GenMorphInterp( float time );	// Gamebryo lineage name
 
@@ -120,5 +115,26 @@ protected:
 };
 
 NiRegisterStream( NiMorpherController );
+
+/*
+================
+NiMorpherController::DisplayComplete
+================
+*/
+// FUNCTION: STBC 0x7ABCB0 ?DisplayComplete@NiMorpherController@@UAEXXZ @netimmerse/NiMorpherController
+inline void NiMorpherController::DisplayComplete() {
+	NiTimeController::DisplayComplete();
+	updatePending = false;
+}
+
+/*
+================
+NiMorpherController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7ABCD0 ?TargetIsRequiredType@NiMorpherController@@UBE_NXZ @netimmerse/NiMorpherController
+inline bool NiMorpherController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIMORPHERCONTROLLER_H__ */

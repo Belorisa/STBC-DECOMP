@@ -27,10 +27,10 @@
 
 #include "TGModule.h"
 
-// FUNCTION: STBC 0x006f6c80 ??1PyEmbedModule@@QAE@XZ
+// FUNCTION: STBC 0x006f6c80 ??1PyEmbedModule@@QAE@XZ @game/PyEmbedModule
 class PyEmbedModule : public TGModule {		// invented name
 public:
-	// FUNCTION: STBC 0x006f6c40 ??0PyEmbedModule@@QAE@XZ
+	// FUNCTION: STBC 0x006f6c40 ??0PyEmbedModule@@QAE@XZ @game/PyEmbedModule
 					PyEmbedModule( void ) : TGModule( 0xA0000000 ) {}
 
 	// TGModule

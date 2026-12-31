@@ -864,10 +864,28 @@ class Resolver:
         """True when an annotation or a claim gives the external sym an address in unit u."""
         return sym.name in self.globals or u.name in self.copies.get(sym.name, ())
 
+    def bss_value_problem(self, u, sym, offset, addr):
+        """A datum our object leaves uninitialised starts as zeros: retail holding anything else at its address
+        (a value in its initialised .data) is a datum whose initial value our source lacks. sym is the datum, or
+        its section's symbol when offset names a datum of that section. None when retail's bytes are zero, or
+        when the address lies past the file's data."""
+        named = [s for s in u.obj.symbols.values() if s.defined and s.section == sym.section and s.value == offset
+                 and s.name != u.obj.section(sym.section).name]
+        size = 1
+        if named:
+            start, end = u.obj.extent(named[0])
+            size = max(1, end - start)
+        retail = self.img.read(addr, size)
+        if retail and any(retail):
+            return "referent %s: uninitialised here, retail holds a value at 0x%X" % (
+                named[0].name if named else sym.name, addr)
+        return None
+
     def place_bss(self, u, sym, hint, addend):
-        """Uninitialised data has no content to verify, and a unit's .bss also holds statics the source may not
-        model yet, so each datum is placed on its own: by its DATA annotation, else at retail's address. The
-        same datum must land on one address at every use, and two data never share one."""
+        """Uninitialised data has no content of ours to compare, and a unit's .bss also holds statics the source
+        may not model yet, so each datum is placed on its own: by its DATA annotation, else at retail's address. The
+        same datum must land on one address at every use, two data never share one, and retail must hold zeros
+        there (bss_value_problem)."""
         section_symbol = sym.name == u.obj.section(sym.section).name
         offset = sym.value + (addend if section_symbol else 0)
         shift = addend if section_symbol else 0
@@ -883,6 +901,9 @@ class Resolver:
         for other, addr in u.bss.items():
             if addr == datum and other != key:
                 return None, "referent %s: retail 0x%X already holds another datum of this unit" % (sym.name, datum)
+        problem = self.bss_value_problem(u, sym, offset, datum)
+        if problem:
+            return None, problem
         self._put(u.bss, key, datum)
         return hint, None
 
@@ -1680,7 +1701,7 @@ def pending_problem(p):
 
 
 def verify_data(res, u, e):
-    """An annotated datum must hold retail's bytes at its address (uninitialised data can't be checked), and every
+    """An annotated datum must hold retail's bytes at its address (uninitialised data: zeros), and every
     pointer in it must resolve: where a referent's identity isn't recorded, relocate() leaves retail's own value in
     our bytes so the rest still compares, which makes that pointer equal by construction. A function in that state is
     REFERENT and not counted; a datum has no such status, so it doesn't hold until the referent is recorded."""
@@ -1689,8 +1710,10 @@ def verify_data(res, u, e):
     sym = u.symbols.get(e.addr)
     if sym is None:
         return u.errors.get(e.addr, "symbol not found")
-    if not sym.defined or u.obj.section(sym.section).is_bss:
+    if not sym.defined:
         return None
+    if u.obj.section(sym.section).is_bss:
+        return res.bss_value_problem(u, sym, sym.value, e.addr)
     sec = u.obj.section(sym.section)
     start, end = u.obj.extent(sym)
     data, problems = res.relocate(u, sec, start, end, e.addr)

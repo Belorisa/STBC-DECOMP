@@ -27,25 +27,9 @@
 #include "NiSwitchNode.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x00800610 ??_GNiLODNode@@UAEPAXI@Z
+// FUNCTION: STBC 0x00800610 ??_GNiLODNode@@UAEPAXI@Z @netimmerse/NiLODNode
 class NiLODNode : public NiSwitchNode {
 public:
-	/*
-	================
-	NiLODNode::LinkRecord
-
-	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
-	The class name is DamageTool.exe's.
-
-	Evidence: CreateFromStream (0x7FFD00) allocates 0x58 bytes, builds NiNode's
-	record and stores the vptr 0x899EF4 last.
-	================
-	*/
-	// FUNCTION: STBC 0x7FFE40 ??_GLinkRecord@NiLODNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FFE60 ??1LinkRecord@NiLODNode@@UAE@XZ
-	class LinkRecord : public NiNode::LinkRecord {
-	};
-
 	/*
 	================
 	NiLODNode::Range
@@ -67,11 +51,27 @@ public:
 		NiPoint3			worldLocation;		// location in world space
 	};
 
-	// FUNCTION: STBC 0x800600 ?GetRTTI@NiLODNode@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x800600 ?GetRTTI@NiLODNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiLODNode
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiLODNode );
+public:
+
+	/*
+	================
+	NiLODNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7FFD00) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x899EF4 last.
+	================
+	*/
+	// FUNCTION: STBC 0x7FFE40 ??_GLinkRecord@NiLODNode@@UAEPAXI@Z @netimmerse/NiLODNode
+	// FUNCTION: STBC 0x7FFE60 ??1LinkRecord@NiLODNode@@UAE@XZ @netimmerse/NiLODNode
+	class LinkRecord : public NiNode::LinkRecord {
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -83,8 +83,8 @@ public:
 
 	virtual					~NiLODNode();
 
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 protected:
 	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			OnPostDisplay( NiCamera *camera );
@@ -99,6 +99,10 @@ public:
 	// stores a range at the index, growing the array (name invented;
 	// AnimOnly.exe 0x443B60, called by SetRange and LoadBinary)
 	void					SetRange( Range *range, unsigned int index_ ) { ranges.SetAtGrow( index_, range ); }
+	// the range at the index, NULL past the array's end (name invented, after
+	// SetRange). Retail has no caller; the SDK's STBCExporter.dlu deletes each
+	// range through it before it sets a new one (0x10029471)
+	Range *					GetRange( unsigned int index_ ) const;
 
 	// measure from each range's location rather than the first child's
 	// bound center
@@ -118,8 +122,6 @@ protected:
 		POSITION_IN_RANGE_POS	= 6
 	};
 
-	void					CopyMembers( NiLODNode *dest );
-
 	// the world members of the ranges from the model ones (DamageTool.exe's name)
 	void					UpdateRangeWorldLocations();
 
@@ -127,6 +129,18 @@ protected:
 };
 
 NiRegisterStream( NiLODNode );
+
+/*
+================
+NiLODNode::GetRange
+================
+*/
+inline NiLODNode::Range *NiLODNode::GetRange( unsigned int index_ ) const {
+	if ( index_ < ranges.GetSize() ) {
+		return ranges.GetAt( index_ );
+	}
+	return 0;
+}
 
 /*
 ================

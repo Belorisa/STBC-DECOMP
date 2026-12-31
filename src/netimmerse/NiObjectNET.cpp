@@ -10,20 +10,20 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007db9f0 _$E79
+// FUNCTION: STBC 0x007db9f0 _$E82
 // FUNCTION: STBC 0x007db990 _$E17
 // FUNCTION: STBC 0x007db9b0 _$E15
 // FUNCTION: STBC 0x007db9c0 _$E23
 // FUNCTION: STBC 0x007db9e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dba10 _$E53
-// FUNCTION: STBC 0x007dba20 _$E57
-// FUNCTION: STBC 0x007dba30 _$E61
-// FUNCTION: STBC 0x007dba70 _$E65
+// FUNCTION: STBC 0x007dba10 _$E56
+// FUNCTION: STBC 0x007dba20 _$E60
+// FUNCTION: STBC 0x007dba30 _$E64
+// FUNCTION: STBC 0x007dba70 _$E68
 
-// FUNCTION: STBC 0x007daaf0 _$E72
-// FUNCTION: STBC 0x007dab10 _$E69
+// FUNCTION: STBC 0x007daaf0 _$E75
+// FUNCTION: STBC 0x007dab10 _$E72
 // DATA: STBC 0x9A1500 ?rtti@NiObjectNET@@2VNiRTTI@@B
 const NiRTTI NiObjectNET::rtti( "NiObjectNET", &NiObject::rtti );
 
@@ -91,7 +91,7 @@ void NiObjectNET::CopyMembers( NiObjectNET *dest ) {
 		char *buffer = new char[length];	// (name invented; fits the /Od frame order)
 		assert( buffer );
 		strcpy( buffer, GetName() );
-		buffer[length - 2] = defaultAppendCharacter;
+		buffer[length - 2] = appendCharacter;
 		buffer[length - 1] = 0;
 		dest->SetName( buffer );
 		delete [] buffer;
@@ -325,6 +325,11 @@ when the list held its last reference.
 */
 // FUNCTION: STBC 0x7DB450
 void NiObjectNET::RemoveController( NiTimeController *controller ) {
+	// Only the debug build reads it, but retail has the array too. Gamebryo 1.2.2
+	// declares it here as s_pcWarning, inside its own #ifdef _DEBUG.
+	// DATA: STBC 0x9781F0 _?warning@?1??RemoveController@NiObjectNET@@QAEXPAVNiTimeController@@@Z@4PADA
+	static char warning[] = "WARNING.  RemoveController is destroying a controller.\n";
+
 	if ( controller ) {
 		if ( controllers == controller ) {
 			NiPointer<NiTimeController> save = controller;
@@ -332,7 +337,7 @@ void NiObjectNET::RemoveController( NiTimeController *controller ) {
 			controller->SetNext( 0 );
 	#ifdef _DEBUG
 			if ( controller->GetRefCount() == 1 ) {
-				NiOutputDebugString( "WARNING.  RemoveController is destroying a controller.\n" );
+				NiOutputDebugString( warning );
 			}
 	#endif
 		} else {
@@ -350,7 +355,7 @@ void NiObjectNET::RemoveController( NiTimeController *controller ) {
 				controller->SetNext( 0 );
 	#ifdef _DEBUG
 				if ( controller->GetRefCount() == 1 ) {
-					NiOutputDebugString( "WARNING.  RemoveController is destroying a controller.\n" );
+					NiOutputDebugString( warning );
 				}
 	#endif
 			}

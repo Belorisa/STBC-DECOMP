@@ -28,31 +28,15 @@
 #include "NiTriBasedGeomData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F1E60 ??_GNiTriShapeData@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F1E60 ??_GNiTriShapeData@@UAEPAXI@Z @netimmerse/NiTriShapeData
 class NiTriShapeData : public NiTriBasedGeomData {
 public:
-	/*
-	================
-	NiTriShapeData::LinkRecord
-
-	The record CreateFromStream hands the stream: NiObject's link ID under a
-	vtable of its own (0x899370). The class name is DamageTool.exe's.
-
-	Evidence: CreateFromStream (0x7F1860) clears the link ID before it stores the
-	vptr, the order a derived class's inline constructor leaves.
-	================
-	*/
-	// FUNCTION: STBC 0x007F1900 ??_GLinkRecord@NiTriShapeData@@UAEPAXI@Z
-	class LinkRecord : public NiObject::LinkRecord {
-	};
-
 	// the vertices that share one vertex's normal
-	// FUNCTION: STBC 0x7F1500 ??_ESharedNormalArray@NiTriShapeData@@QAEPAXI@Z
+	// FUNCTION: STBC 0x7F1500 ??_ESharedNormalArray@NiTriShapeData@@QAEPAXI@Z @netimmerse/NiTriShapeData
 	class SharedNormalArray {
 	public:
 							SharedNormalArray();
-							// FUNCTION: STBC 0x7F1EA0 ??1SharedNormalArray@NiTriShapeData@@QAE@XZ
-							~SharedNormalArray() { delete [] indices; }
+							~SharedNormalArray();
 
 		unsigned short		GetCount() const;
 		unsigned short *	GetArray() const;
@@ -65,11 +49,27 @@ public:
 		unsigned short *	indices;	// heap array of count vertex indices, owned
 	};
 
-	// FUNCTION: STBC 0x007F1E50 ?GetRTTI@NiTriShapeData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x007F1E50 ?GetRTTI@NiTriShapeData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriShapeData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiTriShapeData );
+public:
+
+	/*
+	================
+	NiTriShapeData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x899370). The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F1860) clears the link ID before it stores the
+	vptr, the order a derived class's inline constructor leaves.
+	================
+	*/
+	// FUNCTION: STBC 0x007F1900 ??_GLinkRecord@NiTriShapeData@@UAEPAXI@Z @netimmerse/NiTriShapeData
+	// FUNCTION: STBC 0x7F1920 ??1LinkRecord@NiTriShapeData@@UAE@XZ @netimmerse/NiTriShapeData
+	class LinkRecord : public NiObject::LinkRecord {
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -105,8 +105,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriShapeData *dest );
-
 	unsigned int			triListLength;		// three indices per triangle
 	unsigned short *		triList;			// heap array of triListLength vertex indices, owned
 	SharedNormalArray *		sharedNormals;		// heap array of sharedNormalsArraySize, one per vertex, owned
@@ -138,10 +136,20 @@ inline unsigned int NiTriShapeData::GetTriListLength() const {
 NiTriShapeData::SharedNormalArray::SharedNormalArray
 ================
 */
-// FUNCTION: STBC 0x7F1E90 ??0SharedNormalArray@NiTriShapeData@@QAE@XZ
+// FUNCTION: STBC 0x7F1E90 ??0SharedNormalArray@NiTriShapeData@@QAE@XZ @netimmerse/NiTriShapeData
 inline NiTriShapeData::SharedNormalArray::SharedNormalArray() {
 	count = 0;
 	indices = 0;
+}
+
+/*
+================
+NiTriShapeData::SharedNormalArray::~SharedNormalArray
+================
+*/
+// FUNCTION: STBC 0x7F1EA0 ??1SharedNormalArray@NiTriShapeData@@QAE@XZ @netimmerse/NiTriShapeData
+inline NiTriShapeData::SharedNormalArray::~SharedNormalArray() {
+	delete [] indices;
 }
 
 /*

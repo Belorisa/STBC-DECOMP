@@ -119,7 +119,7 @@ enum fieldConfigButton_t {
 #define FIELD_CONFIG_ASTEROIDS		7
 #define FIELD_CONFIG_SIZE			9
 
-// FUNCTION: STBC 0x00441320 ??_GPlacementEditor@@UAEPAXI@Z
+// FUNCTION: STBC 0x00441320 ??_GPlacementEditor@@UAEPAXI@Z @game/UtopiaModule
 class PlacementEditor : public Editor {
 public:
 	// FUNCTION: STBC 0x00441240 ??0PlacementEditor@@QAE@J@Z @game/UtopiaModule
@@ -128,14 +128,25 @@ public:
 	virtual			~PlacementEditor( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00441260 ?GetObjType@PlacementEditor@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_PLACEMENT_EDITOR; }
+	// FUNCTION: STBC 0x00441270 ?IsTypeOf@PlacementEditor@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLACEMENT_EDITOR ) {
+			return true;
+		}
+		return Editor::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x004412e0 ?GetClassNameA@PlacementEditor@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "PlacementEditor"; }
+	// FUNCTION: STBC 0x004412f0 ?GetSwigTypeName@PlacementEditor@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_PlacementEditor"; }
+	// FUNCTION: STBC 0x00441300 ?GetPythonClassName@PlacementEditor@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "PlacementEditorPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00441310 ?GetClassHandlers@PlacementEditor@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -238,68 +249,5 @@ protected:
 	friend class	InsertWaypointsMode;
 	friend class	MoveMode;
 };
-
-/*
-================
-PlacementEditor::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00441260
-inline int PlacementEditor::GetObjType( void ) {
-	return CT_PLACEMENT_EDITOR;
-}
-
-/*
-================
-PlacementEditor::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441270
-inline bool PlacementEditor::IsTypeOf( int type ) {
-	if ( type == CT_PLACEMENT_EDITOR ) {
-		return true;
-	}
-	return Editor::IsTypeOf( type );
-}
-
-/*
-================
-PlacementEditor::GetClassName
-================
-*/
-// FUNCTION: STBC 0x004412e0
-inline char *PlacementEditor::GetClassName( void ) {
-	return "PlacementEditor";
-}
-
-/*
-================
-PlacementEditor::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x004412f0
-inline char *PlacementEditor::GetSwigTypeName( void ) {
-	return "_p_PlacementEditor";
-}
-
-/*
-================
-PlacementEditor::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00441300
-inline char *PlacementEditor::GetPythonClassName( void ) {
-	return "PlacementEditorPtr";
-}
-
-/*
-================
-PlacementEditor::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00441310
-inline TGEventHandlerTable *PlacementEditor::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__PLACEMENTEDITOR_H__ */

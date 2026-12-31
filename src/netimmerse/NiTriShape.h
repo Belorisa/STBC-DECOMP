@@ -27,10 +27,16 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F35E0 ??_GNiTriShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F35E0 ??_GNiTriShape@@UAEPAXI@Z @netimmerse/NiTriShape
 // FUNCTION: STBC 0x004e7d20 ??1NiTriShape@@UAE@XZ @game/PhaserGraphic
 class NiTriShape : public NiTriBasedGeom {
 public:
+	// FUNCTION: STBC 0x4E7D10 ?GetRTTI@NiTriShape@@UBEPBVNiRTTI@@XZ @game/PhaserGraphic
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriShape );
+public:
+
 	/*
 	================
 	NiTriShape::LinkRecord
@@ -49,11 +55,6 @@ public:
 	class LinkRecord : public NiTriBasedGeom::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x4E7D10 ?GetRTTI@NiTriShape@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriShape
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 public:
@@ -80,8 +81,7 @@ public:
 
 	// the model data's normals from its triangles (the out-of-line copy the
 	// linker kept, 0x456F60, comes from a game unit)
-	// FUNCTION: STBC 0x456F60 ?CalculateNormals@NiTriShape@@UAEXXZ @game/TGFuzzyTriShape
-	virtual void			CalculateNormals() { GetShapeData()->CalculateNormals(); }
+	virtual void			CalculateNormals();
 
 	// the members VertexCompare compares (Gamebryo 1.2.2:
 	// NiGeometryData::VERTEX_MASK and the rest)
@@ -121,10 +121,11 @@ protected:
 public:
 
 	// the texture coordinate distance under which CollapseVertices merges
-	// two vertices, and its square (names invented; nothing in retail
-	// writes them, so the texture coordinates must match exactly)
-	static float			textureTolerance;
-	static float			textureToleranceSquared;
+	// two vertices, and its square (DamageTool.exe's ms_fTextureEpsilon and
+	// ms_fTextureEpsilonSqr; nothing in retail writes them, so the texture
+	// coordinates must match exactly)
+	static float			textureEpsilon;
+	static float			textureEpsilonSqr;
 
 							NiTriShape( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short *triList_ );
 							NiTriShape( NiTriShapeData *data );
@@ -145,12 +146,19 @@ public:
 	// the model data's triangle list (Gamebryo lineage names)
 	unsigned int			GetTriListLength() const;
 	unsigned short *		GetTriList() const;
-
-protected:
-	void					CopyMembers( NiTriShape *dest );
 };
 
 NiRegisterStream( NiTriShape );
+
+/*
+================
+NiTriShape::CalculateNormals
+================
+*/
+// FUNCTION: STBC 0x456F60 ?CalculateNormals@NiTriShape@@UAEXXZ @game/TGFuzzyTriShape
+inline void NiTriShape::CalculateNormals() {
+	GetShapeData()->CalculateNormals();
+}
 
 /*
 ================

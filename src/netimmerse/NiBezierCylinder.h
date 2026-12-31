@@ -25,9 +25,16 @@
 #include "NiBezierPatch.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x851190 ??_GNiBezierCylinder@@UAEPAXI@Z
+// FUNCTION: STBC 0x851190 ??_GNiBezierCylinder@@UAEPAXI@Z @netimmerse/NiBezierCylinder
 class NiBezierCylinder : public NiBezierPatch {
 public:
+	// FUNCTION: STBC 0x851180 ?GetRTTI@NiBezierCylinder@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierCylinder
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// the clone gets innerRows (see the definition for its quirk)
+	NiDeclareClone( NiBezierCylinder );
+public:
+
 	/*
 	================
 	NiBezierCylinder::LinkRecord
@@ -40,16 +47,10 @@ public:
 	(0x850B60) frees the array.
 	================
 	*/
-	// FUNCTION: STBC 0x850B40 ??_GLinkRecord@NiBezierCylinder@@UAEPAXI@Z
-	// FUNCTION: STBC 0x850B60 ??1LinkRecord@NiBezierCylinder@@UAE@XZ
+	// FUNCTION: STBC 0x850B40 ??_GLinkRecord@NiBezierCylinder@@UAEPAXI@Z @netimmerse/NiBezierCylinder
+	// FUNCTION: STBC 0x850B60 ??1LinkRecord@NiBezierCylinder@@UAE@XZ @netimmerse/NiBezierCylinder
 	class LinkRecord : public NiAVObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x851180 ?GetRTTI@NiBezierCylinder@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -92,9 +93,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	// the clone gets innerRows (see the definition for its quirk)
-	void					CopyMembers( NiBezierCylinder *dest );
-
 	// sets innerRows when it differs and the current level allows it
 	// (GetMaxInnerRows), then retessellates; nothing in retail calls it
 	// (name invented)

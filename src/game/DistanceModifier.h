@@ -40,7 +40,7 @@ enum distanceModifierType_t {
 	DMT_SPHERES
 };
 
-// FUNCTION: STBC 0x0046d990 ??_GDistanceModifier@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046d990 ??_GDistanceModifier@@UAEPAXI@Z @game/DistanceModifier
 class DistanceModifier {
 public:
 					DistanceModifier( void ) { type = DMT_NONE; }
@@ -70,14 +70,14 @@ ScaleDistanceModifier
 Every distance counts factor times.
 ================
 */
-// FUNCTION: STBC 0x0046d9c0 ??_GScaleDistanceModifier@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046d9c0 ??_GScaleDistanceModifier@@UAEPAXI@Z @game/DistanceModifier
 class ScaleDistanceModifier : public DistanceModifier {
 public:
 					ScaleDistanceModifier( void ) : factor( 1.0f ) { type = DMT_SCALE; }
-	// FUNCTION: STBC 0x0046d9e0 ??1ScaleDistanceModifier@@UAE@XZ
+	// FUNCTION: STBC 0x0046d9e0 ??1ScaleDistanceModifier@@UAE@XZ @game/DistanceModifier
 	virtual			~ScaleDistanceModifier( void ) {}
 
-	// FUNCTION: STBC 0x0046d9b0 ?ModifyDistance@ScaleDistanceModifier@@UAEMMPAVNiPoint3@@0@Z
+	// FUNCTION: STBC 0x0046d9b0 ?ModifyDistance@ScaleDistanceModifier@@UAEMMPAVNiPoint3@@0@Z @game/DistanceModifier
 	virtual float	ModifyDistance( float distance, NiPoint3 *from, NiPoint3 *to ) { return distance * factor; }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
@@ -96,7 +96,7 @@ The part of the segment in front of the plane counts frontFactor times,
 the part behind it backFactor times.
 ================
 */
-// FUNCTION: STBC 0x0046cb50 ??_GPlaneDistanceModifier@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046cb50 ??_GPlaneDistanceModifier@@UAEPAXI@Z @game/DistanceModifier
 class PlaneDistanceModifier : public DistanceModifier {
 public:
 					PlaneDistanceModifier( void );
@@ -135,7 +135,7 @@ SphereDistanceModifier
 The parts of the segment inside the spheres count factor times.
 ================
 */
-// FUNCTION: STBC 0x0046cd90 ??_GSphereDistanceModifier@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046cd90 ??_GSphereDistanceModifier@@UAEPAXI@Z @game/DistanceModifier
 class SphereDistanceModifier : public DistanceModifier {
 public:
 					SphereDistanceModifier( float factor_ );

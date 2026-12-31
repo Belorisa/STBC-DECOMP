@@ -23,7 +23,6 @@
 #define __NIEVENTHANDLER_H__
 
 #include <windows.h>
-#include "NiApplication.h"
 
 class NiEventHandler {
 public:
@@ -37,16 +36,5 @@ public:
 	// passes what they do not handle to DefWindowProc
 	static LRESULT CALLBACK	WinProc( HWND window, UINT message, WPARAM wParam, LPARAM lParam );
 };
-
-// NiApplication's inline wrappers (Gamebryo lineage: NiApplication.inl);
-// here, where NiEventHandler is complete, so NiApplication.h need not
-// include this header
-inline long NiApplication::MainLoop() {
-	return eventHandler->MainLoop();
-}
-
-inline void NiApplication::QuitApplication() {
-	eventHandler->QuitApplication();
-}
 
 #endif /* !__NIEVENTHANDLER_H__ */

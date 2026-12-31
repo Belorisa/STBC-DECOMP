@@ -6,11 +6,12 @@
 ===============================================================================
 */
 
-#include <iostream>
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include <string.h>
 
 #include "OptimizedSelectTarget.h"
-#include "NiMain.h"
 #include "CloakingSubsystem.h"
 #include "DamageableObject.h"
 #include "SensorSubsystem.h"
@@ -24,199 +25,192 @@
 #include "PyEmbed.h"
 #include "SetClass.h"
 #include "ShipClass.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGStream.h"
-#include "TGSystemWrapperClass.h"
 #include "UtopiaModule.h"
 #include "WeaponHitEvent.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0048b3f0 _$E563
-// FUNCTION: STBC 0x0048b410 _$E562
+// FUNCTION: STBC 0x0048b3f0 _$E633
+// FUNCTION: STBC 0x0048b410 _$E632
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004881f0 _$E32
-// FUNCTION: STBC 0x00488200 _$E29
-// FUNCTION: STBC 0x00488210 _$E31
-// FUNCTION: STBC 0x00488220 _$E30
-// FUNCTION: STBC 0x00488230 _$E38
-// FUNCTION: STBC 0x00488240 _$E35
-// FUNCTION: STBC 0x00488250 _$E37
-// FUNCTION: STBC 0x00488260 _$E36
+// FUNCTION: STBC 0x004881f0 _$E36
+// FUNCTION: STBC 0x00488200 _$E33
+// FUNCTION: STBC 0x00488210 _$E35
+// FUNCTION: STBC 0x00488220 _$E34
+// FUNCTION: STBC 0x00488230 _$E42
+// FUNCTION: STBC 0x00488240 _$E39
+// FUNCTION: STBC 0x00488250 _$E41
+// FUNCTION: STBC 0x00488260 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00488270 _$E104
-// FUNCTION: STBC 0x00488280 _$E103
-// FUNCTION: STBC 0x00488290 _$E108
-// FUNCTION: STBC 0x004882a0 _$E107
-// FUNCTION: STBC 0x00488880 _$E112
-// FUNCTION: STBC 0x00488890 _$E111
-// FUNCTION: STBC 0x00488d80 _$E116
-// FUNCTION: STBC 0x00488d90 _$E115
-// FUNCTION: STBC 0x00489450 _$E120
-// FUNCTION: STBC 0x00489460 _$E119
-// FUNCTION: STBC 0x00489550 _$E124
-// FUNCTION: STBC 0x00489560 _$E123
-// FUNCTION: STBC 0x00489bb0 _$E146
-// FUNCTION: STBC 0x00489bc0 _$E145
-// FUNCTION: STBC 0x0048a930 _$E153
-// FUNCTION: STBC 0x0048a940 _$E152
-// FUNCTION: STBC 0x0048a950 _$E166
-// FUNCTION: STBC 0x0048a960 _$E165
-// FUNCTION: STBC 0x0048a970 _$E171
-// FUNCTION: STBC 0x0048a980 _$E170
-// FUNCTION: STBC 0x0048a990 _$E178
-// FUNCTION: STBC 0x0048a9a0 _$E177
-// FUNCTION: STBC 0x0048a9b0 _$E182
-// FUNCTION: STBC 0x0048a9c0 _$E181
-// FUNCTION: STBC 0x0048a9d0 _$E186
-// FUNCTION: STBC 0x0048a9e0 _$E185
-// FUNCTION: STBC 0x0048a9f0 _$E193
-// FUNCTION: STBC 0x0048aa00 _$E192
-// FUNCTION: STBC 0x0048aa10 _$E203
-// FUNCTION: STBC 0x0048aa20 _$E202
-// FUNCTION: STBC 0x0048aa30 _$E207
-// FUNCTION: STBC 0x0048aa40 _$E206
-// FUNCTION: STBC 0x0048aa50 _$E212
-// FUNCTION: STBC 0x0048aa60 _$E211
-// FUNCTION: STBC 0x0048aa70 _$E224
-// FUNCTION: STBC 0x0048aa80 _$E223
-// FUNCTION: STBC 0x0048aa90 _$E228
-// FUNCTION: STBC 0x0048aaa0 _$E227
-// FUNCTION: STBC 0x0048aab0 _$E232
-// FUNCTION: STBC 0x0048aac0 _$E231
-// FUNCTION: STBC 0x0048aad0 _$E239
-// FUNCTION: STBC 0x0048aae0 _$E238
-// FUNCTION: STBC 0x0048aaf0 _$E243
-// FUNCTION: STBC 0x0048ab00 _$E242
-// FUNCTION: STBC 0x0048ab10 _$E249
-// FUNCTION: STBC 0x0048ab20 _$E248
-// FUNCTION: STBC 0x0048ab30 _$E253
-// FUNCTION: STBC 0x0048ab40 _$E252
-// FUNCTION: STBC 0x0048ab50 _$E257
-// FUNCTION: STBC 0x0048ab60 _$E256
-// FUNCTION: STBC 0x0048ab70 _$E261
-// FUNCTION: STBC 0x0048ab80 _$E260
-// FUNCTION: STBC 0x0048ab90 _$E265
-// FUNCTION: STBC 0x0048aba0 _$E264
-// FUNCTION: STBC 0x0048abb0 _$E269
-// FUNCTION: STBC 0x0048abc0 _$E268
-// FUNCTION: STBC 0x0048abd0 _$E273
-// FUNCTION: STBC 0x0048abe0 _$E272
-// FUNCTION: STBC 0x0048abf0 _$E277
-// FUNCTION: STBC 0x0048ac00 _$E276
-// FUNCTION: STBC 0x0048ac10 _$E281
-// FUNCTION: STBC 0x0048ac20 _$E280
-// FUNCTION: STBC 0x0048ac30 _$E285
-// FUNCTION: STBC 0x0048ac40 _$E284
-// FUNCTION: STBC 0x0048ac50 _$E289
-// FUNCTION: STBC 0x0048ac60 _$E288
-// FUNCTION: STBC 0x0048ac70 _$E294
-// FUNCTION: STBC 0x0048ac80 _$E293
-// FUNCTION: STBC 0x0048ac90 _$E298
-// FUNCTION: STBC 0x0048aca0 _$E297
-// FUNCTION: STBC 0x0048acb0 _$E303
-// FUNCTION: STBC 0x0048acc0 _$E302
-// FUNCTION: STBC 0x0048acd0 _$E307
-// FUNCTION: STBC 0x0048ace0 _$E306
-// FUNCTION: STBC 0x0048acf0 _$E311
-// FUNCTION: STBC 0x0048ad00 _$E310
-// FUNCTION: STBC 0x0048ad10 _$E315
-// FUNCTION: STBC 0x0048ad20 _$E314
-// FUNCTION: STBC 0x0048ad30 _$E319
-// FUNCTION: STBC 0x0048ad40 _$E318
-// FUNCTION: STBC 0x0048ad50 _$E324
-// FUNCTION: STBC 0x0048ad60 _$E323
-// FUNCTION: STBC 0x0048ad70 _$E328
-// FUNCTION: STBC 0x0048ad80 _$E327
-// FUNCTION: STBC 0x0048ad90 _$E332
-// FUNCTION: STBC 0x0048ada0 _$E331
-// FUNCTION: STBC 0x0048adb0 _$E336
-// FUNCTION: STBC 0x0048adc0 _$E335
-// FUNCTION: STBC 0x0048add0 _$E342
-// FUNCTION: STBC 0x0048ade0 _$E341
-// FUNCTION: STBC 0x0048adf0 _$E347
-// FUNCTION: STBC 0x0048ae00 _$E346
-// FUNCTION: STBC 0x0048ae10 _$E352
-// FUNCTION: STBC 0x0048ae20 _$E351
-// FUNCTION: STBC 0x0048ae30 _$E356
-// FUNCTION: STBC 0x0048ae40 _$E355
-// FUNCTION: STBC 0x0048ae50 _$E361
-// FUNCTION: STBC 0x0048ae60 _$E360
-// FUNCTION: STBC 0x0048ae70 _$E365
-// FUNCTION: STBC 0x0048ae80 _$E364
-// FUNCTION: STBC 0x0048ae90 _$E369
-// FUNCTION: STBC 0x0048aea0 _$E368
-// FUNCTION: STBC 0x0048aeb0 _$E374
-// FUNCTION: STBC 0x0048aec0 _$E373
-// FUNCTION: STBC 0x0048aed0 _$E378
-// FUNCTION: STBC 0x0048aee0 _$E377
-// FUNCTION: STBC 0x0048aef0 _$E383
-// FUNCTION: STBC 0x0048af00 _$E382
-// FUNCTION: STBC 0x0048af70 _$E387
-// FUNCTION: STBC 0x0048af80 _$E386
-// FUNCTION: STBC 0x0048b000 _$E391
-// FUNCTION: STBC 0x0048b010 _$E390
-// FUNCTION: STBC 0x0048b080 _$E396
-// FUNCTION: STBC 0x0048b090 _$E395
-// FUNCTION: STBC 0x0048b0a0 _$E401
-// FUNCTION: STBC 0x0048b0b0 _$E400
-// FUNCTION: STBC 0x0048b0c0 _$E405
-// FUNCTION: STBC 0x0048b0d0 _$E404
-// FUNCTION: STBC 0x0048b0e0 _$E409
-// FUNCTION: STBC 0x0048b0f0 _$E408
-// FUNCTION: STBC 0x0048b100 _$E413
-// FUNCTION: STBC 0x0048b110 _$E412
-// FUNCTION: STBC 0x0048b120 _$E417
-// FUNCTION: STBC 0x0048b130 _$E416
-// FUNCTION: STBC 0x0048b140 _$E421
-// FUNCTION: STBC 0x0048b150 _$E420
-// FUNCTION: STBC 0x0048b160 _$E425
-// FUNCTION: STBC 0x0048b170 _$E424
-// FUNCTION: STBC 0x0048b180 _$E429
-// FUNCTION: STBC 0x0048b190 _$E428
-// FUNCTION: STBC 0x0048b1a0 _$E433
-// FUNCTION: STBC 0x0048b1b0 _$E432
-// FUNCTION: STBC 0x0048b1c0 _$E438
-// FUNCTION: STBC 0x0048b1d0 _$E437
-// FUNCTION: STBC 0x0048b1e0 _$E442
-// FUNCTION: STBC 0x0048b1f0 _$E441
-// FUNCTION: STBC 0x0048b200 _$E447
-// FUNCTION: STBC 0x0048b210 _$E446
-// FUNCTION: STBC 0x0048b220 _$E452
-// FUNCTION: STBC 0x0048b230 _$E451
-// FUNCTION: STBC 0x0048b490 _$E527
-// FUNCTION: STBC 0x0048b4a0 _$E526
-// FUNCTION: STBC 0x0048b4b0 _$E532
-// FUNCTION: STBC 0x0048b4c0 _$E531
-// FUNCTION: STBC 0x0048b4d0 _$E536
-// FUNCTION: STBC 0x0048b4e0 _$E535
+// FUNCTION: STBC 0x00488270 _$E87
+// FUNCTION: STBC 0x00488280 _$E86
+// FUNCTION: STBC 0x00488290 _$E91
+// FUNCTION: STBC 0x004882a0 _$E90
+// FUNCTION: STBC 0x00488880 _$E111
+// FUNCTION: STBC 0x00488890 _$E110
+// FUNCTION: STBC 0x00488d80 _$E115
+// FUNCTION: STBC 0x00488d90 _$E114
+// FUNCTION: STBC 0x00489450 _$E119
+// FUNCTION: STBC 0x00489460 _$E118
+// FUNCTION: STBC 0x00489550 _$E123
+// FUNCTION: STBC 0x00489560 _$E122
+// FUNCTION: STBC 0x00489bb0 _$E129
+// FUNCTION: STBC 0x00489bc0 _$E128
+// FUNCTION: STBC 0x0048a930 _$E140
+// FUNCTION: STBC 0x0048a940 _$E139
+// FUNCTION: STBC 0x0048a950 _$E154
+// FUNCTION: STBC 0x0048a960 _$E153
+// FUNCTION: STBC 0x0048a970 _$E159
+// FUNCTION: STBC 0x0048a980 _$E158
+// FUNCTION: STBC 0x0048a990 _$E168
+// FUNCTION: STBC 0x0048a9a0 _$E167
+// FUNCTION: STBC 0x0048a9b0 _$E172
+// FUNCTION: STBC 0x0048a9c0 _$E171
+// FUNCTION: STBC 0x0048a9d0 _$E179
+// FUNCTION: STBC 0x0048a9e0 _$E178
+// FUNCTION: STBC 0x0048a9f0 _$E186
+// FUNCTION: STBC 0x0048aa00 _$E185
+// FUNCTION: STBC 0x0048aa10 _$E196
+// FUNCTION: STBC 0x0048aa20 _$E195
+// FUNCTION: STBC 0x0048aa30 _$E200
+// FUNCTION: STBC 0x0048aa40 _$E199
+// FUNCTION: STBC 0x0048aa50 _$E205
+// FUNCTION: STBC 0x0048aa60 _$E204
+// FUNCTION: STBC 0x0048aa70 _$E210
+// FUNCTION: STBC 0x0048aa80 _$E209
+// FUNCTION: STBC 0x0048aa90 _$E219
+// FUNCTION: STBC 0x0048aaa0 _$E218
+// FUNCTION: STBC 0x0048aab0 _$E223
+// FUNCTION: STBC 0x0048aac0 _$E222
+// FUNCTION: STBC 0x0048aad0 _$E230
+// FUNCTION: STBC 0x0048aae0 _$E229
+// FUNCTION: STBC 0x0048aaf0 _$E234
+// FUNCTION: STBC 0x0048ab00 _$E233
+// FUNCTION: STBC 0x0048ab10 _$E240
+// FUNCTION: STBC 0x0048ab20 _$E239
+// FUNCTION: STBC 0x0048ab30 _$E244
+// FUNCTION: STBC 0x0048ab40 _$E243
+// FUNCTION: STBC 0x0048ab50 _$E248
+// FUNCTION: STBC 0x0048ab60 _$E247
+// FUNCTION: STBC 0x0048ab70 _$E252
+// FUNCTION: STBC 0x0048ab80 _$E251
+// FUNCTION: STBC 0x0048ab90 _$E256
+// FUNCTION: STBC 0x0048aba0 _$E255
+// FUNCTION: STBC 0x0048abb0 _$E260
+// FUNCTION: STBC 0x0048abc0 _$E259
+// FUNCTION: STBC 0x0048abd0 _$E264
+// FUNCTION: STBC 0x0048abe0 _$E263
+// FUNCTION: STBC 0x0048abf0 _$E268
+// FUNCTION: STBC 0x0048ac00 _$E267
+// FUNCTION: STBC 0x0048ac10 _$E272
+// FUNCTION: STBC 0x0048ac20 _$E271
+// FUNCTION: STBC 0x0048ac30 _$E276
+// FUNCTION: STBC 0x0048ac40 _$E275
+// FUNCTION: STBC 0x0048ac50 _$E281
+// FUNCTION: STBC 0x0048ac60 _$E280
+// FUNCTION: STBC 0x0048ac70 _$E286
+// FUNCTION: STBC 0x0048ac80 _$E285
+// FUNCTION: STBC 0x0048ac90 _$E290
+// FUNCTION: STBC 0x0048aca0 _$E289
+// FUNCTION: STBC 0x0048acb0 _$E295
+// FUNCTION: STBC 0x0048acc0 _$E294
+// FUNCTION: STBC 0x0048acd0 _$E299
+// FUNCTION: STBC 0x0048ace0 _$E298
+// FUNCTION: STBC 0x0048acf0 _$E303
+// FUNCTION: STBC 0x0048ad00 _$E302
+// FUNCTION: STBC 0x0048ad10 _$E307
+// FUNCTION: STBC 0x0048ad20 _$E306
+// FUNCTION: STBC 0x0048ad30 _$E311
+// FUNCTION: STBC 0x0048ad40 _$E310
+// FUNCTION: STBC 0x0048ad50 _$E316
+// FUNCTION: STBC 0x0048ad60 _$E315
+// FUNCTION: STBC 0x0048ad70 _$E320
+// FUNCTION: STBC 0x0048ad80 _$E319
+// FUNCTION: STBC 0x0048ad90 _$E324
+// FUNCTION: STBC 0x0048ada0 _$E323
+// FUNCTION: STBC 0x0048adb0 _$E328
+// FUNCTION: STBC 0x0048adc0 _$E327
+// FUNCTION: STBC 0x0048add0 _$E334
+// FUNCTION: STBC 0x0048ade0 _$E333
+// FUNCTION: STBC 0x0048adf0 _$E339
+// FUNCTION: STBC 0x0048ae00 _$E338
+// FUNCTION: STBC 0x0048ae10 _$E344
+// FUNCTION: STBC 0x0048ae20 _$E343
+// FUNCTION: STBC 0x0048ae30 _$E348
+// FUNCTION: STBC 0x0048ae40 _$E347
+// FUNCTION: STBC 0x0048ae50 _$E353
+// FUNCTION: STBC 0x0048ae60 _$E352
+// FUNCTION: STBC 0x0048ae70 _$E357
+// FUNCTION: STBC 0x0048ae80 _$E356
+// FUNCTION: STBC 0x0048ae90 _$E361
+// FUNCTION: STBC 0x0048aea0 _$E360
+// FUNCTION: STBC 0x0048aeb0 _$E366
+// FUNCTION: STBC 0x0048aec0 _$E365
+// FUNCTION: STBC 0x0048aed0 _$E370
+// FUNCTION: STBC 0x0048aee0 _$E369
+// FUNCTION: STBC 0x0048aef0 _$E375
+// FUNCTION: STBC 0x0048af00 _$E374
+// FUNCTION: STBC 0x0048af70 _$E379
+// FUNCTION: STBC 0x0048af80 _$E378
+// FUNCTION: STBC 0x0048b000 _$E383
+// FUNCTION: STBC 0x0048b010 _$E382
+// FUNCTION: STBC 0x0048b080 _$E388
+// FUNCTION: STBC 0x0048b090 _$E387
+// FUNCTION: STBC 0x0048b0a0 _$E393
+// FUNCTION: STBC 0x0048b0b0 _$E392
+// FUNCTION: STBC 0x0048b0c0 _$E397
+// FUNCTION: STBC 0x0048b0d0 _$E396
+// FUNCTION: STBC 0x0048b0e0 _$E401
+// FUNCTION: STBC 0x0048b0f0 _$E400
+// FUNCTION: STBC 0x0048b100 _$E406
+// FUNCTION: STBC 0x0048b110 _$E405
+// FUNCTION: STBC 0x0048b120 _$E410
+// FUNCTION: STBC 0x0048b130 _$E409
+// FUNCTION: STBC 0x0048b140 _$E414
+// FUNCTION: STBC 0x0048b150 _$E413
+// FUNCTION: STBC 0x0048b160 _$E418
+// FUNCTION: STBC 0x0048b170 _$E417
+// FUNCTION: STBC 0x0048b180 _$E422
+// FUNCTION: STBC 0x0048b190 _$E421
+// FUNCTION: STBC 0x0048b1a0 _$E431
+// FUNCTION: STBC 0x0048b1b0 _$E430
+// FUNCTION: STBC 0x0048b1c0 _$E436
+// FUNCTION: STBC 0x0048b1d0 _$E435
+// FUNCTION: STBC 0x0048b1e0 _$E440
+// FUNCTION: STBC 0x0048b1f0 _$E439
+// FUNCTION: STBC 0x0048b200 _$E445
+// FUNCTION: STBC 0x0048b210 _$E444
+// FUNCTION: STBC 0x0048b220 _$E450
+// FUNCTION: STBC 0x0048b230 _$E449
+// FUNCTION: STBC 0x0048b490 _$E520
+// FUNCTION: STBC 0x0048b4a0 _$E519
+// FUNCTION: STBC 0x0048b4b0 _$E525
+// FUNCTION: STBC 0x0048b4c0 _$E524
+// FUNCTION: STBC 0x0048b4d0 _$E529
+// FUNCTION: STBC 0x0048b4e0 _$E528
 
-// FUNCTION: STBC 0x004882b0 _$E539
-// FUNCTION: STBC 0x004882c0 _$E538
+// FUNCTION: STBC 0x004882b0 _$E606
+// FUNCTION: STBC 0x004882c0 _$E605
 static AICreateFunctionRegistration selectTargetRegistration( AI_TYPE_OPTIMIZED_SELECT_TARGET, OptimizedSelectTarget::Create );
 
-// FUNCTION: STBC 0x00488310 _$E542
-// FUNCTION: STBC 0x00488320 _$E541
+// FUNCTION: STBC 0x00488310 _$E609
+// FUNCTION: STBC 0x00488320 _$E608
 static OptimizedVersionRegistration selectTargetVersion( "SelectTarget", OptimizedSelectTarget::CreateFromScript );
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004883e0 _$E548
-// FUNCTION: STBC 0x004883f0 _$E544
-// FUNCTION: STBC 0x00488400 _$E547
-// FUNCTION: STBC 0x00488410 _$E545
+// FUNCTION: STBC 0x004883e0 _$E615
+// FUNCTION: STBC 0x004883f0 _$E611
+// FUNCTION: STBC 0x00488400 _$E614
+// FUNCTION: STBC 0x00488410 _$E612
 // DATA: STBC 0x00982668
 TGEventHandlerTable OSTEventHandler::classHandlers;
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00488430 _$E553
-// FUNCTION: STBC 0x00488440 _$E550
-// FUNCTION: STBC 0x004887b0 _$E552
-// FUNCTION: STBC 0x004887c0 _$E551
+// FUNCTION: STBC 0x00488430 _$E620
+// FUNCTION: STBC 0x00488440 _$E617
+// FUNCTION: STBC 0x004887b0 _$E619
+// FUNCTION: STBC 0x004887c0 _$E618
 // DATA: STBC 0x009825f8
 OSTEventHandlerModule ostEventHandlerModule;		// invented name
 
@@ -231,107 +225,6 @@ static const float MINIMUM_FULL_GOOD_DISTANCE = 30.0f;
 static const float NORMAL_UPDATE_TIME = 5.0f;
 static const float UPDATING_TARGET_INFO_UPDATE_TIME = 0.0f;
 static const float NO_TARGET_UPDATE_TIME = 45.0f;
-
-
-/*
-================
-OSTEventHandlerModule::Initialize
-
-The startup: the creator, the handler table and the handler names.
-================
-*/
-// FUNCTION: STBC 0x00488470
-void OSTEventHandlerModule::Initialize( void ) {
-	TGObject::RegisterCreator( CT_OST_EVENT_HANDLER, CreateOSTEventHandler );
-	OSTEventHandler::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
-	TGEventHandlerObject::classTables.Add( OSTEventHandler::GetClassTable() );
-
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetListChanged, "OSTEventHandler::TargetListChanged" );
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetEnteredSet, "OSTEventHandler::TargetEnteredSet" );
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::ObjectDecloaked, "OSTEventHandler::ObjectDecloaked" );
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::OurShipEnteredSet, "OSTEventHandler::OurShipEnteredSet" );
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::DamageEvent, "OSTEventHandler::DamageEvent" );
-	g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetGone, "OSTEventHandler::TargetGone" );
-}
-
-/*
-================
-OSTEventHandlerModule::CreateOSTEventHandler
-================
-*/
-// FUNCTION: STBC 0x00488620
-TGObject *OSTEventHandlerModule::CreateOSTEventHandler( long id ) {
-	return new OSTEventHandler( id );
-}
-
-/*
-================
-OSTEventHandler::TargetListChanged
-================
-*/
-// FUNCTION: STBC 0x00488700
-void OSTEventHandler::TargetListChanged( TGEvent *event ) {
-	ai->ForceTargetUpdate();
-}
-
-/*
-================
-OSTEventHandler::TargetEnteredSet
-================
-*/
-// FUNCTION: STBC 0x00488710
-void OSTEventHandler::TargetEnteredSet( TGEvent *event ) {
-	ai->ForceTargetUpdate();
-}
-
-/*
-================
-OSTEventHandler::OurShipEnteredSet
-================
-*/
-// FUNCTION: STBC 0x00488720
-void OSTEventHandler::OurShipEnteredSet( TGEvent *event ) {
-	ai->ForceTargetUpdate();
-}
-
-/*
-================
-OSTEventHandler::TargetGone
-================
-*/
-// FUNCTION: STBC 0x00488730
-void OSTEventHandler::TargetGone( TGEvent *event ) {
-	ai->ForceTargetUpdate();
-}
-
-/*
-================
-OSTEventHandler::ObjectDecloaked
-================
-*/
-// FUNCTION: STBC 0x00488740
-void OSTEventHandler::ObjectDecloaked( TGEvent *event ) {
-	ai->ObjectDecloaked( event );
-}
-
-/*
-================
-OSTEventHandler::DamageEvent
-================
-*/
-// FUNCTION: STBC 0x00488750
-void OSTEventHandler::DamageEvent( TGEvent *event ) {
-	ai->DamageEvent( (WeaponHitEvent *)event );
-}
-
-/*
-================
-OSTEventHandlerModule::Terminate
-================
-*/
-// FUNCTION: STBC 0x004887a0
-void OSTEventHandlerModule::Terminate( void ) {
-}
 
 /*
 ================
@@ -445,52 +338,6 @@ OptimizedSelectTarget::OptimizedSelectTarget( PreprocessingAI *ai ) : Preprocess
 	}
 	PyErr_Print();
 	CodeAISet();
-}
-
-/*
-================
-OptimizedSelectTarget::GetPreprocessingInstance
-
-The optimized version has no script instance: it hands out a new shadow
-instance of itself.
-================
-*/
-// FUNCTION: STBC 0x00488d30
-PyObject *OptimizedSelectTarget::GetPreprocessingInstance( void ) {
-	return CreatePythonInstance();
-}
-
-/*
-================
-OptimizedSelectTarget::CreatePythonInstance
-================
-*/
-// FUNCTION: STBC 0x00488d40
-PyObject *OptimizedSelectTarget::CreatePythonInstance( void ) {
-	return PyEmbed::NewShadowInstance( this, "OptimizedSelectTarget" );
-}
-
-/*
-================
-OptimizedSelectTarget::GetAIType
-================
-*/
-// FUNCTION: STBC 0x00488d50
-int OptimizedSelectTarget::GetAIType( void ) {
-	return AI_TYPE_OPTIMIZED_SELECT_TARGET;
-}
-
-/*
-================
-OptimizedSelectTarget::IsAIType
-================
-*/
-// FUNCTION: STBC 0x00488d60
-bool OptimizedSelectTarget::IsAIType( int type ) {
-	if ( type == AI_TYPE_OPTIMIZED_SELECT_TARGET ) {
-		return true;
-	}
-	return PreprocessingAI::IsAIType( type );
 }
 
 /*

@@ -5,20 +5,20 @@
 #include "NiTrianglesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080b710 _$E93
+// FUNCTION: STBC 0x0080b710 _$E96
 // FUNCTION: STBC 0x0080b730 _$E17
 // FUNCTION: STBC 0x0080b750 _$E15
 // FUNCTION: STBC 0x0080b760 _$E23
 // FUNCTION: STBC 0x0080b780 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080b790 _$E64
-// FUNCTION: STBC 0x0080b7a0 _$E72
-// FUNCTION: STBC 0x0080b7b0 _$E76
-// FUNCTION: STBC 0x0080b800 _$E80
+// FUNCTION: STBC 0x0080b790 _$E67
+// FUNCTION: STBC 0x0080b7a0 _$E75
+// FUNCTION: STBC 0x0080b7b0 _$E79
+// FUNCTION: STBC 0x0080b800 _$E83
 
-// FUNCTION: STBC 0x0080b130 _$E86
-// FUNCTION: STBC 0x0080b150 _$E83
+// FUNCTION: STBC 0x0080b130 _$E89
+// FUNCTION: STBC 0x0080b150 _$E86
 // DATA: STBC 0x9A2540 ?rtti@NiTrianglesData@@2VNiRTTI@@B
 const NiRTTI NiTrianglesData::rtti( "NiTrianglesData", &NiTriBasedGeomData::rtti );
 
@@ -179,38 +179,4 @@ NiTrianglesData::GetViewerStrings
 void NiTrianglesData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiTriBasedGeomData::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiTrianglesData::SetActiveTriangleCount
-================
-*/
-// FUNCTION: STBC 0x80B810
-void NiTrianglesData::SetActiveTriangleCount( unsigned short count ) {
-	if ( count <= triangleCount ) {
-		activeTriangleCount = count;
-	} else {
-		activeTriangleCount = triangleCount;
-	}
-}
-
-/*
-================
-NiTrianglesData::SetActiveVertexCount
-================
-*/
-// FUNCTION: STBC 0x80B840
-void NiTrianglesData::SetActiveVertexCount( unsigned short count ) {
-	SetActiveTriangleCount( count / 3 );
-}
-
-/*
-================
-NiTrianglesData::GetActiveVertexCount
-================
-*/
-// FUNCTION: STBC 0x80B870
-unsigned short NiTrianglesData::GetActiveVertexCount() const {
-	return activeTriangleCount * 3;
 }

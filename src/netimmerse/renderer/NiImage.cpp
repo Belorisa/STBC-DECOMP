@@ -15,27 +15,27 @@
 #include "NiSystem.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e1e70 _$E53
-// FUNCTION: STBC 0x007e1f60 _$E60
-// FUNCTION: STBC 0x007e1fd0 _$E73
-// FUNCTION: STBC 0x007e1ff0 _$E77
-// FUNCTION: STBC 0x007e2000 _$E81
-// FUNCTION: STBC 0x007e2010 _$E85
-// FUNCTION: STBC 0x007e2020 _$E89
-// FUNCTION: STBC 0x007e2030 _$E93
-// FUNCTION: STBC 0x007e2040 _$E115
-// FUNCTION: STBC 0x007e2050 _$E120
-// FUNCTION: STBC 0x007e2060 _$E127
+// FUNCTION: STBC 0x007e1e70 _$E56
+// FUNCTION: STBC 0x007e1f60 _$E63
+// FUNCTION: STBC 0x007e1fd0 _$E77
+// FUNCTION: STBC 0x007e1ff0 _$E81
+// FUNCTION: STBC 0x007e2000 _$E105
+// FUNCTION: STBC 0x007e2010 _$E109
+// FUNCTION: STBC 0x007e2020 _$E113
+// FUNCTION: STBC 0x007e2030 _$E117
+// FUNCTION: STBC 0x007e2040 _$E123
+// FUNCTION: STBC 0x007e2050 _$E128
+// FUNCTION: STBC 0x007e2060 _$E137
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e1f40 _$E154
+// FUNCTION: STBC 0x007e1f40 _$E161
 // FUNCTION: STBC 0x007e1e10 _$E17
 // FUNCTION: STBC 0x007e1e30 _$E15
 // FUNCTION: STBC 0x007e1e40 _$E23
 // FUNCTION: STBC 0x007e1e60 _$E21
 
-// FUNCTION: STBC 0x007e0950 _$E136
-// FUNCTION: STBC 0x007e0970 _$E133
+// FUNCTION: STBC 0x007e0950 _$E143
+// FUNCTION: STBC 0x007e0970 _$E140
 // DATA: STBC 0x9A1648 ?rtti@NiImage@@2VNiRTTI@@B
 const NiRTTI NiImage::rtti( "NiImage", &NiObject::rtti );
 
@@ -57,6 +57,9 @@ bool NiImage::defCompression;
 // DATA: STBC 0x9783D0
 unsigned int NiImage::lastID = 1;
 
+// DATA: STBC 0x9783D4 ?defPers@NiImage@@2IA
+unsigned int NiImage::defPers = 1;
+
 // DATA: STBC 0x9783D8
 bool NiImage::saveURL = true;
 
@@ -68,14 +71,14 @@ NiImage::RegisterLoader
 // FUNCTION: STBC 0x7e0990 ?RegisterLoader@NiImage@@SAHXZ
 NiImplementRegister( NiImage )
 
-// FUNCTION: STBC 0x007e0ae0 _$E142
-// FUNCTION: STBC 0x007e0b00 _$E138
-// FUNCTION: STBC 0x007e0b60 _$E139
+// FUNCTION: STBC 0x007e0ae0 _$E149
+// FUNCTION: STBC 0x007e0b00 _$E145
+// FUNCTION: STBC 0x007e0b60 _$E146
 // DATA: STBC 0x9A165C ?tempRaw@NiImage@@2V?$NiPointer@VNiRawImageData@@@@A
 NiPointer<NiRawImageData> NiImage::tempRaw = new NiRawImageData;
 
-// FUNCTION: STBC 0x007e0ba0 _$E147
-// FUNCTION: STBC 0x007e0be0 _$E145
+// FUNCTION: STBC 0x007e0ba0 _$E154
+// FUNCTION: STBC 0x007e0be0 _$E152
 // DATA: STBC 0x9A1660 ?preloadRenderers@NiImage@@2V?$NiTList@PAVNiRender@@@@A
 NiTList<NiRender *> NiImage::preloadRenderers( 2 );
 
@@ -87,8 +90,8 @@ Makes the renderer's kind of image for an image file, keeping the file
 name standardized; the arguments as for raw pixels.
 ================
 */
-// FUNCTION: STBC 0x7E0C50 ?Create@NiImage@@SAPAV1@PBDHHH@Z
-NiImage *NiImage::Create( const char *file, int mipmap, int format, int compression ) {
+// FUNCTION: STBC 0x7E0C50 ?Create@NiImage@@SAPAV1@PBDW4Flag@1@W4TexFormat@1@1@Z
+NiImage *NiImage::Create( const char *file, Flag mipmap, TexFormat format, Flag compression ) {
 	if ( !file ) {
 		lastError = 5;
 		return 0;
@@ -104,13 +107,13 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int compress
 	}
 
 	image->SetURL( file );
-	if ( mipmap == 1 || ( mipmap == 2 && defMipmap ) ) {
+	if ( mipmap == YES || ( mipmap == FLAG_DEFAULT && defMipmap ) ) {
 		image->AddFlags( 2 );
 	}
-	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
+	if ( compression == YES || ( compression == FLAG_DEFAULT && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
-	image->prefTexFormat = (TexFormat)format;
+	image->prefTexFormat = format;
 	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;
@@ -123,12 +126,12 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int compress
 NiImage::Create
 
 Makes the renderer's kind of image for raw pixels: mipmapped for a
-mipmap of 1, or of 2 when images are by default; told to every renderer,
+mipmap of YES, or of FLAG_DEFAULT when images are by default; told to every renderer,
 and deleted when one refuses it.
 ================
 */
-// FUNCTION: STBC 0x7E0D60 ?Create@NiImage@@SAPAV1@V?$NiPointer@VNiRawImageData@@@@HHH@Z
-NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format, int compression ) {
+// FUNCTION: STBC 0x7E0D60 ?Create@NiImage@@SAPAV1@V?$NiPointer@VNiRawImageData@@@@W4Flag@1@W4TexFormat@1@1@Z
+NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, Flag mipmap, TexFormat format, Flag compression ) {
 	if ( !raw ) {
 		lastError = 6;
 		return 0;
@@ -144,13 +147,13 @@ NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format,
 	}
 
 	image->SetRawData( raw );
-	if ( mipmap == 1 || ( mipmap == 2 && defMipmap ) ) {
+	if ( mipmap == YES || ( mipmap == FLAG_DEFAULT && defMipmap ) ) {
 		image->AddFlags( 2 );
 	}
-	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
+	if ( compression == YES || ( compression == FLAG_DEFAULT && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
-	image->prefTexFormat = (TexFormat)format;
+	image->prefTexFormat = format;
 	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;

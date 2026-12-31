@@ -7,7 +7,7 @@
 	event classes for the load (types 0x101 to 0x10C); before an unload it
 	hands the queued events to their handlers. The class name is SWON's
 	(Tesla_pt.exe 0xD35430, "TGEventModule::Initialize() done."); the
-	instance's name is invented.
+	instance's, g_k and the class's name, fits retail's .bss order.
 
 	Evidence: the one instance at 0x998260 is built by 0x6D4510 (TGModule's
 	constructor with the priority -1, then the vtable 0x895F58). The
@@ -26,10 +26,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006d4550 ??1TGEventModule@@QAE@XZ
+// FUNCTION: STBC 0x006d4550 ??1TGEventModule@@QAE@XZ @game/TGEventModule
 class TGEventModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006d4510 ??0TGEventModule@@QAE@XZ
+	// FUNCTION: STBC 0x006d4510 ??0TGEventModule@@QAE@XZ @game/TGEventModule
 					TGEventModule( void ) : TGModule( (unsigned int)-1 ) {}
 
 	// TGModule

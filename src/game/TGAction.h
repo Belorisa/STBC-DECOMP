@@ -42,31 +42,41 @@ class TGString;
 #define ACTION_NOT_PLAYING		-1.0f
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006fe680 ??_GTGAction@@UAEPAXI@Z
+// FUNCTION: STBC 0x006fe680 ??_GTGAction@@UAEPAXI@Z @game/TGAction
 class TGAction : public TGObject {
 public:
 					TGAction( long id = 0 );
 	virtual			~TGAction( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fe620 ?GetObjType@TGAction@@UAEHXZ @game/TGAction
+	virtual int		GetObjType( void ) { return CT_TG_ACTION; }
+	// FUNCTION: STBC 0x006fe630 ?IsTypeOf@TGAction@@UAE_NH@Z @game/TGAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_ACTION ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006fe650 ?GetClassNameA@TGAction@@UAEPADXZ @game/TGAction
+	virtual char *	GetClassName( void ) { return "TGAction"; }
+	// FUNCTION: STBC 0x006fe660 ?GetSwigTypeName@TGAction@@UAEPADXZ @game/TGAction
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGAction"; }
+	// FUNCTION: STBC 0x006fe670 ?GetPythonClassName@TGAction@@UAEPADXZ @game/TGAction
+	virtual char *	GetPythonClassName( void ) { return "TGActionPtr"; }
 
-	// FUNCTION: STBC 0x00402770 ?IsPlaying@TGAction@@UAE_NXZ
+	// FUNCTION: STBC 0x00402770 ?IsPlaying@TGAction@@UAE_NXZ @game/ChangeRenderedSetAction
 	virtual bool	IsPlaying( void ) { return startTime != ACTION_NOT_PLAYING; }
 	// The editor's hooks: no action in this release does anything with them.
-	// FUNCTION: STBC 0x00402790 ?ConstructDescription@TGAction@@UAEXPAVTGString@@0@Z
+	// FUNCTION: STBC 0x00402790 ?ConstructDescription@TGAction@@UAEXPAVTGString@@0@Z @game/ChangeRenderedSetAction
 	virtual void	ConstructDescription( TGString *, TGString * ) {}
-	// FUNCTION: STBC 0x004027a0 ?SetupEditControls@TGAction@@UAEHPAD@Z
+	// FUNCTION: STBC 0x004027a0 ?SetupEditControls@TGAction@@UAEHPAD@Z @game/ChangeRenderedSetAction
 	virtual int		SetupEditControls( char * ) { return 0; }
-	// FUNCTION: STBC 0x004027b0 ?ExtractControlValues@TGAction@@UAEHPAD@Z
+	// FUNCTION: STBC 0x004027b0 ?ExtractControlValues@TGAction@@UAEHPAD@Z @game/ChangeRenderedSetAction
 	virtual int		ExtractControlValues( char * ) { return 0; }
 	virtual void	Play( void );
 	// Plays as if started delay seconds ago.
@@ -77,7 +87,7 @@ public:
 	// Whether the action plays on the node; TGActionManager::SkipActionsFor
 	// skips the actions that do (name invented: every override compares the
 	// node with the one it animates, and SkipActionsFor is its one caller).
-	// FUNCTION: STBC 0x004027c0 ?PlaysOn@TGAction@@UAE_NPAVTGAnimNode@@@Z
+	// FUNCTION: STBC 0x004027c0 ?PlaysOn@TGAction@@UAE_NPAVTGAnimNode@@@Z @game/ChangeRenderedSetAction
 	virtual bool	PlaysOn( TGAnimNode * ) { return false; }
 	virtual void	SetSequence( TGSequence *sequence_ );					// invented name
 	// Releases the completion events without sending them.
@@ -107,18 +117,5 @@ protected:
 	bool			useRealTime;				// 0x1C real time rather than game time
 	bool			surviveGlobalAbort;			// 0x1D
 };
-
-/*
-================
-TGAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fe630
-inline bool TGAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_ACTION ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGACTION_H__ */

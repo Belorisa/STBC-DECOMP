@@ -31,101 +31,25 @@
 
 #include "AppConstants.h"
 #include "Python.h"
+#include "PyEmbed.h"
 #include "TGCondition.h"
 #include "TGEventHandlerObject.h"
+#include "TGEventHandlerTable.h"
+#include "TGEventManager.h"
 #include "TGModule.h"
 
 class NiPoint3;
-class OptimizedTorpsReady;
 class ShipClass;
+class OTREventHandler;
 class TGEvent;
-
-/*
-================
-OTREventHandler
-
-Hands the events of an OptimizedTorpsReady to it.
-================
-*/
-// FUNCTION: STBC 0x0048bc10 ??_GOTREventHandler@@UAEPAXI@Z @game/OptimizedTorpsReady
-// FUNCTION: STBC 0x0048bc40 ??1OTREventHandler@@UAE@XZ @game/OptimizedTorpsReady
-class OTREventHandler : public TGEventHandlerObject {
-public:
-					// FUNCTION: STBC 0x0048bb20 ??0OTREventHandler@@QAE@J@Z @game/OptimizedTorpsReady
-					OTREventHandler( long id = 0 ) : TGEventHandlerObject( id ) {}
-					OTREventHandler( OptimizedTorpsReady *condition_ ) { condition = condition_; }
-
-	// TGObject
-	// FUNCTION: STBC 0x0048bb40 ?GetObjType@OTREventHandler@@UAEHXZ @game/OptimizedTorpsReady
-	virtual int		GetObjType( void ) { return CT_OPT_TR_EVENT_HANDLER; }
-	virtual bool	IsTypeOf( int type );
-	virtual bool	Serialize( TGStream *stream );
-	virtual bool	UnSerialize( TGStream *stream );
-	virtual bool	FixUpPointers( void );
-	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0048bb90 ?GetClassName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
-	virtual char *	GetClassName( void ) { return "OTREventHandler"; }
-	// FUNCTION: STBC 0x0048bba0 ?GetSwigTypeName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
-	virtual char *	GetSwigTypeName( void ) { return "_p_OTREventHandler"; }
-	// FUNCTION: STBC 0x0048bbb0 ?GetPythonClassName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
-	virtual char *	GetPythonClassName( void ) { return "OTREventHandlerPtr"; }
-
-	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0048bbc0 ?GetClassHandlers@OTREventHandler@@UAEPAVTGEventHandlerTable@@XZ @game/OptimizedTorpsReady
-	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
-
-	// The handler methods.
-	void			SystemDisabled( TGEvent *event );
-	void			SystemEnabled( TGEvent *event );
-	void			TorpReloaded( TGEvent *event );
-	void			TorpFired( TGEvent *event );
-
-	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
-
-protected:
-	// The condition it works for; its ID between a load and the fix-up.
-	OptimizedTorpsReady *	condition;		// 0x14
-
-	static TGEventHandlerTable	classHandlers;		// invented name
-};
-
-/*
-================
-OTREventHandler::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0048bb50 ?IsTypeOf@OTREventHandler@@UAE_NH@Z @game/OptimizedTorpsReady
-inline bool OTREventHandler::IsTypeOf( int type ) {
-	if ( type == CT_OPT_TR_EVENT_HANDLER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
-OTREventHandlerModule
-
-Files OptimizedTorpsReady and OTREventHandler at startup. The name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x0048bc80 ??1OTREventHandlerModule@@QAE@XZ @game/OptimizedTorpsReady
-class OTREventHandlerModule : public TGModule {
-public:
-					// FUNCTION: STBC 0x0048b820 ??0OTREventHandlerModule@@QAE@XZ @game/OptimizedTorpsReady
-					OTREventHandlerModule( void ) : TGModule( 0x20000000 ) {}
-
-	// TGModule
-	virtual void	Initialize( void );		// the startup
-	virtual void	Terminate( void );
-
-	static TGObject *	CreateOptimizedTorpsReady( long id );
-	static TGObject *	CreateOTREventHandler( long id );
-};
 
 class OptimizedTorpsReady : public TGCondition {
 public:
+	// The class owns its creator, not the module (name invented): retail keeps the copy
+	// ahead of the constructor, and no form with a creator of the module gives that order.
+	// FUNCTION: STBC 0x0048b9f0 ?CreateOptimizedTorpsReady@OptimizedTorpsReady@@SAPAVTGObject@@J@Z @game/OptimizedTorpsReady
+	static TGObject *	CreateOptimizedTorpsReady( long id ) { return new OptimizedTorpsReady( id ); }
+
 					// FUNCTION: STBC 0x0048ba20 ??0OptimizedTorpsReady@@QAE@J@Z @game/OptimizedTorpsReady
 					OptimizedTorpsReady( long id = 0 ) : TGCondition( id ) {}
 	// Watches the tubes of the named ship that face the direction.
@@ -135,16 +59,23 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0048ba40 ?GetObjType@OptimizedTorpsReady@@UAEHXZ @game/OptimizedTorpsReady
 	virtual int		GetObjType( void ) { return CT_OPT_TORPS_READY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0048ba50 ?IsTypeOf@OptimizedTorpsReady@@UAE_NH@Z @game/OptimizedTorpsReady
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OPT_TORPS_READY ) {
+			return true;
+		}
+		return TGCondition::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual PyObject *	GetPythonInstance( void );
-	// FUNCTION: STBC 0x0048ba80 ?GetClassName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
+	// FUNCTION: STBC 0x0048ba80 ?GetClassNameA@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetClassName( void ) { return "OptimizedTorpsReady"; }
 	// FUNCTION: STBC 0x0048ba90 ?GetSwigTypeName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetSwigTypeName( void ) { return "_p_OptimizedTorpsReady"; }
 	// FUNCTION: STBC 0x0048baa0 ?GetPythonClassName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetPythonClassName( void ) { return "OptimizedTorpsReadyPtr"; }
+	// FUNCTION: STBC 0x0048bab0 ?GetPythonInstance@OptimizedTorpsReady@@UAEPAU_object@@XZ @game/OptimizedTorpsReady
+	virtual PyObject *	GetPythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "TGCondition" ); }
 
 	// The event handler's calls: the script's handler methods of the same
 	// names. The C++ handles a tube's disabling and enabling here too (the
@@ -175,15 +106,97 @@ protected:
 
 /*
 ================
-OptimizedTorpsReady::IsTypeOf
+OTREventHandler
+
+Hands the events of an OptimizedTorpsReady to it.
 ================
 */
-// FUNCTION: STBC 0x0048ba50 ?IsTypeOf@OptimizedTorpsReady@@UAE_NH@Z @game/OptimizedTorpsReady
-inline bool OptimizedTorpsReady::IsTypeOf( int type ) {
-	if ( type == CT_OPT_TORPS_READY ) {
-		return true;
+// FUNCTION: STBC 0x0048bc10 ??_GOTREventHandler@@UAEPAXI@Z @game/OptimizedTorpsReady
+// FUNCTION: STBC 0x0048bc40 ??1OTREventHandler@@UAE@XZ @game/OptimizedTorpsReady
+class OTREventHandler : public TGEventHandlerObject {
+public:
+	// The class owns its creator, not the module (name invented): retail keeps the copy
+	// ahead of the constructor, and no form with a creator of the module gives that order.
+	// FUNCTION: STBC 0x0048baf0 ?CreateOTREventHandler@OTREventHandler@@SAPAVTGObject@@J@Z @game/OptimizedTorpsReady
+	static TGObject *	CreateOTREventHandler( long id ) { return new OTREventHandler( id ); }
+
+					// FUNCTION: STBC 0x0048bb20 ??0OTREventHandler@@QAE@J@Z @game/OptimizedTorpsReady
+					OTREventHandler( long id = 0 ) : TGEventHandlerObject( id ) {}
+					OTREventHandler( OptimizedTorpsReady *condition_ ) { condition = condition_; }
+
+	// TGObject
+	// FUNCTION: STBC 0x0048bb40 ?GetObjType@OTREventHandler@@UAEHXZ @game/OptimizedTorpsReady
+	virtual int		GetObjType( void ) { return CT_OPT_TR_EVENT_HANDLER; }
+	// FUNCTION: STBC 0x0048bb50 ?IsTypeOf@OTREventHandler@@UAE_NH@Z @game/OptimizedTorpsReady
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OPT_TR_EVENT_HANDLER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
 	}
-	return TGCondition::IsTypeOf( type );
-}
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	virtual bool	FixUpPointers( void );
+	virtual void	PostFixUp( void );
+	// FUNCTION: STBC 0x0048bb90 ?GetClassNameA@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
+	virtual char *	GetClassName( void ) { return "OTREventHandler"; }
+	// FUNCTION: STBC 0x0048bba0 ?GetSwigTypeName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
+	virtual char *	GetSwigTypeName( void ) { return "_p_OTREventHandler"; }
+	// FUNCTION: STBC 0x0048bbb0 ?GetPythonClassName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
+	virtual char *	GetPythonClassName( void ) { return "OTREventHandlerPtr"; }
+
+	// TGEventHandlerObject
+	// FUNCTION: STBC 0x0048bbc0 ?GetClassHandlers@OTREventHandler@@UAEPAVTGEventHandlerTable@@XZ @game/OptimizedTorpsReady
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
+
+	// The handler methods.
+	// FUNCTION: STBC 0x0048bbd0 ?SystemDisabled@OTREventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedTorpsReady
+	void			SystemDisabled( TGEvent *event ) { condition->ShipSystemDisabled( event ); }
+	// FUNCTION: STBC 0x0048bbe0 ?SystemEnabled@OTREventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedTorpsReady
+	void			SystemEnabled( TGEvent *event ) { condition->ShipSystemEnabled( event ); }
+	// FUNCTION: STBC 0x0048bbf0 ?TorpReloaded@OTREventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedTorpsReady
+	void			TorpReloaded( TGEvent *event ) { condition->TorpReloaded( event ); }
+	// FUNCTION: STBC 0x0048bc00 ?TorpFired@OTREventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedTorpsReady
+	void			TorpFired( TGEvent *event ) { condition->TorpFired( event ); }
+
+	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
+
+protected:
+	// The condition it works for; its ID between a load and the fix-up.
+	OptimizedTorpsReady *	condition;		// 0x14
+
+	static TGEventHandlerTable	classHandlers;		// invented name
+};
+
+/*
+================
+OTREventHandlerModule
+
+Files OptimizedTorpsReady and OTREventHandler at startup. The name is
+invented.
+================
+*/
+// FUNCTION: STBC 0x0048bc80 ??1OTREventHandlerModule@@QAE@XZ @game/OptimizedTorpsReady
+class OTREventHandlerModule : public TGModule {
+public:
+					// FUNCTION: STBC 0x0048b820 ??0OTREventHandlerModule@@QAE@XZ @game/OptimizedTorpsReady
+					OTREventHandlerModule( void ) : TGModule( 0x20000000 ) {}
+
+	// TGModule
+	// FUNCTION: STBC 0x0048b840 ?Initialize@OTREventHandlerModule@@UAEXXZ @game/OptimizedTorpsReady
+	virtual void	Initialize( void ) {
+		TGObject::RegisterCreator( CT_OPT_TORPS_READY, OptimizedTorpsReady::CreateOptimizedTorpsReady );
+		TGObject::RegisterCreator( CT_OPT_TR_EVENT_HANDLER, OTREventHandler::CreateOTREventHandler );
+		OTREventHandler::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
+		TGEventHandlerObject::classTables.Add( OTREventHandler::GetClassTable() );
+
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OTREventHandler::SystemDisabled, "OTREventHandler::SystemDisabled" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OTREventHandler::SystemEnabled, "OTREventHandler::SystemEnabled" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OTREventHandler::TorpReloaded, "OTREventHandler::TorpReloaded" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OTREventHandler::TorpFired, "OTREventHandler::TorpFired" );
+	}
+	// FUNCTION: STBC 0x0048bc50 ?Terminate@OTREventHandlerModule@@UAEXXZ @game/OptimizedTorpsReady
+	virtual void	Terminate( void ) {}
+};
 
 #endif /* !__OPTIMIZEDTORPSREADY_H__ */

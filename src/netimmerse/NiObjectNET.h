@@ -27,6 +27,12 @@
 // FUNCTION: STBC 0x007dba50 ??_GNiObjectNET@@UAEPAXI@Z @netimmerse/NiObjectNET
 class NiObjectNET : public NiObject {
 public:
+	// FUNCTION: STBC 0x7DBA40 ?GetRTTI@NiObjectNET@@UBEPBVNiRTTI@@XZ @netimmerse/NiObjectNET
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiObjectNET );
+public:
+
 	/*
 	================
 	NiObjectNET::LinkRecord
@@ -48,11 +54,6 @@ public:
 		NiTimeController *	controllersLinkID;
 	};
 
-	// FUNCTION: STBC 0x7DBA40 ?GetRTTI@NiObjectNET@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 	virtual void			CleanupClone();
@@ -97,8 +98,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiObjectNET *dest );
-
 	char *					name;
 	NiPointer<NiExtraData>	extra;		// the head of the extra data list
 	NiPointer<NiTimeController>	controllers;	// the head of the controller list

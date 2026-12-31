@@ -27,8 +27,8 @@ class TGObject;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGString;
-// FUNCTION: STBC 0x00520ff0 ??_GSTFileMenu@@UAEPAXI@Z
-// FUNCTION: STBC 0x00521020 ??1STFileMenu@@UAE@XZ
+// FUNCTION: STBC 0x00520ff0 ??_GSTFileMenu@@UAEPAXI@Z @game/STFileMenu
+// FUNCTION: STBC 0x00521020 ??1STFileMenu@@UAE@XZ @game/STFileMenu
 class STFileMenu : public STTopLevelMenu {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -38,20 +38,26 @@ public:
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00520f20 ?GetObjType@STFileMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00520f20 ?GetObjType@STFileMenu@@UAEHXZ @game/STFileMenu
 	virtual int		GetObjType( void ) { return CT_ST_FILE_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00520f30 ?IsTypeOf@STFileMenu@@UAE_NH@Z @game/STFileMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_FILE_MENU ) {
+			return true;
+		}
+		return STTopLevelMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00520fb0 ?GetClassName@STFileMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00520fb0 ?GetClassNameA@STFileMenu@@UAEPADXZ @game/STFileMenu
 	virtual char *	GetClassName( void ) { return "STFileMenu"; }
-	// FUNCTION: STBC 0x00520fc0 ?GetSwigTypeName@STFileMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00520fc0 ?GetSwigTypeName@STFileMenu@@UAEPADXZ @game/STFileMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STFileMenu"; }
-	// FUNCTION: STBC 0x00520fd0 ?GetPythonClassName@STFileMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00520fd0 ?GetPythonClassName@STFileMenu@@UAEPADXZ @game/STFileMenu
 	virtual char *	GetPythonClassName( void ) { return "STFileMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00520fe0 ?GetClassHandlers@STFileMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00520fe0 ?GetClassHandlers@STFileMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STFileMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// STMenu
@@ -81,18 +87,5 @@ public:
 	static STFileMenu *	Create( char *name, char *dir, char *filter ) { return new STFileMenu( name, dir, filter ); }	// the SWIG wrapper STFileMenu_Create expands it
 	static STFileMenu *	CreateW( TGString *name, char *dir, char *filter ) { return new STFileMenu( name, dir, filter ); }	// the SWIG wrapper STFileMenu_CreateW expands it
 };
-
-/*
-================
-STFileMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00520f30 ?IsTypeOf@STFileMenu@@UAE_NH@Z
-inline bool STFileMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_FILE_MENU ) {
-		return true;
-	}
-	return STTopLevelMenu::IsTypeOf( type );
-}
 
 #endif /* !__STFILEMENU_H__ */

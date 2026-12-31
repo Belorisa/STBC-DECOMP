@@ -82,7 +82,7 @@ public:
 	virtual bool	IsTypeOf( int type ) { if ( type == CT_MAP_MODE_WINDOW ) return true; return MainWindow::IsTypeOf( type ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0043eb80 ?GetClassName@MapWindow@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043eb80 ?GetClassNameA@MapWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "MapWindow"; }
 	// FUNCTION: STBC 0x0043eb90 ?GetSwigTypeName@MapWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_MapWindow"; }
@@ -152,6 +152,7 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static const float	TWO_PI;						// 0x88E5E4 (invented name)
+	static const int	RING_SEGMENTS;				// of an orientation ring; retail keeps it at 0x88E5E8, unread (invented name)
 	static const float	STALK_RANGE;				// 250.0: the rings' radius too (invented name)
 	static const float	STALK_WIDTH;				// 1.25: the rings' thickness too (invented name)
 	static const float	PERIODIC_UPDATE_INTERVAL;	// seconds between the map's periodic updates (invented name)

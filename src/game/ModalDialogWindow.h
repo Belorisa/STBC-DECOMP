@@ -48,8 +48,8 @@ class TGStream;
 class TGString;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005024e0 ??_GModalDialogWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x00502510 ??1ModalDialogWindow@@UAE@XZ
+// FUNCTION: STBC 0x005024e0 ??_GModalDialogWindow@@UAEPAXI@Z @game/ModalDialogWindow
+// FUNCTION: STBC 0x00502510 ??1ModalDialogWindow@@UAE@XZ @game/ModalDialogWindow
 class ModalDialogWindow : public MainWindow {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -61,18 +61,29 @@ public:
 	void	SetAsKeyboardConfig( bool keyboardConfig_ ) { keyboardConfig = keyboardConfig_; }
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00502430 ?GetObjType@ModalDialogWindow@@UAEHXZ @game/ModalDialogWindow
+	virtual int		GetObjType( void ) { return CT_MODAL_DIALOG_WINDOW; }
+	// FUNCTION: STBC 0x00502440 ?IsTypeOf@ModalDialogWindow@@UAE_NH@Z @game/ModalDialogWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MODAL_DIALOG_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005024a0 ?GetClassNameA@ModalDialogWindow@@UAEPADXZ @game/ModalDialogWindow
+	virtual char *	GetClassName( void ) { return "ModalDialogWindow"; }
+	// FUNCTION: STBC 0x005024b0 ?GetSwigTypeName@ModalDialogWindow@@UAEPADXZ @game/ModalDialogWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_ModalDialogWindow"; }
+	// FUNCTION: STBC 0x005024c0 ?GetPythonClassName@ModalDialogWindow@@UAEPADXZ @game/ModalDialogWindow
+	virtual char *	GetPythonClassName( void ) { return "ModalDialogWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x005024d0 ?GetClassHandlers@ModalDialogWindow@@UAEPAVTGEventHandlerTable@@XZ @game/ModalDialogWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	SetNotVisible( bool layout = true );

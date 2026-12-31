@@ -39,7 +39,7 @@ struct TGTimingSamples {
 // 0x04 and 0x14; the name is invented).
 struct TGTiming {
 	int					frame;			// 0x00 the frame the timing started in
-	__int64				start;			// 0x08 QueryPerformanceCounter at the start (a LARGE_INTEGER; the header keeps windows.h out)
+	__int64				start;			// 0x08 QueryPerformanceCounter at the start (a LARGE_INTEGER)
 	TGTimingSamples *	samples;		// 0x10
 };
 

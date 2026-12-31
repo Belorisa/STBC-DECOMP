@@ -4,7 +4,7 @@
 #include <assert.h>
 #include <math.h>
 
-#include "NiCollisionRecord.h"
+#include "NiCollisionGroup.h"
 #include "NiNode.h"
 #include "NiOBBRoot.h"
 #include "NiPick.h"
@@ -13,33 +13,33 @@
 #include "NiTriIntersect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f1110 _$E58
-// FUNCTION: STBC 0x007f1120 _$E62
-// FUNCTION: STBC 0x007f1130 _$E66
-// FUNCTION: STBC 0x007f1140 _$E70
-// FUNCTION: STBC 0x007f1150 _$E74
-// FUNCTION: STBC 0x007f1160 _$E91
-// FUNCTION: STBC 0x007f1170 _$E96
-// FUNCTION: STBC 0x007f1180 _$E100
-// FUNCTION: STBC 0x007f11f0 _$E113
-// FUNCTION: STBC 0x007f1200 _$E117
-// FUNCTION: STBC 0x007f1210 _$E121
-// FUNCTION: STBC 0x007f1250 _$E128
+// FUNCTION: STBC 0x007f1110 _$E72
+// FUNCTION: STBC 0x007f1120 _$E76
+// FUNCTION: STBC 0x007f1130 _$E80
+// FUNCTION: STBC 0x007f1140 _$E84
+// FUNCTION: STBC 0x007f1150 _$E88
+// FUNCTION: STBC 0x007f1160 _$E94
+// FUNCTION: STBC 0x007f1170 _$E99
+// FUNCTION: STBC 0x007f1180 _$E103
+// FUNCTION: STBC 0x007f11f0 _$E117
+// FUNCTION: STBC 0x007f1200 _$E127
+// FUNCTION: STBC 0x007f1210 _$E131
+// FUNCTION: STBC 0x007f1250 _$E138
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f10f0 _$E142
+// FUNCTION: STBC 0x007f10f0 _$E153
 // FUNCTION: STBC 0x007f0f90 _$E17
 // FUNCTION: STBC 0x007f0fb0 _$E15
 // FUNCTION: STBC 0x007f0fc0 _$E23
 // FUNCTION: STBC 0x007f0fe0 _$E21
 
-// FUNCTION: STBC 0x007ef0a0 _$E135
-// FUNCTION: STBC 0x007ef0c0 _$E132
+// FUNCTION: STBC 0x007ef0a0 _$E145
+// FUNCTION: STBC 0x007ef0c0 _$E142
 // DATA: STBC 0x9A1AF8 ?rtti@NiTriBasedGeom@@2VNiRTTI@@B
 const NiRTTI NiTriBasedGeom::rtti( "NiTriBasedGeom", &NiGeometry::rtti );
 
-// DATA: STBC 0x9A1B2C ?shapesDrawn@NiTriBasedGeom@@1IA
-unsigned int NiTriBasedGeom::shapesDrawn;
+// DATA: STBC 0x9A1B2C ?objectsDrawn@NiTriBasedGeom@@1IA
+unsigned int NiTriBasedGeom::objectsDrawn;
 // DATA: STBC 0x9A1B30 ?trianglesDrawn@NiTriBasedGeom@@1IA
 unsigned int NiTriBasedGeom::trianglesDrawn;
 // DATA: STBC 0x9A1B34 ?verticesDrawn@NiTriBasedGeom@@1IA
@@ -103,7 +103,7 @@ NiTriBasedGeom::ClearStatistics
 */
 // FUNCTION: STBC 0x7EF300
 void NiTriBasedGeom::ClearStatistics() {
-	shapesDrawn = 0;
+	objectsDrawn = 0;
 	trianglesDrawn = 0;
 	verticesDrawn = 0;
 }
@@ -115,7 +115,7 @@ NiTriBasedGeom::GetStatistics
 */
 // FUNCTION: STBC 0x7EF320
 void NiTriBasedGeom::GetStatistics( unsigned int &shapes, unsigned int &triangles, unsigned int &vertices ) {
-	shapes = shapesDrawn;
+	shapes = objectsDrawn;
 	triangles = trianglesDrawn;
 	vertices = verticesDrawn;
 }
@@ -361,7 +361,7 @@ return stops the search.
 */
 // FUNCTION: STBC 0x7F01B0
 int NiTriBasedGeom::TriTriFindIntersect( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
-								   NiCollisionIntersect &intersect ) {
+								   NiCollisionGroup::Intersect &intersect ) {
 	// thisTriCount, otherTriCount, thisTriangle, otherTriangle, triangleIntersection: (names invented; fit the /Od frame order)
 	unsigned short thisTriCount = GetTriangleCount();
 	unsigned short otherTriCount = other->GetTriangleCount();
@@ -375,13 +375,13 @@ int NiTriBasedGeom::TriTriFindIntersect( float deltaTime, NiTriBasedGeom *other,
 			if ( triangleIntersection.Find( deltaTime, intersect.time, intersect.point, calcNormals, &intersect.normal0,
 									&intersect.normal1 ) ) {
 				int result = CollisionCallback( intersect );
-				if ( result == TERMINATE_COLLISIONS ) {
-					return TERMINATE_COLLISIONS;
+				if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
+					return NiCollisionGroup::TERMINATE_COLLISIONS;
 				}
 			}
 		}
 	}
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }
 
 /*
@@ -426,10 +426,10 @@ the volume's normal first.
 */
 // FUNCTION: STBC 0x7F03C0
 int NiTriBasedGeom::TriToBndVolFindIntersect( float deltaTime, NiAVObject *other, bool calcNormals,
-										 NiCollisionIntersect &intersect ) {
+										 NiCollisionGroup::Intersect &intersect ) {
 	// triCount, pos0, pos1, pos2: (names invented; fit the /Od frame order)
 	if ( !other->GetModelABV() ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	NiBoundingVolume *volume = other->GetWorldABV();
@@ -445,12 +445,12 @@ int NiTriBasedGeom::TriToBndVolFindIntersect( float deltaTime, NiAVObject *other
 												 *pos2, worldVelocity, intersect.time, intersect.point, calcNormals,
 												 intersect.normal1, intersect.normal0 ) ) {
 			int result = CollisionCallback( intersect );
-			if ( result == TERMINATE_COLLISIONS ) {
-				return TERMINATE_COLLISIONS;
+			if ( result == NiCollisionGroup::TERMINATE_COLLISIONS ) {
+				return NiCollisionGroup::TERMINATE_COLLISIONS;
 			}
 		}
 	}
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }
 
 /*
@@ -463,7 +463,7 @@ two bounding box trees are tested against each other.
 ================
 */
 // FUNCTION: STBC 0x7F04B0
-bool NiTriBasedGeom::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiTriBasedGeom::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	// AnimOnly.exe 0x431052 (NiTriBasedGeom.cpp): each case returns its
 	// own result and creates a missing model volume in place
 	// (its GetVertices is NiGeometry's non-virtual inline, a sibling of the
@@ -598,16 +598,16 @@ As TestCollision, reporting what meets to the roots' callbacks.
 ================
 */
 // FUNCTION: STBC 0x7F0820
-int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	// collision: (name invented; fits the /Od frame order)
 	// AnimOnly.exe 0x431592 (NiTriBasedGeom.cpp), written as TestCollision
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
 	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
-	NiCollisionIntersect collision;
+	NiCollisionGroup::Intersect collision;
 	collision.root0 = record0.GetRoot();
 	collision.object0 = this;
 	collision.root1 = record1.GetRoot();
@@ -625,7 +625,7 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 									 collision.normal1 ) ) {
 				return CollisionCallback( collision );
 			}
-			return CONTINUE_COLLISIONS;
+			return NiCollisionGroup::CONTINUE_COLLISIONS;
 		case PROPAGATE_USE_TRIANGLES:
 			UpdateWorldVertices();
 			return TriToBndVolFindIntersect( deltaTime, node, true, collision );
@@ -640,9 +640,9 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 									 collision.normal1 ) ) {
 				return CollisionCallback( collision );
 			}
-			return CONTINUE_COLLISIONS;
+			return NiCollisionGroup::CONTINUE_COLLISIONS;
 		}
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	otherGeom = NiDynamicCast( NiTriBasedGeom, other );
@@ -655,7 +655,7 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 										 collision.normal1 ) ) {
 					return CollisionCallback( collision );
 				}
-				return CONTINUE_COLLISIONS;
+				return NiCollisionGroup::CONTINUE_COLLISIONS;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
 				return otherGeom->TriToBndVolFindIntersect( deltaTime, this, true, collision );
@@ -671,7 +671,7 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 										 collision.normal1 ) ) {
 					return CollisionCallback( collision );
 				}
-				return CONTINUE_COLLISIONS;
+				return NiCollisionGroup::CONTINUE_COLLISIONS;
 			}
 			break;
 		case PROPAGATE_USE_TRIANGLES:
@@ -706,7 +706,7 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 										 collision.normal1 ) ) {
 					return CollisionCallback( collision );
 				}
-				return CONTINUE_COLLISIONS;
+				return NiCollisionGroup::CONTINUE_COLLISIONS;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
 				if ( !GetModelABV() ) {
@@ -720,14 +720,14 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 				CreateOBB( record0.GetBinSize() );
 				otherGeom->CreateOBB( record1.GetBinSize() );
 				if ( !obbRoot ) {
-					return CONTINUE_COLLISIONS;
+					return NiCollisionGroup::CONTINUE_COLLISIONS;
 				}
 				obbRoot->SetDeltaTime( deltaTime );
 				obbRoot->SetVelocity( worldVelocity );
 				obbRoot->Transform( worldRotate, worldTranslate, worldScale );
 				NiOBBRoot *otherRoot = otherGeom->obbRoot;
 				if ( !otherRoot ) {
-					return CONTINUE_COLLISIONS;
+					return NiCollisionGroup::CONTINUE_COLLISIONS;
 				}
 				otherRoot->SetDeltaTime( deltaTime );
 				otherRoot->SetVelocity( otherGeom->worldVelocity );
@@ -736,19 +736,19 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 				otherGeom->UpdateWorldVertices();
 				if ( obbRoot->FindCollisions( otherRoot, record0.GetRoot(), record1.GetRoot(), record0.GetAVObject(),
 											  record1.GetAVObject(), record0.GetMaxDepth(),
-											  record1.GetMaxDepth() ) == TERMINATE_COLLISIONS ) {
-					return TERMINATE_COLLISIONS;
+											  record1.GetMaxDepth() ) == NiCollisionGroup::TERMINATE_COLLISIONS ) {
+					return NiCollisionGroup::TERMINATE_COLLISIONS;
 				}
 				break;
 			}
 			}
 			break;
 		}
-		return CONTINUE_COLLISIONS;
+		return NiCollisionGroup::CONTINUE_COLLISIONS;
 	}
 
 	assert( false );
-	return CONTINUE_COLLISIONS;
+	return NiCollisionGroup::CONTINUE_COLLISIONS;
 }
 
 /*

@@ -68,7 +68,7 @@ enum cutsceneState_t {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0050c700 ??_GTopWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x0050c700 ??_GTopWindow@@UAEPAXI@Z @game/TopWindow
 class TopWindow : public TGPane {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -81,31 +81,40 @@ public:
 					TopWindow( void );
 	virtual			~TopWindow( void );
 
+	virtual void	AllowKeyboardInput( bool allow );
+	// FUNCTION: STBC 0x0050c630 ?IsKeyboardInputAllowed@TopWindow@@UAE_NXZ @game/TopWindow
+	virtual bool	IsKeyboardInputAllowed( void ) { return keyboardInputAllowed; }
+	virtual void	AllowMouseInput( bool allow );
+	// FUNCTION: STBC 0x0050c640 ?IsMouseInputAllowed@TopWindow@@UAE_NXZ @game/TopWindow
+	virtual bool	IsMouseInputAllowed( void ) { return mouseInputAllowed; }
+
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0050c650 ?GetObjType@TopWindow@@UAEHXZ @game/TopWindow
+	virtual int		GetObjType( void ) { return CT_TOP_WINDOW; }
+	// FUNCTION: STBC 0x0050c660 ?IsTypeOf@TopWindow@@UAE_NH@Z @game/TopWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TOP_WINDOW ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0050c6c0 ?GetClassNameA@TopWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetClassName( void ) { return "TopWindow"; }
+	// FUNCTION: STBC 0x0050c6d0 ?GetSwigTypeName@TopWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_TopWindow"; }
+	// FUNCTION: STBC 0x0050c6e0 ?GetPythonClassName@TopWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetPythonClassName( void ) { return "TopWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0050c6f0 ?GetClassHandlers@TopWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TopWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGPane
 	virtual void	MoveToFront( TGUIObject *child, bool layout = true );
-
-	// FUNCTION: STBC 0x0050dc70 ?AllowKeyboardInput@TopWindow@@UAEX_N@Z @game/TopWindow
-	virtual void	AllowKeyboardInput( bool allow ) { keyboardInputAllowed = allow; }
-	// FUNCTION: STBC 0x0050c630 ?IsKeyboardInputAllowed@TopWindow@@UAE_NXZ @game/TopWindow
-	virtual bool	IsKeyboardInputAllowed( void ) { return keyboardInputAllowed; }
-	// FUNCTION: STBC 0x0050dc80 ?AllowMouseInput@TopWindow@@UAEX_N@Z @game/TopWindow
-	virtual void	AllowMouseInput( bool allow ) { mouseInputAllowed = allow; }
-	// FUNCTION: STBC 0x0050c640 ?IsMouseInputAllowed@TopWindow@@UAE_NXZ @game/TopWindow
-	virtual bool	IsMouseInputAllowed( void ) { return mouseInputAllowed; }
 
 	// The one top window (TopWindow_GetTopWindow reads it).
 	static TopWindow *	GetTopWindow( void ) { return topWindow; }

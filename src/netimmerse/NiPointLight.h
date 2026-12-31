@@ -28,6 +28,12 @@
 // FUNCTION: STBC 0x004348E0 ??_GNiPointLight@@UAEPAXI@Z @game/LightObjectClass
 class NiPointLight : public NiLight {
 public:
+	// FUNCTION: STBC 0x004348D0 ?GetRTTI@NiPointLight@@UBEPBVNiRTTI@@XZ @game/LightObjectClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiPointLight );
+public:
+
 	/*
 	================
 	NiPointLight::LinkRecord
@@ -37,16 +43,10 @@ public:
 	DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x803BF0 ??_GLinkRecord@NiPointLight@@UAEPAXI@Z
-	// FUNCTION: STBC 0x803C10 ??1LinkRecord@NiPointLight@@UAE@XZ
+	// FUNCTION: STBC 0x803BF0 ??_GLinkRecord@NiPointLight@@UAEPAXI@Z @netimmerse/NiPointLight
+	// FUNCTION: STBC 0x803C10 ??1LinkRecord@NiPointLight@@UAE@XZ @netimmerse/NiPointLight
 	class LinkRecord : public NiLight::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x004348D0 ?GetRTTI@NiPointLight@@UBEPBVNiRTTI@@XZ @game/LightObjectClass
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -62,20 +62,19 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x00434920 ?GetEffectType@NiPointLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @game/LightObjectClass
-	virtual EffectType		GetEffectType() const { return POINT_LIGHT; }
+	virtual EffectType		GetEffectType() const;
 
-							NiPointLight() { constantAttenuation = 0.0f; linearAttenuation = 1.0f; quadraticAttenuation = 0.0f; }
+							NiPointLight();
 
 	// (Gamebryo lineage name; AnimOnly.exe 0x523610)
-	const NiPoint3 &		GetWorldLocation() const { return worldTranslate; }
-	float					GetConstantAttenuation() const { return constantAttenuation; }
-	float					GetLinearAttenuation() const { return linearAttenuation; }
-	float					GetQuadraticAttenuation() const { return quadraticAttenuation; }
+	const NiPoint3 &		GetWorldLocation() const;
+	float					GetConstantAttenuation() const;
+	float					GetLinearAttenuation() const;
+	float					GetQuadraticAttenuation() const;
 	// each marks the light changed (Gamebryo lineage names)
-	void					SetConstantAttenuation( float c ) { constantAttenuation = c; IncRevisionID(); }
-	void					SetLinearAttenuation( float l ) { linearAttenuation = l; IncRevisionID(); }
-	void					SetQuadraticAttenuation( float q ) { quadraticAttenuation = q; IncRevisionID(); }
+	void					SetConstantAttenuation( float c );
+	void					SetLinearAttenuation( float l );
+	void					SetQuadraticAttenuation( float q );
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -84,13 +83,98 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiPointLight *dest );
-
 	float					constantAttenuation;	// "m_fAtten0"
 	float					linearAttenuation;		// "m_fAtten1"
 	float					quadraticAttenuation;	// "m_fAtten2"
 };
 
 NiRegisterStream( NiPointLight );
+
+/*
+================
+NiPointLight::NiPointLight
+================
+*/
+inline NiPointLight::NiPointLight() {
+	constantAttenuation = 0.0f;
+	linearAttenuation = 1.0f;
+	quadraticAttenuation = 0.0f;
+}
+
+/*
+================
+NiPointLight::GetWorldLocation
+================
+*/
+inline const NiPoint3 &NiPointLight::GetWorldLocation() const {
+	return worldTranslate;
+}
+
+/*
+================
+NiPointLight::GetConstantAttenuation
+================
+*/
+inline float NiPointLight::GetConstantAttenuation() const {
+	return constantAttenuation;
+}
+
+/*
+================
+NiPointLight::GetLinearAttenuation
+================
+*/
+inline float NiPointLight::GetLinearAttenuation() const {
+	return linearAttenuation;
+}
+
+/*
+================
+NiPointLight::GetQuadraticAttenuation
+================
+*/
+inline float NiPointLight::GetQuadraticAttenuation() const {
+	return quadraticAttenuation;
+}
+
+/*
+================
+NiPointLight::SetConstantAttenuation
+================
+*/
+inline void NiPointLight::SetConstantAttenuation( float c ) {
+	constantAttenuation = c;
+	IncRevisionID();
+}
+
+/*
+================
+NiPointLight::SetLinearAttenuation
+================
+*/
+inline void NiPointLight::SetLinearAttenuation( float l ) {
+	linearAttenuation = l;
+	IncRevisionID();
+}
+
+/*
+================
+NiPointLight::SetQuadraticAttenuation
+================
+*/
+inline void NiPointLight::SetQuadraticAttenuation( float q ) {
+	quadraticAttenuation = q;
+	IncRevisionID();
+}
+
+/*
+================
+NiPointLight::GetEffectType
+================
+*/
+// FUNCTION: STBC 0x00434920 ?GetEffectType@NiPointLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @game/LightObjectClass
+inline NiDynamicEffect::EffectType NiPointLight::GetEffectType() const {
+	return POINT_LIGHT;
+}
 
 #endif /* !__NIPOINTLIGHT_H__ */

@@ -39,7 +39,7 @@ class TGObject;
 #define CT_SHIELDS_DISPLAY		0x80FF
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00545930 ??_GShieldsDisplay@@UAEPAXI@Z
+// FUNCTION: STBC 0x00545930 ??_GShieldsDisplay@@UAEPAXI@Z @game/ShieldsDisplay
 class ShieldsDisplay : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -49,24 +49,30 @@ public:
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00545960 ??1ShieldsDisplay@@UAE@XZ
+	// FUNCTION: STBC 0x00545960 ??1ShieldsDisplay@@UAE@XZ @game/ShieldsDisplay
 	virtual			~ShieldsDisplay( void ) {}
-	// FUNCTION: STBC 0x00545880 ?GetObjType@ShieldsDisplay@@UAEHXZ
+	// FUNCTION: STBC 0x00545880 ?GetObjType@ShieldsDisplay@@UAEHXZ @game/ShieldsDisplay
 	virtual int		GetObjType( void ) { return CT_SHIELDS_DISPLAY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00545890 ?IsTypeOf@ShieldsDisplay@@UAE_NH@Z @game/ShieldsDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIELDS_DISPLAY ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x005458f0 ?GetClassName@ShieldsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x005458f0 ?GetClassNameA@ShieldsDisplay@@UAEPADXZ @game/ShieldsDisplay
 	virtual char *	GetClassName( void ) { return "ShieldsDisplay"; }
-	// FUNCTION: STBC 0x00545900 ?GetSwigTypeName@ShieldsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00545900 ?GetSwigTypeName@ShieldsDisplay@@UAEPADXZ @game/ShieldsDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_ShieldsDisplay"; }
-	// FUNCTION: STBC 0x00545910 ?GetPythonClassName@ShieldsDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00545910 ?GetPythonClassName@ShieldsDisplay@@UAEPADXZ @game/ShieldsDisplay
 	virtual char *	GetPythonClassName( void ) { return "ShieldsDisplayPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00545920 ?GetClassHandlers@ShieldsDisplay@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00545920 ?GetClassHandlers@ShieldsDisplay@@UAEPAVTGEventHandlerTable@@XZ @game/ShieldsDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static ShieldsDisplay *	Cast( TGObject * );
@@ -96,18 +102,5 @@ public:
 					ShieldsDisplay( float width, float height );
 	static ShieldsDisplay *	Create( float width, float height ) { return new ShieldsDisplay( width, height ); }	// the SWIG wrapper ShieldsDisplay_Create expands it
 };
-
-/*
-================
-ShieldsDisplay::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00545890 ?IsTypeOf@ShieldsDisplay@@UAE_NH@Z
-inline bool ShieldsDisplay::IsTypeOf( int type ) {
-	if ( type == CT_SHIELDS_DISPLAY ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__SHIELDSDISPLAY_H__ */

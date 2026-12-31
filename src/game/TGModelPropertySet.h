@@ -74,18 +74,24 @@ public:
 	virtual			~TGModelPropertySet( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x005963a0 ?GetObjType@TGModelPropertySet@@UAEHXZ
+	// FUNCTION: STBC 0x005963a0 ?GetObjType@TGModelPropertySet@@UAEHXZ @game/DamageableObject
 	virtual int		GetObjType( void ) { return TGMODELPROPERTYSET_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005963b0 ?IsTypeOf@TGModelPropertySet@@UAE_NH@Z @game/DamageableObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGMODELPROPERTYSET_TYPE ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x005963d0 ?GetClassName@TGModelPropertySet@@UAEPADXZ
+	// FUNCTION: STBC 0x005963d0 ?GetClassNameA@TGModelPropertySet@@UAEPADXZ @game/DamageableObject
 	virtual char *	GetClassName( void ) { return "TGModelPropertySet"; }
-	// FUNCTION: STBC 0x005963e0 ?GetSwigTypeName@TGModelPropertySet@@UAEPADXZ
+	// FUNCTION: STBC 0x005963e0 ?GetSwigTypeName@TGModelPropertySet@@UAEPADXZ @game/DamageableObject
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGModelPropertySet"; }
-	// FUNCTION: STBC 0x005963f0 ?GetPythonClassName@TGModelPropertySet@@UAEPADXZ
+	// FUNCTION: STBC 0x005963f0 ?GetPythonClassName@TGModelPropertySet@@UAEPADXZ @game/DamageableObject
 	virtual char *	GetPythonClassName( void ) { return "TGModelPropertySetPtr"; }
 
 	// The lists themselves (invented name); DamageableObject::SetupProperties
@@ -102,18 +108,5 @@ protected:
 public:
 	static TGModelPropertySet *	Create( long id = 0 );	// retail 0x6EB560: the SWIG wrapper TGModelPropertySet_Create calls it with the default ID
 };
-
-/*
-================
-TGModelPropertySet::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005963b0 @game/DamageableObject
-inline bool TGModelPropertySet::IsTypeOf( int type ) {
-	if ( type == TGMODELPROPERTYSET_TYPE ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGMODELPROPERTYSET_H__ */

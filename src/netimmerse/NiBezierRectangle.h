@@ -27,14 +27,15 @@
 #include "NiBezierPatch.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x847F60 ??_GNiBezierRectangle@@UAEPAXI@Z
+// FUNCTION: STBC 0x847F60 ??_GNiBezierRectangle@@UAEPAXI@Z @netimmerse/NiBezierRectangle
 class NiBezierRectangle : public NiBezierPatch {
 public:
-	// FUNCTION: STBC 0x847F50 ?GetRTTI@NiBezierRectangle@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x847F50 ?GetRTTI@NiBezierRectangle@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierRectangle
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// the clone gets the neighbours and their edges
+	NiDeclareClone( NiBezierRectangle );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -45,8 +46,7 @@ public:
 
 	virtual					~NiBezierRectangle();
 
-	// FUNCTION: STBC 0x847F90 ?GetMaxLevel@NiBezierRectangle@@UAEEXZ
-	virtual unsigned char	GetMaxLevel() { return 6; }
+	virtual unsigned char	GetMaxLevel();
 	virtual bool			IsEdgeSplit( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge );
 	virtual void			TessellateUniform( unsigned char level_ );
 	virtual void			TessellateAdaptive( unsigned char level_ );
@@ -82,16 +82,16 @@ public:
 	// the vertex cache's grid: the segments of the highest level
 	// (GetMaxLevel), and the points to a row
 	enum {
-		GRID_SEGMENTS		= 64,
-		GRID_ROW			= GRID_SEGMENTS + 1
+		GRID_SEGMENTS		= 64
 	};
+	// the vertex cache's mark for a segment that isn't split, and the points
+	// to a row (retail keeps both ahead of GRID_STEP, unread; names invented)
+	static const unsigned short	NOT_SPLIT;
+	static const unsigned short	GRID_ROW;
 	// the parameter step between grid points
 	static const float		GRID_STEP;
 
 protected:
-	// the clone gets the neighbours and their edges
-	void					CopyMembers( NiBezierRectangle *dest );
-
 	// the patch TessellateAdaptive is tessellating; ExceedsScreenTolerance compares against it (name
 	// invented)
 	static NiBezierRectangle *	current;
@@ -107,5 +107,15 @@ protected:
 };
 
 NiRegisterStream( NiBezierRectangle );
+
+/*
+================
+NiBezierRectangle::GetMaxLevel
+================
+*/
+// FUNCTION: STBC 0x847F90 ?GetMaxLevel@NiBezierRectangle@@UAEEXZ @netimmerse/NiBezierRectangle
+inline unsigned char NiBezierRectangle::GetMaxLevel() {
+	return 6;
+}
 
 #endif /* !__NIBEZIERRECTANGLE_H__ */

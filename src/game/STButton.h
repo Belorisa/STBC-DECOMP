@@ -82,8 +82,8 @@ class TGString;
 #define STBUTTON_ICON_RIGHT_END_CAP	0xBBB
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00518e30 ??_GSTButton@@UAEPAXI@Z
-// FUNCTION: STBC 0x00518e60 ??1STButton@@UAE@XZ
+// FUNCTION: STBC 0x00518e30 ??_GSTButton@@UAEPAXI@Z @game/STButton
+// FUNCTION: STBC 0x00518e60 ??1STButton@@UAE@XZ @game/STButton
 class STButton : public TGButtonBase {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -97,20 +97,26 @@ public:
 	static STButton *	CreateW( TGString *name, TGEvent *event, unsigned int buttonFlags, float width, float height, char *iconGroupName, int bodyIconNum ) { return new STButton( name, event, buttonFlags, width, height, NULL, 200 ); }	// the SWIG wrapper STButton_CreateW expands it
 
 	// TGObject
-	// FUNCTION: STBC 0x00518d60 ?GetObjType@STButton@@UAEHXZ
+	// FUNCTION: STBC 0x00518d60 ?GetObjType@STButton@@UAEHXZ @game/STButton
 	virtual int		GetObjType( void ) { return CT_ST_BUTTON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00518d70 ?IsTypeOf@STButton@@UAE_NH@Z @game/STButton
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_BUTTON ) {
+			return true;
+		}
+		return TGButtonBase::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00518dd0 ?GetClassName@STButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00518dd0 ?GetClassNameA@STButton@@UAEPADXZ @game/STButton
 	virtual char *	GetClassName( void ) { return "STButton"; }
-	// FUNCTION: STBC 0x00518de0 ?GetSwigTypeName@STButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00518de0 ?GetSwigTypeName@STButton@@UAEPADXZ @game/STButton
 	virtual char *	GetSwigTypeName( void ) { return "_p_STButton"; }
-	// FUNCTION: STBC 0x00518df0 ?GetPythonClassName@STButton@@UAEPADXZ
+	// FUNCTION: STBC 0x00518df0 ?GetPythonClassName@STButton@@UAEPADXZ @game/STButton
 	virtual char *	GetPythonClassName( void ) { return "STButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00518e00 ?GetClassHandlers@STButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00518e00 ?GetClassHandlers@STButton@@UAEPAVTGEventHandlerTable@@XZ @game/STButton
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -129,10 +135,10 @@ public:
 	virtual void	Layout( void );
 
 	// TGPane: a button keeps no focus among its children.
-	// FUNCTION: STBC 0x00518e20 ?SetFocus@STButton@@UAEXPAVTGUIObject@@_N@Z
-	virtual void	SetFocus( TGUIObject *child, bool layout = true ) {}
-	// FUNCTION: STBC 0x00518e10 ?GetFocus@STButton@@UAEPAVTGUIObject@@XZ
+	// FUNCTION: STBC 0x00518e10 ?GetFocus@STButton@@UAEPAVTGUIObject@@XZ @game/STButton
 	virtual TGUIObject *	GetFocus( void ) { return NULL; }
+	// FUNCTION: STBC 0x00518e20 ?SetFocus@STButton@@UAEXPAVTGUIObject@@_N@Z @game/STButton
+	virtual void	SetFocus( TGUIObject *child, bool layout = true ) {}
 
 	// TGButtonBase
 	virtual void	SendActivationEvent( void );
@@ -232,18 +238,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STButton::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00518d70
-inline bool STButton::IsTypeOf( int type ) {
-	if ( type == CT_ST_BUTTON ) {
-		return true;
-	}
-	return TGButtonBase::IsTypeOf( type );
-}
 
 #endif /* !__STBUTTON_H__ */

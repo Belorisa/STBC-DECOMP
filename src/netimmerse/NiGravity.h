@@ -27,10 +27,21 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x79F060 ??_GNiGravity@@UAEPAXI@Z
-// FUNCTION: STBC 0x79F080 ??1NiGravity@@UAE@XZ
+// FUNCTION: STBC 0x79F060 ??_GNiGravity@@UAEPAXI@Z @netimmerse/NiGravity
+// FUNCTION: STBC 0x79F080 ??1NiGravity@@UAE@XZ @netimmerse/NiGravity
 class NiGravity : public NiForce {
 public:
+	enum ForceType {
+		FORCE_PLANAR,
+		FORCE_SPHERICAL
+	};
+
+	// FUNCTION: STBC 0x79F050 ?GetRTTI@NiGravity@@UBEPBVNiRTTI@@XZ @netimmerse/NiGravity
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiGravity );
+public:
+
 	/*
 	================
 	NiGravity::LinkRecord
@@ -39,21 +50,10 @@ public:
 	of its own (0x8983C4). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x79ED60 ??_GLinkRecord@NiGravity@@UAEPAXI@Z
-	// FUNCTION: STBC 0x79ED80 ??1LinkRecord@NiGravity@@UAE@XZ
+	// FUNCTION: STBC 0x79ED60 ??_GLinkRecord@NiGravity@@UAEPAXI@Z @netimmerse/NiGravity
+	// FUNCTION: STBC 0x79ED80 ??1LinkRecord@NiGravity@@UAE@XZ @netimmerse/NiGravity
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	enum ForceType {
-		FORCE_PLANAR,
-		FORCE_SPHERICAL
-	};
-
-	// FUNCTION: STBC 0x79F050 ?GetRTTI@NiGravity@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -68,6 +68,15 @@ public:
 
 							NiGravity();
 
+	// the setters (Gamebryo lineage names). Retail has no caller; the SDK's
+	// STBCExporter.dlu expands them (0x1003BF7E to 0x1003C08D). The world copy
+	// is set with the model one, until UpdateWorld comes
+	void					SetDecay( float decay_ );
+	void					SetStrength( float strength_ );
+	void					SetType( ForceType type_ );
+	void					SetPos( const NiPoint3 &pos );
+	void					SetDir( const NiPoint3 &dir );
+
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
@@ -75,8 +84,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiGravity *dest );
-
 	float					decay;			// 0: no falloff with distance
 	float					strength;
 	ForceType				type;
@@ -87,5 +94,50 @@ protected:
 };
 
 NiRegisterStream( NiGravity );
+
+/*
+================
+NiGravity::SetDecay
+================
+*/
+inline void NiGravity::SetDecay( float decay_ ) {
+	decay = decay_;
+}
+
+/*
+================
+NiGravity::SetStrength
+================
+*/
+inline void NiGravity::SetStrength( float strength_ ) {
+	strength = strength_;
+}
+
+/*
+================
+NiGravity::SetType
+================
+*/
+inline void NiGravity::SetType( ForceType type_ ) {
+	type = type_;
+}
+
+/*
+================
+NiGravity::SetPos
+================
+*/
+inline void NiGravity::SetPos( const NiPoint3 &pos ) {
+	position = worldPosition = pos;
+}
+
+/*
+================
+NiGravity::SetDir
+================
+*/
+inline void NiGravity::SetDir( const NiPoint3 &dir ) {
+	direction = worldDirection = dir;
+}
 
 #endif /* !__NIGRAVITY_H__ */

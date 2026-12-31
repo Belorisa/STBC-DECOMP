@@ -1,25 +1,29 @@
 // NiRender.cpp -- the abstract renderer
 
 #include "NiRTLib.h"
+// these two first, as in Gamebryo 1.2.2's NiRenderer.cpp: retail registers NiAVObject (0x7E34E0) ahead of
+// NiRawImageData (0x7E34F0), which NiRender.h alone brings in before it
+#include "NiAccumulator.h"
+#include "NiAVObject.h"
 #include "NiRender.h"
 #include "NiStream.h"
 #include "NiImage.h"
-#include "NiAVObject.h"
+#include "NiNode.h"
 #include "NiSortedObject.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e3480 _$E53
-// FUNCTION: STBC 0x007e3490 _$E57
-// FUNCTION: STBC 0x007e34a0 _$E81
-// FUNCTION: STBC 0x007e34b0 _$E85
-// FUNCTION: STBC 0x007e34c0 _$E89
-// FUNCTION: STBC 0x007e34d0 _$E93
-// FUNCTION: STBC 0x007e34e0 _$E115
-// FUNCTION: STBC 0x007e34f0 _$E64
-// FUNCTION: STBC 0x007e3500 _$E77
-// FUNCTION: STBC 0x007e3510 _$E120
-// FUNCTION: STBC 0x007e35d0 _$E127
-// FUNCTION: STBC 0x007e3620 _$E131
+// FUNCTION: STBC 0x007e3480 _$E56
+// FUNCTION: STBC 0x007e3490 _$E60
+// FUNCTION: STBC 0x007e34a0 _$E80
+// FUNCTION: STBC 0x007e34b0 _$E84
+// FUNCTION: STBC 0x007e34c0 _$E88
+// FUNCTION: STBC 0x007e34d0 _$E92
+// FUNCTION: STBC 0x007e34e0 _$E98
+// FUNCTION: STBC 0x007e34f0 _$E109
+// FUNCTION: STBC 0x007e3500 _$E123
+// FUNCTION: STBC 0x007e3510 _$E128
+// FUNCTION: STBC 0x007e35d0 _$E137
+// FUNCTION: STBC 0x007e3620 _$E141
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x007e3460 _$E164
@@ -28,8 +32,8 @@
 // FUNCTION: STBC 0x007e3370 _$E23
 // FUNCTION: STBC 0x007e3390 _$E21
 
-// FUNCTION: STBC 0x007e2a00 _$E151
-// FUNCTION: STBC 0x007e2a20 _$E148
+// FUNCTION: STBC 0x007e2a00 _$E150
+// FUNCTION: STBC 0x007e2a20 _$E147
 // DATA: STBC 0x9A1720 ?rtti@NiRender@@2VNiRTTI@@B
 const NiRTTI NiRender::rtti( "NiRender", &NiObject::rtti );
 
@@ -43,10 +47,14 @@ NiImplementRegister( NiRender )
 
 // Defined after RegisterLoader: its initialisers follow RegisterLoader in retail (0x7E2B90),
 // and its exit guard is bit 1 of a byte of its own (0x9A16ED).
-// FUNCTION: STBC 0x007e2b90 _$E157
-// FUNCTION: STBC 0x007e2bd0 _$E154
+// FUNCTION: STBC 0x007e2b90 _$E156
+// FUNCTION: STBC 0x007e2bd0 _$E153
 // DATA: STBC 0x9A16F0 ?allRenderers@NiRender@@2V?$NiTList@PAVNiRender@@@@A
 NiTList<NiRender *> NiRender::allRenderers( 2 );
+
+// Its .bss follows the class's rtti (0x9A1720), before NiNode's.
+// DATA: STBC 0x9A1740 ?errorString@NiRender@@2PADA
+char NiRender::errorString[256];
 
 /*
 ================

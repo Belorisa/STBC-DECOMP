@@ -38,17 +38,28 @@ public:
 	virtual			~SpaceCamera( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0042ea40 ?GetObjType@SpaceCamera@@UAEHXZ @game/SpaceCamera
+	virtual int		GetObjType( void ) { return CT_SPACE_CAMERA; }
+	// FUNCTION: STBC 0x0042ea50 ?IsTypeOf@SpaceCamera@@UAE_NH@Z @game/SpaceCamera
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SPACE_CAMERA ) {
+			return true;
+		}
+		return CameraObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0042eab0 ?GetClassNameA@SpaceCamera@@UAEPADXZ @game/SpaceCamera
+	virtual char *	GetClassName( void ) { return "SpaceCamera"; }
+	// FUNCTION: STBC 0x0042eac0 ?GetSwigTypeName@SpaceCamera@@UAEPADXZ @game/SpaceCamera
+	virtual char *	GetSwigTypeName( void ) { return "_p_SpaceCamera"; }
+	// FUNCTION: STBC 0x0042ead0 ?GetPythonClassName@SpaceCamera@@UAEPADXZ @game/SpaceCamera
+	virtual char *	GetPythonClassName( void ) { return "SpaceCameraPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0042eae0 ?GetClassHandlers@SpaceCamera@@UAEPAVTGEventHandlerTable@@XZ @game/SpaceCamera
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

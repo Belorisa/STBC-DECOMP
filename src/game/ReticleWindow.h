@@ -67,18 +67,29 @@ public:
 					ReticleWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005151a0 ?GetObjType@ReticleWindow@@UAEHXZ @game/ReticleWindow
+	virtual int		GetObjType( void ) { return CT_RETICLE_WINDOW; }
+	// FUNCTION: STBC 0x005151b0 ?IsTypeOf@ReticleWindow@@UAE_NH@Z @game/ReticleWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_RETICLE_WINDOW ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// 0x515DA0
 	virtual bool	UnSerialize( TGStream *stream );		// 0x515E30
 	virtual bool	FixUpPointers( void );					// 0x515EA0
 	virtual void	PostFixUp( void );						// 0x515F00
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00515210 ?GetClassNameA@ReticleWindow@@UAEPADXZ @game/ReticleWindow
+	virtual char *	GetClassName( void ) { return "ReticleWindow"; }
+	// FUNCTION: STBC 0x00515220 ?GetSwigTypeName@ReticleWindow@@UAEPADXZ @game/ReticleWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_ReticleWindow"; }
+	// FUNCTION: STBC 0x00515230 ?GetPythonClassName@ReticleWindow@@UAEPADXZ @game/ReticleWindow
+	virtual char *	GetPythonClassName( void ) { return "ReticleWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00515240 ?GetClassHandlers@ReticleWindow@@UAEPAVTGEventHandlerTable@@XZ @game/ReticleWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// The reticle's own slots (invented names).
 	virtual void	UpdateReticle( float time );		// 0x5152B0: follows the object
@@ -134,18 +145,29 @@ public:
 					NamedReticleWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005101c0 ?GetObjType@NamedReticleWindow@@UAEHXZ @game/NamedReticleWindow
+	virtual int		GetObjType( void ) { return CT_NAMED_RETICLE_WINDOW; }
+	// FUNCTION: STBC 0x005101d0 ?IsTypeOf@NamedReticleWindow@@UAE_NH@Z @game/NamedReticleWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_NAMED_RETICLE_WINDOW ) {
+			return true;
+		}
+		return ReticleWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// 0x510AC0
 	virtual bool	UnSerialize( TGStream *stream );		// 0x510B10
 	virtual bool	FixUpPointers( void );					// 0x510B60
 	virtual void	PostFixUp( void );						// 0x510B90
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00510230 ?GetClassNameA@NamedReticleWindow@@UAEPADXZ @game/NamedReticleWindow
+	virtual char *	GetClassName( void ) { return "NamedReticleWindow"; }
+	// FUNCTION: STBC 0x00510240 ?GetSwigTypeName@NamedReticleWindow@@UAEPADXZ @game/NamedReticleWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_NamedReticleWindow"; }
+	// FUNCTION: STBC 0x00510250 ?GetPythonClassName@NamedReticleWindow@@UAEPADXZ @game/NamedReticleWindow
+	virtual char *	GetPythonClassName( void ) { return "NamedReticleWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00510260 ?GetClassHandlers@NamedReticleWindow@@UAEPAVTGEventHandlerTable@@XZ @game/NamedReticleWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ReticleWindow
 	virtual void	UpdateReticle( float time );			// 0x510360
@@ -196,18 +218,29 @@ public:
 					PlayerReticleWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00511c40 ?GetObjType@PlayerReticleWindow@@UAEHXZ @game/PlayerReticleWindow
+	virtual int		GetObjType( void ) { return CT_PLAYER_RETICLE_WINDOW; }
+	// FUNCTION: STBC 0x00511c50 ?IsTypeOf@PlayerReticleWindow@@UAE_NH@Z @game/PlayerReticleWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLAYER_RETICLE_WINDOW ) {
+			return true;
+		}
+		return NamedReticleWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// 0x513250
 	virtual bool	UnSerialize( TGStream *stream );		// 0x513320
 	virtual bool	FixUpPointers( void );					// 0x5133C0
 	virtual void	PostFixUp( void );						// 0x513440
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00511cc0 ?GetClassNameA@PlayerReticleWindow@@UAEPADXZ @game/PlayerReticleWindow
+	virtual char *	GetClassName( void ) { return "PlayerReticleWindow"; }
+	// FUNCTION: STBC 0x00511cd0 ?GetSwigTypeName@PlayerReticleWindow@@UAEPADXZ @game/PlayerReticleWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_PlayerReticleWindow"; }
+	// FUNCTION: STBC 0x00511ce0 ?GetPythonClassName@PlayerReticleWindow@@UAEPADXZ @game/PlayerReticleWindow
+	virtual char *	GetPythonClassName( void ) { return "PlayerReticleWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00511cf0 ?GetClassHandlers@PlayerReticleWindow@@UAEPAVTGEventHandlerTable@@XZ @game/PlayerReticleWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ReticleWindow
 	virtual void	UpdateReticle( float time );			// 0x511DA0: follows the player's target
@@ -238,31 +271,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-ReticleWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005151b0 @game/ReticleWindow
-inline bool ReticleWindow::IsTypeOf( int type ) {
-	if ( type == CT_RETICLE_WINDOW ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
-
-/*
-================
-NamedReticleWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005101d0 @game/NamedReticleWindow
-inline bool NamedReticleWindow::IsTypeOf( int type ) {
-	if ( type == CT_NAMED_RETICLE_WINDOW ) {
-		return true;
-	}
-	return ReticleWindow::IsTypeOf( type );
-}
 
 #endif /* !__RETICLEWINDOW_H__ */

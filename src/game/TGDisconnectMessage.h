@@ -22,7 +22,7 @@
 #define TGDISCONNECTMESSAGE_TYPE	5
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006bf340 ??_GTGDisconnectMessage@@UAEPAXI@Z
+// FUNCTION: STBC 0x006bf340 ??_GTGDisconnectMessage@@UAEPAXI@Z @game/TGDisconnectMessage
 class TGDisconnectMessage : public TGMessage {
 public:
 					TGDisconnectMessage( void );

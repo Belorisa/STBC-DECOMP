@@ -27,9 +27,16 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007FB050 ??_GNiEnvMappedTriShapeData@@UAEPAXI@Z
+// FUNCTION: STBC 0x007FB050 ??_GNiEnvMappedTriShapeData@@UAEPAXI@Z @netimmerse/NiEnvMappedTriShapeData
+// FUNCTION: STBC 0x7FB070 ??1NiEnvMappedTriShapeData@@UAE@XZ @netimmerse/NiEnvMappedTriShapeData
 class NiEnvMappedTriShapeData : public NiTriShapeData {
 public:
+	// FUNCTION: STBC 0x7FB040 ?GetRTTI@NiEnvMappedTriShapeData@@UBEPBVNiRTTI@@XZ @netimmerse/NiEnvMappedTriShapeData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiEnvMappedTriShapeData );
+public:
+
 	/*
 	================
 	NiEnvMappedTriShapeData::LinkRecord
@@ -38,15 +45,10 @@ public:
 	vtable of its own (0x899B00). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x007FAE00 ??_GLinkRecord@NiEnvMappedTriShapeData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007FAE00 ??_GLinkRecord@NiEnvMappedTriShapeData@@UAEPAXI@Z @netimmerse/NiEnvMappedTriShapeData
+	// FUNCTION: STBC 0x7FAE20 ??1LinkRecord@NiEnvMappedTriShapeData@@UAE@XZ @netimmerse/NiEnvMappedTriShapeData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7FB040 ?GetRTTI@NiEnvMappedTriShapeData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -64,9 +66,6 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiEnvMappedTriShapeData *dest );
 };
 
 NiRegisterStream( NiEnvMappedTriShapeData );

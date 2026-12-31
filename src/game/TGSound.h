@@ -119,6 +119,9 @@ public:
 	// Silences the sound or lets it be heard again: the filter of the sound
 	// regions (TGSoundRegion's filter 1; name invented: the setter of silenced).
 	void	SetSilenced( bool silenced );
+	// The same for the regions' FT_MUFFLE (name invented, after the filter and
+	// its place behind SetSilenced): empty, and nothing in retail calls it.
+	void	SetMuffled( bool muffled );
 
 	// The state of a playing copy, for the manager's save (invented names).
 	bool	Serialize( TGStream *stream );

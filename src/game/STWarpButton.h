@@ -42,7 +42,7 @@ class TGStream;
 #define ET_WARP_BUTTON_PRESSED			0x8000C7
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0053e7d0 ??_GSTWarpButton@@UAEPAXI@Z
+// FUNCTION: STBC 0x0053e7d0 ??_GSTWarpButton@@UAEPAXI@Z @game/STWarpButton
 class STWarpButton : public STButton {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -58,22 +58,28 @@ public:
 	virtual			~STWarpButton( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0053e710 ?GetObjType@STWarpButton@@UAEHXZ
+	// FUNCTION: STBC 0x0053e710 ?GetObjType@STWarpButton@@UAEHXZ @game/STWarpButton
 	virtual int		GetObjType( void ) { return CT_ST_WARP_BUTTON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0053e720 ?IsTypeOf@STWarpButton@@UAE_NH@Z @game/STWarpButton
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_WARP_BUTTON ) {
+			return true;
+		}
+		return STButton::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0053e790 ?GetClassName@STWarpButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0053e790 ?GetClassNameA@STWarpButton@@UAEPADXZ @game/STWarpButton
 	virtual char *	GetClassName( void ) { return "STWarpButton"; }
-	// FUNCTION: STBC 0x0053e7a0 ?GetSwigTypeName@STWarpButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0053e7a0 ?GetSwigTypeName@STWarpButton@@UAEPADXZ @game/STWarpButton
 	virtual char *	GetSwigTypeName( void ) { return "_p_STWarpButton"; }
-	// FUNCTION: STBC 0x0053e7b0 ?GetPythonClassName@STWarpButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0053e7b0 ?GetPythonClassName@STWarpButton@@UAEPADXZ @game/STWarpButton
 	virtual char *	GetPythonClassName( void ) { return "STWarpButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0053e7c0 ?GetClassHandlers@STWarpButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0053e7c0 ?GetClassHandlers@STWarpButton@@UAEPAVTGEventHandlerTable@@XZ @game/STWarpButton
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static STWarpButton *	Cast( TGObject *object );
@@ -134,18 +140,5 @@ protected:
 	// Declared for the SWIG wrappers that call them.
 public:
 };
-
-/*
-================
-STWarpButton::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0053e720
-inline bool STWarpButton::IsTypeOf( int type ) {
-	if ( type == CT_ST_WARP_BUTTON ) {
-		return true;
-	}
-	return STButton::IsTypeOf( type );
-}
 
 #endif /* !__STWARPBUTTON_H__ */

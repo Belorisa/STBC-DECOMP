@@ -34,12 +34,13 @@ class TGUIBatch;
 // The index of a poly in no batch.
 #define ICONPOLY_NO_INDEX	0xFFFF
 
-// FUNCTION: STBC 0x00729d50 ??1TGIconPoly@@QAE@XZ @game/TGIconManager
 // FUNCTION: STBC 0x00729d60 ??_ETGIconPoly@@QAEPAXI@Z @game/TGIconManager
 class TGIconPoly {
 public:
 	// FUNCTION: STBC 0x0072a830 ??0TGIconPoly@@QAE@XZ @game/TGIconManager
 					TGIconPoly( void ) : batch( NULL ), index( ICONPOLY_NO_INDEX ) {}
+	// FUNCTION: STBC 0x00729d50 ??1TGIconPoly@@QAE@XZ @game/TGIconManager
+					~TGIconPoly( void ) {}
 
 	void			SetClipRect( TGRect *clipRect );	// invented name
 	void			Move( NiPoint2 *offset );			// invented name
@@ -47,6 +48,7 @@ public:
 	void			SetTextureCoords( NiPoint2 *coords );	// invented name; the quad's four texture coordinates
 	NiPoint3 *		GetVertices( void );				// invented name; the quad's four vertices in the batch's shape data
 	NiPoint2 *		GetTextureCoords( void );			// invented name; the quad's four texture coordinates in the batch's shape data
+	NiColorA *		GetColors( void );					// invented name; the quad's four vertex colors in the batch's shape data
 	// Tells the renderer the texture coordinates changed (the revision bump TGFrame::AddPoly's
 	// retail copy inlines after GetTextureCoords; invented name).
 	void			TexturesChanged( void );

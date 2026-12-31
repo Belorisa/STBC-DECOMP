@@ -39,7 +39,6 @@
 #include "NiTList.h"
 #include "OBBForest.h"
 #include "TGModelPropertySet.h"
-#include "TimeSliceProcess.h"
 #include "VisibleDamage.h"
 
 class CollisionRecorder;
@@ -51,6 +50,7 @@ class WeaponPayload;
 class WeaponHitEvent;
 class NiAVObject;
 class SetClass;
+class TimeSliceProcess;
 class TGObject;
 class TGStringEvent;
 class TGModelProperty;
@@ -72,16 +72,27 @@ extern float	INFINITE_LIFE;
 class DamageableObject : public PhysicsObjectClass {
 public:
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005910e0 ?GetObjType@DamageableObject@@UAEHXZ @game/DamageableObject
+	virtual int		GetObjType( void ) { return CT_DAMAGEABLE_OBJECT; }
+	// FUNCTION: STBC 0x005910f0 ?IsTypeOf@DamageableObject@@UAE_NH@Z @game/DamageableObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_DAMAGEABLE_OBJECT ) {
+			return true;
+		}
+		return PhysicsObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00591150 ?GetClassNameA@DamageableObject@@UAEPADXZ @game/DamageableObject
+	virtual char *	GetClassName( void ) { return "DamageableObject"; }
+	// FUNCTION: STBC 0x00591160 ?GetSwigTypeName@DamageableObject@@UAEPADXZ @game/DamageableObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_DamageableObject"; }
+	// FUNCTION: STBC 0x00591170 ?GetPythonClassName@DamageableObject@@UAEPADXZ @game/DamageableObject
+	virtual char *	GetPythonClassName( void ) { return "DamageableObjectPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00591180 ?GetClassHandlers@DamageableObject@@UAEPAVTGEventHandlerTable@@XZ @game/DamageableObject
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -176,9 +187,9 @@ public:
 	// Slot 88 takes each property of the property set in turn, and slot 89
 	// follows the last one (SetupProperties); ShipClass's slot 88 builds a
 	// subsystem from a subsystem property. Names invented.
-	// FUNCTION: STBC 0x00591190 ?SetupProperty@DamageableObject@@UAEXPAVTGModelProperty@@@Z
+	// FUNCTION: STBC 0x00591190 ?SetupProperty@DamageableObject@@UAEXPAVTGModelProperty@@@Z @game/DamageableObject
 	virtual void	SetupProperty( TGModelProperty *property ) {}
-	// FUNCTION: STBC 0x005911a0 ?FinishSetupProperties@DamageableObject@@UAEXXZ
+	// FUNCTION: STBC 0x005911a0 ?FinishSetupProperties@DamageableObject@@UAEXXZ @game/DamageableObject
 	virtual void	FinishSetupProperties( void ) {}
 
 					DamageableObject( long id );
@@ -308,18 +319,5 @@ protected:
 	static bool		volumeDamageGeometryEnabled;	// true at first
 	static bool		breakableComponentsEnabled;		// true at first
 };
-
-/*
-================
-DamageableObject::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005910f0
-inline bool DamageableObject::IsTypeOf( int type ) {
-	if ( type == CT_DAMAGEABLE_OBJECT ) {
-		return true;
-	}
-	return PhysicsObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__DAMAGEABLEOBJECT_H__ */

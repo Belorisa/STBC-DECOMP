@@ -33,8 +33,8 @@ class TGBoolEvent;
 #define CT_ST_CHARACTER_MENU	0x80E5
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0051b590 ??_GSTCharacterMenu@@UAEPAXI@Z
-// FUNCTION: STBC 0x00516ec0 ??1STCharacterMenu@@UAE@XZ
+// FUNCTION: STBC 0x0051b590 ??_GSTCharacterMenu@@UAEPAXI@Z @game/STCharacterMenu
+// FUNCTION: STBC 0x00516ec0 ??1STCharacterMenu@@UAE@XZ @game/SortedRegionMenu
 class STCharacterMenu : public STMenu {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -46,18 +46,24 @@ public:
 	static STCharacterMenu *	CreateW( TGString *name, NiColorA *color1, NiColorA *color2 ) { return new STCharacterMenu( name, color1, color2 ); }	// the SWIG wrapper STCharacterMenu_CreateW expands it
 
 	// TGObject
-	// FUNCTION: STBC 0x0051b4d0 ?GetObjType@STCharacterMenu@@UAEHXZ
+	// FUNCTION: STBC 0x0051b4d0 ?GetObjType@STCharacterMenu@@UAEHXZ @game/STCharacterMenu
 	virtual int		GetObjType( void ) { return CT_ST_CHARACTER_MENU; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x0051b550 ?GetClassName@STCharacterMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x0051b4e0 ?IsTypeOf@STCharacterMenu@@UAE_NH@Z @game/STCharacterMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_CHARACTER_MENU ) {
+			return true;
+		}
+		return STMenu::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0051b550 ?GetClassNameA@STCharacterMenu@@UAEPADXZ @game/STCharacterMenu
 	virtual char *	GetClassName( void ) { return "STCharacterMenu"; }
-	// FUNCTION: STBC 0x0051b560 ?GetSwigTypeName@STCharacterMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x0051b560 ?GetSwigTypeName@STCharacterMenu@@UAEPADXZ @game/STCharacterMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STCharacterMenu"; }
-	// FUNCTION: STBC 0x0051b570 ?GetPythonClassName@STCharacterMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x0051b570 ?GetPythonClassName@STCharacterMenu@@UAEPADXZ @game/STCharacterMenu
 	virtual char *	GetPythonClassName( void ) { return "STCharacterMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0051b580 ?GetClassHandlers@STCharacterMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0051b580 ?GetClassHandlers@STCharacterMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STCharacterMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static void		RegisterHandlerNames( void );		// invented name
@@ -71,18 +77,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STCharacterMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0051b4e0
-inline bool STCharacterMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_CHARACTER_MENU ) {
-		return true;
-	}
-	return STMenu::IsTypeOf( type );
-}
 
 #endif /* !__STCHARACTERMENU_H__ */

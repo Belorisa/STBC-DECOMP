@@ -26,7 +26,7 @@
 
 #include "TGEventHandlerObject.h"
 #include "TGEventHandlerTable.h"
-#include "TGBroadcastHandlerTable.h"
+#include "TGBroadcastListManager.h"
 
 class TGEvent;
 
@@ -135,7 +135,7 @@ private:
 	TGEventQueue	events;					// 0x00 the one AddEvent hands its event to (invented name)
 	TGEventQueue	loggedEvents;			// 0x0C the logged events ProcessEvent passes on (invented name)
 	TGEventHandlerTable	unknown18;			// 0x18
-	TGBroadcastHandlerTable	broadcastHandlers;	// 0x2C
+	TGBroadcastListManager	broadcastHandlers;	// 0x2C
 
 };
 

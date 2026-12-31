@@ -42,7 +42,7 @@ class TGStream;
 #define CT_ST_TOP_LEVEL_MENU		0x80E4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005380d0 ??_GSTTopLevelMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x005380d0 ??_GSTTopLevelMenu@@UAEPAXI@Z @game/STTargetMenu
 class STTopLevelMenu : public STMenu {
 public:
 					STTopLevelMenu( TGString *name, unsigned int menuFlags, TGEvent *event, STSubPane *subPane );
@@ -55,22 +55,28 @@ public:
 	virtual			~STTopLevelMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00538010 ?GetObjType@STTopLevelMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00538010 ?GetObjType@STTopLevelMenu@@UAEHXZ @game/STTargetMenu
 	virtual int		GetObjType( void ) { return CT_ST_TOP_LEVEL_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00538020 ?IsTypeOf@STTopLevelMenu@@UAE_NH@Z @game/STTargetMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_TOP_LEVEL_MENU ) {
+			return true;
+		}
+		return STMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00538090 ?GetClassName@STTopLevelMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00538090 ?GetClassNameA@STTopLevelMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetClassName( void ) { return "STTopLevelMenu"; }
-	// FUNCTION: STBC 0x005380a0 ?GetSwigTypeName@STTopLevelMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005380a0 ?GetSwigTypeName@STTopLevelMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STTopLevelMenu"; }
-	// FUNCTION: STBC 0x005380b0 ?GetPythonClassName@STTopLevelMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005380b0 ?GetPythonClassName@STTopLevelMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetPythonClassName( void ) { return "STTopLevelMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x005380c0 ?GetClassHandlers@STTopLevelMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x005380c0 ?GetClassHandlers@STTopLevelMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STTargetMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -131,18 +137,5 @@ protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static STTopLevelMenu *		openMenu;
 };
-
-/*
-================
-STTopLevelMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00538020
-inline bool STTopLevelMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_TOP_LEVEL_MENU ) {
-		return true;
-	}
-	return STMenu::IsTypeOf( type );
-}
 
 #endif /* !__STTOPLEVELMENU_H__ */

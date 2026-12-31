@@ -48,7 +48,7 @@ Before beginning matching lanes, identify any tooling that would dramatically im
 ## Slots and branches
 
 - **Worktrees:** each worker gets its own git worktree with its own `build/` directory. Reuse a small fixed set of
-  worktrees (for example three), parked at the main branch between lanes. Add more only when the user asks, and
+  worktrees (here two: `slot1` and `slot2`), parked at the main branch between lanes. Add more only when the user asks, and
   remove extras after their merge. At the start of a round, re-park every idle slot at main
   (`git -C <slot> checkout --detach main`): a slot left on an old commit builds an old tree. The slot that holds
   the linked game for playtests (below) is the one exception, and its commit is named in the session's notes.
@@ -91,8 +91,8 @@ Before beginning matching lanes, identify any tooling that would dramatically im
 The campaign runs breadth first, in three phases (user's ruling, 2026-11-09). `python tools/openwork.py phases`
 shows where each stands. Every lane prompt names its phase; the `lane-worker` agent sets its budget from it.
 
-1. **Draft.** Cover the code without source (`openwork range` gaps, `openwork ready` claims), in Sonnet lanes by
-   class or address range. The bar is the structure (types, members, vtables and callees from evidence or an
+1. **Draft.** Done: no code is without source. (Cover gaps, `openwork range` and `openwork ready`, by
+   class or address range.) The bar is the structure (types, members, vtables and callees from evidence or an
    identity-TODO, no offset casts) at around 80%, in at most three tries; the rest gets `// DRAFT:`. An exact
    match is banked as always. Already-open functions wait for phases 2 and 3. Plan a class's constructor
    together with its vtable: the vptr store resolves only once every overridden slot is declared, and that class
@@ -169,7 +169,9 @@ source is a program. Nothing built here is committed.
 - **At a round's start:** `python tools/levercheck.py due` (audit the levers when it says DUE, before launching),
   `python tools/branchload.py --open` (the loads retail keeps on the other side of a branch: cheap, proven leads),
   `python tools/openwork.py phases`, and the slots re-parked at main.
-- **Pacing:** two rounds of at most three lanes per usage window, then at most two lanes until the window resets.
+- **Before proposing a lane:** read `docs/tried.md` and say in the plan what is new against it. When a lane settles a question or uses up a
+  sweep, add the line there at its merge.
+- **Pacing:** at most two lanes at a time, one a slot (`slot1`, `slot2`); each launch and each merge on the user's yes.
   A worker that spawns its own agents breaks this; the `lane-worker` definition forbids it.
 - **What is open** is in the repository, not in a session's memory: `openwork.py phases` and `triage`, the cards,
   `config/exceptions.md` (the pending matches), `docs/issues/README.md` (playtest sightings) and the README's
@@ -203,13 +205,13 @@ Do not add per-step verification requirements to a worker prompt; the checks run
 never as `general-purpose`. The agent's own default is Sonnet, which suits writing new units and functions for
 classes whose layout is recovered. Pass `model: "opus"` for a lane whose main work is class and layout recovery
 (vtables, members, ownership), shared-header changes, naming, a behaviour difference or a wall; with the ready
-lists down to leftovers that is nearly every lane now, so say in the lane plan when a lane is Sonnet's and why. Never launch a lane on Fable
+lists empty that is every lane now: pass it unless the user says otherwise. Never launch a lane on Fable
 (user's ruling, 2026-11-11). Merge reviews stay in the orchestrator session.
 
 Plan Sonnet lanes from `python tools/openwork.py ready`: it lists, per class, the claimed functions whose callees all
 have an identity (ready) and those that call unidentified code (blocked). Give a Sonnet lane the classes with the most
 ready functions; give blocked clusters (the unidentified callees they share) to an Opus lane to identify. The
-`lane-worker` agent itself skips blocked functions and caps each function at five attempts.
+`lane-worker` agent itself skips blocked functions and keeps to the attempts its phase allows.
 
 Sonnet does well writing new units and new functions for classes whose layout is already recovered, and on
 generated code. It does poorly on sweeps that retry parked functions with known levers: it gives up early with

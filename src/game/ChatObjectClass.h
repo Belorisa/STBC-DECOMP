@@ -51,7 +51,7 @@ public:
 		}
 		return TGEventHandlerObject::IsTypeOf( type );
 	}
-	// FUNCTION: STBC 0x0043e9c0 ?GetClassName@ChatObjectClass@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043e9c0 ?GetClassNameA@ChatObjectClass@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ChatObjectClass"; }
 	// FUNCTION: STBC 0x0043e9d0 ?GetSwigTypeName@ChatObjectClass@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ChatObjectClass"; }

@@ -20,9 +20,8 @@
 	0xDC, InitQueryReporting); a client fetches the server list through
 	the SDK's goaceng (ServerList* on 0xE0, CreateServerList) and passes
 	what the list does to the multiplayer window (main window 8) as
-	events. Retail's code lies in two objects: 0x69BFA0-0x69CEAF (GameSpy.cpp)
-	and 0x69CEB0-0x69D75F (GameSpyServerList.cpp, an invented file name:
-	the object starts with an <iostream> initialiser run).
+	events. Retail's code lies in one object, 0x69BF50-0x69DDEA: one list of
+	initialisers (classHandlers' among them) closed by one locale-id pair.
 
 ===============================================================================
 */
@@ -33,8 +32,8 @@
 #include "TGEventHandlerObject.h"
 #include "goaceng.h"
 
-// The query reporting's handle (gqueryreporting.h, which brings in
-// <windows.h>; GameSpy.cpp includes it after the game's headers).
+// The query reporting's handle (gqueryreporting.h, which GameSpy.cpp includes
+// after the game's headers).
 typedef struct qr_implementation_s *qr_t;
 
 class TGEvent;
@@ -56,7 +55,7 @@ class TGLocalizationDatabase;
 #define GAMESPY_LAN_FIRST_PORT	22101
 #define GAMESPY_LAN_LAST_PORT	22201
 
-// FUNCTION: STBC 0x0069c110 ??_GGameSpy@@UAEPAXI@Z
+// FUNCTION: STBC 0x0069c110 ??_GGameSpy@@UAEPAXI@Z @game/GameSpy
 class GameSpy : public TGEventHandlerObject {
 public:
 	// The class's handler table, for the modules that link the tables (invented name).
@@ -77,11 +76,9 @@ public:
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
 					}
-	// FUNCTION: STBC 0x0069c530 ?Serialize@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
-	virtual bool	Serialize( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x0069c540 ?UnSerialize@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
-	virtual bool	UnSerialize( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x0069c0d0 ?GetClassName@GameSpy@@UAEPADXZ @game/GameSpy
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// FUNCTION: STBC 0x0069c0d0 ?GetClassNameA@GameSpy@@UAEPADXZ @game/GameSpy
 	virtual char *	GetClassName( void ) { return "GameSpy"; }
 	// FUNCTION: STBC 0x0069c0e0 ?GetSwigTypeName@GameSpy@@UAEPADXZ @game/GameSpy
 	virtual char *	GetSwigTypeName( void ) { return "_p_GameSpy"; }

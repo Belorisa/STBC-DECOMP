@@ -29,6 +29,12 @@
 // FUNCTION: STBC 0x007a7050 ??_GNiLightColorController@@UAEPAXI@Z @netimmerse/NiLightColorController
 class NiLightColorController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x7A7040 ?GetRTTI@NiLightColorController@@UBEPBVNiRTTI@@XZ @netimmerse/NiLightColorController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiLightColorController );
+public:
+
 	/*
 	================
 	NiLightColorController::LinkRecord
@@ -39,18 +45,13 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007a7070 ??_GLinkRecord@NiLightColorController@@UAEPAXI@Z @netimmerse/NiLightColorController
+	// FUNCTION: STBC 0x7A7090 ??1LinkRecord@NiLightColorController@@UAE@XZ @netimmerse/NiLightColorController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
 		NiPosData *				dataLinkID;
 	};
-
-	// FUNCTION: STBC 0x7A7040 ?GetRTTI@NiLightColorController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -63,10 +64,7 @@ public:
 	virtual					~NiLightColorController();
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x7A70C0 ?TargetIsRequiredType@NiLightColorController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiLight, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							NiLightColorController( NiPosData *data_ = 0 );
 
@@ -111,12 +109,20 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiLightColorController *dest );
-
 	unsigned int			lastIndex;	// the key the last update found
 	NiPointer<NiPosData>	data;
 };
 
 NiRegisterStream( NiLightColorController );
+
+/*
+================
+NiLightColorController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7A70C0 ?TargetIsRequiredType@NiLightColorController@@UBE_NXZ @netimmerse/NiLightColorController
+inline bool NiLightColorController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiLight, target );
+}
 
 #endif /* !__NILIGHTCOLORCONTROLLER_H__ */

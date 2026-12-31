@@ -38,15 +38,19 @@
 #include "NiTMap.h"
 #include "NiSystem.h"
 #include "NiD3D7.h"
-#include "DDFramebuffer.h"
-#include "DDDevice.h"
-#include "D3DTextureManager.h"
-#include "NiD3DTextureManager.h"
-#include "D3DRenderState.h"
-#include "D3DLightState.h"
-#include "D3DVBManager.h"
+// none of the helper classes' headers: behind NiRender's registration the initialiser numbers of
+// DamageTool.exe's nine objects that read this header count NiDDImage.h's four static members and
+// NiD3DRender's own, and DDDeviceObject's or D3DTextureManager's only where the unit names them
+#include "NiDDImage.h"
+#include "Ni3DDeviceDesc.h"
 
+class DDDeviceObject;
+class DDFramebuffer;
+class D3DLightState;
+class D3DRenderState;
+class D3DTextureManager;
 class D3DTexturePipeline;
+class D3DVBManager;
 
 // the corners of the particle billboards slot 49 draws, with normals
 // (D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1) and without
@@ -72,21 +76,56 @@ struct NiD3DParticleVertex {
 	float					v;
 };
 
-// NiD3DRender::Create modes (names invented)
-#define RENDER_WINDOWED		0
-#define RENDER_FULLSCREEN	1
-
-// the creation flags (names invented)
-#define RENDER_Z_BUFFER				0x01	// a z-buffer
-#define RENDER_Z_BUFFER_DEEP		0x02	// a z-buffer, deeper than 16 bits first
-#define RENDER_Z_BUFFER_STENCIL		0x04	// with stencil bits first
-#define RENDER_NO_MULTITEXTURE		0x40	// leaves multitexturing uninitialized
-
 // NiD3DRender::flags
 #define RENDER_CAPS_STENCIL			0x80	// the z-buffer format has stencil bits
 
 class NiD3DRender : public NiRender {
 public:
+	// how the renderer presents its frames (DamageTool.exe's type name; the
+	// enumerators' names invented)
+	enum ModeType {
+		RENDER_WINDOWED,
+		RENDER_FULLSCREEN
+	};
+
+	// the creation flags, a mask (DamageTool.exe's type name; USE_NOFLAGS,
+	// USE_STENCIL and USE_16BITBUFFERS are Gamebryo 1.1.2's
+	// NiDX8Renderer::FlagType's, with other values there; the other names
+	// invented after them)
+	enum FlagType {
+		USE_NOFLAGS				= 0x00,
+		USE_ZBUFFER				= 0x01,		// a z-buffer
+		USE_DEEP_ZBUFFER		= 0x02,		// a z-buffer, deeper than 16 bits first
+		USE_STENCIL				= 0x04,		// with stencil bits first
+		USE_16BITBUFFERS		= 0x08,		// a 16-bit display mode, what CreateBuffers takes without USE_32BITBUFFERS
+		USE_32BITBUFFERS		= 0x10,		// a 32-bit fullscreen display mode
+		USE_TRIPLE_BUFFER		= 0x20,		// two back buffers when the driver can
+		USE_NO_MULTITEXTURE		= 0x40		// leaves multitexturing uninitialized
+	};
+
+	// the kinds of device GetCompatibleDeviceDesc looks for (DamageTool.exe's
+	// type name; the enumerators' names invented from the devices each takes)
+	enum HW3DClass {
+		HW3D_SOFTWARE,			// the software device
+		HW3D_RASTERIZE,			// fails as a hardware kind, but takes the software device
+		HW3D_ANY_HARDWARE,		// the transform and lighting device, or else the other hardware one
+		HW3D_TRANSFORM			// the transform and lighting device
+	};
+
+	// why GetCompatibleDeviceDesc found no device (DamageTool.exe's type name;
+	// the enumerators' names invented from the test that returns each; 2 to 4
+	// are not returned)
+	enum CreationError {
+		CREATE_OK,
+		CREATE_BAD_BIT_DEPTH,
+		CREATE_NO_FULLSCREEN = 5,
+		CREATE_NO_WINDOWED,
+		CREATE_NO_SOFTWARE,
+		CREATE_NO_HARDWARE,
+		CREATE_NO_TRANSFORM,
+		CREATE_NO_SURFACE
+	};
+
 	// an entry of the cached geometry map (DamageTool.exe's name: its map,
 	// NiTMap<unsigned int, NiD3DRender::VBData *>, ~NiTMap 0x49B140): the
 	// destructor releases the vertex buffer at 0x00 and frees the entry
@@ -99,12 +138,12 @@ public:
 
 	// the record CreateFromStream hands the stream (vtable 0x898A78; DamageTool.exe's
 	// name, ~LinkRecord 0x49AEA0)
-	// FUNCTION: STBC 0x7C47D0 ??_GLinkRecord@NiD3DRender@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7C47F0 ??1LinkRecord@NiD3DRender@@UAE@XZ
+	// FUNCTION: STBC 0x7C47D0 ??_GLinkRecord@NiD3DRender@@UAEPAXI@Z @netimmerse/renderer/NiDirect3D
+	// FUNCTION: STBC 0x7C47F0 ??1LinkRecord@NiD3DRender@@UAE@XZ @netimmerse/renderer/NiDirect3D
 	class LinkRecord : public NiObject::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x7C0120 ?GetRTTI@NiD3DRender@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7C0120 ?GetRTTI@NiD3DRender@@UBEPBVNiRTTI@@XZ @netimmerse/renderer/NiDirect3D
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -127,7 +166,7 @@ public:
 	virtual unsigned int	GetBackbufferWidth();
 	virtual unsigned int	GetBackbufferHeight();
 	virtual unsigned int	GetBackbufferBitsPerPixel();
-	virtual NiImage *		GetBuffer( int which );
+	virtual NiImage *		GetBuffer( BufferType which );
 	virtual void			ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed );
 	virtual bool			SetBackgroundColor( const NiColor &color );
 	virtual void			SetStencilClear( unsigned int clear );
@@ -171,29 +210,32 @@ public:
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
 
+	// has NiImage create the renderer's NiDDImages (DamageTool.exe's name,
+	// 0x496770, the same bytes)
+	static int				NiUseDirect3D();
+
 	// a renderer on a display device, the preferred one of its kind when
 	// none is given; NULL on failure, with the reason in errorString
 	// (DamageTool.exe's name)
-	static NiD3DRender *	Create( int mode, unsigned int width, unsigned int height, unsigned int flags,
-									HWND window, HWND focusWindow, Ni3DDeviceDesc *device );
+	static NiD3DRender *	Create( ModeType mode, unsigned int width, unsigned int height, FlagType flags,
+									HWND window, HWND focusWindow, const Ni3DDeviceDesc *device );
 	// a renderer on the application's DirectDraw object and surfaces; NULL
 	// when one is missing or on failure (DamageTool.exe's name)
-	static NiD3DRender *	Create( int mode, unsigned int flags, HWND window, IDirectDraw7 *directDraw,
+	static NiD3DRender *	Create( ModeType mode, FlagType flags, HWND window, IDirectDraw7 *directDraw,
 												IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
-												Ni3DDeviceDesc *device );
+												const Ni3DDeviceDesc *device );
 	// copies the device of a kind on the application's DirectDraw object
-	// and checks it against the mode and the front surface; 0 or an error
-	// (DamageTool.exe's name; there it returns a CreationError and takes
-	// ModeType and HW3DClass enums)
-	static int				GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front,
-										  IDirectDrawSurface7 *back, int kind, Ni3DDeviceDesc &device );
+	// and checks it against the mode and the front surface; CREATE_OK or the
+	// error (DamageTool.exe's name)
+	static CreationError	GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, ModeType mode, IDirectDrawSurface7 *front,
+										  IDirectDrawSurface7 *back, HW3DClass kind, Ni3DDeviceDesc &device );
 
 protected:
 	// finds the device's z-buffer formats of each kind (DamageTool.exe's name)
 	void					GetZBufferFormats( const GUID *deviceGuid );
 	// creates the frame buffer, on the application's surfaces when given,
 	// then the device and the managers (DamageTool.exe's name)
-	bool					CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
+	bool					CreateDeviceAndBuffers( DDDeviceObject *directDraw, ModeType mode, FlagType flags, unsigned int width,
 										unsigned int height, HWND window, HWND focusWindow,
 										IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
 	// whether the device has the capabilities the renderer needs:
@@ -237,16 +279,16 @@ public:
 	void					SetWBuffering( bool enable );
 	IDirectDrawSurface7 *	GetZBufferSurface();
 	const NiPixelDesc **	GetTextureFormats();
-	Ni3DDeviceDesc *	GetCurrentDeviceDesc() const;
+	const Ni3DDeviceDesc *	GetCurrentDeviceDesc();
 
 	// hands an image that goes to every texture manager (slot 5); cdecl
 	static void				PurgeImage( NiDDImage *image );
 
 	// DDDeviceObject's display devices, for the application (DamageTool.exe's names)
-	static NiTList<Ni3DDeviceDesc *> *	GetDeviceDescriptions();
-	static Ni3DDeviceDesc *	GetDefaultWindowedDeviceDesc();
-	static Ni3DDeviceDesc *	GetDefaultFullscreenDeviceDesc();
-	static Ni3DDeviceDesc *	GetDefaultSoftwareDeviceDesc();
+	static const NiTList<const Ni3DDeviceDesc *> *	GetDeviceDescriptions();
+	static const Ni3DDeviceDesc *	GetDefaultWindowedDeviceDesc();
+	static const Ni3DDeviceDesc *	GetDefaultFullscreenDeviceDesc();
+	static const Ni3DDeviceDesc *	GetDefaultSoftwareDeviceDesc();
 
 	// log lines on the debugger output: "NI D3D Renderer: %s", the same with
 	// WARNING and ERROR; an error is also kept in errorString
@@ -264,7 +306,6 @@ public:
 							}
 
 	static const NiRTTI		rtti;
-	static char				errorString[256];	// the last error, read by the game when creation fails
 
 protected:
 	IDirect3D7 *			direct3D;		// queried from the DirectDraw object

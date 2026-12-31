@@ -24,10 +24,16 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7F7CD0 ??_GNiBone@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F7CF0 ??1NiBone@@UAE@XZ
+// FUNCTION: STBC 0x7F7CD0 ??_GNiBone@@UAEPAXI@Z @netimmerse/NiBone
+// FUNCTION: STBC 0x7F7CF0 ??1NiBone@@UAE@XZ @netimmerse/NiBone
 class NiBone : public NiNode {
 public:
+	// FUNCTION: STBC 0x7F7CC0 ?GetRTTI@NiBone@@UBEPBVNiRTTI@@XZ @netimmerse/NiBone
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiBone );
+public:
+
 	/*
 	================
 	NiBone::LinkRecord
@@ -41,16 +47,11 @@ public:
 	NiAVObject's.
 	================
 	*/
-	// FUNCTION: STBC 0x7F7AF0 ??_GLinkRecord@NiBone@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F7B10 ??1LinkRecord@NiBone@@UAE@XZ
+	// FUNCTION: STBC 0x7F7AF0 ??_GLinkRecord@NiBone@@UAEPAXI@Z @netimmerse/NiBone
+	// FUNCTION: STBC 0x7F7B10 ??1LinkRecord@NiBone@@UAE@XZ @netimmerse/NiBone
 	class LinkRecord : public NiNode::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x7F7CC0 ?GetRTTI@NiBone@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			CleanupClone();
 public:
@@ -77,13 +78,10 @@ public:
 
 	static const NiRTTI		rtti;
 
-protected:
-	void					CopyMembers( NiBone *dest );
-
 public:
 	// true unless the parent is a bone: the bone is the root of its
 	// skeleton (DamageTool.exe's name)
-	int						IsRootBone() const;
+	bool					IsRootBone();
 	// the bone transform from the parent bone's (DamageTool.exe's name)
 	void					PushBoneStackTransforms( const NiMatrix3 &parentRotate, const NiPoint3 &parentTranslate, float parentScale );
 protected:

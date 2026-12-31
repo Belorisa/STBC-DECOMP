@@ -316,6 +316,84 @@ class Signatures(unittest.TestCase):
         names = ["??_EA@@UAEPAXI@Z", "?Other@B@@QAEXXZ", "?Get@A@@QBEHXZ"]
         self.assertEqual(sibling.best_name("?Get@A@@QAEHXZ", names), "?Get@A@@QBEHXZ")
 
+    def test_a_renamed_class_is_no_difference(self):
+        renames = {"Voxel": "NiVoxelData"}
+        for ours, theirs in (("?Is@NiVoxelData@@QAE_NPAUSlice@1@@Z", "?Is@Voxel@@QAE_NPAUSlice@1@@Z"),
+                             ("??0NiVoxelData@@QAE@XZ", "??0Voxel@@QAE@XZ")):
+            self.assertEqual(sibling.compare_signatures(ours, theirs, renames), [])
+        # a class whose name only begins like the renamed one keeps its own
+        self.assertEqual(sibling.compare_signatures("?Is@A@@QAEXPAVVoxelizer@@@Z", "?Is@A@@QBEXPAVVoxelizer@@@Z",
+                                                    renames), ["const no / yes"])
+        self.assertTrue(sibling.compare_signatures("?Is@NiVoxelData@@QAE_NH@Z", "?Is@Voxel@@QAE_NM@Z", renames))
+
+
+class Overloads(unittest.TestCase):
+    """syms: a function is compared with its overload set, whatever the pairing by bytes found."""
+
+    INT, FLOAT, BOTH = "?Set@A@@QAEXH@Z", "?Set@A@@QAEXM@Z", "?Set@A@@QAEXHM@Z"
+
+    def view(self, ours, theirs, pairs=()):
+        """ours: [(address, decorated)]; theirs: {address: [decorated]}; pairs: [(ours, theirs)]."""
+        data = {"build": "damagetool", "retail": {}, "sibling": {}, "data": {}, "imports": {},
+                "pairs": {"0x%X" % a: ["0x%X" % d, "bytes"] for a, d in pairs},
+                "symbols": {"0x%X" % a: n for a, n in theirs.items()}}
+        rows = [{"addr": "0x%X" % a, "name": n, "symbol": n, "status": "MATCH", "unit": "u"} for a, n in ours]
+        return sibling.View(data, rows, extra={})
+
+    def differ(self, view, **kw):
+        rows = sibling.syms_rows(view, sorted(view.rows), False)
+        return {x[2]: (x[3], x[4]) for x in rows if x[4]}
+
+    def test_the_same_set_differs_nowhere_though_the_pairing_crossed_it(self):
+        v = self.view([(1, self.INT), (2, self.FLOAT)], {11: [self.INT], 12: [self.FLOAT]})
+        self.assertEqual(self.differ(v), {})
+
+    def test_a_changed_overload_is_found_without_a_pair(self):
+        v = self.view([(1, self.INT), (2, "?Set@A@@QAEXN@Z")], {11: [self.INT], 12: [self.FLOAT]})
+        self.assertEqual(self.differ(v), {"?Set@A@@QAEXN@Z": (self.FLOAT, ["parameter 1 double / float"])})
+
+    def test_the_pair_by_address_decides_between_two_forms(self):
+        const = "?Set@A@@QBEXN@Z"
+        theirs = {11: [self.INT], 12: [self.FLOAT]}
+        for d, name in ((11, self.INT), (12, self.FLOAT)):
+            self.assertEqual(self.differ(self.view([(1, const)], theirs, [(1, d)]))[const][0], name)
+
+    def test_an_overload_of_ours_alone_is_no_difference(self):
+        v = self.view([(1, self.INT), (2, self.BOTH)], {11: [self.INT]})
+        self.assertEqual(self.differ(v), {})
+        self.assertIn((2, None), [(x[0], x[3]) for x in sibling.syms_rows(v, [1, 2], False)])
+
+    def test_a_stub_number_is_no_name(self):
+        v = self.view([(1, "??1B@@UAE@XZ")], {11: ["_$E56"]}, [(1, 11)])
+        self.assertEqual(sibling.syms_rows(v, [1], False), [])
+
+    def report(self, ours, listed):
+        out = io.StringIO()
+        sibling.report_syms(self.view([(1, ours)], {11: [self.INT]}), show_all=True, out=out,
+                            listed=sibling.read_contradicted(listed))
+        return out.getvalue()
+
+    def test_a_difference_retail_contradicts_is_listed_as_such(self):
+        listed = "# heading\n0x1 %s 0x9 ret 0x8: two arguments [card]\n" % self.BOTH
+        text = self.report(self.BOTH, listed)
+        self.assertIn("0x9 ret 0x8: two arguments [card]", text)
+        self.assertIn("1 contradicted by retail, 0 open", text)
+        self.assertIn("0 contradicted by retail, 1 open", self.report(self.BOTH, ""))
+
+    def test_a_line_holds_for_its_own_signature_only(self):
+        listed = "0x1 %s 0x9 ret 0x8: two arguments [card]\n" % self.BOTH
+        text = self.report(self.FLOAT, listed)
+        self.assertIn("0 contradicted by retail, 1 open", text)
+        self.assertIn("not the one its line was written for", text)
+        self.assertIn("take its line out", self.report(self.INT, listed))
+
+    def test_the_committed_list_reads(self):
+        listed = sibling.read_contradicted(sibling.CONTRADICTED.read_text(encoding="utf-8"))
+        self.assertTrue(listed)
+        for ours, _, reason in listed.values():
+            self.assertTrue(ours.startswith("?"))
+            self.assertRegex(reason, r"\S \[\S.*\]$")
+
 
 class Flips(unittest.TestCase):
     def test_classes(self):
@@ -439,6 +517,12 @@ class Objects(unittest.TestCase):
             (".text", 0x2000, 1, 0, 3, text_aux(0x10)),
             (".text", 0x3000, 1, 0, 3, text_aux(0x10)),
         ])
+
+    def test_data_symbols_take_the_image_base_alone(self):
+        img = coff_image([("?ms_count@A@@1HA", 0xD31C0, 3, 0, 2, b""), ("?Run@A@@QAEXXZ", 0x1000, 1, 0x20, 2, b""),
+                          ("??_7A@@6B@", 0x2000, 2, 0, 2, b"")])
+        self.assertEqual(sibling.coff_data(img), {"?ms_count@A@@1HA": 0x4D31C0})
+        self.assertEqual(sibling.coff_symbols(img), {0x401000: ["?Run@A@@QAEXXZ"], 0x402000: ["??_7A@@6B@"]})
 
     def test_objects_group_by_comp_id(self):
         objs = sibling.coff_objects(self.img)

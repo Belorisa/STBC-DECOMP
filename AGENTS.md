@@ -21,6 +21,7 @@ the rules that always apply. Read the rest when the task needs it:
 |---|---|
 | `.claude/skills/matcher/references/AGENTS-template.md` | the generic rules in full, under the headings the skills cite as `AGENTS.md` sections: "Objective and scores", "Workflow", "The byte gate" (its blind spots, batch and bisect), "Matching rules that are easy to get wrong", "Source rules", "Data", "Tests and verification", "Repository hygiene". They apply here as written, with the project's additions below. Its "Project adapter" and "Project profile" are blank templates: this file fills them |
 | `docs/levers/README.md` | a wall the packet's quoted levers don't explain: the index of what earlier lanes learned, one file per compiler decision |
+| `docs/tried.md` | before proposing or starting a sweep, a header theory, a new evidence source or another look at a parked function: what is settled, used up or refused, and what would reopen it |
 | `docs/toolchain.md` | a unit doesn't compile, a unit's flags or compiler are in question, setting up or removing a worktree, syncing names into Ghidra, a tool's options |
 | `docs/c2-backend.md` | an inline, register or frame wall: the rules VC6's back end follows (inline cost and budget, register priorities, frame packing), read from `C2.DLL` and `C1XX.DLL`, and how to read `tools/c2trace.py`'s output |
 | `docs/rulings.md` | relying on a policy below: accepting a lost match or a dip, an invented helper or name, a flag or precompiled-header question, a declaration-sensitive function, what is listed apart, a NetImmerse name or statement: the user's rules in force, by topic, in two pages |
@@ -51,6 +52,9 @@ the rules that always apply. Read the rest when the task needs it:
 | `openwork` / `triage` / `phases` | what is open, and who takes it | `python tools/openwork.py class ShipClass`, `triage [Class]`, `phases`, `groups [ID]` (shared walls), `headers [NAME]` (header leads across the cards: changed or only pointed at), `untried [LO HI] [MIN]` |
 | `rules [<unit>]` | the rule checker: [match] and advisory findings | `python tools/decomp.py rules [<unit>]` |
 | `cards` | each open function's history | `python tools/cards.py show <addr>`; after a try that didn't match, `cards.py add <addr> --by <model> --how "..." [--wall <class>] [--group <id>]`; a naming lane's entry is `--rename` (bytes unchanged: kept out of the tries a worker reads) |
+| `order` | after a header or include change: a unit newly out of the order retail's `.CRT$XCU` table shows (known ones: `config/include_order.txt`); every merge prints it for review | `python tools/statics.py order --check` |
+| `census` | after a header change: how many functions stand out of retail's order, which shows what the headers define inside a class and what behind it; every merge prints it beside main's | `python tools/comdat.py census [--json F]` |
+| `syms` / `missing names` | our signatures against DamageTool.exe's symbols (what retail contradicts: `config/damagetool_signatures.txt`), and its names our source doesn't use | `python tools/sibling.py syms --all`, `python tools/names.py --damagetool [Class]` |
 | `levers` | what earlier lanes learned | `docs/levers/` (index: `docs/levers/README.md`); `packet` quotes the closest entries |
 
 The report and lead tools (`callset`, `evidencefit`, `sdkdebug`, `sibling`, `ctxscan`, `dupescan`, `nocall`, `c2il`, `linkcheck`,
@@ -100,8 +104,9 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   and is `WRONG-REFERENT`, as is a unit's private datum read where an annotated datum or another name's copy lives.
   `decomp.py copies` lists every such datum with its readers. The fix is a spelling that reads retail's datum
   (`docs/levers/x87.md`, "A second copy shared across units is a division by a constant"), never a relaxed rule.
-- uninitialised (`.bss`) data has no content to verify, and a unit's `.bss` may still lack statics the
-  source doesn't model, so each `.bss` datum is placed on its own: by its `DATA` annotation, else at retail's
+- uninitialised (`.bss`) data has no content of ours to compare, but it starts as zeros: retail holding a value at its address
+  (in its initialised `.data`) is a datum whose initial value our source lacks, and fails the datum or the function that reads
+  it. A unit's `.bss` may still lack statics the source doesn't model, so each `.bss` datum is placed on its own: by its `DATA` annotation, else at retail's
   address. One datum must resolve to one address at every use, and two data of a unit never share one.
 
 ### Annotations
@@ -200,13 +205,10 @@ The principles. The user's rules behind them are in `docs/rulings.md` (the cases
 - **Listed apart**, counted neither matched nor open and recorded in `config/exceptions.md`: `PATCHED` (binary-patched
   in retail, written as the original), `ORIGINAL-ASM` (assembly sources, CRT `.asm` routines included; no assembler
   is added), `IMPORT-THUNK`, `LIBRARY-DATA`.
-- **Build flags are the user's**: game units build without a precompiled header, NetImmerse with `/YX`. A unit gets
-  its own `/YX` or `/Ob2` only when both its matches and its retail section order (`comdat.py order`) improve, the
-  evidence recorded under the key's entry in `docs/toolchain.md` ("config/project.json"; the JSON holds no
-  comments). For `/YX`, retail's own EH states may stand in for
-  section order when they show deferred inline copies and the unit gains with nothing lost (six units; one more,
-  DamagePolygonizer, is in on matches and section order;
-  a doubt is kept on record and the rule is not generalised: `docs/rulings.md`).
+- **Build flags are the user's**: NetImmerse builds with `/YX`. Of the game units, the 224 that read the shared header list first
+  (`src/game/GameHeaders.h`, then `#pragma hdrstop`) have `/YX` as well, and so do the units admitted one by one; the others build
+  without a precompiled header. A new exception (`/YX`, `/Ob2`) needs the proofs of `docs/rulings.md`, "Build flags and precompiled
+  headers", its evidence recorded under the key's entry in `docs/toolchain.md` ("config/project.json"; the JSON holds no comments).
 - **NetImmerse evidence**: the SDK's debug build (`tools/sdkdebug.py`) proves names, files and statements; the
   Gamebryo lineage text is followed, and where retail's bytes disagree with it the bytes win, with a comment at the
   code naming the functions that decide it.

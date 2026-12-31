@@ -65,12 +65,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd7e0 ?GetObjType@TGPhonemeSequence@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_PHONEME_SEQUENCE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd7f0 ?IsTypeOf@TGPhonemeSequence@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_PHONEME_SEQUENCE ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd830 ?GetClassName@TGPhonemeSequence@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd830 ?GetClassNameA@TGPhonemeSequence@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGPhonemeSequence"; }
 	// FUNCTION: STBC 0x006fd840 ?GetSwigTypeName@TGPhonemeSequence@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGPhonemeSequence"; }
@@ -100,18 +106,5 @@ protected:
 	// Every playing sequence.
 	static NiTList<TGPhonemeSequence *>	sequences;
 };
-
-/*
-================
-TGPhonemeSequence::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd7f0 @game/TGActionModule
-inline bool TGPhonemeSequence::IsTypeOf( int type ) {
-	if ( type == CT_TG_PHONEME_SEQUENCE ) {
-		return true;
-	}
-	return TGTimedAction::IsTypeOf( type );
-}
 
 #endif /* !__TGPHONEMESEQUENCE_H__ */

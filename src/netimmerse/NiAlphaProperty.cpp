@@ -8,22 +8,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ec8d0 _$E98
+// FUNCTION: STBC 0x007ec8d0 _$E101
 // FUNCTION: STBC 0x007ec8f0 _$E17
 // FUNCTION: STBC 0x007ec910 _$E15
 // FUNCTION: STBC 0x007ec920 _$E23
 // FUNCTION: STBC 0x007ec940 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ec950 _$E53
-// FUNCTION: STBC 0x007ec960 _$E57
-// FUNCTION: STBC 0x007ec970 _$E61
-// FUNCTION: STBC 0x007ec980 _$E65
-// FUNCTION: STBC 0x007ec990 _$E69
-// FUNCTION: STBC 0x007ec9a0 _$E74
+// FUNCTION: STBC 0x007ec950 _$E56
+// FUNCTION: STBC 0x007ec960 _$E60
+// FUNCTION: STBC 0x007ec970 _$E64
+// FUNCTION: STBC 0x007ec980 _$E68
+// FUNCTION: STBC 0x007ec990 _$E72
+// FUNCTION: STBC 0x007ec9a0 _$E77
 
-// FUNCTION: STBC 0x007ec040 _$E80
-// FUNCTION: STBC 0x007ec060 _$E77
+// FUNCTION: STBC 0x007ec040 _$E83
+// FUNCTION: STBC 0x007ec060 _$E80
 // DATA: STBC 0x9A1A10 ?rtti@NiAlphaProperty@@2VNiRTTI@@B
 const NiRTTI NiAlphaProperty::rtti( "NiAlphaProperty", &NiProperty::rtti );
 
@@ -35,15 +35,15 @@ NiAlphaProperty::RegisterLoader
 // FUNCTION: STBC 0x7EC080 ?RegisterLoader@NiAlphaProperty@@SAHXZ
 NiImplementRegister( NiAlphaProperty )
 
-// FUNCTION: STBC 0x007ec1d0 _$E86
-// FUNCTION: STBC 0x007ec1f0 _$E83
+// FUNCTION: STBC 0x007ec1d0 _$E89
+// FUNCTION: STBC 0x007ec1f0 _$E86
 // DATA: STBC 0x9A19F8
 NiPointer<NiAlphaProperty> NiAlphaProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiAlphaPropertyInit (DamageTool.exe's name)
+	_NiAlphaPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -57,9 +57,9 @@ public:
 	~_NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007ec230 _$E91
-// FUNCTION: STBC 0x007ec2f0 _$E89
-static _NiAlphaPropertyInit init;
+// FUNCTION: STBC 0x007ec230 _$E94
+// FUNCTION: STBC 0x007ec2f0 _$E92
+static _NiAlphaPropertyInit _NiAlphaPropertyInitObject;
 
 /*
 ================

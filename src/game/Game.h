@@ -62,18 +62,29 @@ public:
 	virtual			~Game( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00405b40 ?GetObjType@Game@@UAEHXZ @game/Game
+	virtual int		GetObjType( void ) { return CT_GAME; }
+	// FUNCTION: STBC 0x00405b50 ?IsTypeOf@Game@@UAE_NH@Z @game/Game
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_GAME ) {
+			return true;
+		}
+		return ScriptObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00405ba0 ?GetClassNameA@Game@@UAEPADXZ @game/Game
+	virtual char *	GetClassName( void ) { return "Game"; }
+	// FUNCTION: STBC 0x00405bb0 ?GetSwigTypeName@Game@@UAEPADXZ @game/Game
+	virtual char *	GetSwigTypeName( void ) { return "_p_Game"; }
+	// FUNCTION: STBC 0x00405bc0 ?GetPythonClassName@Game@@UAEPADXZ @game/Game
+	virtual char *	GetPythonClassName( void ) { return "GamePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00405bd0 ?GetClassHandlers@Game@@UAEPAVTGEventHandlerTable@@XZ @game/Game
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

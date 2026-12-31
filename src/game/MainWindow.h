@@ -42,8 +42,8 @@
 #define MWT_MODAL_DIALOG		10
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0050ea00 ??_GMainWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x0043eca0 ??1MainWindow@@UAE@XZ
+// FUNCTION: STBC 0x0050ea00 ??_GMainWindow@@UAEPAXI@Z @game/TopWindow
+// FUNCTION: STBC 0x0043eca0 ??1MainWindow@@UAE@XZ @game/UtopiaModule
 class MainWindow : public TGPane {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -57,16 +57,28 @@ public:
 					MainWindow( long id ) : TGPane( id ) {}
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0050e950 ?GetObjType@MainWindow@@UAEHXZ @game/TopWindow
+	virtual int		GetObjType( void ) { return CT_MAIN_WINDOW; }
+	// The derived windows expand it into their own IsTypeOf.
+	// FUNCTION: STBC 0x0050e960 ?IsTypeOf@MainWindow@@UAE_NH@Z @game/TopWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MAIN_WINDOW ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0050e9c0 ?GetClassNameA@MainWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetClassName( void ) { return "MainWindow"; }
+	// FUNCTION: STBC 0x0050e9d0 ?GetSwigTypeName@MainWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_MainWindow"; }
+	// FUNCTION: STBC 0x0050e9e0 ?GetPythonClassName@MainWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetPythonClassName( void ) { return "MainWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0050e9f0 ?GetClassHandlers@MainWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TopWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotTrueFocusPath( bool layout = true );
@@ -75,9 +87,9 @@ public:
 
 	// Passed down by TopWindow::Initialize and TopWindow::Update (invented
 	// names).
-	// FUNCTION: STBC 0x00441110 ?Initialize@MainWindow@@UAEXXZ
+	// FUNCTION: STBC 0x00441110 ?Initialize@MainWindow@@UAEXXZ @game/UtopiaModule
 	virtual void	Initialize( void ) {}
-	// FUNCTION: STBC 0x004fb770 ?Update@MainWindow@@UAEXM@Z
+	// FUNCTION: STBC 0x004fb770 ?Update@MainWindow@@UAEXM@Z @game/BridgeWindow
 	virtual void	Update( float time ) {}
 
 	void			ToggleVisibility( void );
@@ -91,20 +103,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-MainWindow::IsTypeOf
-
-The derived windows expand it into their own IsTypeOf.
-================
-*/
-// FUNCTION: STBC 0x0050e960 @game/MainWindow
-inline bool MainWindow::IsTypeOf( int type ) {
-	if ( type == CT_MAIN_WINDOW ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__MAINWINDOW_H__ */

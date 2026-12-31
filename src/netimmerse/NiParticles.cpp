@@ -2,42 +2,41 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiProcessorSpecificCode.h"
 #include "NiCamera.h"
 #include "NiStream.h"
 #include "NiParticles.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f55c0 _$E58
-// FUNCTION: STBC 0x007f55d0 _$E66
-// FUNCTION: STBC 0x007f55e0 _$E70
-// FUNCTION: STBC 0x007f55f0 _$E74
-// FUNCTION: STBC 0x007f5600 _$E78
-// FUNCTION: STBC 0x007f5610 _$E100
-// FUNCTION: STBC 0x007f5620 _$E62
-// FUNCTION: STBC 0x007f5630 _$E107
-// FUNCTION: STBC 0x007f5640 _$E120
-// FUNCTION: STBC 0x007f5650 _$E125
-// FUNCTION: STBC 0x007f5660 _$E132
-// FUNCTION: STBC 0x007f5670 _$E136
-// FUNCTION: STBC 0x007f5680 _$E140
-// FUNCTION: STBC 0x007f5690 _$E147
-// FUNCTION: STBC 0x007f56a0 _$E159
-// FUNCTION: STBC 0x007f56b0 _$E163
-// FUNCTION: STBC 0x007f56c0 _$E167
-// FUNCTION: STBC 0x007f56d0 _$E174
-// FUNCTION: STBC 0x007f56e0 _$E178
-// FUNCTION: STBC 0x007f5730 _$E182
+// FUNCTION: STBC 0x007f55c0 _$E72
+// FUNCTION: STBC 0x007f55d0 _$E76
+// FUNCTION: STBC 0x007f55e0 _$E80
+// FUNCTION: STBC 0x007f55f0 _$E84
+// FUNCTION: STBC 0x007f5600 _$E88
+// FUNCTION: STBC 0x007f5610 _$E94
+// FUNCTION: STBC 0x007f5620 _$E98
+// FUNCTION: STBC 0x007f5630 _$E109
+// FUNCTION: STBC 0x007f5640 _$E123
+// FUNCTION: STBC 0x007f5650 _$E128
+// FUNCTION: STBC 0x007f5660 _$E137
+// FUNCTION: STBC 0x007f5670 _$E141
+// FUNCTION: STBC 0x007f5680 _$E148
+// FUNCTION: STBC 0x007f5690 _$E155
+// FUNCTION: STBC 0x007f56a0 _$E160
+// FUNCTION: STBC 0x007f56b0 _$E169
+// FUNCTION: STBC 0x007f56c0 _$E173
+// FUNCTION: STBC 0x007f56d0 _$E180
+// FUNCTION: STBC 0x007f56e0 _$E184
+// FUNCTION: STBC 0x007f5730 _$E188
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f55a0 _$E195
+// FUNCTION: STBC 0x007f55a0 _$E203
 // FUNCTION: STBC 0x007f5540 _$E17
 // FUNCTION: STBC 0x007f5560 _$E15
 // FUNCTION: STBC 0x007f5570 _$E23
 // FUNCTION: STBC 0x007f5590 _$E21
 
-// FUNCTION: STBC 0x007f4dc0 _$E188
-// FUNCTION: STBC 0x007f4de0 _$E185
+// FUNCTION: STBC 0x007f4dc0 _$E194
+// FUNCTION: STBC 0x007f4de0 _$E191
 // DATA: STBC 0x9A1CB0 ?rtti@NiParticles@@2VNiRTTI@@B
 const NiRTTI NiParticles::rtti( "NiParticles", &NiTriBasedGeom::rtti );
 
@@ -136,7 +135,7 @@ void NiParticles::Display( NiCamera *camera ) {
 		camera->UpdateRenderClipPlanes();
 		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
 		renderer->RenderPoints( NiSmartPointerCast( NiParticlesData, modelData ), GetWorldBound() );
-		shapesDrawn++;
+		objectsDrawn++;
 		trianglesDrawn += GetActiveParticleCount();
 		verticesDrawn += GetActiveParticleCount();
 	}

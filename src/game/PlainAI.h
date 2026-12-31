@@ -27,6 +27,7 @@
 #define __PLAINAI_H__
 
 #include "ArtificialIntelligence.h"
+#include "PyEmbed.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PlainAI : public ArtificialIntelligence {
@@ -47,10 +48,13 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	CreatePythonInstance( void );
+	// FUNCTION: STBC 0x0048cc80 ?CreatePythonInstance@PlainAI@@UAEPAU_object@@XZ @game/PlainAI
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "PlainAI" ); }
 	virtual bool	Serialize( TGStream *stream );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x0048cc90 ?GetAIType@PlainAI@@UAEHXZ @game/PlainAI
+	virtual int		GetAIType( void ) { return AI_TYPE_PLAIN; }
+	// FUNCTION: STBC 0x0048cca0 ?IsAIType@PlainAI@@UAE_NH@Z @game/PlainAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_PLAIN ? true : false; }
 
 	// Makes the script instance of the module's class (invented name for
 	// the module argument).
@@ -64,7 +68,7 @@ public:
 	// The stream constructor, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper PlainAI_Create calls it).
-	// FUNCTION: STBC 0x006043c0 ?Create@PlainAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z
+	// FUNCTION: STBC 0x006043c0 ?Create@PlainAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z @game/AppWrap
 	static PlainAI *	Create( PhysicsObjectClass *object, char *name ) { return new PlainAI( object, name ); }
 
 protected:

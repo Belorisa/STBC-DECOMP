@@ -60,7 +60,7 @@ public:
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00442170 ?GetClassName@ConditionEventCreator@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00442170 ?GetClassNameA@ConditionEventCreator@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ConditionEventCreator"; }
 	// FUNCTION: STBC 0x00442180 ?GetSwigTypeName@ConditionEventCreator@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ConditionEventCreator"; }

@@ -11,7 +11,7 @@
 #include "NiQuaternion.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008167e0 _$E37
+// FUNCTION: STBC 0x008167e0 _$E63
 // FUNCTION: STBC 0x00816800 _$E17
 // FUNCTION: STBC 0x00816820 _$E15
 // FUNCTION: STBC 0x00816830 _$E23

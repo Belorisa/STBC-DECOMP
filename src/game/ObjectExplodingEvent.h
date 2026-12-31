@@ -44,10 +44,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0043f8e0 ?GetObjType@ObjectExplodingEvent@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_OBJECT_EXPLODING_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043f8f0 ?IsTypeOf@ObjectExplodingEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OBJECT_EXPLODING_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0043f920 ?GetClassName@ObjectExplodingEvent@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043f920 ?GetClassNameA@ObjectExplodingEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ObjectExplodingEvent"; }
 	// FUNCTION: STBC 0x0043f930 ?GetSwigTypeName@ObjectExplodingEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ObjectExplodingEvent"; }
@@ -67,19 +73,6 @@ protected:
 	int				firingPlayerID;		// 0x28 the network ID of the player whose weapon destroyed the object
 	float			lifetime;			// 0x2C the seconds the explosion lasts
 };
-
-/*
-================
-ObjectExplodingEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043f8f0 ?IsTypeOf@ObjectExplodingEvent@@UAE_NH@Z @game/UtopiaModule
-inline bool ObjectExplodingEvent::IsTypeOf( int type ) {
-	if ( type == CT_OBJECT_EXPLODING_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 /*
 ================

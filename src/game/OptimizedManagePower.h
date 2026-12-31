@@ -52,8 +52,15 @@ public:
 
 	// ArtificialIntelligence
 	virtual bool		Serialize( TGStream *stream );
-	virtual int			GetAIType( void );
-	virtual bool		IsAIType( int type );
+	// FUNCTION: STBC 0x00487030 ?GetAIType@OptimizedManagePower@@UAEHXZ @game/OptimizedManagePower
+	virtual int			GetAIType( void ) { return AI_TYPE_MANAGE_POWER; }
+	// FUNCTION: STBC 0x00487040 ?IsAIType@OptimizedManagePower@@UAE_NH@Z @game/OptimizedManagePower
+	virtual bool		IsAIType( int type ) {
+		if ( type == AI_TYPE_MANAGE_POWER ) {
+			return true;
+		}
+		return PreprocessingAI::IsAIType( type );
+	}
 
 	// PreprocessingAI
 	virtual int			CallPreprocessingMethod( double time );

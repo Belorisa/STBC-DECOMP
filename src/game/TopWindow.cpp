@@ -6,8 +6,9 @@
 ===============================================================================
 */
 
-#include <iostream>
-#include "NiMain.h"
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include "TopWindow.h"
 #include "Game.h"
 #include "BridgeWindow.h"
@@ -35,178 +36,159 @@
 #include "STStylizedWindow.h"
 #include "SubtitleWindow.h"
 #include "TacticalWindow.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGKeyboardEvent.h"
-#include "TGMessage.h"
-#include "TGMouseEvent.h"
-#include "TGMovieManager.h"
-#include "TGNetwork.h"
-#include "TGRootPane.h"
-#include "TGSystemWrapperClass.h"
-#include "TGIcon.h"
-#include "TGIntEvent.h"
-#include "TGIconManager.h"
-#include "TGLocalizationDatabase.h"
-#include "TGLocalizationManager.h"
-#include "TGParagraph.h"
-#include "TGStream.h"
-#include "UtopiaApp.h"
 #include "UtopiaModule.h"
 #include "NiApplication.h"
 #include "renderer/NiDirect3D.h"
 #include "VarManagerClass.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
+#include "NiEventHandler.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0050c180 _$E68
-// FUNCTION: STBC 0x0050c190 _$E67
-// FUNCTION: STBC 0x0050c1a0 _$E72
-// FUNCTION: STBC 0x0050c1b0 _$E71
-// FUNCTION: STBC 0x0050c1c0 _$E76
-// FUNCTION: STBC 0x0050c1d0 _$E75
-// FUNCTION: STBC 0x0050c1e0 _$E80
-// FUNCTION: STBC 0x0050c1f0 _$E79
-// FUNCTION: STBC 0x0050c200 _$E84
-// FUNCTION: STBC 0x0050c210 _$E83
-// FUNCTION: STBC 0x0050c220 _$E88
-// FUNCTION: STBC 0x0050c230 _$E87
-// FUNCTION: STBC 0x0050c240 _$E110
-// FUNCTION: STBC 0x0050c250 _$E109
-// FUNCTION: STBC 0x0050c260 _$E117
-// FUNCTION: STBC 0x0050c270 _$E116
-// FUNCTION: STBC 0x0050c280 _$E130
-// FUNCTION: STBC 0x0050c290 _$E129
-// FUNCTION: STBC 0x0050c340 _$E135
-// FUNCTION: STBC 0x0050c350 _$E134
-// FUNCTION: STBC 0x0050d050 _$E142
-// FUNCTION: STBC 0x0050d060 _$E141
-// FUNCTION: STBC 0x0050d2c0 _$E146
-// FUNCTION: STBC 0x0050d2d0 _$E145
-// FUNCTION: STBC 0x0050d7c0 _$E150
-// FUNCTION: STBC 0x0050d7d0 _$E149
-// FUNCTION: STBC 0x0050dbc0 _$E157
-// FUNCTION: STBC 0x0050dbd0 _$E156
-// FUNCTION: STBC 0x0050e150 _$E167
-// FUNCTION: STBC 0x0050e160 _$E166
-// FUNCTION: STBC 0x0050e200 _$E171
-// FUNCTION: STBC 0x0050e210 _$E170
-// FUNCTION: STBC 0x0050e2e0 _$E176
-// FUNCTION: STBC 0x0050e2f0 _$E175
-// FUNCTION: STBC 0x0050e7a0 _$E188
-// FUNCTION: STBC 0x0050e7b0 _$E187
-// FUNCTION: STBC 0x0050eae0 _$E192
-// FUNCTION: STBC 0x0050eaf0 _$E191
-// FUNCTION: STBC 0x0050ef20 _$E196
-// FUNCTION: STBC 0x0050ef30 _$E195
-// FUNCTION: STBC 0x0050f080 _$E203
-// FUNCTION: STBC 0x0050f090 _$E202
-// FUNCTION: STBC 0x0050f160 _$E207
-// FUNCTION: STBC 0x0050f170 _$E206
-// FUNCTION: STBC 0x0050f450 _$E213
-// FUNCTION: STBC 0x0050f460 _$E212
-// FUNCTION: STBC 0x0050f620 _$E217
-// FUNCTION: STBC 0x0050f630 _$E216
-// FUNCTION: STBC 0x0050f640 _$E221
-// FUNCTION: STBC 0x0050f650 _$E220
-// FUNCTION: STBC 0x0050f660 _$E225
-// FUNCTION: STBC 0x0050f670 _$E224
-// FUNCTION: STBC 0x0050f680 _$E229
-// FUNCTION: STBC 0x0050f690 _$E228
-// FUNCTION: STBC 0x0050f6a0 _$E233
-// FUNCTION: STBC 0x0050f6b0 _$E232
-// FUNCTION: STBC 0x0050f6c0 _$E237
-// FUNCTION: STBC 0x0050f6d0 _$E236
-// FUNCTION: STBC 0x0050f6e0 _$E241
-// FUNCTION: STBC 0x0050f6f0 _$E240
-// FUNCTION: STBC 0x0050f700 _$E245
-// FUNCTION: STBC 0x0050f710 _$E244
-// FUNCTION: STBC 0x0050f720 _$E249
-// FUNCTION: STBC 0x0050f730 _$E248
-// FUNCTION: STBC 0x0050f740 _$E253
-// FUNCTION: STBC 0x0050f750 _$E252
-// FUNCTION: STBC 0x0050f760 _$E258
-// FUNCTION: STBC 0x0050f770 _$E257
-// FUNCTION: STBC 0x0050f780 _$E262
-// FUNCTION: STBC 0x0050f790 _$E261
-// FUNCTION: STBC 0x0050f7a0 _$E267
-// FUNCTION: STBC 0x0050f7b0 _$E266
-// FUNCTION: STBC 0x0050f7c0 _$E271
-// FUNCTION: STBC 0x0050f7d0 _$E270
-// FUNCTION: STBC 0x0050f7e0 _$E275
-// FUNCTION: STBC 0x0050f7f0 _$E274
-// FUNCTION: STBC 0x0050f800 _$E279
-// FUNCTION: STBC 0x0050f810 _$E278
-// FUNCTION: STBC 0x0050f820 _$E283
-// FUNCTION: STBC 0x0050f830 _$E282
-// FUNCTION: STBC 0x0050f840 _$E288
-// FUNCTION: STBC 0x0050f850 _$E287
-// FUNCTION: STBC 0x0050f860 _$E292
-// FUNCTION: STBC 0x0050f870 _$E291
-// FUNCTION: STBC 0x0050f880 _$E296
-// FUNCTION: STBC 0x0050f890 _$E295
-// FUNCTION: STBC 0x0050f8a0 _$E300
-// FUNCTION: STBC 0x0050f8b0 _$E299
-// FUNCTION: STBC 0x0050f8c0 _$E306
-// FUNCTION: STBC 0x0050f8d0 _$E305
-// FUNCTION: STBC 0x0050f8e0 _$E311
-// FUNCTION: STBC 0x0050f8f0 _$E310
-// FUNCTION: STBC 0x0050f900 _$E316
-// FUNCTION: STBC 0x0050f910 _$E315
-// FUNCTION: STBC 0x0050f920 _$E320
-// FUNCTION: STBC 0x0050f930 _$E319
-// FUNCTION: STBC 0x0050f940 _$E325
-// FUNCTION: STBC 0x0050f950 _$E324
-// FUNCTION: STBC 0x0050f960 _$E329
-// FUNCTION: STBC 0x0050f970 _$E328
-// FUNCTION: STBC 0x0050f980 _$E333
-// FUNCTION: STBC 0x0050f990 _$E332
-// FUNCTION: STBC 0x0050f9a0 _$E338
-// FUNCTION: STBC 0x0050f9b0 _$E337
-// FUNCTION: STBC 0x0050f9c0 _$E342
-// FUNCTION: STBC 0x0050f9d0 _$E341
-// FUNCTION: STBC 0x0050f9e0 _$E347
-// FUNCTION: STBC 0x0050f9f0 _$E346
-// FUNCTION: STBC 0x0050fa00 _$E351
-// FUNCTION: STBC 0x0050fa10 _$E350
-// FUNCTION: STBC 0x0050fa20 _$E355
-// FUNCTION: STBC 0x0050fa30 _$E354
-// FUNCTION: STBC 0x0050fa40 _$E360
-// FUNCTION: STBC 0x0050fa50 _$E359
-// FUNCTION: STBC 0x0050fa60 _$E365
-// FUNCTION: STBC 0x0050fa70 _$E364
-// FUNCTION: STBC 0x0050fa80 _$E369
-// FUNCTION: STBC 0x0050fa90 _$E368
-// FUNCTION: STBC 0x0050faa0 _$E373
-// FUNCTION: STBC 0x0050fab0 _$E372
-// FUNCTION: STBC 0x0050fac0 _$E377
-// FUNCTION: STBC 0x0050fad0 _$E376
-// FUNCTION: STBC 0x0050fae0 _$E381
-// FUNCTION: STBC 0x0050faf0 _$E380
-// FUNCTION: STBC 0x0050fb00 _$E385
-// FUNCTION: STBC 0x0050fb10 _$E384
-// FUNCTION: STBC 0x0050fb20 _$E389
-// FUNCTION: STBC 0x0050fb30 _$E388
-// FUNCTION: STBC 0x0050fb40 _$E393
-// FUNCTION: STBC 0x0050fb50 _$E392
-// FUNCTION: STBC 0x0050fb60 _$E397
-// FUNCTION: STBC 0x0050fb70 _$E396
-// FUNCTION: STBC 0x0050fb80 _$E402
-// FUNCTION: STBC 0x0050fb90 _$E401
-// FUNCTION: STBC 0x0050fba0 _$E406
-// FUNCTION: STBC 0x0050fbb0 _$E405
-// FUNCTION: STBC 0x0050fbc0 _$E411
-// FUNCTION: STBC 0x0050fbd0 _$E410
-// FUNCTION: STBC 0x0050fbe0 _$E416
-// FUNCTION: STBC 0x0050fbf0 _$E415
-// FUNCTION: STBC 0x0050fd10 _$E581
-// FUNCTION: STBC 0x0050fd20 _$E580
-// FUNCTION: STBC 0x0050fd30 _$E586
-// FUNCTION: STBC 0x0050fd40 _$E585
-// FUNCTION: STBC 0x0050fd50 _$E590
-// FUNCTION: STBC 0x0050fd60 _$E589
+// FUNCTION: STBC 0x0050c180 _$E87
+// FUNCTION: STBC 0x0050c190 _$E86
+// FUNCTION: STBC 0x0050c1a0 _$E91
+// FUNCTION: STBC 0x0050c1b0 _$E90
+// FUNCTION: STBC 0x0050c1c0 _$E111
+// FUNCTION: STBC 0x0050c1d0 _$E110
+// FUNCTION: STBC 0x0050c1e0 _$E115
+// FUNCTION: STBC 0x0050c1f0 _$E114
+// FUNCTION: STBC 0x0050c200 _$E119
+// FUNCTION: STBC 0x0050c210 _$E118
+// FUNCTION: STBC 0x0050c220 _$E123
+// FUNCTION: STBC 0x0050c230 _$E122
+// FUNCTION: STBC 0x0050c240 _$E129
+// FUNCTION: STBC 0x0050c250 _$E128
+// FUNCTION: STBC 0x0050c260 _$E140
+// FUNCTION: STBC 0x0050c270 _$E139
+// FUNCTION: STBC 0x0050c280 _$E154
+// FUNCTION: STBC 0x0050c290 _$E153
+// FUNCTION: STBC 0x0050c340 _$E159
+// FUNCTION: STBC 0x0050c350 _$E158
+// FUNCTION: STBC 0x0050d050 _$E168
+// FUNCTION: STBC 0x0050d060 _$E167
+// FUNCTION: STBC 0x0050d2c0 _$E172
+// FUNCTION: STBC 0x0050d2d0 _$E171
+// FUNCTION: STBC 0x0050d7c0 _$E179
+// FUNCTION: STBC 0x0050d7d0 _$E178
+// FUNCTION: STBC 0x0050dbc0 _$E186
+// FUNCTION: STBC 0x0050dbd0 _$E185
+// FUNCTION: STBC 0x0050e150 _$E196
+// FUNCTION: STBC 0x0050e160 _$E195
+// FUNCTION: STBC 0x0050e200 _$E200
+// FUNCTION: STBC 0x0050e210 _$E199
+// FUNCTION: STBC 0x0050e2e0 _$E205
+// FUNCTION: STBC 0x0050e2f0 _$E204
+// FUNCTION: STBC 0x0050e7a0 _$E210
+// FUNCTION: STBC 0x0050e7b0 _$E209
+// FUNCTION: STBC 0x0050eae0 _$E219
+// FUNCTION: STBC 0x0050eaf0 _$E218
+// FUNCTION: STBC 0x0050ef20 _$E223
+// FUNCTION: STBC 0x0050ef30 _$E222
+// FUNCTION: STBC 0x0050f080 _$E230
+// FUNCTION: STBC 0x0050f090 _$E229
+// FUNCTION: STBC 0x0050f160 _$E234
+// FUNCTION: STBC 0x0050f170 _$E233
+// FUNCTION: STBC 0x0050f450 _$E240
+// FUNCTION: STBC 0x0050f460 _$E239
+// FUNCTION: STBC 0x0050f620 _$E244
+// FUNCTION: STBC 0x0050f630 _$E243
+// FUNCTION: STBC 0x0050f640 _$E248
+// FUNCTION: STBC 0x0050f650 _$E247
+// FUNCTION: STBC 0x0050f660 _$E252
+// FUNCTION: STBC 0x0050f670 _$E251
+// FUNCTION: STBC 0x0050f680 _$E256
+// FUNCTION: STBC 0x0050f690 _$E255
+// FUNCTION: STBC 0x0050f6a0 _$E260
+// FUNCTION: STBC 0x0050f6b0 _$E259
+// FUNCTION: STBC 0x0050f6c0 _$E264
+// FUNCTION: STBC 0x0050f6d0 _$E263
+// FUNCTION: STBC 0x0050f6e0 _$E268
+// FUNCTION: STBC 0x0050f6f0 _$E267
+// FUNCTION: STBC 0x0050f700 _$E272
+// FUNCTION: STBC 0x0050f710 _$E271
+// FUNCTION: STBC 0x0050f720 _$E276
+// FUNCTION: STBC 0x0050f730 _$E275
+// FUNCTION: STBC 0x0050f740 _$E281
+// FUNCTION: STBC 0x0050f750 _$E280
+// FUNCTION: STBC 0x0050f760 _$E286
+// FUNCTION: STBC 0x0050f770 _$E285
+// FUNCTION: STBC 0x0050f780 _$E290
+// FUNCTION: STBC 0x0050f790 _$E289
+// FUNCTION: STBC 0x0050f7a0 _$E295
+// FUNCTION: STBC 0x0050f7b0 _$E294
+// FUNCTION: STBC 0x0050f7c0 _$E299
+// FUNCTION: STBC 0x0050f7d0 _$E298
+// FUNCTION: STBC 0x0050f7e0 _$E303
+// FUNCTION: STBC 0x0050f7f0 _$E302
+// FUNCTION: STBC 0x0050f800 _$E307
+// FUNCTION: STBC 0x0050f810 _$E306
+// FUNCTION: STBC 0x0050f820 _$E311
+// FUNCTION: STBC 0x0050f830 _$E310
+// FUNCTION: STBC 0x0050f840 _$E316
+// FUNCTION: STBC 0x0050f850 _$E315
+// FUNCTION: STBC 0x0050f860 _$E320
+// FUNCTION: STBC 0x0050f870 _$E319
+// FUNCTION: STBC 0x0050f880 _$E324
+// FUNCTION: STBC 0x0050f890 _$E323
+// FUNCTION: STBC 0x0050f8a0 _$E328
+// FUNCTION: STBC 0x0050f8b0 _$E327
+// FUNCTION: STBC 0x0050f8c0 _$E334
+// FUNCTION: STBC 0x0050f8d0 _$E333
+// FUNCTION: STBC 0x0050f8e0 _$E339
+// FUNCTION: STBC 0x0050f8f0 _$E338
+// FUNCTION: STBC 0x0050f900 _$E344
+// FUNCTION: STBC 0x0050f910 _$E343
+// FUNCTION: STBC 0x0050f920 _$E348
+// FUNCTION: STBC 0x0050f930 _$E347
+// FUNCTION: STBC 0x0050f940 _$E353
+// FUNCTION: STBC 0x0050f950 _$E352
+// FUNCTION: STBC 0x0050f960 _$E357
+// FUNCTION: STBC 0x0050f970 _$E356
+// FUNCTION: STBC 0x0050f980 _$E361
+// FUNCTION: STBC 0x0050f990 _$E360
+// FUNCTION: STBC 0x0050f9a0 _$E366
+// FUNCTION: STBC 0x0050f9b0 _$E365
+// FUNCTION: STBC 0x0050f9c0 _$E370
+// FUNCTION: STBC 0x0050f9d0 _$E369
+// FUNCTION: STBC 0x0050f9e0 _$E375
+// FUNCTION: STBC 0x0050f9f0 _$E374
+// FUNCTION: STBC 0x0050fa00 _$E379
+// FUNCTION: STBC 0x0050fa10 _$E378
+// FUNCTION: STBC 0x0050fa20 _$E383
+// FUNCTION: STBC 0x0050fa30 _$E382
+// FUNCTION: STBC 0x0050fa40 _$E388
+// FUNCTION: STBC 0x0050fa50 _$E387
+// FUNCTION: STBC 0x0050fa60 _$E393
+// FUNCTION: STBC 0x0050fa70 _$E392
+// FUNCTION: STBC 0x0050fa80 _$E397
+// FUNCTION: STBC 0x0050fa90 _$E396
+// FUNCTION: STBC 0x0050faa0 _$E401
+// FUNCTION: STBC 0x0050fab0 _$E400
+// FUNCTION: STBC 0x0050fac0 _$E406
+// FUNCTION: STBC 0x0050fad0 _$E405
+// FUNCTION: STBC 0x0050fae0 _$E410
+// FUNCTION: STBC 0x0050faf0 _$E409
+// FUNCTION: STBC 0x0050fb00 _$E414
+// FUNCTION: STBC 0x0050fb10 _$E413
+// FUNCTION: STBC 0x0050fb20 _$E418
+// FUNCTION: STBC 0x0050fb30 _$E417
+// FUNCTION: STBC 0x0050fb40 _$E422
+// FUNCTION: STBC 0x0050fb50 _$E421
+// FUNCTION: STBC 0x0050fb60 _$E431
+// FUNCTION: STBC 0x0050fb70 _$E430
+// FUNCTION: STBC 0x0050fb80 _$E436
+// FUNCTION: STBC 0x0050fb90 _$E435
+// FUNCTION: STBC 0x0050fba0 _$E440
+// FUNCTION: STBC 0x0050fbb0 _$E439
+// FUNCTION: STBC 0x0050fbc0 _$E445
+// FUNCTION: STBC 0x0050fbd0 _$E444
+// FUNCTION: STBC 0x0050fbe0 _$E450
+// FUNCTION: STBC 0x0050fbf0 _$E449
+// FUNCTION: STBC 0x0050fd10 _$E520
+// FUNCTION: STBC 0x0050fd20 _$E519
+// FUNCTION: STBC 0x0050fd30 _$E525
+// FUNCTION: STBC 0x0050fd40 _$E524
+// FUNCTION: STBC 0x0050fd50 _$E529
+// FUNCTION: STBC 0x0050fd60 _$E528
 
 // The type MoveToFront keeps the options menu above (invented name).
 #define MOVE_TO_FRONT_EXCEPTION_TYPE	0x80D5
@@ -219,38 +201,38 @@
 TopWindow *TopWindow::topWindow;
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x0050fc90 _$E620
-// FUNCTION: STBC 0x0050fc70 _$E621
+// FUNCTION: STBC 0x0050fc90 _$E681
+// FUNCTION: STBC 0x0050fc70 _$E682
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0050c110 _$E29
-// FUNCTION: STBC 0x0050c130 _$E30
-// FUNCTION: STBC 0x0050c120 _$E31
-// FUNCTION: STBC 0x0050c100 _$E32
-// FUNCTION: STBC 0x0050c150 _$E35
-// FUNCTION: STBC 0x0050c170 _$E36
-// FUNCTION: STBC 0x0050c160 _$E37
-// FUNCTION: STBC 0x0050c140 _$E38
+// FUNCTION: STBC 0x0050c110 _$E33
+// FUNCTION: STBC 0x0050c130 _$E34
+// FUNCTION: STBC 0x0050c120 _$E35
+// FUNCTION: STBC 0x0050c100 _$E36
+// FUNCTION: STBC 0x0050c150 _$E39
+// FUNCTION: STBC 0x0050c170 _$E40
+// FUNCTION: STBC 0x0050c160 _$E41
+// FUNCTION: STBC 0x0050c140 _$E42
 
 // The handler tables' dynamic initialisers and exit-time destructors: the top
 // window's and those of the main windows its unit holds (they share one guard
 // byte).
-// FUNCTION: STBC 0x0050c2b0 _$E592
-// FUNCTION: STBC 0x0050c2d0 _$E593
-// FUNCTION: STBC 0x0050c2c0 _$E595
-// FUNCTION: STBC 0x0050c2a0 _$E596
-// FUNCTION: STBC 0x0050c300 _$E598
-// FUNCTION: STBC 0x0050c320 _$E599
-// FUNCTION: STBC 0x0050c310 _$E600
-// FUNCTION: STBC 0x0050c2f0 _$E601
-// FUNCTION: STBC 0x0050c370 _$E603
-// FUNCTION: STBC 0x0050c390 _$E604
-// FUNCTION: STBC 0x0050c380 _$E605
-// FUNCTION: STBC 0x0050c360 _$E606
-// FUNCTION: STBC 0x0050c3c0 _$E608
-// FUNCTION: STBC 0x0050c3e0 _$E609
-// FUNCTION: STBC 0x0050c3d0 _$E610
-// FUNCTION: STBC 0x0050c3b0 _$E611
+// FUNCTION: STBC 0x0050c2b0 _$E650
+// FUNCTION: STBC 0x0050c2d0 _$E651
+// FUNCTION: STBC 0x0050c2c0 _$E653
+// FUNCTION: STBC 0x0050c2a0 _$E654
+// FUNCTION: STBC 0x0050c300 _$E656
+// FUNCTION: STBC 0x0050c320 _$E657
+// FUNCTION: STBC 0x0050c310 _$E658
+// FUNCTION: STBC 0x0050c2f0 _$E659
+// FUNCTION: STBC 0x0050c370 _$E661
+// FUNCTION: STBC 0x0050c390 _$E662
+// FUNCTION: STBC 0x0050c380 _$E663
+// FUNCTION: STBC 0x0050c360 _$E664
+// FUNCTION: STBC 0x0050c3c0 _$E666
+// FUNCTION: STBC 0x0050c3e0 _$E667
+// FUNCTION: STBC 0x0050c3d0 _$E668
+// FUNCTION: STBC 0x0050c3b0 _$E669
 // DATA: STBC 0x00987878
 TGEventHandlerTable TopWindow::classHandlers;
 // DATA: STBC 0x00987768
@@ -303,69 +285,6 @@ TopWindow::TopWindow( void ) : TGPane( 1.0f, 1.0f ) {
 	cutsceneState = CUTSCENE_NONE;
 	lastRenderedSetID = 0;
 	Initialize();
-}
-
-/*
-================
-TopWindow::GetObjType
-================
-*/
-// FUNCTION: STBC 0x0050c650
-int TopWindow::GetObjType( void ) {
-	return CT_TOP_WINDOW;
-}
-
-/*
-================
-TopWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0050c660
-bool TopWindow::IsTypeOf( int type ) {
-	if ( type == CT_TOP_WINDOW ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
-
-/*
-================
-TopWindow::GetClassName
-================
-*/
-// FUNCTION: STBC 0x0050c6c0
-char *TopWindow::GetClassName( void ) {
-	return "TopWindow";
-}
-
-/*
-================
-TopWindow::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x0050c6d0
-char *TopWindow::GetSwigTypeName( void ) {
-	return "_p_TopWindow";
-}
-
-/*
-================
-TopWindow::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x0050c6e0
-char *TopWindow::GetPythonClassName( void ) {
-	return "TopWindowPtr";
-}
-
-/*
-================
-TopWindow::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x0050c6f0
-TGEventHandlerTable *TopWindow::GetClassHandlers( void ) {
-	return &classHandlers;
 }
 
 /*
@@ -430,7 +349,7 @@ tests each mode through an inline helper (its inline budget leaves the
 renderer temporary's DecRefCount out of line, as retail does).
 ================
 */
-static inline bool IsMenuMode( Ni3DDeviceDesc::DisplayMode *displayMode, int depth ) {
+static inline bool IsMenuMode( const Ni3DDeviceDesc::DisplayMode *displayMode, int depth ) {
 	return displayMode->bitDepth == (unsigned int)depth && displayMode->width >= 640 && displayMode->height >= 480
 		&& ( ( displayMode->width == 640 && displayMode->height == 480 ) || ( displayMode->width == 800 && displayMode->height == 600 )
 			|| ( displayMode->width == 1024 && displayMode->height == 768 ) || ( displayMode->width == 1280 && displayMode->height == 1024 )
@@ -493,7 +412,7 @@ void TopWindow::ResolutionChangeHandler( TGIntEvent *event ) {
 	if ( renderer == NULL ) {
 		return;
 	}
-	Ni3DDeviceDesc *device = ( (NiD3DRender *)renderer )->GetCurrentDeviceDesc();
+	const Ni3DDeviceDesc *device = ( (NiD3DRender *)renderer )->GetCurrentDeviceDesc();
 	if ( device == NULL || device->modes == NULL ) {
 		return;
 	}
@@ -508,7 +427,7 @@ void TopWindow::ResolutionChangeHandler( TGIntEvent *event ) {
 	int index = 0;
 	NiTListIterator pos = device->modes->GetHeadPos();
 	while ( pos ) {
-		Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
+		const Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
 		if ( IsMenuMode( displayMode, mode->GetColorDepth() ) ) {
 			if ( displayMode->width == mode->width && displayMode->height == (unsigned int)mode->GetHeight() ) {
 				previous = index;
@@ -521,7 +440,7 @@ void TopWindow::ResolutionChangeHandler( TGIntEvent *event ) {
 	index = 0;
 	pos = device->modes->GetHeadPos();
 	while ( pos ) {
-		Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
+		const Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
 		if ( IsMenuMode( displayMode, mode->GetColorDepth() ) ) {
 			if ( event->GetInt() == index ) {
 				graphicsMenuInfo->oldMode = *mode;
@@ -1107,6 +1026,26 @@ void TopWindow::ToggleWireframe( void ) {
 
 /*
 ================
+TopWindow::AllowKeyboardInput
+================
+*/
+// FUNCTION: STBC 0x0050dc70
+void TopWindow::AllowKeyboardInput( bool allow ) {
+	keyboardInputAllowed = allow;
+}
+
+/*
+================
+TopWindow::AllowMouseInput
+================
+*/
+// FUNCTION: STBC 0x0050dc80
+void TopWindow::AllowMouseInput( bool allow ) {
+	mouseInputAllowed = allow;
+}
+
+/*
+================
 TopWindow::StartCutscene
 
 The ship stops, the letterbox bars come in from the screen's top and
@@ -1618,4 +1557,448 @@ Forgets the top window without deleting it.
 // FUNCTION: STBC 0x0050e910
 void TopWindow::ForgetTopWindow( void ) {
 	topWindow = NULL;
+}
+
+/*
+================
+MainWindow::MainWindow
+================
+*/
+// FUNCTION: STBC 0x0050e920
+MainWindow::MainWindow( int type, float width, float height ) : TGPane( width, height ) {
+	windowType = type;
+}
+
+/*
+================
+MainWindow::ToggleVisibility
+
+A window shown in front is hidden and sent to the back; a hidden one is
+shown and brought to the front.
+================
+*/
+// FUNCTION: STBC 0x0050ea30
+void MainWindow::ToggleVisibility( void ) {
+	TGPane *top = GetParent();
+	MainWindow *focus = (MainWindow *)top->GetFocus();
+	if ( IsVisible() ) {
+		if ( focus != NULL && focus->windowType == windowType ) {
+			top->MoveToBack( this );
+		}
+		SetNotVisible();
+	} else {
+		SetVisible();
+		if ( focus != NULL && focus->windowType != windowType ) {
+			top->MoveToFront( this, false );
+		}
+	}
+}
+
+/*
+================
+MainWindow::IsWindowActive
+
+Whether the window has the top window's focus.
+================
+*/
+// FUNCTION: STBC 0x0050eab0
+bool MainWindow::IsWindowActive( void ) {
+	TopWindow *topWindow = TopWindow::GetTopWindow();
+	if ( topWindow != NULL && this == topWindow->GetFocus() ) {
+		return true;
+	}
+	return false;
+}
+
+/*
+================
+MainWindow::SetVisible
+================
+*/
+// FUNCTION: STBC 0x0050eb00
+void MainWindow::SetVisible( bool layout ) {
+	TGPane::SetVisible( layout );
+	InterfaceModule::DoTheRightThing();
+}
+
+/*
+================
+MainWindow::SetNotVisible
+================
+*/
+// FUNCTION: STBC 0x0050eb20
+void MainWindow::SetNotVisible( bool layout ) {
+	TGPane::SetNotVisible( layout );
+	InterfaceModule::DoTheRightThing();
+}
+
+/*
+================
+MainWindow::GotTrueFocusPath
+================
+*/
+// FUNCTION: STBC 0x0050eb40
+void MainWindow::GotTrueFocusPath( bool layout ) {
+	TGUIObject::GotTrueFocusPath( layout );
+	InterfaceModule::DoTheRightThing();
+}
+
+/*
+================
+MainWindow::Serialize
+================
+*/
+// FUNCTION: STBC 0x0050eb60
+bool MainWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
+		return false;
+	}
+	stream->WriteLong( windowType );
+	return true;
+}
+
+/*
+================
+MainWindow::UnSerialize
+================
+*/
+// FUNCTION: STBC 0x0050eb90
+bool MainWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
+		return false;
+	}
+	windowType = stream->ReadLong();
+	return true;
+}
+
+/*
+================
+ConsoleWindow::ConsoleWindow
+
+Hidden at first; the console pane over its background icon.
+================
+*/
+// FUNCTION: STBC 0x0050ebc0
+ConsoleWindow::ConsoleWindow( void ) : MainWindow( MWT_CONSOLE, 1.0f, 0.5f ) {
+	SetNotVisible();
+
+	TGConsole *console = new TGConsole;
+	console->SetConsoleFont( "Tahoma", 14.0f );
+	AddChild( console );
+
+	TGIcon *background = new TGIcon( "Console", 0 );
+	background->Resize( GetWidth(), GetHeight() );
+	AddChild( background );
+}
+
+/*
+================
+ConsoleWindow::SetFocus
+================
+*/
+// FUNCTION: STBC 0x0050edc0
+void ConsoleWindow::SetFocus( TGUIObject *child, bool layout ) {
+	TGUIObject *console = GetNthChild( 0 );
+	TGPane::SetFocus( console, layout );
+}
+
+/*
+================
+ConsoleWindow::GetConsole
+================
+*/
+// FUNCTION: STBC 0x0050ede0
+TGConsole *ConsoleWindow::GetConsole( void ) {
+	int numChildren = GetNumChildren();
+	for ( int i = 0; i < numChildren; i++ ) {
+		TGUIObject *child = GetNthChild( i );
+		if ( child != NULL && child->IsTypeOf( TGCONSOLE_TYPE ) ) {
+			return (TGConsole *)child;
+		}
+	}
+	return NULL;
+}
+
+/*
+================
+OptionsWindow::Initialize
+
+Has the scripts build the main menu, then shows the window.
+================
+*/
+// FUNCTION: STBC 0x0050EE30
+void OptionsWindow::Initialize( void ) {
+	if ( PyEmbed::CallFunction( "MainMenu.mainmenu", "BuildMainMenu", NULL, NULL, NULL ) == -1 ) {
+		PyErr_Print();
+		return;
+	}
+	SetVisible( true );
+}
+
+/*
+================
+OptionsWindow::KeyboardHandler
+================
+*/
+// FUNCTION: STBC 0x0050ee70
+void OptionsWindow::KeyboardHandler( TGKeyboardEvent *event ) {
+	if ( !event->EventHandled() ) {
+		CallNextHandler( event );
+	}
+}
+
+/*
+================
+OptionsWindow::NewGameHandler
+
+A game that runs is ended first, with the event kept for the next one to
+start from; otherwise the network and the AI setup are reset and the game
+the event names starts.
+================
+*/
+// FUNCTION: STBC 0x0050ee90
+void OptionsWindow::NewGameHandler( TGStringEvent *event ) {
+	Game *game = Game::GetCurrentGame();
+	if ( game != NULL ) {
+		event->IncRefCount();
+		game->Terminate( event );
+		return;
+	}
+	g_kUtopiaModule.TerminateNetwork();
+	PyEmbed::CallFunction( "AI.Setup", "GameInit", "", NULL, "()" );
+	PyErr_Print();	// BUG: the result of the call isn't tested, so this prints whether it failed or not
+	char *script = event->GetCString();
+	new Game( script );
+	delete [] script;
+}
+
+/*
+================
+OptionsWindow::NewMultiplayerGameHandler
+
+A game that runs is ended first, with the event kept; otherwise the multiplayer
+window comes up.
+================
+*/
+// FUNCTION: STBC 0x0050ef40
+void OptionsWindow::NewMultiplayerGameHandler( TGEvent *event ) {
+	Game *game = Game::GetCurrentGame();
+	if ( game != NULL ) {
+		event->IncRefCount();
+		game->Terminate( event );
+		return;
+	}
+	SetNotVisible( true );
+	TopWindow *topWindow = TopWindow::GetTopWindow();
+	MainWindow *multiplayer = topWindow->FindMainWindow( MWT_MULTIPLAYER );
+	topWindow->MoveToFront( multiplayer, true );
+}
+
+/*
+================
+OptionsWindow::QuitHandler
+
+While the options menu or the modal dialog isn't the active window the quit
+waits. A quit that isn't forced asks first, unless the options file sets the
+confirmation to 0; the program then ends at once when no event is queued, or
+once the queued ones have run.
+================
+*/
+// FUNCTION: STBC 0x0050ef90
+void OptionsWindow::QuitHandler( TGIntEvent *event ) {
+	TopWindow *topWindow = TopWindow::GetTopWindow();
+	ModalDialogWindow *dialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
+	if ( !( IsWindowActive() && IsCompletelyVisible() ) && dialog != NULL && !dialog->IsWindowActive() ) {
+		CallNextHandler( event );
+		return;
+	}
+	if ( event->GetInt() == 0 && ( !g_kConfigMapping.HasValue( "Annoyances", "Quit Game Confirmation" ) || g_kConfigMapping.GetIntValue( "Annoyances", "Quit Game Confirmation" ) != 0 ) ) {
+		dialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
+		dialog->RunQuitDialog();
+	} else if ( g_kEventManager.GetNumQueuedEvents() == 0 ) {
+		NiApplication::application->QuitApplication();
+	} else {
+		g_kEventManager.AddEvent( event );
+	}
+	CallNextHandler( event );
+}
+
+/*
+================
+OptionsWindow::GotFocus
+================
+*/
+// FUNCTION: STBC 0x0050F0A0
+void OptionsWindow::GotFocus( bool layout ) {
+	TGUIObject::GotFocus( false );
+
+	PyObject *self = GetPythonInstance();
+	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "GotFocus", "", NULL, "(Oi)", self, layout );
+	Py_DECREF( self );
+	if ( status == -1 ) {
+		PyErr_Print();
+	}
+}
+
+/*
+================
+OptionsWindow::LostFocus
+================
+*/
+// FUNCTION: STBC 0x0050F100
+void OptionsWindow::LostFocus( bool layout ) {
+	TGUIObject::LostFocus( false );
+
+	PyObject *self = GetPythonInstance();
+	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "LostFocus", "", NULL, "(Oi)", self, layout );
+	Py_DECREF( self );
+	if ( status == -1 ) {
+		PyErr_Print();
+	}
+}
+
+/*
+================
+OptionsWindow::SetVisible
+
+Lets the scripts react, hides every other pane of the top window (listing
+the visible ones to show again, and the one that had the focus), shows
+the window and brings it to the front.
+================
+*/
+// FUNCTION: STBC 0x0050F180
+void OptionsWindow::SetVisible( bool layout ) {
+	g_kEventManager.ProcessEvents();
+
+	PyObject *self = GetPythonInstance();
+	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "SetVisible", "", NULL, "(Oi)", self, layout );
+	Py_DECREF( self );
+	if ( status == -1 ) {
+		PyErr_Print();
+	}
+
+	TopWindow *top = TopWindow::GetTopWindow();
+	if ( top != NULL ) {
+		int i;
+
+		previouslyVisible.RemoveAll();
+		int numChildren = top->GetNumChildren();
+		for ( i = 0; i < numChildren; i++ ) {
+			TGUIObject *child = top->GetNthChild( i );
+			if ( child != NULL && child != this && ( child->GetFlags() & TGUIO_VISIBLE ) ) {
+				previouslyVisible.Add( (TGUIObject *)child->GetObjID() );
+				if ( child->HasFocus() ) {
+					hasFocusObjectID = child->GetObjID();
+				}
+				child->SetNotVisible( true );
+			}
+		}
+	}
+
+	MainWindow::SetVisible( layout );
+	TopWindow::GetTopWindow()->MoveToFront( this, true );
+}
+
+/*
+================
+OptionsWindow::SetNotVisible
+
+Lets the scripts react, shows the panes that were visible before and
+gives the focus back, then hides the window.
+================
+*/
+// FUNCTION: STBC 0x0050F350
+void OptionsWindow::SetNotVisible( bool layout ) {
+	PyObject *self = GetPythonInstance();
+	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "SetNotVisible", "", NULL, "(Oi)", self, layout );
+	Py_DECREF( self );
+	if ( status == -1 ) {
+		PyErr_Print();
+	}
+
+	MainWindow::SetNotVisible( layout );
+	TopWindow *top = TopWindow::GetTopWindow();
+	if ( top != NULL ) {
+		int count = previouslyVisible.GetSize();
+		int i;
+
+		for ( i = 0; i < count; i++ ) {
+			TGUIObject *pane = (TGUIObject *)TGObject::GetTGObjectPtr( (long)previouslyVisible.GetAt( i ) );
+			if ( pane != NULL ) {
+				pane->SetVisible( true );
+			}
+		}
+		if ( hasFocusObjectID != 0 ) {
+			TGUIObject *focusObject = (TGUIObject *)TGObject::GetTGObjectPtr( hasFocusObjectID );
+			top->SetFocus( focusObject, true );
+			hasFocusObjectID = 0;
+		}
+		previouslyVisible.RemoveAll();
+	}
+	TopWindow::GetTopWindow()->MoveToBack( this, true );
+}
+
+/*
+================
+OptionsWindow::SetHasFocusObject
+
+Remembers the object that has the focus, by its ID.
+================
+*/
+// FUNCTION: STBC 0x0050F470
+void OptionsWindow::SetHasFocusObject( TGUIObject *object ) {
+	hasFocusObjectID = object->GetObjID();
+}
+
+/*
+================
+OptionsWindow::AddToPreviouslyVisible
+
+Lists a pane to show again, unless it is listed already.
+================
+*/
+// FUNCTION: STBC 0x0050F480
+void OptionsWindow::AddToPreviouslyVisible( TGUIObject *object ) {
+	int i;
+
+	for ( i = 0; i < (int)previouslyVisible.GetSize(); i++ ) {
+		if ( (long)previouslyVisible.GetAt( i ) == object->GetObjID() ) {
+			return;
+		}
+	}
+	previouslyVisible.Add( (TGUIObject *)object->GetObjID() );
+}
+
+/*
+================
+OptionsWindow::RemoveFromPreviouslyVisible
+
+Takes a pane out of the list.
+================
+*/
+// FUNCTION: STBC 0x0050F590
+void OptionsWindow::RemoveFromPreviouslyVisible( TGUIObject *object ) {
+	int i;
+
+	for ( i = 0; i < (int)previouslyVisible.GetSize(); i++ ) {
+		if ( (long)previouslyVisible.GetAt( i ) == object->GetObjID() ) {
+			if ( i < (int)previouslyVisible.GetSize() ) {
+				previouslyVisible.RemoveAt( i );
+			}
+			return;
+		}
+	}
+}
+
+/*
+================
+OptionsWindow::RemoveAllPreviouslyVisible
+
+Empties the list and forgets the focus object.
+================
+*/
+// FUNCTION: STBC 0x0050F5F0
+void OptionsWindow::RemoveAllPreviouslyVisible( void ) {
+	previouslyVisible.RemoveAll();
+	hasFocusObjectID = 0;
 }

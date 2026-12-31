@@ -25,9 +25,15 @@
 #include "NiTextKey.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7974F0 ??_GNiTextKeyExtraData@@UAEPAXI@Z
+// FUNCTION: STBC 0x7974F0 ??_GNiTextKeyExtraData@@UAEPAXI@Z @netimmerse/NiTextKeyExtraData
 class NiTextKeyExtraData : public NiExtraData {
 public:
+	// FUNCTION: STBC 0x7974E0 ?GetRTTI@NiTextKeyExtraData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTextKeyExtraData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTextKeyExtraData );
+public:
+
 	/*
 	================
 	NiTextKeyExtraData::LinkRecord
@@ -36,16 +42,10 @@ public:
 	(0x8982B8). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x796FB0 ??_GLinkRecord@NiTextKeyExtraData@@UAEPAXI@Z
-	// FUNCTION: STBC 0x796FD0 ??1LinkRecord@NiTextKeyExtraData@@UAE@XZ
+	// FUNCTION: STBC 0x796FB0 ??_GLinkRecord@NiTextKeyExtraData@@UAEPAXI@Z @netimmerse/NiTextKeyExtraData
+	// FUNCTION: STBC 0x796FD0 ??1LinkRecord@NiTextKeyExtraData@@UAE@XZ @netimmerse/NiTextKeyExtraData
 	class LinkRecord : public NiExtraData::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7974E0 ?GetRTTI@NiTextKeyExtraData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -55,7 +55,7 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x797530 ??1NiTextKeyExtraData@@UAE@XZ
+	// FUNCTION: STBC 0x797530 ??1NiTextKeyExtraData@@UAE@XZ @netimmerse/NiTextKeyExtraData
 	virtual					~NiTextKeyExtraData() { delete [] keys; }
 
 							NiTextKeyExtraData() { numKeys = 0; keys = 0; }
@@ -72,8 +72,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTextKeyExtraData *dest );
-
 	unsigned int			numKeys;
 	NiTextKey *				keys;		// numKeys keys, owned
 };

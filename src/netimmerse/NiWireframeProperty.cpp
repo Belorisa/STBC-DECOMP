@@ -5,24 +5,24 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00810d60 _$E98
+// FUNCTION: STBC 0x00810d60 _$E101
 // FUNCTION: STBC 0x00810d80 _$E17
 // FUNCTION: STBC 0x00810da0 _$E15
 // FUNCTION: STBC 0x00810db0 _$E23
 // FUNCTION: STBC 0x00810dd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810e30 _$E74
+// FUNCTION: STBC 0x00810e30 _$E77
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810de0 _$E53
-// FUNCTION: STBC 0x00810df0 _$E57
-// FUNCTION: STBC 0x00810e00 _$E61
-// FUNCTION: STBC 0x00810e10 _$E65
-// FUNCTION: STBC 0x00810e20 _$E69
+// FUNCTION: STBC 0x00810de0 _$E56
+// FUNCTION: STBC 0x00810df0 _$E60
+// FUNCTION: STBC 0x00810e00 _$E64
+// FUNCTION: STBC 0x00810e10 _$E68
+// FUNCTION: STBC 0x00810e20 _$E72
 
-// FUNCTION: STBC 0x00810720 _$E80
-// FUNCTION: STBC 0x00810740 _$E77
+// FUNCTION: STBC 0x00810720 _$E83
+// FUNCTION: STBC 0x00810740 _$E80
 // DATA: STBC 0x9A27A8 ?rtti@NiWireframeProperty@@2VNiRTTI@@B
 const NiRTTI NiWireframeProperty::rtti( "NiWireframeProperty", &NiProperty::rtti );
 
@@ -34,15 +34,15 @@ NiWireframeProperty::RegisterLoader
 // FUNCTION: STBC 0x810760 ?RegisterLoader@NiWireframeProperty@@SAHXZ
 NiImplementRegister( NiWireframeProperty )
 
-// FUNCTION: STBC 0x008108b0 _$E86
-// FUNCTION: STBC 0x008108d0 _$E83
+// FUNCTION: STBC 0x008108b0 _$E89
+// FUNCTION: STBC 0x008108d0 _$E86
 // DATA: STBC 0x9A27A4
 NiPointer<NiWireframeProperty> NiWireframeProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiWireframePropertyInit (DamageTool.exe's name)
+	_NiWireframePropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -56,9 +56,9 @@ public:
 	~_NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00810910 _$E91
-// FUNCTION: STBC 0x008109d0 _$E89
-static _NiWireframePropertyInit init;
+// FUNCTION: STBC 0x00810910 _$E94
+// FUNCTION: STBC 0x008109d0 _$E92
+static _NiWireframePropertyInit _NiWireframePropertyInitObject;
 
 /*
 ================

@@ -7,7 +7,9 @@
 	the network and of its three events for the load (types 0x801, 0x865,
 	0x866 and 0x867) and TGNetwork's handler table; each frame it updates
 	every network; at the end it lets go of the list of networks without
-	deleting them. The class and its names are invented.
+	deleting them.
+	The name fits retail's .bss order as the instance's, g_kTGNetworkModule;
+	the class's other names are invented.
 
 	Evidence: the one instance at 0x995D68 is built by 0x6B2570 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x895770) and
@@ -28,11 +30,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006b2560 ??1TGNetworkModule@@QAE@XZ
+// FUNCTION: STBC 0x006b2560 ??1TGNetworkModule@@QAE@XZ @game/TGNetworkModule
 class TGNetworkModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006b2570 ??0TGNetworkModule@@QAE@XZ
-					TGNetworkModule( void ) : TGModule( 0x80000000 ) {}
+					TGNetworkModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

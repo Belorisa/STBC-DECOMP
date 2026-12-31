@@ -25,10 +25,17 @@
 
 class NiBezierRectangle2;
 
-// FUNCTION: STBC 0x8494E0 ??_GNiBezierRectangle3@@UAEPAXI@Z
-// FUNCTION: STBC 0x849500 ??1NiBezierRectangle3@@UAE@XZ
+// FUNCTION: STBC 0x8494E0 ??_GNiBezierRectangle3@@UAEPAXI@Z @netimmerse/NiBezierRectangle3
+// FUNCTION: STBC 0x849500 ??1NiBezierRectangle3@@UAE@XZ @netimmerse/NiBezierRectangle3
 class NiBezierRectangle3 : public NiBezierRectangle {
 public:
+	// FUNCTION: STBC 0x8494D0 ?GetRTTI@NiBezierRectangle3@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierRectangle3
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// the clone is tessellated at its level unless it owns ctrlIndex
+	NiDeclareClone( NiBezierRectangle3 );
+public:
+
 	/*
 	================
 	NiBezierRectangle3::LinkRecord
@@ -41,16 +48,10 @@ public:
 	(0x84C840) frees the array.
 	================
 	*/
-	// FUNCTION: STBC 0x84C820 ??_GLinkRecord@NiBezierRectangle3@@UAEPAXI@Z
-	// FUNCTION: STBC 0x84C840 ??1LinkRecord@NiBezierRectangle3@@UAE@XZ
+	// FUNCTION: STBC 0x84C820 ??_GLinkRecord@NiBezierRectangle3@@UAEPAXI@Z @netimmerse/NiBezierRectangle3
+	// FUNCTION: STBC 0x84C840 ??1LinkRecord@NiBezierRectangle3@@UAE@XZ @netimmerse/NiBezierRectangle3
 	class LinkRecord : public NiAVObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x8494D0 ?GetRTTI@NiBezierRectangle3@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -77,10 +78,6 @@ public:
 	NiBezierRectangle2 *	CreateRectangle2();
 
 	static const NiRTTI		rtti;
-
-protected:
-	// the clone is tessellated at its level unless it owns ctrlIndex
-	void					CopyMembers( NiBezierRectangle3 *dest );
 };
 
 NiRegisterStream( NiBezierRectangle3 );

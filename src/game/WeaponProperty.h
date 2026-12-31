@@ -21,15 +21,14 @@
 #define __WEAPONPROPERTY_H__
 
 #include "SubsystemProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type WeaponProperty::Cast (0x69A070) checks.
 #define CT_WEAPON_PROPERTY		0x8130
 
-// FUNCTION: STBC 0x0069a2b0 ??_GWeaponProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x0069a2b0 ??_GWeaponProperty@@UAEPAXI@Z @game/WeaponProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class WeaponProperty : public SubsystemProperty {
 public:
@@ -37,20 +36,47 @@ public:
 	virtual			~WeaponProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0069a130 ?GetObjType@WeaponProperty@@UAEHXZ
+	// FUNCTION: STBC 0x0069a130 ?GetObjType@WeaponProperty@@UAEHXZ @game/WeaponProperty
 	virtual int		GetObjType( void ) { return CT_WEAPON_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0069a140 ?IsTypeOf@WeaponProperty@@UAE_NH@Z @game/WeaponProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPON_PROPERTY ) {
+			return true;
+		}
+		return SubsystemProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0069a180 ?GetClassName@WeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069a180 ?GetClassNameA@WeaponProperty@@UAEPADXZ @game/WeaponProperty
 	virtual char *	GetClassName( void ) { return "WeaponProperty"; }
-	// FUNCTION: STBC 0x0069a190 ?GetSwigTypeName@WeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069a190 ?GetSwigTypeName@WeaponProperty@@UAEPADXZ @game/WeaponProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_WeaponProperty"; }
-	// FUNCTION: STBC 0x0069a1a0 ?GetPythonClassName@WeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069a1a0 ?GetPythonClassName@WeaponProperty@@UAEPADXZ @game/WeaponProperty
 	virtual char *	GetPythonClassName( void ) { return "WeaponPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.WeaponProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x0069a1b0 ?WriteScript@WeaponProperty@@UAEXPAVTGStream@@@Z @game/WeaponProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.WeaponProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual bool	Copy( TGModelProperty *property );
 
@@ -85,18 +111,5 @@ protected:
 	float			iconPositionY;			// 0x60
 	bool			iconAboveShip;			// 0x64
 };
-
-/*
-================
-WeaponProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0069a140
-inline bool WeaponProperty::IsTypeOf( int type ) {
-	if ( type == CT_WEAPON_PROPERTY ) {
-		return true;
-	}
-	return SubsystemProperty::IsTypeOf( type );
-}
 
 #endif /* !__WEAPONPROPERTY_H__ */

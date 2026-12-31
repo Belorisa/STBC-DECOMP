@@ -12,35 +12,39 @@
 // FUNCTION: STBC 0x00847dc0 _$E15
 // FUNCTION: STBC 0x00847dd0 _$E23
 // FUNCTION: STBC 0x00847df0 _$E21
-// FUNCTION: STBC 0x00847e90 _$E191
+// FUNCTION: STBC 0x00847e90 _$E201
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00842280 _$E183
-// FUNCTION: STBC 0x008422a0 _$E180
-// FUNCTION: STBC 0x00847e00 _$E53
-// FUNCTION: STBC 0x00847e10 _$E57
-// FUNCTION: STBC 0x00847e20 _$E61
-// FUNCTION: STBC 0x00847e30 _$E65
-// FUNCTION: STBC 0x00847e40 _$E69
-// FUNCTION: STBC 0x00847e50 _$E91
-// FUNCTION: STBC 0x00847e60 _$E96
-// FUNCTION: STBC 0x00847e70 _$E100
-// FUNCTION: STBC 0x00847e80 _$E104
-// FUNCTION: STBC 0x00847eb0 _$E111
-// FUNCTION: STBC 0x00847ec0 _$E124
-// FUNCTION: STBC 0x00847ed0 _$E131
-// FUNCTION: STBC 0x00847ee0 _$E135
-// FUNCTION: STBC 0x00847ef0 _$E142
-// FUNCTION: STBC 0x00847f00 _$E154
-// FUNCTION: STBC 0x00847f10 _$E158
-// FUNCTION: STBC 0x00847f20 _$E162
-// FUNCTION: STBC 0x00847f30 _$E166
-// FUNCTION: STBC 0x00847f40 _$E171
-// FUNCTION: STBC 0x00847f80 _$E177
+// FUNCTION: STBC 0x00842280 _$E191
+// FUNCTION: STBC 0x008422a0 _$E188
+// FUNCTION: STBC 0x00847e00 _$E72
+// FUNCTION: STBC 0x00847e10 _$E76
+// FUNCTION: STBC 0x00847e20 _$E80
+// FUNCTION: STBC 0x00847e30 _$E84
+// FUNCTION: STBC 0x00847e40 _$E88
+// FUNCTION: STBC 0x00847e50 _$E94
+// FUNCTION: STBC 0x00847e60 _$E99
+// FUNCTION: STBC 0x00847e70 _$E103
+// FUNCTION: STBC 0x00847e80 _$E107
+// FUNCTION: STBC 0x00847eb0 _$E118
+// FUNCTION: STBC 0x00847ec0 _$E132
+// FUNCTION: STBC 0x00847ed0 _$E141
+// FUNCTION: STBC 0x00847ee0 _$E148
+// FUNCTION: STBC 0x00847ef0 _$E155
+// FUNCTION: STBC 0x00847f00 _$E160
+// FUNCTION: STBC 0x00847f10 _$E164
+// FUNCTION: STBC 0x00847f20 _$E168
+// FUNCTION: STBC 0x00847f30 _$E172
+// FUNCTION: STBC 0x00847f40 _$E177
+// FUNCTION: STBC 0x00847f80 _$E185
 
 // DATA: STBC 0x9B3208 ?current@NiBezierRectangle@@1PAV1@A
 NiBezierRectangle *NiBezierRectangle::current;
 
+// DATA: STBC 0x89AD28 ?NOT_SPLIT@NiBezierRectangle@@2GB
+const unsigned short NiBezierRectangle::NOT_SPLIT = 0xFFFF;
+// DATA: STBC 0x89AD2A ?GRID_ROW@NiBezierRectangle@@2GB
+const unsigned short NiBezierRectangle::GRID_ROW = GRID_SEGMENTS + 1;
 // DATA: STBC 0x89AD2C ?GRID_STEP@NiBezierRectangle@@2MB
 const float NiBezierRectangle::GRID_STEP = 1.0f / GRID_SEGMENTS;
 
@@ -336,7 +340,7 @@ void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsig
 						&& ExceedsFlatnessTolerance( us[k], vs[k], us[k + 2], vs[k + 2] )
 						&& IsSideSegmentSplit( us[k], vs[k], us[k + 2], vs[k + 2], level_, k );
 				} else {
-					split[k] = vertex != 0xFFFF;
+					split[k] = vertex != NOT_SPLIT;
 				}
 			}
 
@@ -352,7 +356,7 @@ void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsig
 					vertexCache->Set( index[mid], AddVertex( sideS, sideT ) );
 				}
 			} else {
-				vertexCache->Set( index[mid], 0xFFFF );
+				vertexCache->Set( index[mid], NOT_SPLIT );
 			}
 		}
 	}
@@ -978,7 +982,7 @@ bool NiBezierRectangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0
 		bool cached = vertexCache->Get( index, value );	// (name invented)
 		if ( !cached )
 			return true;
-		if ( value == 0xFFFF )
+		if ( value == NOT_SPLIT )
 			return false;
 	}
 
@@ -997,7 +1001,7 @@ bool NiBezierRectangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0
 			float t = v * GRID_STEP;
 			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache->Set( index, 0xFFFF );
+			vertexCache->Set( index, NOT_SPLIT );
 		}
 	}
 	return split;
@@ -1110,7 +1114,7 @@ bool NiBezierRectangle::IsEdgeSplit( unsigned short start, unsigned short end, u
 		if ( !cached ) {
 			return true;
 		}
-		if ( value == 0xFFFF ) {
+		if ( value == NOT_SPLIT ) {
 			return false;
 		}
 	}
@@ -1130,7 +1134,7 @@ bool NiBezierRectangle::IsEdgeSplit( unsigned short start, unsigned short end, u
 			float t = v * GRID_STEP;
 			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache->Set( index, 0xFFFF );
+			vertexCache->Set( index, NOT_SPLIT );
 		}
 	}
 	return split;
@@ -1230,7 +1234,7 @@ bool NiBezierRectangle::IsInnerSegmentSplit( unsigned short u0, unsigned short v
 		if ( !cached ) {
 			return true;
 		}
-		if ( value == 0xFFFF ) {
+		if ( value == NOT_SPLIT ) {
 			return false;
 		}
 	}
@@ -1250,7 +1254,7 @@ bool NiBezierRectangle::IsInnerSegmentSplit( unsigned short u0, unsigned short v
 			float t = v * GRID_STEP;
 			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache->Set( index, 0xFFFF );
+			vertexCache->Set( index, NOT_SPLIT );
 		}
 	}
 	return split;
@@ -1283,7 +1287,7 @@ bool NiBezierRectangle::ExceedsScreenTolerance( unsigned short u0, unsigned shor
 		vertexCache->Get( u1 + v1 * GRID_ROW, index1 );
 	}
 
-	if ( index0 != 0xFFFF && ( index0 != 0 || u0 + v0 == 0 ) ) {
+	if ( index0 != NOT_SPLIT && ( index0 != 0 || u0 + v0 == 0 ) ) {
 		point0 = positions->GetAt( index0 );
 	} else {
 		float s = u0 * GRID_STEP;
@@ -1319,7 +1323,7 @@ bool NiBezierRectangle::ExceedsScreenTolerance( unsigned short u0, unsigned shor
 			}
 		}
 	}
-	if ( index1 != 0xFFFF && index1 != 0 ) {
+	if ( index1 != NOT_SPLIT && index1 != 0 ) {
 		point1 = positions->GetAt( index1 );
 	} else {
 		float s = u1 * GRID_STEP;

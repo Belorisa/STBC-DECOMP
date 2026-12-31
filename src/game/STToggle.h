@@ -42,7 +42,7 @@ class TGObject;
 #define STTOGGLE_LAST_STATE		( STTOGGLE_MAX_STATES - 1 )
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0053b800 ??_GSTToggle@@UAEPAXI@Z
+// FUNCTION: STBC 0x0053b800 ??_GSTToggle@@UAEPAXI@Z @game/STToggle
 class STToggle : public STButton {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -72,22 +72,28 @@ public:
 	}
 
 	// TGObject
-	// FUNCTION: STBC 0x0053b740 ?GetObjType@STToggle@@UAEHXZ
+	// FUNCTION: STBC 0x0053b740 ?GetObjType@STToggle@@UAEHXZ @game/STToggle
 	virtual int		GetObjType( void ) { return CT_ST_TOGGLE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0053b750 ?IsTypeOf@STToggle@@UAE_NH@Z @game/STToggle
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_TOGGLE ) {
+			return true;
+		}
+		return STButton::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0053b7c0 ?GetClassName@STToggle@@UAEPADXZ
+	// FUNCTION: STBC 0x0053b7c0 ?GetClassNameA@STToggle@@UAEPADXZ @game/STToggle
 	virtual char *	GetClassName( void ) { return "STToggle"; }
-	// FUNCTION: STBC 0x0053b7d0 ?GetSwigTypeName@STToggle@@UAEPADXZ
+	// FUNCTION: STBC 0x0053b7d0 ?GetSwigTypeName@STToggle@@UAEPADXZ @game/STToggle
 	virtual char *	GetSwigTypeName( void ) { return "_p_STToggle"; }
-	// FUNCTION: STBC 0x0053b7e0 ?GetPythonClassName@STToggle@@UAEPADXZ
+	// FUNCTION: STBC 0x0053b7e0 ?GetPythonClassName@STToggle@@UAEPADXZ @game/STToggle
 	virtual char *	GetPythonClassName( void ) { return "STTogglePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0053b7f0 ?GetClassHandlers@STToggle@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0053b7f0 ?GetClassHandlers@STToggle@@UAEPAVTGEventHandlerTable@@XZ @game/STToggle
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -113,11 +119,11 @@ public:
 		}
 		primaryCaption.InsertCharC( primaryCaption.GetLength(), ' ' );
 	}
-	// FUNCTION: STBC 0x00533a00 ?GetPrimaryCaption@STToggle@@QAE?AVTGString@@XZ
+	// FUNCTION: STBC 0x00533a00 ?GetPrimaryCaption@STToggle@@QAE?AVTGString@@XZ @game/STSubPane
 	TGString		GetPrimaryCaption( void ) { return primaryCaption; }
 
 	// The text and the event of one state; the button shows the state again.
-	// FUNCTION: STBC 0x0054a080 ?SetStateValue@STToggle@@QAEXHPADPAVTGEvent@@@Z
+	// FUNCTION: STBC 0x0054a080 ?SetStateValue@STToggle@@QAEXHPADPAVTGEvent@@@Z @game/TacWeaponsCtrl
 	void			SetStateValue( int index, char *value, TGEvent *event ) {
 		TGString text( "" );
 		if ( value != NULL ) {
@@ -174,18 +180,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STToggle::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0053b750
-inline bool STToggle::IsTypeOf( int type ) {
-	if ( type == CT_ST_TOGGLE ) {
-		return true;
-	}
-	return STButton::IsTypeOf( type );
-}
 
 #endif /* !__STTOGGLE_H__ */

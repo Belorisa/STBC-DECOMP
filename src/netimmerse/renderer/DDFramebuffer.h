@@ -25,25 +25,27 @@
 #ifndef __DDFRAMEBUFFER_H__
 #define __DDFRAMEBUFFER_H__
 
+// ahead of NiDirect3D.h: DamageTool.exe's object counts its static member before NiObject's
+// registration
+#include "NiDDPixelDesc.h"
 #include "NiPointer.h"
+#include "NiDirect3D.h"
 #include "NiImage.h"
 #include "NiDDImage.h"
 #include "NiD3D7.h"
-#include "NiD3DPixelFormat.h"
 
 class DDDeviceObject;
 class Ni3DDeviceDesc;
 
-// DDFramebuffer::mode (names invented)
-#define FRAMEBUFFER_WINDOWED		0	// blitted into a window
-#define FRAMEBUFFER_FLIPPING		1	// a fullscreen flipping chain; the back surface goes with the front
-#define FRAMEBUFFER_OFFSCREEN		2	// an offscreen texture surface
-
-// the flags of DDFramebuffer::Create (names invented)
-#define FRAMEBUFFER_32_BIT			0x10	// a 32-bit fullscreen display mode, else 16-bit
-#define FRAMEBUFFER_TRIPLE_BUFFER	0x20	// two back buffers when the driver can
-
 class DDFramebuffer {
+public:
+	// (DamageTool.exe's type name; the enumerators' names invented)
+	enum BufferType {
+		FRAMEBUFFER_WINDOWED,	// blitted into a window
+		FRAMEBUFFER_FLIPPING,	// a fullscreen flipping chain; the back surface goes with the front
+		FRAMEBUFFER_OFFSCREEN	// an offscreen texture surface
+	};
+
 protected:
 							DDFramebuffer();
 							~DDFramebuffer();
@@ -52,34 +54,34 @@ public:
 	// releases a reference; the last one deletes the frame buffer
 	void					DecRefCount() { if ( --refCount == 0 ) delete this; }
 
-	// a frame buffer on the DirectDraw object: mode 0 renders into a window,
-	// 1 into a fullscreen flipping chain and 2 into an offscreen texture
-	// surface (DamageTool.exe's names)
-	static DDFramebuffer *	Create( DDDeviceObject *directDraw_, int mode, unsigned int flags, unsigned int width_,
+	// a frame buffer on the DirectDraw object (DamageTool.exe's name, as
+	// CreateBuffers' and CreateBackBuffer's below; the device each of the
+	// three takes last is retail's: 0x7C99BC pops three arguments)
+	static DDFramebuffer *	Create( DDDeviceObject *directDraw_, BufferType mode, NiD3DRender::FlagType flags, unsigned int width_,
 										unsigned int height_, HWND window_, HWND focusWindow, IDirect3DDevice7 *device );
-	// a frame buffer around the application's own surfaces: mode 0 in a
-	// window, 1 a flipping chain (DamageTool.exe's names)
-	static DDFramebuffer *	Create( DDDeviceObject *directDraw_, int mode, HWND window_,
+	// a frame buffer around the application's own surfaces, in a window or a
+	// flipping chain (DamageTool.exe's name)
+	static DDFramebuffer *	Create( DDDeviceObject *directDraw_, BufferType mode, HWND window_,
 													IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
 
 	// the DirectDraw object for a new frame buffer: on the display device
 	// when there is one, else on the default device (DamageTool.exe's name)
-	static DDDeviceObject *	InitDevice( int unknown, const Ni3DDeviceDesc *device );
+	static DDDeviceObject *	InitDevice( BufferType mode_, const Ni3DDeviceDesc *device );
 	// on the application's DirectDraw object
 	static DDDeviceObject *	InitDeviceFromDDraw( IDirectDraw7 *directDraw, const Ni3DDeviceDesc &device );
 
 protected:
 	// a surface's size; false when its description fails (DamageTool.exe's name)
-	static bool				GetSurfaceDims( IDirectDrawSurface7 *surface, unsigned int *width_, unsigned int *height_ );
+	static bool				GetSurfaceDims( IDirectDrawSurface7 *surface, int &width_, int &height_ );
 	// a surface's description (DamageTool.exe's name)
 	static bool				GetSurfaceDesc( IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc );
 
 
 	// the surfaces and the pixel format of the two creation functions, and
 	// the images of the surfaces (DamageTool.exe's names)
-	bool					CreateBuffers( int mode, unsigned int flags, unsigned int width_, unsigned int height_,
+	bool					CreateBuffers( BufferType mode_, NiD3DRender::FlagType flags, unsigned int width_, unsigned int height_,
 											HWND window_, HWND focusWindow, bool videoMemory, IDirect3DDevice7 *device );
-	bool					UseAppBuffers( int mode, HWND window_, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
+	bool					UseAppBuffers( BufferType mode_, HWND window_, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
 	bool					CreateBufferImages();
 
 	// the front and back surfaces: a fullscreen flipping chain, or the
@@ -113,16 +115,16 @@ public:
 	NiDDPixelDesc *	GetPixelFormat() { return &pixelFormat; }
 	// the back surface's image (name invented; AnimOnly.exe 0x5138A0)
 	NiDDBufferImage *		GetBackImage() const { return backImage; }
-	// the back (1) or front (2) image; a frame buffer without a front image
+	// the back or front image; a frame buffer without a front image
 	// gives its back image (name invented; AnimOnly.exe 0x513980)
-	bool					GetImage( int which, NiImage *&image ) {
-								if ( which == 1 ) {
+	bool					GetImage( NiRender::BufferType which, NiImage *&image ) {
+								if ( which == NiRender::BACK_BUFFER ) {
 									if ( !backImage ) {
 										return false;
 									}
 									image = backImage;
 									return true;
-								} else if ( which == 2 ) {
+								} else if ( which == NiRender::FRONT_BUFFER ) {
 									if ( !frontImage ) {
 										if ( !backImage ) {
 											return false;
@@ -138,7 +140,7 @@ public:
 
 	DDDeviceObject *		directDraw;		// shared, reference counted
 	unsigned int			bufferFlags;	// 0x20: the z-buffer was not attached (name invented)
-	int						mode;			// FRAMEBUFFER_*
+	BufferType				mode;
 	// buffer images: the unwinds destroy them as NiDDBufferImage pointers (0x4177D0)
 	NiPointer<NiDDBufferImage>	frontImage;	// "Front buffer surface image could not be created"
 	NiPointer<NiDDBufferImage>	backImage;	// "Back buffer surface image could not be created"
@@ -146,8 +148,8 @@ public:
 	IDirectDrawSurface7 *	backSurface;	// the surface the device renders to
 	IDirectDrawSurface7 *	zBuffer;		// "Error detaching ZBuffer surface from backbuffer"
 	NiDDPixelDesc	pixelFormat;
-	unsigned int			height;
-	unsigned int			width;
+	int						height;			// GetSurfaceDims fills the two as ints
+	int						width;
 	IUnknown *				unknown50;		// released by ReleaseBuffers; nothing sets it, here or in AnimOnly.exe's debug copy
 	LPDIRECTDRAWCLIPPER		clipper;		// set on the front surface before a blit
 	HWND					window;			// the window presented into

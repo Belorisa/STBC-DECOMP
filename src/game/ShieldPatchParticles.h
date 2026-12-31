@@ -48,8 +48,8 @@ class TGStream;
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004e9f80 ??_GShieldPatchParticles@@UAEPAXI@Z
-// FUNCTION: STBC 0x004e9fa0 ??1ShieldPatchParticles@@UAE@XZ
+// FUNCTION: STBC 0x004e9f80 ??_GShieldPatchParticles@@UAEPAXI@Z @game/ShieldPatchParticles
+// FUNCTION: STBC 0x004e9fa0 ??1ShieldPatchParticles@@UAE@XZ @game/ShieldPatchParticles
 class ShieldPatchParticles : public NiNode {
 public:
 	/*
@@ -60,14 +60,14 @@ public:
 	scaled to the ship's box, with random vertex alphas that fade out.
 	================
 	*/
-	// FUNCTION: STBC 0x004ea2f0 ??_GPatchInstance@ShieldPatchParticles@@UAEPAXI@Z
+	// FUNCTION: STBC 0x004ea2f0 ??_GPatchInstance@ShieldPatchParticles@@UAEPAXI@Z @game/ShieldPatchParticles
 	class PatchInstance : public NiTriShape {
 	public:
 		// the patch keeps the addresses of its owner's extent and color
 							PatchInstance( const NiPoint3 &extent_, const NiColorA &color_ );
 		virtual				~PatchInstance();
 
-		// FUNCTION: STBC 0x004ec8d0 ?GetRTTI@PatchInstance@ShieldPatchParticles@@UBEPBVNiRTTI@@XZ
+		// FUNCTION: STBC 0x004ec8d0 ?GetRTTI@PatchInstance@ShieldPatchParticles@@UBEPBVNiRTTI@@XZ @game/ShieldPatchParticles
 		virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 		virtual void		UpdateDownwardPass( float time );
@@ -185,7 +185,7 @@ protected:
 
 ===============================================================================
 */
-// FUNCTION: STBC 0x004eae70 ??_GAtmosphereEffect@@UAEPAXI@Z
+// FUNCTION: STBC 0x004eae70 ??_GAtmosphereEffect@@UAEPAXI@Z @game/ShieldPatchParticles
 class AtmosphereEffect : public NiNode {
 public:
 							AtmosphereEffect( float time, float intensity, const NiPoint3 &extent, NiImage *shockWaveImage, NiImage *image, unsigned int count );

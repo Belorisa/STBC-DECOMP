@@ -33,8 +33,8 @@ class TGEventHandlerTable;
 #define ET_ST_SAVE_DIALOG_SAVE	0x80009D
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0052f720 ??_GSTSaveDialog@@UAEPAXI@Z
-// FUNCTION: STBC 0x0052f750 ??1STSaveDialog@@UAE@XZ
+// FUNCTION: STBC 0x0052f720 ??_GSTSaveDialog@@UAEPAXI@Z @game/STSaveDialog
+// FUNCTION: STBC 0x0052f750 ??1STSaveDialog@@UAE@XZ @game/STSaveDialog
 class STSaveDialog : public STFileDialog {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -46,18 +46,24 @@ public:
 					STSaveDialog( float width, float height );
 
 	// TGObject
-	// FUNCTION: STBC 0x0052f670 ?GetObjType@STSaveDialog@@UAEHXZ
+	// FUNCTION: STBC 0x0052f670 ?GetObjType@STSaveDialog@@UAEHXZ @game/STSaveDialog
 	virtual int		GetObjType( void ) { return CT_ST_SAVE_DIALOG; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x0052f6e0 ?GetClassName@STSaveDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x0052f680 ?IsTypeOf@STSaveDialog@@UAE_NH@Z @game/STSaveDialog
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_SAVE_DIALOG ) {
+			return true;
+		}
+		return STFileDialog::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0052f6e0 ?GetClassNameA@STSaveDialog@@UAEPADXZ @game/STSaveDialog
 	virtual char *	GetClassName( void ) { return "STSaveDialog"; }
-	// FUNCTION: STBC 0x0052f6f0 ?GetSwigTypeName@STSaveDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x0052f6f0 ?GetSwigTypeName@STSaveDialog@@UAEPADXZ @game/STSaveDialog
 	virtual char *	GetSwigTypeName( void ) { return "_p_STSaveDialog"; }
-	// FUNCTION: STBC 0x0052f700 ?GetPythonClassName@STSaveDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x0052f700 ?GetPythonClassName@STSaveDialog@@UAEPADXZ @game/STSaveDialog
 	virtual char *	GetPythonClassName( void ) { return "STSaveDialogPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0052f710 ?GetClassHandlers@STSaveDialog@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0052f710 ?GetClassHandlers@STSaveDialog@@UAEPAVTGEventHandlerTable@@XZ @game/STSaveDialog
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static void		RegisterHandlerNames( void );		// invented name
@@ -81,18 +87,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// 0x989820 (invented name)
 };
-
-/*
-================
-STSaveDialog::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0052f680 ?IsTypeOf@STSaveDialog@@UAE_NH@Z
-inline bool STSaveDialog::IsTypeOf( int type ) {
-	if ( type == CT_ST_SAVE_DIALOG ) {
-		return true;
-	}
-	return STFileDialog::IsTypeOf( type );
-}
 
 #endif /* !__STSAVEDIALOG_H__ */

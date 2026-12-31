@@ -26,7 +26,7 @@ class TGObject;
 #define CT_ASTEROID_FIELD_PLACEMENT		0x80DF
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004415c0 ??_GAsteroidFieldPlacement@@UAEPAXI@Z
+// FUNCTION: STBC 0x004415c0 ??_GAsteroidFieldPlacement@@UAEPAXI@Z @game/UtopiaModule
 class NiLines;
 
 class AsteroidFieldPlacement : public PlacementObject {
@@ -43,14 +43,25 @@ public:
 	virtual			~AsteroidFieldPlacement( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00441510 ?GetObjType@AsteroidFieldPlacement@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_ASTEROID_FIELD_PLACEMENT; }
+	// FUNCTION: STBC 0x00441520 ?IsTypeOf@AsteroidFieldPlacement@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ASTEROID_FIELD_PLACEMENT ) {
+			return true;
+		}
+		return PlacementObject::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00441580 ?GetClassNameA@AsteroidFieldPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "AsteroidFieldPlacement"; }
+	// FUNCTION: STBC 0x00441590 ?GetSwigTypeName@AsteroidFieldPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_AsteroidFieldPlacement"; }
+	// FUNCTION: STBC 0x004415a0 ?GetPythonClassName@AsteroidFieldPlacement@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "AsteroidFieldPlacementPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004415b0 ?GetClassHandlers@AsteroidFieldPlacement@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// PlacementObject's virtuals that the class overrides
 	virtual void	Update( float time );
@@ -99,68 +110,5 @@ protected:
 
 	long			fieldID;				// 0x80 the field object's ID, which GetField looks up in the set (invented name, as LightPlacement's lightID)
 };
-
-/*
-================
-AsteroidFieldPlacement::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00441510
-inline int AsteroidFieldPlacement::GetObjType( void ) {
-	return CT_ASTEROID_FIELD_PLACEMENT;
-}
-
-/*
-================
-AsteroidFieldPlacement::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441520
-inline bool AsteroidFieldPlacement::IsTypeOf( int type ) {
-	if ( type == CT_ASTEROID_FIELD_PLACEMENT ) {
-		return true;
-	}
-	return PlacementObject::IsTypeOf( type );
-}
-
-/*
-================
-AsteroidFieldPlacement::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00441580
-inline char *AsteroidFieldPlacement::GetClassName( void ) {
-	return "AsteroidFieldPlacement";
-}
-
-/*
-================
-AsteroidFieldPlacement::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00441590
-inline char *AsteroidFieldPlacement::GetSwigTypeName( void ) {
-	return "_p_AsteroidFieldPlacement";
-}
-
-/*
-================
-AsteroidFieldPlacement::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x004415a0
-inline char *AsteroidFieldPlacement::GetPythonClassName( void ) {
-	return "AsteroidFieldPlacementPtr";
-}
-
-/*
-================
-AsteroidFieldPlacement::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x004415b0
-inline TGEventHandlerTable *AsteroidFieldPlacement::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__ASTEROIDFIELDPLACEMENT_H__ */

@@ -26,9 +26,15 @@
 #include "NiAccumulator.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x806320 ??_GNiSortAdjustNode@@UAEPAXI@Z
+// FUNCTION: STBC 0x806320 ??_GNiSortAdjustNode@@UAEPAXI@Z @netimmerse/NiSortAdjustNode
 class NiSortAdjustNode : public NiNode {
 public:
+	// FUNCTION: STBC 0x806310 ?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiSortAdjustNode
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSortAdjustNode );
+public:
+
 	/*
 	================
 	NiSortAdjustNode::LinkRecord
@@ -40,18 +46,12 @@ public:
 	0x89A0CC after NiNode's record.
 	================
 	*/
-	// FUNCTION: STBC 0x805F80 ??_GLinkRecord@NiSortAdjustNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x805FA0 ??1LinkRecord@NiSortAdjustNode@@UAE@XZ
+	// FUNCTION: STBC 0x805F80 ??_GLinkRecord@NiSortAdjustNode@@UAEPAXI@Z @netimmerse/NiSortAdjustNode
+	// FUNCTION: STBC 0x805FA0 ??1LinkRecord@NiSortAdjustNode@@UAE@XZ @netimmerse/NiSortAdjustNode
 	class LinkRecord : public NiNode::LinkRecord {
 	public:
 		NiAccumulator *			accumulatorLinkID;
 	};
-
-	// FUNCTION: STBC 0x806310 ?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -62,8 +62,7 @@ public:
 
 	virtual void			Display( NiCamera *camera );
 
-	// FUNCTION: STBC 0x806350 ??1NiSortAdjustNode@@UAE@XZ
-	virtual					~NiSortAdjustNode() {}
+	virtual					~NiSortAdjustNode();
 
 	// how the subtree is sorted
 	enum SortingMode {
@@ -72,10 +71,10 @@ public:
 		SORTING_SUBSORT		// with the node's own accumulator
 	};
 
-							NiSortAdjustNode() { sortingMode = SORTING_INHERIT; accumulator = 0; }
+							NiSortAdjustNode();
 
-	void					SetSortingMode( SortingMode mode ) { sortingMode = mode; }
-	SortingMode				GetSortingMode() const { return sortingMode; }
+	void					SetSortingMode( SortingMode mode );
+	SortingMode				GetSortingMode() const;
 	void					SetAccumulator( NiAccumulator *accumulator_ ) { accumulator = accumulator_; }
 	NiAccumulator *			GetAccumulator() const { return accumulator; }
 
@@ -86,12 +85,47 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiSortAdjustNode *dest );
-
 	SortingMode				sortingMode;
 	NiPointer<NiAccumulator>	accumulator;	// the sorter of SORTING_SUBSORT
 };
 
 NiRegisterStream( NiSortAdjustNode );
+
+/*
+================
+NiSortAdjustNode::~NiSortAdjustNode
+================
+*/
+// FUNCTION: STBC 0x806350 ??1NiSortAdjustNode@@UAE@XZ @netimmerse/NiSortAdjustNode
+inline NiSortAdjustNode::~NiSortAdjustNode() {
+}
+
+/*
+================
+NiSortAdjustNode::NiSortAdjustNode
+================
+*/
+inline NiSortAdjustNode::NiSortAdjustNode() {
+	sortingMode = SORTING_INHERIT;
+	accumulator = 0;
+}
+
+/*
+================
+NiSortAdjustNode::SetSortingMode
+================
+*/
+inline void NiSortAdjustNode::SetSortingMode( SortingMode mode ) {
+	sortingMode = mode;
+}
+
+/*
+================
+NiSortAdjustNode::GetSortingMode
+================
+*/
+inline NiSortAdjustNode::SortingMode NiSortAdjustNode::GetSortingMode() const {
+	return sortingMode;
+}
 
 #endif /* !__NISORTADJUSTNODE_H__ */

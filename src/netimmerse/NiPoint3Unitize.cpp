@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008218e0 _$E35
+// FUNCTION: STBC 0x008218e0 _$E61
 // FUNCTION: STBC 0x00821900 _$E17
 // FUNCTION: STBC 0x00821920 _$E15
 // FUNCTION: STBC 0x00821930 _$E23

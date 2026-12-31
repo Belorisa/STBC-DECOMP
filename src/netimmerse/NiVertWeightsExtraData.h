@@ -24,9 +24,15 @@
 #include "NiExtraData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x008106D0 ??_GNiVertWeightsExtraData@@UAEPAXI@Z
+// FUNCTION: STBC 0x008106D0 ??_GNiVertWeightsExtraData@@UAEPAXI@Z @netimmerse/NiVertWeightsExtraData
 class NiVertWeightsExtraData : public NiExtraData {
 public:
+	// FUNCTION: STBC 0x8106C0 ?GetRTTI@NiVertWeightsExtraData@@UBEPBVNiRTTI@@XZ @netimmerse/NiVertWeightsExtraData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiVertWeightsExtraData );
+public:
+
 	/*
 	================
 	NiVertWeightsExtraData::LinkRecord
@@ -35,16 +41,10 @@ public:
 	(0x89A720). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x8103B0 ??_GLinkRecord@NiVertWeightsExtraData@@UAEPAXI@Z
-	// FUNCTION: STBC 0x8103D0 ??1LinkRecord@NiVertWeightsExtraData@@UAE@XZ
+	// FUNCTION: STBC 0x8103B0 ??_GLinkRecord@NiVertWeightsExtraData@@UAEPAXI@Z @netimmerse/NiVertWeightsExtraData
+	// FUNCTION: STBC 0x8103D0 ??1LinkRecord@NiVertWeightsExtraData@@UAE@XZ @netimmerse/NiVertWeightsExtraData
 	class LinkRecord : public NiExtraData::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x8106C0 ?GetRTTI@NiVertWeightsExtraData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -71,12 +71,20 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiVertWeightsExtraData *dest );
-
 	unsigned short			vertexCount;
 	float *					weights;		// heap array of vertexCount, owned
 };
 
 NiRegisterStream( NiVertWeightsExtraData );
+
+/*
+================
+NiVertWeightsExtraData::~NiVertWeightsExtraData
+================
+*/
+// FUNCTION: STBC 0x810700 ??1NiVertWeightsExtraData@@UAE@XZ @netimmerse/NiVertWeightsExtraData
+inline NiVertWeightsExtraData::~NiVertWeightsExtraData() {
+	delete [] weights;
+}
 
 #endif /* !__NIVERTWEIGHTSEXTRADATA_H__ */

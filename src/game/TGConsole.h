@@ -39,29 +39,35 @@ class TGParagraph;
 #define TGCONSOLE_TYPE			0x205
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726460 ??_GTGConsole@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726460 ??_GTGConsole@@UAEPAXI@Z @game/TGUIModule
 class TGConsole : public TGPane {
 public:
-	// FUNCTION: STBC 0x00726370 ??0TGConsole@@QAE@J@Z
+	// FUNCTION: STBC 0x00726370 ??0TGConsole@@QAE@J@Z @game/TGUIModule
 					TGConsole( long id ) : TGPane( id ), lines( 2 ) {}
 					TGConsole( void );
 	virtual			~TGConsole( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x007263b0 ?GetObjType@TGConsole@@UAEHXZ
+	// FUNCTION: STBC 0x007263b0 ?GetObjType@TGConsole@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGCONSOLE_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007263c0 ?IsTypeOf@TGConsole@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGCONSOLE_TYPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00726420 ?GetClassName@TGConsole@@UAEPADXZ
+	// FUNCTION: STBC 0x00726420 ?GetClassNameA@TGConsole@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGConsole"; }
-	// FUNCTION: STBC 0x00726430 ?GetSwigTypeName@TGConsole@@UAEPADXZ
+	// FUNCTION: STBC 0x00726430 ?GetSwigTypeName@TGConsole@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGConsole"; }
-	// FUNCTION: STBC 0x00726440 ?GetPythonClassName@TGConsole@@UAEPADXZ
+	// FUNCTION: STBC 0x00726440 ?GetPythonClassName@TGConsole@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGConsolePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00726450 ?GetClassHandlers@TGConsole@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00726450 ?GetClassHandlers@TGConsole@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -107,18 +113,5 @@ protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static float	textIndent;
 };
-
-/*
-================
-TGConsole::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x007263c0
-inline bool TGConsole::IsTypeOf( int type ) {
-	if ( type == TGCONSOLE_TYPE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__TGCONSOLE_H__ */

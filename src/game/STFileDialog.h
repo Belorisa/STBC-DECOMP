@@ -49,8 +49,14 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x0051f630 ?GetObjType@STFileDialog@@UAEHXZ @game/STFileDialog
 	virtual int		GetObjType( void ) { return CT_ST_FILE_DIALOG; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x0051f6a0 ?GetClassName@STFileDialog@@UAEPADXZ @game/STFileDialog
+	// FUNCTION: STBC 0x0051f640 ?IsTypeOf@STFileDialog@@UAE_NH@Z @game/STFileDialog
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_FILE_DIALOG ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0051f6a0 ?GetClassNameA@STFileDialog@@UAEPADXZ @game/STFileDialog
 	virtual char *	GetClassName( void ) { return "STFileDialog"; }
 	// FUNCTION: STBC 0x0051f6b0 ?GetSwigTypeName@STFileDialog@@UAEPADXZ @game/STFileDialog
 	virtual char *	GetSwigTypeName( void ) { return "_p_STFileDialog"; }
@@ -82,18 +88,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STFileDialog::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0051f640 @game/STFileDialog
-inline bool STFileDialog::IsTypeOf( int type ) {
-	if ( type == CT_ST_FILE_DIALOG ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STFILEDIALOG_H__ */

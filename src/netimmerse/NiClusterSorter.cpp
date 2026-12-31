@@ -4,34 +4,34 @@
 #include <assert.h>
 #include <stdlib.h>
 
-#include "NiClusterSorter.h"
 #include "NiCamera.h"
+#include "NiClusterSorter.h"
 #include "NiSortedObject.h"
 #include "NiNode.h"
 #include "NiDynamicEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00822e30 _$E155
+// FUNCTION: STBC 0x00822e30 _$E170
 // FUNCTION: STBC 0x00822dd0 _$E17
 // FUNCTION: STBC 0x00822df0 _$E15
 // FUNCTION: STBC 0x00822e00 _$E23
 // FUNCTION: STBC 0x00822e20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00822e50 _$E61
-// FUNCTION: STBC 0x00822e60 _$E69
-// FUNCTION: STBC 0x00822e70 _$E73
-// FUNCTION: STBC 0x00822e80 _$E77
-// FUNCTION: STBC 0x00822e90 _$E81
-// FUNCTION: STBC 0x00822ea0 _$E98
-// FUNCTION: STBC 0x00822eb0 _$E65
-// FUNCTION: STBC 0x00822ec0 _$E105
-// FUNCTION: STBC 0x00822ed0 _$E118
-// FUNCTION: STBC 0x00822ee0 _$E123
-// FUNCTION: STBC 0x00822ef0 _$E130
-// FUNCTION: STBC 0x00822f00 _$E134
-// FUNCTION: STBC 0x00822f10 _$E138
-// FUNCTION: STBC 0x00822f20 _$E145
+// FUNCTION: STBC 0x00822e50 _$E72
+// FUNCTION: STBC 0x00822e60 _$E76
+// FUNCTION: STBC 0x00822e70 _$E80
+// FUNCTION: STBC 0x00822e80 _$E84
+// FUNCTION: STBC 0x00822e90 _$E88
+// FUNCTION: STBC 0x00822ea0 _$E94
+// FUNCTION: STBC 0x00822eb0 _$E98
+// FUNCTION: STBC 0x00822ec0 _$E109
+// FUNCTION: STBC 0x00822ed0 _$E123
+// FUNCTION: STBC 0x00822ee0 _$E128
+// FUNCTION: STBC 0x00822ef0 _$E137
+// FUNCTION: STBC 0x00822f00 _$E141
+// FUNCTION: STBC 0x00822f10 _$E148
+// FUNCTION: STBC 0x00822f20 _$E155
 
 /*
 ================
@@ -338,6 +338,31 @@ void NiClusterSorter::SortClustersZ() {
 
 /*
 ================
+NiClusterSorter::SortClustersTiebreaker
+================
+*/
+// FUNCTION: STBC 0x822BD0
+void NiClusterSorter::SortClustersTiebreaker() {
+	const NiPoint3 *eye = &camera->GetWorldLocation();
+	for ( int start = 0; start < entryCount; ) {
+		int size = flags[start];
+		if ( size > 1 ) {
+			if ( size == 2 ) {
+				if ( Comparator( items[start], items[start + 1], (void *)eye ) == 1 ) {
+					NiBoxSortableItem *entry = items[start];
+					items[start] = items[start + 1];
+					items[start + 1] = entry;
+				}
+			} else {
+				clusterOrder.SortItems( &items[start], size, Comparator, (void *)eye );
+			}
+		}
+		start += size;
+	}
+}
+
+/*
+================
 NiClusterSorter::Comparator
 
 Orders two entries for drawing, for the topological sort: zero when their
@@ -372,29 +397,4 @@ int NiClusterSorter::Comparator( NiBoxSortableItem *entryA, NiBoxSortableItem *e
 	NiPoint3 diff = boundA.GetCenter() - boundB.GetCenter();
 	NiPoint3 toEye = eye - t * diff - boundB.GetCenter();	// (name invented; a local in AnimOnly.exe 0x45CF57)
 	return ( diff * toEye > 0.0f ) ? -1 : 1;
-}
-
-/*
-================
-NiClusterSorter::SortClustersTiebreaker
-================
-*/
-// FUNCTION: STBC 0x822BD0
-void NiClusterSorter::SortClustersTiebreaker() {
-	const NiPoint3 *eye = &camera->GetWorldLocation();
-	for ( int start = 0; start < entryCount; ) {
-		int size = flags[start];
-		if ( size > 1 ) {
-			if ( size == 2 ) {
-				if ( Comparator( items[start], items[start + 1], (void *)eye ) == 1 ) {
-					NiBoxSortableItem *entry = items[start];
-					items[start] = items[start + 1];
-					items[start + 1] = entry;
-				}
-			} else {
-				clusterOrder.SortItems( &items[start], size, Comparator, (void *)eye );
-			}
-		}
-		start += size;
-	}
 }

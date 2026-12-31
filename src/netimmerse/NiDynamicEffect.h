@@ -35,6 +35,12 @@ typedef NiTSimpleList<NiNode *>	NiNodeList;
 // FUNCTION: STBC 0x007e2980 ??_GNiDynamicEffect@@UAEPAXI@Z @netimmerse/NiDynamicEffect
 class NiDynamicEffect : public NiAVObject {
 public:
+	// FUNCTION: STBC 0x7E2970 ?GetRTTI@NiDynamicEffect@@UBEPBVNiRTTI@@XZ @netimmerse/NiDynamicEffect
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiDynamicEffect );
+public:
+
 	/*
 	================
 	NiDynamicEffect::LinkRecord
@@ -56,11 +62,6 @@ public:
 		NiTArray<NiNode *>		affectedNodeLinkIDs;
 	};
 
-	// FUNCTION: STBC 0x7E2970 ?GetRTTI@NiDynamicEffect@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			CleanupClone();
 public:
@@ -76,8 +77,7 @@ public:
 	virtual					~NiDynamicEffect();
 
 protected:
-	// FUNCTION: STBC 0x434320 ?IsVisualObject@NiDynamicEffect@@MAE_NXZ
-	virtual bool			IsVisualObject() { return false; }
+	virtual bool			IsVisualObject();
 public:
 
 	// the kind of effect (Gamebryo lineage names); the lights come first
@@ -95,13 +95,13 @@ public:
 
 	// on or off (Gamebryo lineage name); the renderer skips a light that
 	// is off (0x7D1570)
-	bool					GetSwitch() const { return on; }
-	void					SetSwitch( bool on_ ) { on = on_; }
+	bool					GetSwitch() const;
+	void					SetSwitch( bool on_ );
 
 	// unique per effect; the Direct3D renderer uses it as the light index
-	int						GetIndex() const { return index; }
-	unsigned int			GetRevision() const { return revision; }
-	void					IncRevisionID() { revision++; }
+	int						GetIndex() const;
+	unsigned int			GetRevision() const;
+	void					IncRevisionID();
 
 	// the nodes the effect affects
 	void					AttachAffectedNode( NiNode *node );
@@ -115,8 +115,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiDynamicEffect *dest );
-
 	bool					on;				// set by the constructor
 	int						index;			// unique, from nextIndex
 	int						pushCount;		// 0 after construction (Gamebryo 1.1.2: NiDynamicEffect's m_uiPushCount, between m_iIndex and m_uiRevID)
@@ -131,5 +129,60 @@ protected:
 };
 
 NiRegisterStream( NiDynamicEffect );
+
+/*
+================
+NiDynamicEffect::IsVisualObject
+================
+*/
+// FUNCTION: STBC 0x434320 ?IsVisualObject@NiDynamicEffect@@MAE_NXZ @game/LightObjectClass
+inline bool NiDynamicEffect::IsVisualObject() {
+	return false;
+}
+
+/*
+================
+NiDynamicEffect::GetSwitch
+================
+*/
+inline bool NiDynamicEffect::GetSwitch() const {
+	return on;
+}
+
+/*
+================
+NiDynamicEffect::SetSwitch
+================
+*/
+inline void NiDynamicEffect::SetSwitch( bool on_ ) {
+	on = on_;
+}
+
+/*
+================
+NiDynamicEffect::GetIndex
+================
+*/
+inline int NiDynamicEffect::GetIndex() const {
+	return index;
+}
+
+/*
+================
+NiDynamicEffect::GetRevision
+================
+*/
+inline unsigned int NiDynamicEffect::GetRevision() const {
+	return revision;
+}
+
+/*
+================
+NiDynamicEffect::IncRevisionID
+================
+*/
+inline void NiDynamicEffect::IncRevisionID() {
+	revision++;
+}
 
 #endif /* !__NIDYNAMICEFFECT_H__ */

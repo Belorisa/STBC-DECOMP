@@ -71,7 +71,7 @@ enum stylizedWindowMethod_t {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005310f0 ??_GSTStylizedWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x005310f0 ??_GSTStylizedWindow@@UAEPAXI@Z @game/STStylizedWindow
 class STStylizedWindow : public TGWindow {
 	friend PyObject *	STStylizedWindow_GetStyleInstance( PyObject *self, PyObject *args );
 public:
@@ -97,20 +97,26 @@ public:
 	virtual			~STStylizedWindow( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00531040 ?GetObjType@STStylizedWindow@@UAEHXZ
+	// FUNCTION: STBC 0x00531040 ?GetObjType@STStylizedWindow@@UAEHXZ @game/STStylizedWindow
 	virtual int		GetObjType( void ) { return CT_ST_STYLIZED_WINDOW; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00531050 ?IsTypeOf@STStylizedWindow@@UAE_NH@Z @game/STStylizedWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_STYLIZED_WINDOW ) {
+			return true;
+		}
+		return TGWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005310b0 ?GetClassName@STStylizedWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x005310b0 ?GetClassNameA@STStylizedWindow@@UAEPADXZ @game/STStylizedWindow
 	virtual char *	GetClassName( void ) { return "STStylizedWindow"; }
-	// FUNCTION: STBC 0x005310c0 ?GetSwigTypeName@STStylizedWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x005310c0 ?GetSwigTypeName@STStylizedWindow@@UAEPADXZ @game/STStylizedWindow
 	virtual char *	GetSwigTypeName( void ) { return "_p_STStylizedWindow"; }
-	// FUNCTION: STBC 0x005310d0 ?GetPythonClassName@STStylizedWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x005310d0 ?GetPythonClassName@STStylizedWindow@@UAEPADXZ @game/STStylizedWindow
 	virtual char *	GetPythonClassName( void ) { return "STStylizedWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x005310e0 ?GetClassHandlers@STStylizedWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x005310e0 ?GetClassHandlers@STStylizedWindow@@UAEPAVTGEventHandlerTable@@XZ @game/STStylizedWindow
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -235,19 +241,6 @@ public:
 	void	SetName( TGString *name_ ) { name = *name_; }
 	TGString &	GetName( void ) { return name; }
 };
-
-/*
-================
-STStylizedWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00531050
-inline bool STStylizedWindow::IsTypeOf( int type ) {
-	if ( type == CT_ST_STYLIZED_WINDOW ) {
-		return true;
-	}
-	return TGWindow::IsTypeOf( type );
-}
 
 struct _object;
 typedef _object PyObject;

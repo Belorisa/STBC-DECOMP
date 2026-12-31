@@ -32,15 +32,29 @@ public:
 	virtual			~TGAttrObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006f31c0 ?GetObjType@TGAttrObject@@UAEHXZ @game/TGAttrObject
+	virtual int		GetObjType( void ) { return TGATTROBJECT_TYPE; }
+	// TGTemplatedAttrObject inlines it into its own.
+	// FUNCTION: STBC 0x006f31d0 ?IsTypeOf@TGAttrObject@@UAE_NH@Z @game/TGAttrObject
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGATTROBJECT_TYPE ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual bool	FixUpPointers( void );
-	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006f31f0 ?GetClassNameA@TGAttrObject@@UAEPADXZ @game/TGAttrObject
+	virtual char *	GetClassName( void ) { return "TGAttrObject"; }
+	// FUNCTION: STBC 0x006f3200 ?GetSwigTypeName@TGAttrObject@@UAEPADXZ @game/TGAttrObject
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGAttrObject"; }
+	// FUNCTION: STBC 0x006f3210 ?GetPythonClassName@TGAttrObject@@UAEPADXZ @game/TGAttrObject
+	virtual char *	GetPythonClassName( void ) { return "TGAttrObjectPtr"; }
+	// An attribute object holds no pointers to fix up.
+	// FUNCTION: STBC 0x006f3220 ?FixUpPointers@TGAttrObject@@UAE_NXZ @game/TGAttrObject
+	virtual bool	FixUpPointers( void ) { return true; }
+	// FUNCTION: STBC 0x006f3230 ?PostFixUp@TGAttrObject@@UAEXXZ @game/TGAttrObject
+	virtual void	PostFixUp( void ) {}
 
 	virtual bool	LookupAttrValue( AttrType type, float *value );
 	virtual float	GetAttrValue( AttrType type );
@@ -53,20 +67,5 @@ public:
 protected:
 	TGAttrTable *	attributes;				// 0x08 NULL until the first SetAttrValue or UnSerialize
 };
-
-/*
-================
-TGAttrObject::IsTypeOf
-
-TGTemplatedAttrObject inlines it into its own.
-================
-*/
-// FUNCTION: STBC 0x006f31d0
-inline bool TGAttrObject::IsTypeOf( int type ) {
-	if ( type == TGATTROBJECT_TYPE ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGATTROBJECT_H__ */

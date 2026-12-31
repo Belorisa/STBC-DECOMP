@@ -58,7 +58,7 @@ class TGString;
 extern const unsigned int TCW_MOUSE_PICK_FIRE;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00509950 ??_GTacticalControlWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x00509950 ??_GTacticalControlWindow@@UAEPAXI@Z @game/TacticalControlWindow
 class TacticalControlWindow : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -70,18 +70,29 @@ public:
 	virtual			~TacticalControlWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005098a0 ?GetObjType@TacticalControlWindow@@UAEHXZ @game/TacticalControlWindow
+	virtual int		GetObjType( void ) { return CT_TACTICAL_CONTROL_WINDOW; }
+	// FUNCTION: STBC 0x005098b0 ?IsTypeOf@TacticalControlWindow@@UAE_NH@Z @game/TacticalControlWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TACTICAL_CONTROL_WINDOW ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00509910 ?GetClassNameA@TacticalControlWindow@@UAEPADXZ @game/TacticalControlWindow
+	virtual char *	GetClassName( void ) { return "TacticalControlWindow"; }
+	// FUNCTION: STBC 0x00509920 ?GetSwigTypeName@TacticalControlWindow@@UAEPADXZ @game/TacticalControlWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_TacticalControlWindow"; }
+	// FUNCTION: STBC 0x00509930 ?GetPythonClassName@TacticalControlWindow@@UAEPADXZ @game/TacticalControlWindow
+	virtual char *	GetPythonClassName( void ) { return "TacticalControlWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00509940 ?GetClassHandlers@TacticalControlWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TacticalControlWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotFocus( bool layout = true );

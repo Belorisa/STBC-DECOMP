@@ -41,7 +41,7 @@ class DamageableObject;
 
 // The points of contact one test found between two objects (invented name).
 // The recorder owns the points.
-// FUNCTION: STBC 0x0058a3e0 ??1CollisionRecord@@QAE@XZ
+// FUNCTION: STBC 0x0058a3e0 ??1CollisionRecord@@QAE@XZ @game/CollisionRecorder
 class CollisionRecord {
 public:
 					CollisionRecord( void ) : points( 2 ) {}

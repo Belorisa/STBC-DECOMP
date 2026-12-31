@@ -33,11 +33,13 @@
 #include <assert.h>
 #include <new>
 #include <string.h>
+#include "NiSystem.h"
 
 // a position while walking a map: the next item to return, or NULL at the end
 typedef void *			NiTMapIterator;
 
 // FUNCTION: STBC 0x4586F0 ??1?$NiTMapItem@PBDV?$NiPointer@VTGImageOverlay@@@@@@QAE@XZ @game/TGOverlayController
+// FUNCTION: STBC 0x44F110 ??1?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@QAE@XZ @game/ImageManagerClass
 // FUNCTION: STBC 0x6E7A90 ??1?$NiTMapItem@HVTGString@@@@QAE@XZ @game/TGInputManager
 template <class TKEY, class TVAL> class NiTMapItem {
 public:
@@ -105,22 +107,22 @@ NiTMap::~NiTMap
 // FUNCTION: STBC 0x4BB390 ??_G?$NiTMap@_JG@@UAEPAXI@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4C3CB0 ??1?$NiTMap@_JUTriIndex@MetaVolumePolygonizer@@@@UAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4BB190 ??1?$NiTMap@_JG@@UAE@XZ @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x455720 ??_G?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAEPAXI@Z
+// FUNCTION: STBC 0x455720 ??_G?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAEPAXI@Z @game/TGDimmerController
 // FUNCTION: STBC 0x4EFE10 ??1?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@UAE@XZ @game/SpecularPass
 // FUNCTION: STBC 0x711DE0 ??1?$NiTMap@PAVNiProvider_Info@@PAUTGSamplePool@@@@UAE@XZ @game/TGSoundManager
 // FUNCTION: STBC 0x4F0040 ??_G?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@UAEPAXI@Z @game/SpecularPass
 // FUNCTION: STBC 0x42E220 ??_G?$NiTMap@PBDPAVCameraMode@@@@UAEPAXI@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58CAC0 ??_G?$NiTMap@PBDPAVBackdrop@@@@UAEPAXI@Z @game/Backdrop
 // FUNCTION: STBC 0x454730 ??_G?$NiTMap@PBDPAVLODModel@@@@UAEPAXI@Z @game/LODModel
-// FUNCTION: STBC 0x42E120 ??_G?$NiTMap@PBDPAD@@UAEPAXI@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42E120 ??_G?$NiTMap@PBDPAD@@UAEPAXI@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x48B270 ??_G?$NiTMap@JM@@UAEPAXI@Z @game/OptimizedSelectTarget
-// FUNCTION: STBC 0x7C49A0 ??1?$NiTMap@IPAVVBData@NiD3DRender@@@@UAE@XZ
+// FUNCTION: STBC 0x7C49A0 ??1?$NiTMap@IPAVVBData@NiD3DRender@@@@UAE@XZ @netimmerse/renderer/NiDirect3D
 // FUNCTION: STBC 0x48AF90 ??1?$NiTMap@JM@@UAE@XZ @game/OptimizedSelectTarget
-// FUNCTION: STBC 0x7C4B40 ??_G?$NiTMap@IPAVVBData@NiD3DRender@@@@UAEPAXI@Z
+// FUNCTION: STBC 0x7C4B40 ??_G?$NiTMap@IPAVVBData@NiD3DRender@@@@UAEPAXI@Z @netimmerse/renderer/NiDirect3D
 // FUNCTION: STBC 0x429170 ??_G?$NiTMap@PBDVNiPoint3@@@@UAEPAXI@Z @game/CameraMode
 // FUNCTION: STBC 0x4290D0 ??_G?$NiTMap@PBDM@@UAEPAXI@Z @game/CameraMode
 // FUNCTION: STBC 0x429210 ??_G?$NiTMap@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@UAEPAXI@Z @game/CameraMode
-// FUNCTION: STBC 0x4178F0 ??_G?$NiTMap@PBDJ@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x4178F0 ??_G?$NiTMap@PBDJ@@UAEPAXI@Z @game/SetClass
 // FUNCTION: STBC 0x417270 ??1?$NiTMap@PBDJ@@UAE@XZ @game/SetClass
 // FUNCTION: STBC 0x5A36F0 ??1?$NiTMap@IPAVPlayerUpdateRecord@@@@UAE@XZ @game/PhysicsObjectClass
 // FUNCTION: STBC 0x5A3780 ?KeyToHashIndex@?$NiTMap@IPAVPlayerUpdateRecord@@@@MBEII@Z @game/PhysicsObjectClass
@@ -168,14 +170,14 @@ NiTMap::~NiTMap
 // FUNCTION: STBC 0x7074D0 ?IsKeysEqual@?$NiTMap@JPAVTGPhoneme@@@@MBE_NJJ@Z @game/TGOverlayManager
 // FUNCTION: STBC 0x7074F0 ?SetValue@?$NiTMap@JPAVTGPhoneme@@@@MAEXPAV?$NiTMapItem@JPAVTGPhoneme@@@@JPAVTGPhoneme@@@Z @game/TGOverlayManager
 // FUNCTION: STBC 0x707510 ?ClearValue@?$NiTMap@JPAVTGPhoneme@@@@MAEXPAV?$NiTMapItem@JPAVTGPhoneme@@@@@Z @game/TGOverlayManager
-// FUNCTION: STBC 0x7D1CE0 ??1?$NiTMap@HPAVLightObj@D3DLightState@@@@UAE@XZ
-// FUNCTION: STBC 0x7D1E50 ??_G?$NiTMap@HPAVLightObj@D3DLightState@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x7D8260 ??1?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAE@XZ
-// FUNCTION: STBC 0x7D8330 ??_G?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x44EFA0 ??_G?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x7D7930 ??_G?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x7CBC70 ??1?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAE@XZ
-// FUNCTION: STBC 0x7CBD40 ??_G?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAEPAXI@Z
+// FUNCTION: STBC 0x7D1CE0 ??1?$NiTMap@HPAVLightObj@D3DLightState@@@@UAE@XZ @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D1E50 ??_G?$NiTMap@HPAVLightObj@D3DLightState@@@@UAEPAXI@Z @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D8260 ??1?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAE@XZ @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x7D8330 ??_G?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAEPAXI@Z @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x44EFA0 ??_G?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@UAEPAXI@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x7D7930 ??_G?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@UAEPAXI@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x7CBC70 ??1?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAE@XZ @netimmerse/renderer/D3DVBManager
+// FUNCTION: STBC 0x7CBD40 ??_G?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAEPAXI@Z @netimmerse/renderer/D3DVBManager
 // FUNCTION: STBC 0x6F6B10 ?KeyToHashIndex@?$NiTMap@HM@@MBEIH@Z @game/TGAttrTable
 // FUNCTION: STBC 0x6F6B20 ?IsKeysEqual@?$NiTMap@HM@@MBE_NHH@Z @game/TGAttrTable
 // FUNCTION: STBC 0x6F6B40 ?SetValue@?$NiTMap@HM@@MAEXPAV?$NiTMapItem@HM@@HM@Z @game/TGAttrTable
@@ -216,7 +218,7 @@ NiTMap::~NiTMap
 // FUNCTION: STBC 0x6A8FB0 ??1?$NiTMap@IPAUPowerUpdateRecord@@@@UAE@XZ @game/PlayerUpdateRecord
 // FUNCTION: STBC 0x6A9100 ??_G?$NiTMap@IPAUPowerUpdateRecord@@@@UAEPAXI@Z @game/PlayerUpdateRecord
 // FUNCTION: STBC 0x6D8520 ??_G?$NiTMap@HPAVTGHandler@@@@UAEPAXI@Z @game/TGEventHandlerTable
-// FUNCTION: STBC 0x6DB850 ??_G?$NiTMap@HPAVTGBroadcastHandlerList@@@@UAEPAXI@Z @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB850 ??_G?$NiTMap@HPAVTGBroadcastList@@@@UAEPAXI@Z @game/TGBroadcastListManager
 // FUNCTION: STBC 0x6E7980 ??_G?$NiTMap@HH@@UAEPAXI@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E7A00 ??_G?$NiTMap@HVTGString@@@@UAEPAXI@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E7680 ??1?$NiTMap@HVTGString@@@@UAE@XZ @game/TGInputManager
@@ -239,7 +241,7 @@ NiTMap::~NiTMap
 // FUNCTION: STBC 0x6DD7C0 ??_G?$NiTMap@JPAVTGTimer@@@@UAEPAXI@Z @game/TGTimer
 // FUNCTION: STBC 0x6D8450 ??1?$NiTMap@HPAVTGHandler@@@@UAE@XZ @game/TGEventHandlerTable
 // FUNCTION: STBC 0x4756C0 ??_G?$NiTMap@PBDPAUAILogScope@@@@UAEPAXI@Z @game/AILog
-// FUNCTION: STBC 0x6DB780 ??1?$NiTMap@HPAVTGBroadcastHandlerList@@@@UAE@XZ @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB780 ??1?$NiTMap@HPAVTGBroadcastList@@@@UAE@XZ @game/TGBroadcastListManager
 // FUNCTION: STBC 0x458520 ??_G?$NiTMap@PBDV?$NiPointer@VTGImageOverlay@@@@@@UAEPAXI@Z @game/TGOverlayController
 // FUNCTION: STBC 0x723760 ??_G?$NiTMap@PBD_N@@UAEPAXI@Z @game/TGTraceStream
 // FUNCTION: STBC 0x4A3C90 ??_G?$NiTMap@PBDPAV?$TGSortedList@VPlacementObject@@J@@@@UAEPAXI@Z @game/PlacementObject
@@ -263,19 +265,19 @@ NiTMap::KeyToHashIndex
 The key's value modulo the hash size.
 ================
 */
-// FUNCTION: STBC 0x4555B0 ?KeyToHashIndex@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBEIPBD@Z
+// FUNCTION: STBC 0x4555B0 ?KeyToHashIndex@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBEIPBD@Z @game/TGDimmerController
 // FUNCTION: STBC 0x4EFEC0 ?KeyToHashIndex@?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@MBEIPAVNiTriShape@@@Z @game/SpecularPass
 // FUNCTION: STBC 0x42DDF0 ?KeyToHashIndex@?$NiTMap@PBDPAVCameraMode@@@@MBEIPBD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C700 ?KeyToHashIndex@?$NiTMap@PBDPAVBackdrop@@@@MBEIPBD@Z @game/Backdrop
 // FUNCTION: STBC 0x4542E0 ?KeyToHashIndex@?$NiTMap@PBDPAVLODModel@@@@MBEIPBD@Z @game/LODModel
-// FUNCTION: STBC 0x42D9D0 ?KeyToHashIndex@?$NiTMap@PBDPAD@@MBEIPBD@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42D9D0 ?KeyToHashIndex@?$NiTMap@PBDPAD@@MBEIPBD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DD60 ?KeyToHashIndex@?$NiTMap@PBDPAVTGConfigValue@@@@MBEIPBD@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x7C4A70 ?KeyToHashIndex@?$NiTMap@IPAVVBData@NiD3DRender@@@@MBEII@Z
-// FUNCTION: STBC 0x7D1D50 ?KeyToHashIndex@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBEIH@Z
-// FUNCTION: STBC 0x7D82D0 ?KeyToHashIndex@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBEIH@Z
-// FUNCTION: STBC 0x44ECE0 ?KeyToHashIndex@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBEIPBD@Z
-// FUNCTION: STBC 0x7D7880 ?KeyToHashIndex@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBEIPAUIDirectDraw7@@@Z
-// FUNCTION: STBC 0x7CBCE0 ?KeyToHashIndex@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBEII@Z
+// FUNCTION: STBC 0x7C4A70 ?KeyToHashIndex@?$NiTMap@IPAVVBData@NiD3DRender@@@@MBEII@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7D1D50 ?KeyToHashIndex@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBEIH@Z @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D82D0 ?KeyToHashIndex@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBEIH@Z @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x44ECE0 ?KeyToHashIndex@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBEIPBD@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x7D7880 ?KeyToHashIndex@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBEIPAUIDirectDraw7@@@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x7CBCE0 ?KeyToHashIndex@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBEII@Z @netimmerse/renderer/D3DVBManager
 // FUNCTION: STBC 0x6EFCD0 ?KeyToHashIndex@?$NiTMap@JPAX@@MBEIJ@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A570 ?KeyToHashIndex@?$NiTMap@PBDPAVTGSound@@@@MBEIPBD@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E8B0 ?KeyToHashIndex@?$NiTMap@PBDPAVTGSoundRegion@@@@MBEIPBD@Z @game/TGSoundRegion
@@ -293,12 +295,12 @@ The key's value modulo the hash size.
 // FUNCTION: STBC 0x428C80 ?KeyToHashIndex@?$NiTMap@PBDVNiPoint3@@@@MBEIPBD@Z @game/CameraMode
 // FUNCTION: STBC 0x428980 ?KeyToHashIndex@?$NiTMap@PBDM@@MBEIPBD@Z @game/CameraMode
 // FUNCTION: STBC 0x428EE0 ?KeyToHashIndex@?$NiTMap@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MBEIPBD@Z @game/CameraMode
-// FUNCTION: STBC 0x4172E0 ?KeyToHashIndex@?$NiTMap@PBDJ@@MBEIPBD@Z @game/CameraMode
+// FUNCTION: STBC 0x4172E0 ?KeyToHashIndex@?$NiTMap@PBDJ@@MBEIPBD@Z @game/SetClass
 // FUNCTION: STBC 0x4C40E0 ?KeyToHashIndex@?$NiTMap@_JPAUIndexChunk@MetaVolumePolygonizer@@@@MBEI_J@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3EB0 ?KeyToHashIndex@?$NiTMap@_JVVertexInfo@MetaVolumePolygonizer@@@@MBEI_J@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3D20 ?KeyToHashIndex@?$NiTMap@_JUTriIndex@MetaVolumePolygonizer@@@@MBEI_J@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x6D84C0 ?KeyToHashIndex@?$NiTMap@HPAVTGHandler@@@@MBEIH@Z @game/TGEventHandlerTable
-// FUNCTION: STBC 0x6DB7F0 ?KeyToHashIndex@?$NiTMap@HPAVTGBroadcastHandlerList@@@@MBEIH@Z @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB7F0 ?KeyToHashIndex@?$NiTMap@HPAVTGBroadcastList@@@@MBEIH@Z @game/TGBroadcastListManager
 // FUNCTION: STBC 0x6E75C0 ?KeyToHashIndex@?$NiTMap@HH@@MBEIH@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E78E0 ?KeyToHashIndex@?$NiTMap@HVTGString@@@@MBEIH@Z @game/TGInputManager
 // FUNCTION: STBC 0x719BA0 ?KeyToHashIndex@?$NiTMap@JPAUTGTiming@@@@MBEIJ@Z @game/TGProfilingInfo
@@ -327,19 +329,19 @@ template <class TKEY, class TVAL> inline unsigned int NiTMap<TKEY, TVAL>::KeyToH
 NiTMap::IsKeysEqual
 ================
 */
-// FUNCTION: STBC 0x4555C0 ?IsKeysEqual@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBE_NPBD0@Z
+// FUNCTION: STBC 0x4555C0 ?IsKeysEqual@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MBE_NPBD0@Z @game/TGDimmerController
 // FUNCTION: STBC 0x4EFED0 ?IsKeysEqual@?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@MBE_NPAVNiTriShape@@0@Z @game/SpecularPass
 // FUNCTION: STBC 0x42DE00 ?IsKeysEqual@?$NiTMap@PBDPAVCameraMode@@@@MBE_NPBD0@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C710 ?IsKeysEqual@?$NiTMap@PBDPAVBackdrop@@@@MBE_NPBD0@Z @game/Backdrop
 // FUNCTION: STBC 0x4542F0 ?IsKeysEqual@?$NiTMap@PBDPAVLODModel@@@@MBE_NPBD0@Z @game/LODModel
-// FUNCTION: STBC 0x42D9E0 ?IsKeysEqual@?$NiTMap@PBDPAD@@MBE_NPBD0@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42D9E0 ?IsKeysEqual@?$NiTMap@PBDPAD@@MBE_NPBD0@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DD70 ?IsKeysEqual@?$NiTMap@PBDPAVTGConfigValue@@@@MBE_NPBD0@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x7C4A80 ?IsKeysEqual@?$NiTMap@IPAVVBData@NiD3DRender@@@@MBE_NII@Z
-// FUNCTION: STBC 0x7D1D60 ?IsKeysEqual@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBE_NHH@Z
-// FUNCTION: STBC 0x7D82E0 ?IsKeysEqual@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBE_NHH@Z
-// FUNCTION: STBC 0x44ECF0 ?IsKeysEqual@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBE_NPBD0@Z
-// FUNCTION: STBC 0x7D7890 ?IsKeysEqual@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBE_NPAUIDirectDraw7@@0@Z
-// FUNCTION: STBC 0x7CBCF0 ?IsKeysEqual@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBE_NII@Z
+// FUNCTION: STBC 0x7C4A80 ?IsKeysEqual@?$NiTMap@IPAVVBData@NiD3DRender@@@@MBE_NII@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7D1D60 ?IsKeysEqual@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBE_NHH@Z @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D82E0 ?IsKeysEqual@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBE_NHH@Z @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x44ECF0 ?IsKeysEqual@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBE_NPBD0@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x7D7890 ?IsKeysEqual@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBE_NPAUIDirectDraw7@@0@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x7CBCF0 ?IsKeysEqual@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBE_NII@Z @netimmerse/renderer/D3DVBManager
 // FUNCTION: STBC 0x6EFCE0 ?IsKeysEqual@?$NiTMap@JPAX@@MBE_NJJ@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A580 ?IsKeysEqual@?$NiTMap@PBDPAVTGSound@@@@MBE_NPBD0@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E8C0 ?IsKeysEqual@?$NiTMap@PBDPAVTGSoundRegion@@@@MBE_NPBD0@Z @game/TGSoundRegion
@@ -357,12 +359,12 @@ NiTMap::IsKeysEqual
 // FUNCTION: STBC 0x428C90 ?IsKeysEqual@?$NiTMap@PBDVNiPoint3@@@@MBE_NPBD0@Z @game/CameraMode
 // FUNCTION: STBC 0x428990 ?IsKeysEqual@?$NiTMap@PBDM@@MBE_NPBD0@Z @game/CameraMode
 // FUNCTION: STBC 0x428EF0 ?IsKeysEqual@?$NiTMap@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MBE_NPBD0@Z @game/CameraMode
-// FUNCTION: STBC 0x4172F0 ?IsKeysEqual@?$NiTMap@PBDJ@@MBE_NPBD0@Z @game/CameraMode
+// FUNCTION: STBC 0x4172F0 ?IsKeysEqual@?$NiTMap@PBDJ@@MBE_NPBD0@Z @game/SetClass
 // FUNCTION: STBC 0x4C40F0 ?IsKeysEqual@?$NiTMap@_JPAUIndexChunk@MetaVolumePolygonizer@@@@MBE_N_J0@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3EC0 ?IsKeysEqual@?$NiTMap@_JVVertexInfo@MetaVolumePolygonizer@@@@MBE_N_J0@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3D30 ?IsKeysEqual@?$NiTMap@_JUTriIndex@MetaVolumePolygonizer@@@@MBE_N_J0@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x6D84D0 ?IsKeysEqual@?$NiTMap@HPAVTGHandler@@@@MBE_NHH@Z @game/TGEventHandlerTable
-// FUNCTION: STBC 0x6DB800 ?IsKeysEqual@?$NiTMap@HPAVTGBroadcastHandlerList@@@@MBE_NHH@Z @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB800 ?IsKeysEqual@?$NiTMap@HPAVTGBroadcastList@@@@MBE_NHH@Z @game/TGBroadcastListManager
 // FUNCTION: STBC 0x6E75D0 ?IsKeysEqual@?$NiTMap@HH@@MBE_NHH@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E78F0 ?IsKeysEqual@?$NiTMap@HVTGString@@@@MBE_NHH@Z @game/TGInputManager
 // FUNCTION: STBC 0x719BB0 ?IsKeysEqual@?$NiTMap@JPAUTGTiming@@@@MBE_NJJ@Z @game/TGProfilingInfo
@@ -393,19 +395,19 @@ NiTMap::SetValue
 Fills a new or reused item.
 ================
 */
-// FUNCTION: STBC 0x4555E0 ?SetValue@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@Z
+// FUNCTION: STBC 0x4555E0 ?SetValue@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@Z @game/TGDimmerController
 // FUNCTION: STBC 0x4EFEF0 ?SetValue@?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@MAEXPAV?$NiTMapItem@PAVNiTriShape@@PAVPassShape@@@@PAVNiTriShape@@PAVPassShape@@@Z @game/SpecularPass
 // FUNCTION: STBC 0x42DE20 ?SetValue@?$NiTMap@PBDPAVCameraMode@@@@MAEXPAV?$NiTMapItem@PBDPAVCameraMode@@@@PBDPAVCameraMode@@@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C730 ?SetValue@?$NiTMap@PBDPAVBackdrop@@@@MAEXPAV?$NiTMapItem@PBDPAVBackdrop@@@@PBDPAVBackdrop@@@Z @game/Backdrop
 // FUNCTION: STBC 0x454310 ?SetValue@?$NiTMap@PBDPAVLODModel@@@@MAEXPAV?$NiTMapItem@PBDPAVLODModel@@@@PBDPAVLODModel@@@Z @game/LODModel
-// FUNCTION: STBC 0x42DA00 ?SetValue@?$NiTMap@PBDPAD@@MAEXPAV?$NiTMapItem@PBDPAD@@PBDPAD@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42DA00 ?SetValue@?$NiTMap@PBDPAD@@MAEXPAV?$NiTMapItem@PBDPAD@@PBDPAD@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DD90 ?SetValue@?$NiTMap@PBDPAVTGConfigValue@@@@MAEXPAV?$NiTMapItem@PBDPAVTGConfigValue@@@@PBDPAVTGConfigValue@@@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x7C4AA0 ?SetValue@?$NiTMap@IPAVVBData@NiD3DRender@@@@MAEXPAV?$NiTMapItem@IPAVVBData@NiD3DRender@@@@IPAVVBData@NiD3DRender@@@Z
-// FUNCTION: STBC 0x7D1D80 ?SetValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@HPAVLightObj@D3DLightState@@@Z
-// FUNCTION: STBC 0x7D8300 ?SetValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@HPAVMaterialObj@D3DMaterialState@@@Z
-// FUNCTION: STBC 0x44ED10 ?SetValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@PBDV?$NiPointer@VNiImage@@@@@Z
-// FUNCTION: STBC 0x7D78B0 ?SetValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@PAUIDirectDraw7@@PAVD3DTextureManager@@@Z
-// FUNCTION: STBC 0x7CBD10 ?SetValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@IPAVManagerItem@D3DVBManager@@@Z
+// FUNCTION: STBC 0x7C4AA0 ?SetValue@?$NiTMap@IPAVVBData@NiD3DRender@@@@MAEXPAV?$NiTMapItem@IPAVVBData@NiD3DRender@@@@IPAVVBData@NiD3DRender@@@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7D1D80 ?SetValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@HPAVLightObj@D3DLightState@@@Z @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D8300 ?SetValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@HPAVMaterialObj@D3DMaterialState@@@Z @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x44ED10 ?SetValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@PBDV?$NiPointer@VNiImage@@@@@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x7D78B0 ?SetValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@PAUIDirectDraw7@@PAVD3DTextureManager@@@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x7CBD10 ?SetValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@IPAVManagerItem@D3DVBManager@@@Z @netimmerse/renderer/D3DVBManager
 // FUNCTION: STBC 0x6EFD00 ?SetValue@?$NiTMap@JPAX@@MAEXPAV?$NiTMapItem@JPAX@@JPAX@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A5A0 ?SetValue@?$NiTMap@PBDPAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@PBDPAVTGSound@@@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E8E0 ?SetValue@?$NiTMap@PBDPAVTGSoundRegion@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSoundRegion@@@@PBDPAVTGSoundRegion@@@Z @game/TGSoundRegion
@@ -423,11 +425,11 @@ Fills a new or reused item.
 // FUNCTION: STBC 0x428CB0 ?SetValue@?$NiTMap@PBDVNiPoint3@@@@MAEXPAV?$NiTMapItem@PBDVNiPoint3@@@@PBDVNiPoint3@@@Z @game/CameraMode
 // FUNCTION: STBC 0x4289B0 ?SetValue@?$NiTMap@PBDM@@MAEXPAV?$NiTMapItem@PBDM@@PBDM@Z @game/CameraMode
 // FUNCTION: STBC 0x428F10 ?SetValue@?$NiTMap@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MAEXPAV?$NiTMapItem@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@Z @game/CameraMode
-// FUNCTION: STBC 0x417310 ?SetValue@?$NiTMap@PBDJ@@MAEXPAV?$NiTMapItem@PBDJ@@PBDJ@Z @game/CameraMode
+// FUNCTION: STBC 0x417310 ?SetValue@?$NiTMap@PBDJ@@MAEXPAV?$NiTMapItem@PBDJ@@PBDJ@Z @game/SetClass
 // FUNCTION: STBC 0x4C4120 ?SetValue@?$NiTMap@_JPAUIndexChunk@MetaVolumePolygonizer@@@@MAEXPAV?$NiTMapItem@_JPAUIndexChunk@MetaVolumePolygonizer@@@@_JPAUIndexChunk@MetaVolumePolygonizer@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3EF0 ?SetValue@?$NiTMap@_JVVertexInfo@MetaVolumePolygonizer@@@@MAEXPAV?$NiTMapItem@_JVVertexInfo@MetaVolumePolygonizer@@@@_JVVertexInfo@MetaVolumePolygonizer@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x6D84F0 ?SetValue@?$NiTMap@HPAVTGHandler@@@@MAEXPAV?$NiTMapItem@HPAVTGHandler@@@@HPAVTGHandler@@@Z @game/TGEventHandlerTable
-// FUNCTION: STBC 0x6DB820 ?SetValue@?$NiTMap@HPAVTGBroadcastHandlerList@@@@MAEXPAV?$NiTMapItem@HPAVTGBroadcastHandlerList@@@@HPAVTGBroadcastHandlerList@@@Z @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB820 ?SetValue@?$NiTMap@HPAVTGBroadcastList@@@@MAEXPAV?$NiTMapItem@HPAVTGBroadcastList@@@@HPAVTGBroadcastList@@@Z @game/TGBroadcastListManager
 // FUNCTION: STBC 0x6E75F0 ?SetValue@?$NiTMap@HH@@MAEXPAV?$NiTMapItem@HH@@HH@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E7910 ?SetValue@?$NiTMap@HVTGString@@@@MAEXPAV?$NiTMapItem@HVTGString@@@@HVTGString@@@Z @game/TGInputManager
 // FUNCTION: STBC 0x719BD0 ?SetValue@?$NiTMap@JPAUTGTiming@@@@MAEXPAV?$NiTMapItem@JPAUTGTiming@@@@JPAUTGTiming@@@Z @game/TGProfilingInfo
@@ -460,18 +462,18 @@ NiTMap::ClearValue
 Releases what SetValue took for an item; nothing for plain keys.
 ================
 */
-// FUNCTION: STBC 0x455600 ?ClearValue@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@@Z
+// FUNCTION: STBC 0x455600 ?ClearValue@?$NiTMap@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@MAEXPAV?$NiTMapItem@PBDP6AXAAVNiStream@@AAPAVNiObject@@@Z@@@Z @game/TGDimmerController
 // FUNCTION: STBC 0x4EFF30 ?ClearValue@?$NiTMap@PAVNiTriShape@@PAVPassShape@@@@MAEXPAV?$NiTMapItem@PAVNiTriShape@@PAVPassShape@@@@@Z @game/SpecularPass
 // FUNCTION: STBC 0x42DE40 ?ClearValue@?$NiTMap@PBDPAVCameraMode@@@@MAEXPAV?$NiTMapItem@PBDPAVCameraMode@@@@@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x58C750 ?ClearValue@?$NiTMap@PBDPAVBackdrop@@@@MAEXPAV?$NiTMapItem@PBDPAVBackdrop@@@@@Z @game/Backdrop
-// FUNCTION: STBC 0x42DA20 ?ClearValue@?$NiTMap@PBDPAD@@MAEXPAV?$NiTMapItem@PBDPAD@@@Z @game/TGAnimationManagerClass
+// FUNCTION: STBC 0x42DA20 ?ClearValue@?$NiTMap@PBDPAD@@MAEXPAV?$NiTMapItem@PBDPAD@@@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x71DDB0 ?ClearValue@?$NiTMap@PBDPAVTGConfigValue@@@@MAEXPAV?$NiTMapItem@PBDPAVTGConfigValue@@@@@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x7C4AC0 ?ClearValue@?$NiTMap@IPAVVBData@NiD3DRender@@@@MAEXPAV?$NiTMapItem@IPAVVBData@NiD3DRender@@@@@Z
-// FUNCTION: STBC 0x7D1DA0 ?ClearValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@@Z
-// FUNCTION: STBC 0x7D8320 ?ClearValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@@Z
-// FUNCTION: STBC 0x44EDA0 ?ClearValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@@Z
-// FUNCTION: STBC 0x7D78D0 ?ClearValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@@Z
-// FUNCTION: STBC 0x7CBD30 ?ClearValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@@Z
+// FUNCTION: STBC 0x7C4AC0 ?ClearValue@?$NiTMap@IPAVVBData@NiD3DRender@@@@MAEXPAV?$NiTMapItem@IPAVVBData@NiD3DRender@@@@@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7D1DA0 ?ClearValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@@Z @netimmerse/renderer/D3DLightState
+// FUNCTION: STBC 0x7D8320 ?ClearValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@@Z @netimmerse/renderer/D3DMaterialState
+// FUNCTION: STBC 0x44EDA0 ?ClearValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@@Z @game/ImageManagerClass
+// FUNCTION: STBC 0x7D78D0 ?ClearValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x7CBD30 ?ClearValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@@Z @netimmerse/renderer/D3DVBManager
 // FUNCTION: STBC 0x6EFD20 ?ClearValue@?$NiTMap@JPAX@@MAEXPAV?$NiTMapItem@JPAX@@@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A5C0 ?ClearValue@?$NiTMap@PBDPAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70E900 ?ClearValue@?$NiTMap@PBDPAVTGSoundRegion@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSoundRegion@@@@@Z @game/TGSoundRegion
@@ -489,12 +491,12 @@ Releases what SetValue took for an item; nothing for plain keys.
 // FUNCTION: STBC 0x428CE0 ?ClearValue@?$NiTMap@PBDVNiPoint3@@@@MAEXPAV?$NiTMapItem@PBDVNiPoint3@@@@@Z @game/CameraMode
 // FUNCTION: STBC 0x4289D0 ?ClearValue@?$NiTMap@PBDM@@MAEXPAV?$NiTMapItem@PBDM@@@Z @game/CameraMode
 // FUNCTION: STBC 0x428F30 ?ClearValue@?$NiTMap@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@MAEXPAV?$NiTMapItem@PBDP6APAVCameraMode@@PAVCameraObjectClass@@@Z@@@Z @game/CameraMode
-// FUNCTION: STBC 0x417330 ?ClearValue@?$NiTMap@PBDJ@@MAEXPAV?$NiTMapItem@PBDJ@@@Z @game/CameraMode
+// FUNCTION: STBC 0x417330 ?ClearValue@?$NiTMap@PBDJ@@MAEXPAV?$NiTMapItem@PBDJ@@@Z @game/SetClass
 // FUNCTION: STBC 0x4C4140 ?ClearValue@?$NiTMap@_JPAUIndexChunk@MetaVolumePolygonizer@@@@MAEXPAV?$NiTMapItem@_JPAUIndexChunk@MetaVolumePolygonizer@@@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3F10 ?ClearValue@?$NiTMap@_JVVertexInfo@MetaVolumePolygonizer@@@@MAEXPAV?$NiTMapItem@_JVVertexInfo@MetaVolumePolygonizer@@@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C3D90 ?ClearValue@?$NiTMap@_JUTriIndex@MetaVolumePolygonizer@@@@MAEXPAV?$NiTMapItem@_JUTriIndex@MetaVolumePolygonizer@@@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x6D8510 ?ClearValue@?$NiTMap@HPAVTGHandler@@@@MAEXPAV?$NiTMapItem@HPAVTGHandler@@@@@Z @game/TGEventHandlerTable
-// FUNCTION: STBC 0x6DB840 ?ClearValue@?$NiTMap@HPAVTGBroadcastHandlerList@@@@MAEXPAV?$NiTMapItem@HPAVTGBroadcastHandlerList@@@@@Z @game/TGBroadcastHandlerTable
+// FUNCTION: STBC 0x6DB840 ?ClearValue@?$NiTMap@HPAVTGBroadcastList@@@@MAEXPAV?$NiTMapItem@HPAVTGBroadcastList@@@@@Z @game/TGBroadcastListManager
 // FUNCTION: STBC 0x6E7610 ?ClearValue@?$NiTMap@HH@@MAEXPAV?$NiTMapItem@HH@@@Z @game/TGInputManager
 // FUNCTION: STBC 0x6E7970 ?ClearValue@?$NiTMap@HVTGString@@@@MAEXPAV?$NiTMapItem@HVTGString@@@@@Z @game/TGInputManager
 // FUNCTION: STBC 0x719BF0 ?ClearValue@?$NiTMap@JPAUTGTiming@@@@MAEXPAV?$NiTMapItem@JPAUTGTiming@@@@@Z @game/TGProfilingInfo
@@ -617,7 +619,7 @@ NiTMap::RemoveAll
 // FUNCTION: STBC 0x707640 ?RemoveAll@?$NiTMap@PBDPAUTGOverlayEntry@@@@QAEXXZ @game/TGOverlayManager
 // FUNCTION: STBC 0x7076A0 ?RemoveAll@?$NiTMap@JPAVTGPhoneme@@@@QAEXXZ @game/TGOverlayManager
 // FUNCTION: STBC 0x429490 ?RemoveAll@?$NiTMap@PBDM@@QAEXXZ @game/CameraMode
-// FUNCTION: STBC 0x7C4A10 ?RemoveAll@?$NiTMap@IPAVVBData@NiD3DRender@@@@QAEXXZ
+// FUNCTION: STBC 0x7C4A10 ?RemoveAll@?$NiTMap@IPAVVBData@NiD3DRender@@@@QAEXXZ @netimmerse/renderer/NiDirect3D
 // FUNCTION: STBC 0x6A6E50 ?RemoveAll@?$NiTMap@HPAVTGMessage@@@@QAEXXZ @game/NetFile
 // FUNCTION: STBC 0x6A6FC0 ?RemoveAll@?$NiTMap@HPAV?$NiTList@PAVTGMessage@@@@@@QAEXXZ @game/NetFile
 // FUNCTION: STBC 0x6A70F0 ?RemoveAll@?$NiTMap@HPAVNetFileNameList@@@@QAEXXZ @game/NetFile

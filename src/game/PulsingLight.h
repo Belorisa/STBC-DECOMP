@@ -63,14 +63,25 @@ public:
 	static PulsingLight *	Create( int numLights, NiLight **lights, float period, char *name );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004416a0 ?GetObjType@PulsingLight@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_PULSING_LIGHT; }
+	// FUNCTION: STBC 0x004416b0 ?IsTypeOf@PulsingLight@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PULSING_LIGHT ) {
+			return true;
+		}
+		return LightObjectClass::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00441710 ?GetClassNameA@PulsingLight@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "PulsingLight"; }
+	// FUNCTION: STBC 0x00441720 ?GetSwigTypeName@PulsingLight@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_PulsingLight"; }
+	// FUNCTION: STBC 0x00441730 ?GetPythonClassName@PulsingLight@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "PulsingLightPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00441740 ?GetClassHandlers@PulsingLight@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -112,68 +123,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PulsingLight::GetObjType
-================
-*/
-// FUNCTION: STBC 0x004416a0 @game/UtopiaModule
-inline int PulsingLight::GetObjType( void ) {
-	return CT_PULSING_LIGHT;
-}
-
-/*
-================
-PulsingLight::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004416b0 @game/UtopiaModule
-inline bool PulsingLight::IsTypeOf( int type ) {
-	if ( type == CT_PULSING_LIGHT ) {
-		return true;
-	}
-	return LightObjectClass::IsTypeOf( type );
-}
-
-/*
-================
-PulsingLight::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00441710 @game/UtopiaModule
-inline char *PulsingLight::GetClassName( void ) {
-	return "PulsingLight";
-}
-
-/*
-================
-PulsingLight::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00441720 @game/UtopiaModule
-inline char *PulsingLight::GetSwigTypeName( void ) {
-	return "_p_PulsingLight";
-}
-
-/*
-================
-PulsingLight::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00441730 @game/UtopiaModule
-inline char *PulsingLight::GetPythonClassName( void ) {
-	return "PulsingLightPtr";
-}
-
-/*
-================
-PulsingLight::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00441740 @game/UtopiaModule
-inline TGEventHandlerTable *PulsingLight::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__PULSINGLIGHT_H__ */

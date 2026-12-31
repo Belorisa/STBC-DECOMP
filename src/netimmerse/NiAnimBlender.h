@@ -45,9 +45,15 @@
 class NiLinPosKey;
 class NiNode;
 
-// FUNCTION: STBC 0x79B880 ??_GNiAnimBlender@@UAEPAXI@Z
+// FUNCTION: STBC 0x79B880 ??_GNiAnimBlender@@UAEPAXI@Z @netimmerse/NiAnimBlender
 class NiAnimBlender : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x79B870 ?GetRTTI@NiAnimBlender@@UBEPBVNiRTTI@@XZ @netimmerse/NiAnimBlender
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAnimBlender );
+public:
+
 	/*
 	================
 	NiAnimBlender::LinkRecord
@@ -58,6 +64,7 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x0079b8a0 ??_GLinkRecord@NiAnimBlender@@UAEPAXI@Z @netimmerse/NiAnimBlender
+	// FUNCTION: STBC 0x79B8C0 ??1LinkRecord@NiAnimBlender@@UAE@XZ @netimmerse/NiAnimBlender
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { rootLinkID = 0; nodeLinkIDs = 0; controllerLinkIDs = 0; }
@@ -74,11 +81,6 @@ public:
 		NiKeyframeController **	controllerLinkIDs;	// heap array of numNodes link IDs
 	};
 
-	// FUNCTION: STBC 0x79B870 ?GetRTTI@NiAnimBlender@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
 
 	// streaming
@@ -91,11 +93,8 @@ public:
 	virtual					~NiAnimBlender();
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x79B8F0 ?TargetIsRequiredType@NiAnimBlender@@UBE_NXZ
 	// the target must be an NiAVObject
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiAVObject, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							NiAnimBlender();
 
@@ -136,8 +135,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiAnimBlender *dest );
-
 	// the number of nodes in the tree under node, node included, added to
 	// count
 	static void				CountNodes( NiNode *node, unsigned int &count );
@@ -256,5 +253,15 @@ protected:
 };
 
 NiRegisterStream( NiAnimBlender );
+
+/*
+================
+NiAnimBlender::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x79B8F0 ?TargetIsRequiredType@NiAnimBlender@@UBE_NXZ @netimmerse/NiAnimBlender
+inline bool NiAnimBlender::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIANIMBLENDER_H__ */

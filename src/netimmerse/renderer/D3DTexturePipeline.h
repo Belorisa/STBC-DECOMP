@@ -29,7 +29,8 @@
 // too (0x8D6674, 0x8D6678).
 #include "NiAlphaProperty.h"
 #include "NiStencilProperty.h"
-#include "NiRender.h"
+#include "NiDirect3D.h"
+#include "D3DTextureManager.h"
 #include "NiD3D7.h"
 #include "NiPointer.h"
 #include "NiImage.h"
@@ -45,7 +46,6 @@ class NiPropertyState;
 class NiDynamicEffectState;
 class NiTextureEffect;
 
-class D3DTextureManager;
 class D3DVBManager;
 
 /*
@@ -63,11 +63,23 @@ struct NiD3DTextureOps {
 
 class D3DTexturePipeline {
 public:
+	// the blending setups of the passes and the multitexture modes, indices of
+	// alphaProperties, multiTextureOps and multiTexturePasses (DamageTool.exe's
+	// type name; the enumerators' names invented from the blend modes and
+	// stage 1's color operation)
+	enum MTextBlend {
+		BLEND_ADD,							// one, one
+		BLEND_ALPHA_ADD,					// source alpha, one
+		BLEND_ALPHA,						// source alpha, inverse source alpha
+		BLEND_MULTIPLY,						// zero, source color
+		BLEND_MULTIPLY_2X					// the detail map: D3DTOP_MODULATE2X in a single pass, no blending of its own
+	};
+
 	// One texture stage's setup: the image and the stage's texture transform.
 	// The constructor is 0x7D0EE0 and the destructor 0x7CCA70, both emitted
 	// for the pipeline's arrays. The name is DamageTool.exe's
 	// (D3DTexturePipeline::TextureSettings::TextureSettings, 0x4A7800).
-	// FUNCTION: STBC 0x7CCA70 ??1TextureSettings@D3DTexturePipeline@@QAE@XZ
+	// FUNCTION: STBC 0x7CCA70 ??1TextureSettings@D3DTexturePipeline@@QAE@XZ @netimmerse/renderer/D3DTexturePipeline
 	class TextureSettings {
 	public:
 								TextureSettings();
@@ -80,9 +92,9 @@ public:
 		DWORD					texCoordIndex;	// D3DTSS_TEXCOORDINDEX: the coordinate set, or a D3DTSS_TCI_ generation mode
 		D3DMATRIX				transform;		// identity at construction
 		bool					projected;		// a perspective projection: its coordinates take textureTransformFlags (name invented)
-		unsigned int			blend;			// the pass's blending setup (BLEND_); BLEND_MULTIPLY at construction
+		MTextBlend				blend;			// the pass's blending setup (BLEND_); BLEND_MULTIPLY at construction
 		bool					vertexColor;	// its stage takes the vertex color; true at construction (name invented)
-		const void *			source;			// what the stage was set up from: the texture property, a multi-texture map or a texture effect (name invented)
+		unsigned int			source;			// the address of what the stage was set up from: the texture property, a multi-texture map or a texture effect (name invented)
 	};
 
 	// The texture stage states last set on one of the device's stages; the
@@ -91,8 +103,8 @@ public:
 	// destroyed (0x7CCA50). The class name is DamageTool.exe's
 	// (D3DTexturePipeline::DeviceStage::DeviceStage, 0x4A33B0); the member
 	// names are invented from the stage states 0x7CFD60 sets from them.
-	// FUNCTION: STBC 0x7CCA40 ??0DeviceStage@D3DTexturePipeline@@QAE@XZ
-	// FUNCTION: STBC 0x7CCA50 ??1DeviceStage@D3DTexturePipeline@@QAE@XZ
+	// FUNCTION: STBC 0x7CCA40 ??0DeviceStage@D3DTexturePipeline@@QAE@XZ @netimmerse/renderer/D3DTexturePipeline
+	// FUNCTION: STBC 0x7CCA50 ??1DeviceStage@D3DTexturePipeline@@QAE@XZ @netimmerse/renderer/D3DTexturePipeline
 	class DeviceStage {
 	public:
 		DWORD					colorOp;		// D3DTOP_
@@ -130,18 +142,9 @@ public:
 	bool					IsFlagSet( unsigned int mask ) const { return ( mask & flags ) != 0; }
 	bool					IsFlagClear( unsigned int mask ) const { return ( mask & flags ) == 0; }
 
-	// the blending setups of the passes, indices of alphaProperties (names
-	// invented from the blend modes)
 	// a multitexture mode a single pass draws (multiTexturePasses)
 	enum {
 		SINGLE_PASS			= 0x80
-	};
-
-	enum {
-		BLEND_ADD			= 0,			// one, one
-		BLEND_ALPHA_ADD		= 1,			// source alpha, one
-		BLEND_ALPHA			= 2,			// source alpha, inverse source alpha
-		BLEND_MULTIPLY		= 3				// zero, source color
 	};
 
 	// "(Creation): Attempting to create texture pipeline manager" (DamageTool.exe's name)
@@ -196,9 +199,11 @@ protected:
 	// from
 	bool					IsMapDropped( const NiMultiTextureProperty::Map *map );
 	// a stage of staticStages for an image, or NULL when the texture manager
-	// can't take the image
+	// can't take the image. The source is an unsigned int in DamageTool.exe's
+	// symbol (0x4A3EF0), whose callers pass the property and the maps as
+	// retail's do (0x4A3FEF, 0x7CD640)
 	TextureSettings *		InitStaticPipelineTexture( NiDDImage *image, NiTextureModeProperty::ClampMode clamp, NiTextureModeProperty::FilterMode filter,
-										   unsigned int blend, unsigned int texCoordIndex, const void *source );
+										   MTextBlend blend, unsigned int texCoordIndex, unsigned int source );
 	// whether a texture effect still needs stages: on, with an image, and
 	// not yet set up in pipelineStages; sets the flags of what the effect asks
 	// for that the passes can't give (DamageTool.exe's names)
@@ -228,14 +233,14 @@ protected:
 	// the passes the device needs for a blending setup (an index of
 	// alphaProperties): two when it can blend them, none when it can't
 	// (DamageTool.exe's name)
-	unsigned char			ValidateMultipassMode( unsigned int blend );
+	unsigned char			ValidateMultipassMode( MTextBlend blend );
 	bool					ValidateMultitexturing( bool unknown );
 
 	// stage 0: the operations of a mode (a row of textureOps), or the
 	// texture modulated or selected, or no texture (the diffuse color)
 	void					ConfigureStage0( unsigned int mode, bool textured, bool vertexColor );
 	// stage 1 on, with the color operation of a multitexture mode
-	void					ConfigureStage1( unsigned int mode );
+	void					ConfigureStage1( MTextBlend mode );
 	// stages 1 and 2 off, and stage 1's texture cleared
 	void					DisableStage1();
 	// stage 2: the operations of a mode, or the current color passed
@@ -253,9 +258,9 @@ public:
 protected:
 	void					PackWorldParallelEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, TextureSettings *stage );
 	void					PackWorldPerspectiveEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, TextureSettings *stage );
-public:
 	void					PackWorldSphereEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, TextureSettings *stage );
 	void					PackCameraSphereEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, TextureSettings *stage );
+public:
 
 	// sets up the stages for an object's properties; true when the object
 	// is drawn in passes through the pipeline
@@ -341,14 +346,14 @@ public:
 D3DTexturePipeline::TextureSettings::TextureSettings
 ================
 */
-// FUNCTION: STBC 0x7D0EE0
+// FUNCTION: STBC 0x7D0EE0 @netimmerse/renderer/D3DTexturePipeline
 inline D3DTexturePipeline::TextureSettings::TextureSettings() {
 	textureFormat = 7;
 	filterMode = 0;
 	addressU = D3DTADDRESS_WRAP;
 	addressV = D3DTADDRESS_WRAP;
 	texCoordIndex = 0;
-	blend = 3;
+	blend = BLEND_MULTIPLY;
 	memset( &transform, 0, sizeof( transform ) );
 	transform._11 = transform._22 = transform._33 = transform._44 = 1.0f;
 	projected = false;

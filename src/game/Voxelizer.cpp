@@ -16,73 +16,74 @@
 #include "NiPlane.h"
 #include "NiTriShape.h"
 #include "NiTriShapeData.h"
-#include "Voxelizer.h"
+// ahead of Voxelizer.h: retail keeps that header's inline copies (0x4B10B0 to 0x4B11D0) behind this registration (0x4B10A0)
 #include "NiBinaryVoxelExtraData.h"
+#include "Voxelizer.h"
 #include "NiLines.h"
 #include "OBBNode.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004b0fa0 _$E187
-// FUNCTION: STBC 0x004b0fc0 _$E186
+// FUNCTION: STBC 0x004b0fa0 _$E208
+// FUNCTION: STBC 0x004b0fc0 _$E207
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004b08c0 _$E32
-// FUNCTION: STBC 0x004b08d0 _$E29
-// FUNCTION: STBC 0x004b08e0 _$E31
-// FUNCTION: STBC 0x004b08f0 _$E30
-// FUNCTION: STBC 0x004b0900 _$E38
-// FUNCTION: STBC 0x004b0910 _$E35
-// FUNCTION: STBC 0x004b0920 _$E37
-// FUNCTION: STBC 0x004b0930 _$E36
+// FUNCTION: STBC 0x004b08c0 _$E36
+// FUNCTION: STBC 0x004b08d0 _$E33
+// FUNCTION: STBC 0x004b08e0 _$E35
+// FUNCTION: STBC 0x004b08f0 _$E34
+// FUNCTION: STBC 0x004b0900 _$E42
+// FUNCTION: STBC 0x004b0910 _$E39
+// FUNCTION: STBC 0x004b0920 _$E41
+// FUNCTION: STBC 0x004b0930 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b0e10 _$E68
-// FUNCTION: STBC 0x004b0e20 _$E67
-// FUNCTION: STBC 0x004b0e30 _$E72
-// FUNCTION: STBC 0x004b0e40 _$E71
-// FUNCTION: STBC 0x004b0e50 _$E76
-// FUNCTION: STBC 0x004b0e60 _$E75
-// FUNCTION: STBC 0x004b0e70 _$E80
-// FUNCTION: STBC 0x004b0e80 _$E79
-// FUNCTION: STBC 0x004b0e90 _$E84
-// FUNCTION: STBC 0x004b0ea0 _$E83
-// FUNCTION: STBC 0x004b0eb0 _$E106
-// FUNCTION: STBC 0x004b0ec0 _$E105
-// FUNCTION: STBC 0x004b0ed0 _$E111
-// FUNCTION: STBC 0x004b0ee0 _$E110
-// FUNCTION: STBC 0x004b0ef0 _$E115
-// FUNCTION: STBC 0x004b0f00 _$E114
-// FUNCTION: STBC 0x004b0f30 _$E128
-// FUNCTION: STBC 0x004b0f40 _$E127
-// FUNCTION: STBC 0x004b0fd0 _$E132
-// FUNCTION: STBC 0x004b0fe0 _$E131
-// FUNCTION: STBC 0x004b0ff0 _$E136
-// FUNCTION: STBC 0x004b1000 _$E135
-// FUNCTION: STBC 0x004b1010 _$E143
-// FUNCTION: STBC 0x004b1020 _$E142
-// FUNCTION: STBC 0x004b1030 _$E147
-// FUNCTION: STBC 0x004b1040 _$E146
-// FUNCTION: STBC 0x004b1050 _$E153
-// FUNCTION: STBC 0x004b1060 _$E152
-// FUNCTION: STBC 0x004b1070 _$E157
-// FUNCTION: STBC 0x004b1080 _$E156
-// FUNCTION: STBC 0x004b1090 _$E163
-// FUNCTION: STBC 0x004b10a0 _$E162
-// FUNCTION: STBC 0x004b1280 _$E167
-// FUNCTION: STBC 0x004b1290 _$E166
-// FUNCTION: STBC 0x004b12a0 _$E171
-// FUNCTION: STBC 0x004b12b0 _$E170
+// FUNCTION: STBC 0x004b0e10 _$E91
+// FUNCTION: STBC 0x004b0e20 _$E90
+// FUNCTION: STBC 0x004b0e30 _$E95
+// FUNCTION: STBC 0x004b0e40 _$E94
+// FUNCTION: STBC 0x004b0e50 _$E99
+// FUNCTION: STBC 0x004b0e60 _$E98
+// FUNCTION: STBC 0x004b0e70 _$E103
+// FUNCTION: STBC 0x004b0e80 _$E102
+// FUNCTION: STBC 0x004b0e90 _$E107
+// FUNCTION: STBC 0x004b0ea0 _$E106
+// FUNCTION: STBC 0x004b0eb0 _$E113
+// FUNCTION: STBC 0x004b0ec0 _$E112
+// FUNCTION: STBC 0x004b0ed0 _$E118
+// FUNCTION: STBC 0x004b0ee0 _$E117
+// FUNCTION: STBC 0x004b0ef0 _$E122
+// FUNCTION: STBC 0x004b0f00 _$E121
+// FUNCTION: STBC 0x004b0f30 _$E136
+// FUNCTION: STBC 0x004b0f40 _$E135
+// FUNCTION: STBC 0x004b0fd0 _$E146
+// FUNCTION: STBC 0x004b0fe0 _$E145
+// FUNCTION: STBC 0x004b0ff0 _$E150
+// FUNCTION: STBC 0x004b1000 _$E149
+// FUNCTION: STBC 0x004b1010 _$E157
+// FUNCTION: STBC 0x004b1020 _$E156
+// FUNCTION: STBC 0x004b1030 _$E161
+// FUNCTION: STBC 0x004b1040 _$E160
+// FUNCTION: STBC 0x004b1050 _$E167
+// FUNCTION: STBC 0x004b1060 _$E166
+// FUNCTION: STBC 0x004b1070 _$E171
+// FUNCTION: STBC 0x004b1080 _$E170
+// FUNCTION: STBC 0x004b1090 _$E175
+// FUNCTION: STBC 0x004b10a0 _$E174
+// FUNCTION: STBC 0x004b1280 _$E181
+// FUNCTION: STBC 0x004b1290 _$E180
+// FUNCTION: STBC 0x004b12a0 _$E185
+// FUNCTION: STBC 0x004b12b0 _$E184
 
 char *BinaryVoxelizer::fileName;
 FILE *BinaryVoxelizer::debugFile;
 
-// a corner this close to a splitting plane lies on it (name invented)
+// a corner this close to a splitting plane lies on it (DamageTool.exe's s_fEsp)
 // DATA: STBC 0x0088c5b4
-static const float SPLIT_EPSILON = 0.002f;
+static const float ESP = 0.002f;
 
 // The debug file's name: what replaces the model file's extension, and the
 // whole name without a model file (retail keeps both in .rdata between
-// SPLIT_EPSILON and the unit's vtables; names invented).
+// ESP and the unit's vtables; names invented).
 // DATA: STBC 0x0088c5b8
 static const char DEBUG_FILE_SUFFIX[] = "_VoxelizerDebug.txt";
 // DATA: STBC 0x0088c5cc
@@ -180,8 +181,8 @@ void BinaryVoxelizer::VoxelBspNode::Clip( NiPoint3 *corners, unsigned short coun
 		float distance = splitter.Distance( corners[i] );
 		float previousDistance = splitter.Distance( corners[previous] );
 		NiPoint3 &last = corners[previous];
-		bool on = (float)fabs( distance ) < SPLIT_EPSILON;
-		bool previousOn = (float)fabs( previousDistance ) < SPLIT_EPSILON;
+		bool on = (float)fabs( distance ) < ESP;
+		bool previousOn = (float)fabs( previousDistance ) < ESP;
 		if ( on || previousOn ) {
 			// a corner on the plane goes to the side of the other one
 			if ( !on || !previousOn ) {
@@ -883,6 +884,17 @@ void BinaryVoxelizer::SliceData::AddBoundary( unsigned short y, BoundaryData *ro
 	if ( surfaceCount % 32 <= 0 ) {
 		surfaceTail = block->next = new SliceData::SliceChunk;
 	}
+}
+
+/*
+================
+BinaryVoxelizer::SliceData::CleanUp
+
+Does nothing, and nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x004adeb0
+void BinaryVoxelizer::SliceData::CleanUp() {
 }
 
 /*
@@ -2121,34 +2133,4 @@ int BinaryVoxelizer::GetDataSizes( unsigned int &sliceSize, unsigned int &solidR
 		}
 	}
 	return size;
-}
-
-/*
-================
-BinaryVoxelizer::ClipPoly::CompareMinX
-
-qsort's order for the row's polygons: by their least x
-================
-*/
-// FUNCTION: STBC 0x004b10f0
-int BinaryVoxelizer::ClipPoly::CompareMinX( const void *a, const void *b ) {
-	const ClipPoly *first = (const ClipPoly *)a;
-	const ClipPoly *second = (const ClipPoly *)b;
-	if ( first->minX < second->minX ) {
-		return -1;
-	}
-	if ( first->minX > second->minX ) {
-		return 1;
-	}
-	return 0;
-}
-
-/*
-================
-BinaryVoxelizer::BoundaryData::~BoundaryData
-================
-*/
-// FUNCTION: STBC 0x004b11d0
-BinaryVoxelizer::BoundaryData::~BoundaryData() {
-	delete cellHead;
 }

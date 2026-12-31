@@ -32,11 +32,11 @@
 #include "NiPoint2.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004d2ef0 ??_GTexturedSparksController@@UAEPAXI@Z
-// FUNCTION: STBC 0x004d2f10 ??1TexturedSparksController@@UAE@XZ
+// FUNCTION: STBC 0x004d2ef0 ??_GTexturedSparksController@@UAEPAXI@Z @game/SparkParticleController
+// FUNCTION: STBC 0x004d2f10 ??1TexturedSparksController@@UAE@XZ @game/SparkParticleController
 class TexturedSparksController : public EmitterController {
 public:
-	// FUNCTION: STBC 0x004d2ee0 ?GetRTTI@TexturedSparksController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004d2ee0 ?GetRTTI@TexturedSparksController@@UBEPBVNiRTTI@@XZ @game/SparkParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -55,6 +55,10 @@ public:
 							TexturedSparksController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 
 	static TexturedSparksController *	Create( float lifeTime, float emitLife, float emitFrequency, float emitVelocity, float angleVariance, NiAVObject *emitFrom );
+
+	// the type the target must have (name invented, as BoneStateController's;
+	// not a slot of the vtable here)
+	const NiRTTI *			GetTargetType();
 
 	// the first TexturedSparksController of the target's list (name invented)
 	static TexturedSparksController *	FindController( NiObjectNET *target );

@@ -27,8 +27,8 @@
 #include "NiTriShape.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x80CB90 ??_GNiTriShapeSkinController@@UAEPAXI@Z
-// FUNCTION: STBC 0x80CBB0 ??1NiTriShapeSkinController@@UAE@XZ
+// FUNCTION: STBC 0x80CB90 ??_GNiTriShapeSkinController@@UAEPAXI@Z @netimmerse/NiTriShapeSkinController
+// FUNCTION: STBC 0x80CBB0 ??1NiTriShapeSkinController@@UAE@XZ @netimmerse/NiTriShapeSkinController
 class NiTriShapeSkinController : public NiSkinController {
 public:
 	/*
@@ -39,21 +39,12 @@ public:
 	vtable of its own (0x89A4C0). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x80CD80 ??_GLinkRecord@NiTriShapeSkinController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x80CDA0 ??1LinkRecord@NiTriShapeSkinController@@UAE@XZ
+	// FUNCTION: STBC 0x80CD80 ??_GLinkRecord@NiTriShapeSkinController@@UAEPAXI@Z @netimmerse/NiTriShapeSkinController
+	// FUNCTION: STBC 0x80CDA0 ??1LinkRecord@NiTriShapeSkinController@@UAE@XZ @netimmerse/NiTriShapeSkinController
 	class LinkRecord : public NiSkinController::LinkRecord {
 	};
 
-	// flags, past NiTimeController's
-	enum {
-		UPDATE_NORMALS_POS	= 4		// OnPreDisplay recomputes the target's normals, when it has some (name invented)
-	};
-
-	// whether slot 15 recomputes the normals (name invented; AnimOnly.exe
-	// 0x452270)
-	bool					GetUpdateNormals() const { return GetBit( UPDATE_NORMALS_POS ); }
-
-	// FUNCTION: STBC 0x80CF50 ?GetRTTI@NiTriShapeSkinController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x80CF50 ?GetRTTI@NiTriShapeSkinController@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriShapeSkinController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -65,16 +56,9 @@ public:
 
 	virtual void			Update( float time );
 	virtual void			OnPreDisplay();
-	// FUNCTION: STBC 0x80CF70 ?DisplayComplete@NiTriShapeSkinController@@UAEXXZ
-	virtual void			DisplayComplete() {
-								NiTimeController::DisplayComplete();
-								deformPending = false;
-							}
+	virtual void			DisplayComplete();
 protected:
-	// FUNCTION: STBC 0x80CF90 ?TargetIsRequiredType@NiTriShapeSkinController@@MBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiTriShape, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 	virtual unsigned short	GetMaxVertexCount() const;
 	// a new default object, which NiSkinController::CreateClone fills
@@ -98,5 +82,26 @@ protected:
 };
 
 NiRegisterStream( NiTriShapeSkinController );
+
+/*
+================
+NiTriShapeSkinController::DisplayComplete
+================
+*/
+// FUNCTION: STBC 0x80CF70 ?DisplayComplete@NiTriShapeSkinController@@UAEXXZ @netimmerse/NiTriShapeSkinController
+inline void NiTriShapeSkinController::DisplayComplete() {
+	NiTimeController::DisplayComplete();
+	deformPending = false;
+}
+
+/*
+================
+NiTriShapeSkinController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x80CF90 ?TargetIsRequiredType@NiTriShapeSkinController@@MBE_NXZ @netimmerse/NiTriShapeSkinController
+inline bool NiTriShapeSkinController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiTriShape, target );
+}
 
 #endif /* !__NITRISHAPESKINCONTROLLER_H__ */

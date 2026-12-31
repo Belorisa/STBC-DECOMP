@@ -23,7 +23,7 @@
 
 	BuildBits and the line geometry give their meaning: the grid's cells
 	are cellSize wide and start at boundMin, and boundMax is the grid's
-	far corner (CreateGridLines, 0x4AABE0); cellBits says a cell's lowest
+	far corner (GetVoxelGridVisualRep, 0x4AABE0); cellBits says a cell's lowest
 	corner is inside the model, edgeBits[axis] that the cell's edge from
 	that corner along the axis meets it, faceBits the same for the three
 	faces at that corner.
@@ -78,7 +78,7 @@ struct VoxelSpan {
 	unsigned short		end;
 };
 
-// FUNCTION: STBC 0x004a7b40 ??_GNiBinaryVoxelData@@UAEPAXI@Z
+// FUNCTION: STBC 0x004a7b40 ??_GNiBinaryVoxelData@@UAEPAXI@Z @game/NiBinaryVoxelData
 class NiBinaryVoxelData : public NiObject {
 public:
 	struct VoxelPackedBsp;
@@ -87,7 +87,7 @@ public:
 	struct Slice;
 	struct Dim3;
 
-	// FUNCTION: STBC 0x004ac350 ?GetRTTI@NiBinaryVoxelData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004ac350 ?GetRTTI@NiBinaryVoxelData@@UBEPBVNiRTTI@@XZ @game/NiBinaryVoxelData
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -108,7 +108,7 @@ public:
 	static const NiRTTI		rtti;
 
 	// the grid's corners, and its points along each axis (invented, for
-	// MetaVolumePolygonizer::SetVoxelData)
+	// MetaVolumePolygonizer::SetClippingVolume)
 	void					GetBounds( NiPoint3 &min, NiPoint3 &max ) const { min = boundMin; max = boundMax; }
 	void					GetSize( unsigned short &x, unsigned short &y, unsigned short &z ) const { x = sizeX; y = sizeY; z = sizeZ; }
 	// the grid points along one axis, and whether x, y, z is a cell of the
@@ -224,9 +224,9 @@ public:
 	// whether any part of the quad's two triangles is inside the model
 	bool				IsQuadInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2, const NiPoint3 *point3 );
 	// adds the parts of the polygon inside the model to the list and deletes
-	// the polygon (DamageTool.exe's Clip, 0x404590, takes the list by
-	// reference)
-	void				Clip( ClipedPoly *polygon, NiTList<ClipedPoly *> *inside );
+	// the polygon (DamageTool.exe's Clip( ClipedPoly *,
+	// NiTList<ClipedPoly *> & ) const, 0x404590)
+	void				Clip( ClipedPoly *polygon, NiTList<ClipedPoly *> &inside ) const;
 };
 
 // A node of the solid BSP trees that model the surface inside each surface
@@ -254,7 +254,7 @@ struct NiBinaryVoxelData::VoxelPackedBsp {
 	void				ClipPosNeg( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, VoxelBsp::ClipedPoly **front, VoxelBsp::ClipedPoly **back );
 	// adds the parts of the polygon inside the model to the list and
 	// deletes the polygon
-	void				Clip( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, NiTList<VoxelBsp::ClipedPoly *> *inside );
+	void				Clip( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, NiTList<VoxelBsp::ClipedPoly *> &inside );
 };
 
 // the runs of cells of one row that are inside the model
@@ -399,7 +399,7 @@ The cell's bit in cellBits; false outside the grid. The cells are
 numbered from 1 on each axis.
 ================
 */
-// FUNCTION: STBC 0x004ac360
+// FUNCTION: STBC 0x004ac360 @game/NiBinaryVoxelData
 inline bool NiBinaryVoxelData::TestCellBit( unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
 		// the cell's place counted from 0; these locals, here and in the two tests below, are (invented):
@@ -420,7 +420,7 @@ inline bool NiBinaryVoxelData::TestCellBit( unsigned short x, unsigned short y, 
 NiBinaryVoxelData::TestEdgeBit
 ================
 */
-// FUNCTION: STBC 0x004ac3f0
+// FUNCTION: STBC 0x004ac3f0 @game/NiBinaryVoxelData
 inline bool NiBinaryVoxelData::TestEdgeBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
 		int cellX = x - 1;
@@ -439,7 +439,7 @@ inline bool NiBinaryVoxelData::TestEdgeBit( int array, unsigned short x, unsigne
 NiBinaryVoxelData::TestFaceBit
 ================
 */
-// FUNCTION: STBC 0x004ac490
+// FUNCTION: STBC 0x004ac490 @game/NiBinaryVoxelData
 inline bool NiBinaryVoxelData::TestFaceBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
 		int cellX = x - 1;

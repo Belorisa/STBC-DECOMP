@@ -54,10 +54,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x00441810 ?GetObjType@WarpFlash@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_WARP_FLASH; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00441820 ?IsTypeOf@WarpFlash@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WARP_FLASH ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00441880 ?GetClassName@WarpFlash@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00441880 ?GetClassNameA@WarpFlash@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "WarpFlash"; }
 	// FUNCTION: STBC 0x00441890 ?GetSwigTypeName@WarpFlash@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_WarpFlash"; }
@@ -92,18 +98,5 @@ protected:
 
 	static int		flashCount;				// the next flash's name number (invented name)
 };
-
-/*
-================
-WarpFlash::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441820 ?IsTypeOf@WarpFlash@@UAE_NH@Z @game/UtopiaModule
-inline bool WarpFlash::IsTypeOf( int type ) {
-	if ( type == CT_WARP_FLASH ) {
-		return true;
-	}
-	return ObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__WARPFLASH_H__ */

@@ -33,6 +33,7 @@ class NiStream;
 
 class NiFloatKey {
 public:
+							// FUNCTION: STBC 0x6CC7D0 ??1NiFloatKey@@QAE@XZ @game/TGAnimationEntry
 							~NiFloatKey() {}
 
 	// the interpolation types (Gamebryo lineage names)
@@ -41,9 +42,9 @@ public:
 		LINKEY,
 		BEZKEY,
 		TCBKEY,
-		KEYTYPE4,	// NiKeyType4FloatKey; TODO identity: TCB-laid-out keys that do not interpolate
-		MORPHKEY,	// NiMorphKey (name invented)
-		KEYTYPE6,	// NiKeyType6FloatKey; TODO identity: TCB keys whose value is a morph target index
+		MORPHKEY,	// NiMorphKey, whose keys do not interpolate (name invented, after the class)
+		BARYKEY,	// NiBaryMorphKey (AnimOnly.exe, NiMorphController.cpp line 424)
+		CUBICKEY,	// NiCubicMorphKey (AnimOnly.exe, NiMorphController.cpp lines 242 and 424)
 		NUMKEYTYPES
 	};
 

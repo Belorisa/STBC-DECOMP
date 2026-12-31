@@ -26,6 +26,14 @@
 // FUNCTION: STBC 0x0079df90 ??_GNiColorData@@UAEPAXI@Z @netimmerse/NiColorData
 class NiColorData : public NiObject {
 public:
+	// FUNCTION: STBC 0x79DF80 ?GetRTTI@NiColorData@@UBEPBVNiRTTI@@XZ @netimmerse/NiColorData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// cloning: the object itself, as NiObject's; the class keeps its own
+	// copy (AnimOnly.exe 0x4880D0)
+	NiDeclareClone( NiColorData );
+public:
+
 	/*
 	================
 	NiColorData::LinkRecord
@@ -35,15 +43,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x0079dac0 ??_GLinkRecord@NiColorData@@UAEPAXI@Z @netimmerse/NiColorData
+	// FUNCTION: STBC 0x79DAE0 ??1LinkRecord@NiColorData@@UAE@XZ @netimmerse/NiColorData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x79DF80 ?GetRTTI@NiColorData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning: the object itself, as NiObject's; the class keeps its own
-	// copy (AnimOnly.exe 0x4880D0)
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

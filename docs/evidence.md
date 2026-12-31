@@ -71,7 +71,7 @@ Read this before naming a class, member or function, claiming an identity, or ad
   body: FindDiscWithContents returns `0x115` for a NULL argument, CheckDisc's result is `neg eax; sbb al, al;
   and eax, 3`, and CDCheckWindow::RunCheck has `setne cl`. Evidence only, like the demo: never run, copied or
   committed.
-- **Secret Weapons Over Normandy's PC demo** (Totally Games/LucasArts, 2003; installer `C:\Recomp\swondemo1_0.exe`, SHA-1
+- **Secret Weapons Over Normandy's PC demo** (Totally Games/LucasArts, 2003; installer `swondemo1_0.exe`, no longer on disk, SHA-1
   `e72089d818b59e358cb3421d2142b795b74368d0`; its executable carved from the InstallShield cabinet without running it:
   `C:\Recomp\swon-demo\pe\SWONDemo.exe_3fb55170.bin`, 3,035,136 bytes, built 2003-11-14 from
   `c:\Tesla\Current\Code\Tesla___Win32_Final`, PDB `Tesla_f.pdb` not shipped, no COFF symbols, no RTTI). Built with
@@ -127,8 +127,9 @@ Read this before naming a class, member or function, claiming an identity, or ad
   objects, 143 with code), and an object's `.text` records give the addresses of its code sections, so 2,704 of the
   3,833 named functions fall in a known object. That gives, for the code DamageTool shares with retail, which
   functions one original file held (OBBNode, OBBLeaf and OBBRoot are one object), each object's `_$E` numbers as
-  the original compiler counted them, and the names and signatures of file-local `static` functions, which no other
-  source has (the TGA reader's `GetPixel24( NiFile &, unsigned char *, int )`, the SGI reader's `GetBytePixel`,
+  the original compiler counted them (what the numbers prove about header lists: `docs/levers/statics.md`, "A `_$E` number counts
+  every static data member"), and the names and signatures of file-local `static` functions, which no other
+  source has (`$T` numbers besides, which weigh each object's headers: `docs/levers/statics.md`; the TGA reader's `GetPixel24( NiFile &, unsigned char *, int )`, the SGI reader's `GetBytePixel`,
   `GetWordPixel`, `ProcessNormalRow` and `ProcessRLERow`, the texture manager's `Find*TextureFormatCallback`,
   `D3DDeviceEnumCallback`, `GetNextMipmapLevel`, `EnumZBufferCallback`). `sibling.py objects` reads the grouping. It has no
   line numbers and no `.file` records.
@@ -147,7 +148,15 @@ Read this before naming a class, member or function, claiming an identity, or ad
   pairs 6,008 of its 14,482 functions with retail's (5,394 identical masked) and 23 open functions, of which 6 have a
   call set that differs from ours and take retail's side (NiBezierTriangle::Refine, NiBezierRectangle::Refine,
   NiBezierCylinder::RefineStrip, NiKeyframeManager::Sequence::~Sequence, NiCamera::~NiCamera,
-  NiGeometryData::GetViewerStrings). Nothing further to gain from a lane on it beyond those pairs.
+  NiGeometryData::GetViewerStrings). The pairs leave out what it shows best: its own code calls engine inlines retail never
+  calls, so the setters are expanded there. Find a paired function its code calls next to them (the callers of
+  NiMultiTextureProperty::Map's constructor, 0x1002F450) and read what follows: SetDarkMap (0x1002AC3D), SetGlowMap (0x1002B50A),
+  Map::SetL and SetK, each with its flag (0x1002CDC5, 0x1002D9F5), and SetDecalMap with its count at 0x30 (0x1002B0CE). Its engine is not
+  quite retail's: it has no glow alpha map, so its decal maps start at 4, and its NiTimeController seems 4 bytes shorter (the keyframe data
+  at 0x38, retail's at 0x3C). The plug-in's own functions that call paired engine code (below 0x10048C50) have been read: the functions they
+  prove carry the exporter's address in our headers. What counts: a write or read of a protected member from outside the
+  engine went through a public function; where the lineage no longer has the class in that form (NiTextureModeProperty, NiImage,
+  NiSkinController, the Bezier classes), that the member is protected is assumed. A public member (NiColor, NiPoint3) proves nothing.
 - **Dark Age of Camelot's launch client as a NetImmerse 3.1 sibling** (`sibling.py --build daoc`; the user's own
   disc image, `C:/Recomp/dark age`, `game.dll` extracted beside it, stamp 2001-09-05, linker 6.0). Another studio's
   release build with the same engine version linked in: its strings name NiMain, NiSystem, NiAnimation, NiCollision,
@@ -160,7 +169,11 @@ Read this before naming a class, member or function, claiming an identity, or ad
   keep calls retail expands (UpdateParticles calls `operator=` and `fabs` out of line), so a difference in the call
   set says nothing about retail's source by itself; a helper it calls out of line does show that the helper is a
   function of the source. Pairing is weak on large functions (by neighbour, about 30% alike): read the side-by-side
-  (`sibling.py --build daoc fn <addr>`) before relying on a pair.
+  (`sibling.py --build daoc fn <addr>`) before relying on a pair. Equal functions share one address there (0x50C05F serves three
+  controllers), so an address is not one name: take the class from the callers. Header functions retail never calls stand
+  out of line in it: NiColor's `+`, `/` and product with a colour (0x444CED, 0x444D34, 0x45EBA0), NiMultiTextureProperty's
+  map setters (0x43538A to 0x4353F3), a NiGeometry function that marks the model data changed (0x43948B). A header's copies stand behind their first
+  caller in definition order, which shows the header's own order (NiMaterialProperty's SetChanged behind the colour setters).
 - **Tennis Masters Series as a NetImmerse 3.1 sibling** (`sibling.py --build tms`; the user's own disc image,
   `C:/Recomp/Tenis`, the game program cut out of its InstallShield cabinet into `extracted/tms.exe`, stamp 2001-10-04,
   linker 6.0, with base relocations). Microids' release build with NiMain, NiSystem, NiAnimation, NiCollision,
@@ -172,7 +185,12 @@ Read this before naming a class, member or function, claiming an identity, or ad
   there is the stock engine's own compile, untouched by Totally Games: its shape comes from the engine's source and
   build, not from anything the game added, and the sibling gives no second set of inputs for it (as the exporter).
   A function that pairs and differs is where Totally Games changed the engine, or where the two programs' inlining
-  contexts differ: read the side-by-side (`sibling.py --build tms fn <addr>`).
+  contexts differ: read the side-by-side (`sibling.py --build tms fn <addr>`). Its own code expands engine accessors as the exporter's does
+  (NiImage's preferred format, 0x54CB75).
+- **What none of the three shows** (the exporter, Camelot, Tennis Masters): NiAVObject's GetRotate by angle and SetRotateAboutCenter,
+  NiMultiTextureProperty::Map's SetClampMode, SetFilterMode and SetTextureIndex, most of Gamebryo's other NiColor operators, and
+  whether NiMain.h reads NiPick.h. Objects reached through globals were mostly not followed. The glow alpha map is in none of
+  them: it is Totally Games' addition.
 - **The SDK's TGL exporter** (`C:/Recomp/bcsdk-1.1/Tools/TglWordExport/tgl.dot`, a Word 2000 template, April 2002
   copy; the SDK page `tglexporter.html`). It is the writer of the `.tgl` format `TGLocalizationDatabase::Load` (0x6D17E0)
   reads, in VBA ("Confidential and Proprietary, Copyright 2000 by Totally Games"). The macro text is stored
@@ -197,7 +215,7 @@ Read this before naming a class, member or function, claiming an identity, or ad
     byte-for-byte `hashTable0..3` of `src/game/TGHashString.cpp`. The three sample files of the SDK
     (`Build/Data/TGL/Tutorial/Tutorial.tgl`, `Episode/Episode.tgl`, `Episode/M3Gameflow.tgl`: 1, 1 and 8 strings) read
     with this layout to their last byte and are sorted by `TGHashString`.
-  - Against the source: `TGLocalizationDatabase::ReadHeader`, `ReadBlocks` and `WriteSample` have every field the
+  - Against the source: `TGLocalizationDatabase::ReadHeader`, `LoadBuffers` and `WriteSample` have every field the
     writer has, in its order. The writer's names for them: the magic (WriteSample's `version`), `MajorVersion` and
     `MinorVersion` (WriteSample's `unknown1` and `unknown2`; the header already names them `majorVersion` and
     `minorVersion`), per record `StringName`, `StringData` and `MediaFileName` offsets (`TGLString`'s members, with

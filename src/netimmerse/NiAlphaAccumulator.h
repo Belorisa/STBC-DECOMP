@@ -28,9 +28,15 @@
 #include "NiCamera.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x439220 ??_GNiAlphaAccumulator@@UAEPAXI@Z
+// FUNCTION: STBC 0x439220 ??_GNiAlphaAccumulator@@UAEPAXI@Z @game/UtopiaApp
 class NiAlphaAccumulator : public NiClusterAccumulator {
 public:
+	// FUNCTION: STBC 0x439210 ?GetRTTI@NiAlphaAccumulator@@UBEPBVNiRTTI@@XZ @game/UtopiaApp
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAlphaAccumulator );
+public:
+
 	/*
 	================
 	NiAlphaAccumulator::LinkRecord
@@ -39,16 +45,10 @@ public:
 	of its own (0x89911C). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7EBE20 ??_GLinkRecord@NiAlphaAccumulator@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7EBE40 ??1LinkRecord@NiAlphaAccumulator@@UAE@XZ
+	// FUNCTION: STBC 0x7EBE20 ??_GLinkRecord@NiAlphaAccumulator@@UAEPAXI@Z @netimmerse/NiAlphaAccumulator
+	// FUNCTION: STBC 0x7EBE40 ??1LinkRecord@NiAlphaAccumulator@@UAE@XZ @netimmerse/NiAlphaAccumulator
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x439210 ?GetRTTI@NiAlphaAccumulator@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -57,15 +57,15 @@ public:
 	virtual void			SaveBinary( NiStream &stream );
 	virtual bool			IsEqual( NiObject *object );
 
-	// FUNCTION: STBC 0x439240 ??1NiAlphaAccumulator@@UAE@XZ
+	// FUNCTION: STBC 0x439240 ??1NiAlphaAccumulator@@UAE@XZ @game/UtopiaApp
 	virtual					~NiAlphaAccumulator() {}
 
 	virtual bool			RegisterObject( NiAVObject *geometry );
 
 							NiAlphaAccumulator() { observeNoSortHint = true; }
 
-	void					SetObserveNoSortHint( bool observe ) { observeNoSortHint = observe; }
-	bool					GetObserveNoSortHint() const { return observeNoSortHint; }
+	void					SetObserveNoSortHint( bool observe );
+	bool					GetObserveNoSortHint() const;
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -74,12 +74,28 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiAlphaAccumulator *dest );
-
 	bool					observeNoSortHint;	// honour the alpha property's no-sorter bit
 };
 
 NiRegisterStream( NiAlphaAccumulator );
+
+/*
+================
+NiAlphaAccumulator::SetObserveNoSortHint
+================
+*/
+inline void NiAlphaAccumulator::SetObserveNoSortHint( bool observe ) {
+	observeNoSortHint = observe;
+}
+
+/*
+================
+NiAlphaAccumulator::GetObserveNoSortHint
+================
+*/
+inline bool NiAlphaAccumulator::GetObserveNoSortHint() const {
+	return observeNoSortHint;
+}
 
 // for the inline below only: retail registers NiAlphaProperty after this class
 #include "NiAlphaProperty.h"
@@ -91,7 +107,7 @@ NiAlphaAccumulator::RegisterObject
 Takes the geometry when the renderer draws it alpha blended.
 ================
 */
-// FUNCTION: STBC 0x439290 ?RegisterObject@NiAlphaAccumulator@@UAE_NPAVNiAVObject@@@Z
+// FUNCTION: STBC 0x439290 ?RegisterObject@NiAlphaAccumulator@@UAE_NPAVNiAVObject@@@Z @game/UtopiaApp
 inline bool NiAlphaAccumulator::RegisterObject( NiAVObject *geometry ) {
 	NiAlphaProperty *alpha = camera->GetRenderer()->GetPropertyState()->GetAlpha();
 	if ( !alpha || !alpha->GetAlphaBlending() ) {

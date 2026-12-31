@@ -38,7 +38,7 @@ class STStylizedWindow;
 #define CT_ST_MISSION_LOG		0x80F8
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00528ad0 ??_GSTMissionLog@@UAEPAXI@Z
+// FUNCTION: STBC 0x00528ad0 ??_GSTMissionLog@@UAEPAXI@Z @game/STMissionLog
 class STMissionLog : public TGPane {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -48,20 +48,26 @@ public:
 	virtual			~STMissionLog( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00528a20 ?GetObjType@STMissionLog@@UAEHXZ
+	// FUNCTION: STBC 0x00528a20 ?GetObjType@STMissionLog@@UAEHXZ @game/STMissionLog
 	virtual int		GetObjType( void ) { return CT_ST_MISSION_LOG; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00528a30 ?IsTypeOf@STMissionLog@@UAE_NH@Z @game/STMissionLog
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_MISSION_LOG ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00528a90 ?GetClassName@STMissionLog@@UAEPADXZ
+	// FUNCTION: STBC 0x00528a90 ?GetClassNameA@STMissionLog@@UAEPADXZ @game/STMissionLog
 	virtual char *	GetClassName( void ) { return "STMissionLog"; }
-	// FUNCTION: STBC 0x00528aa0 ?GetSwigTypeName@STMissionLog@@UAEPADXZ
+	// FUNCTION: STBC 0x00528aa0 ?GetSwigTypeName@STMissionLog@@UAEPADXZ @game/STMissionLog
 	virtual char *	GetSwigTypeName( void ) { return "_p_STMissionLog"; }
-	// FUNCTION: STBC 0x00528ab0 ?GetPythonClassName@STMissionLog@@UAEPADXZ
+	// FUNCTION: STBC 0x00528ab0 ?GetPythonClassName@STMissionLog@@UAEPADXZ @game/STMissionLog
 	virtual char *	GetPythonClassName( void ) { return "STMissionLogPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00528ac0 ?GetClassHandlers@STMissionLog@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00528ac0 ?GetClassHandlers@STMissionLog@@UAEPAVTGEventHandlerTable@@XZ @game/STMissionLog
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject: showing the log hides the subtitles and pauses the game.
@@ -98,18 +104,5 @@ protected:
 
 	static STMissionLog *	missionLog;		// set by the constructor; invented name
 };
-
-/*
-================
-STMissionLog::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00528a30 ?IsTypeOf@STMissionLog@@UAE_NH@Z
-inline bool STMissionLog::IsTypeOf( int type ) {
-	if ( type == CT_ST_MISSION_LOG ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STMISSIONLOG_H__ */

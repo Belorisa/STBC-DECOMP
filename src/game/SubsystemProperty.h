@@ -25,6 +25,7 @@
 #include "TGModelProperty.h"
 #include "NiPoint2.h"
 #include "TGPoint3.h"
+#include "TGStream.h"
 
 class NiAVObject;
 class NiNode;
@@ -32,7 +33,7 @@ class NiNode;
 // The type SubsystemProperty::Cast (0x6923F0) checks.
 #define CT_SUBSYSTEM_PROPERTY		0x812B
 
-// FUNCTION: STBC 0x00692650 ??_GSubsystemProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00692650 ??_GSubsystemProperty@@UAEPAXI@Z @game/SubsystemProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class SubsystemProperty : public TGModelProperty {
 public:
@@ -40,20 +41,47 @@ public:
 	virtual			~SubsystemProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x006924e0 ?GetObjType@SubsystemProperty@@UAEHXZ
+	// FUNCTION: STBC 0x006924e0 ?GetObjType@SubsystemProperty@@UAEHXZ @game/SubsystemProperty
 	virtual int		GetObjType( void ) { return CT_SUBSYSTEM_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006924f0 ?IsTypeOf@SubsystemProperty@@UAE_NH@Z @game/SubsystemProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SUBSYSTEM_PROPERTY ) {
+			return true;
+		}
+		return TGModelProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00692520 ?GetClassName@SubsystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00692520 ?GetClassNameA@SubsystemProperty@@UAEPADXZ @game/SubsystemProperty
 	virtual char *	GetClassName( void ) { return "SubsystemProperty"; }
-	// FUNCTION: STBC 0x00692530 ?GetSwigTypeName@SubsystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00692530 ?GetSwigTypeName@SubsystemProperty@@UAEPADXZ @game/SubsystemProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_SubsystemProperty"; }
-	// FUNCTION: STBC 0x00692540 ?GetPythonClassName@SubsystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00692540 ?GetPythonClassName@SubsystemProperty@@UAEPADXZ @game/SubsystemProperty
 	virtual char *	GetPythonClassName( void ) { return "SubsystemPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.SubsystemProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00692550 ?WriteScript@SubsystemProperty@@UAEXPAVTGStream@@@Z @game/SubsystemProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.SubsystemProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -73,13 +101,13 @@ public:
 	// FUNCTION: STBC 0x0063ae20 ?GetPositionTG@SubsystemProperty@@QAE?AVTGPoint3@@XZ @game/AppWrap
 	TGPoint3		GetPositionTG( void ) { return position; }
 	// The copy kept out of line in the class's unit (Copy calls it).
-	// FUNCTION: STBC 0x006927a0 ?SetPosition@SubsystemProperty@@QAEXVNiPoint3@@@Z
+	// FUNCTION: STBC 0x006927a0 ?SetPosition@SubsystemProperty@@QAEXVNiPoint3@@@Z @game/SubsystemProperty
 	void			SetPosition( NiPoint3 position_ ) { position = position_; }
 	NiPoint2		GetPosition2D( void ) { return position2D; }
 	void			GetPosition2D( float *x, float *y ) { *x = position2D.x; *y = position2D.y; }
 	void			SetPosition( float x, float y, float z ) { position = NiPoint3( x, y, z ); }
 	void			SetPosition2D( float x, float y ) { position2D = NiPoint2( x, y ); }
-	// FUNCTION: STBC 0x006927c0 ?SetPosition2D@SubsystemProperty@@QAEXVNiPoint2@@@Z
+	// FUNCTION: STBC 0x006927c0 ?SetPosition2D@SubsystemProperty@@QAEXVNiPoint2@@@Z @game/SubsystemProperty
 	void			SetPosition2D( NiPoint2 position ) { position2D = position; }
 	float			GetRepairComplexity( void ) { return repairComplexity; }
 	void			SetRepairComplexity( float complexity ) { repairComplexity = complexity; }
@@ -108,18 +136,5 @@ protected:
 	float			disabledPercentage;	// 0x40 the condition percentage below which the subsystem is disabled
 	float			radius;				// 0x44
 };
-
-/*
-================
-SubsystemProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006924f0
-inline bool SubsystemProperty::IsTypeOf( int type ) {
-	if ( type == CT_SUBSYSTEM_PROPERTY ) {
-		return true;
-	}
-	return TGModelProperty::IsTypeOf( type );
-}
 
 #endif /* !__SUBSYSTEMPROPERTY_H__ */

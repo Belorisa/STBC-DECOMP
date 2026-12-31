@@ -8,8 +8,8 @@
 #include "NiAVObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b6b00 _$E112
-// FUNCTION: STBC 0x007b6b20 _$E111
+// FUNCTION: STBC 0x007b6b00 _$E115
+// FUNCTION: STBC 0x007b6b20 _$E114
 // FUNCTION: STBC 0x007b6a80 _$E17
 // FUNCTION: STBC 0x007b6a90 _$E14
 // FUNCTION: STBC 0x007b6aa0 _$E16
@@ -20,27 +20,27 @@
 // FUNCTION: STBC 0x007b6af0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b6b30 _$E53
-// FUNCTION: STBC 0x007b6b40 _$E52
-// FUNCTION: STBC 0x007b6b50 _$E57
-// FUNCTION: STBC 0x007b6b60 _$E56
-// FUNCTION: STBC 0x007b6b70 _$E61
-// FUNCTION: STBC 0x007b6b80 _$E60
-// FUNCTION: STBC 0x007b6b90 _$E65
-// FUNCTION: STBC 0x007b6ba0 _$E64
-// FUNCTION: STBC 0x007b6bb0 _$E69
-// FUNCTION: STBC 0x007b6bc0 _$E68
-// FUNCTION: STBC 0x007b6bd0 _$E91
-// FUNCTION: STBC 0x007b6be0 _$E90
-// FUNCTION: STBC 0x007b6bf0 _$E95
-// FUNCTION: STBC 0x007b6c00 _$E94
-// FUNCTION: STBC 0x007b6c70 _$E99
-// FUNCTION: STBC 0x007b6c80 _$E98
+// FUNCTION: STBC 0x007b6b30 _$E56
+// FUNCTION: STBC 0x007b6b40 _$E55
+// FUNCTION: STBC 0x007b6b50 _$E60
+// FUNCTION: STBC 0x007b6b60 _$E59
+// FUNCTION: STBC 0x007b6b70 _$E80
+// FUNCTION: STBC 0x007b6b80 _$E79
+// FUNCTION: STBC 0x007b6b90 _$E84
+// FUNCTION: STBC 0x007b6ba0 _$E83
+// FUNCTION: STBC 0x007b6bb0 _$E88
+// FUNCTION: STBC 0x007b6bc0 _$E87
+// FUNCTION: STBC 0x007b6bd0 _$E94
+// FUNCTION: STBC 0x007b6be0 _$E93
+// FUNCTION: STBC 0x007b6bf0 _$E98
+// FUNCTION: STBC 0x007b6c00 _$E97
+// FUNCTION: STBC 0x007b6c70 _$E102
+// FUNCTION: STBC 0x007b6c80 _$E101
 
-// FUNCTION: STBC 0x007b62a0 _$E105
-// FUNCTION: STBC 0x007b62b0 _$E101
-// FUNCTION: STBC 0x007b62d0 _$E104
-// FUNCTION: STBC 0x007b62e0 _$E102
+// FUNCTION: STBC 0x007b62a0 _$E108
+// FUNCTION: STBC 0x007b62b0 _$E104
+// FUNCTION: STBC 0x007b62d0 _$E107
+// FUNCTION: STBC 0x007b62e0 _$E105
 // DATA: STBC 0x9A0890 ?rtti@NiVisController@@2VNiRTTI@@B
 const NiRTTI NiVisController::rtti( "NiVisController", &NiTimeController::rtti );
 
@@ -278,16 +278,4 @@ NiVisController::GetViewerStrings
 void NiVisController::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiTimeController::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiVisController::TargetIsRequiredType
-
-The target must be an NiAVObject.
-================
-*/
-// FUNCTION: STBC 0x7B6C90
-bool NiVisController::TargetIsRequiredType() const {
-	return NiIsKindOf( NiAVObject, target );
 }

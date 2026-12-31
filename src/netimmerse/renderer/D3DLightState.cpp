@@ -10,30 +10,31 @@
 #include "NiVertexColorProperty.h"
 #include "NiAmbientLight.h"
 #include "NiDirectionalLight.h"
+// its two static members stand ahead of NiPointLight's registration in DamageTool.exe
+#include "NiDynamicEffectState.h"
 #include "NiSpotLight.h"
 #include "NiMath.h"
 #include "NiLight.h"
 #include "NiPointer.h"
-#include "NiDynamicEffectState.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d1f10 _$E53
-// FUNCTION: STBC 0x007d1f20 _$E57
-// FUNCTION: STBC 0x007d1f30 _$E61
-// FUNCTION: STBC 0x007d1f40 _$E65
-// FUNCTION: STBC 0x007d1f50 _$E69
-// FUNCTION: STBC 0x007d1f60 _$E74
-// FUNCTION: STBC 0x007d1f70 _$E79
-// FUNCTION: STBC 0x007d1f80 _$E105
-// FUNCTION: STBC 0x007d1f90 _$E110
-// FUNCTION: STBC 0x007d1fa0 _$E114
-// FUNCTION: STBC 0x007d1fb0 _$E118
-// FUNCTION: STBC 0x007d1fc0 _$E122
-// FUNCTION: STBC 0x007d1fd0 _$E126
-// FUNCTION: STBC 0x007d1fe0 _$E130
+// FUNCTION: STBC 0x007d1f10 _$E56
+// FUNCTION: STBC 0x007d1f20 _$E60
+// FUNCTION: STBC 0x007d1f30 _$E64
+// FUNCTION: STBC 0x007d1f40 _$E68
+// FUNCTION: STBC 0x007d1f50 _$E72
+// FUNCTION: STBC 0x007d1f60 _$E77
+// FUNCTION: STBC 0x007d1f70 _$E82
+// FUNCTION: STBC 0x007d1f80 _$E104
+// FUNCTION: STBC 0x007d1f90 _$E109
+// FUNCTION: STBC 0x007d1fa0 _$E117
+// FUNCTION: STBC 0x007d1fb0 _$E121
+// FUNCTION: STBC 0x007d1fc0 _$E125
+// FUNCTION: STBC 0x007d1fd0 _$E131
+// FUNCTION: STBC 0x007d1fe0 _$E135
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d1ef0 _$E141
+// FUNCTION: STBC 0x007d1ef0 _$E145
 // FUNCTION: STBC 0x007d1df0 _$E17
 // FUNCTION: STBC 0x007d1e10 _$E15
 // FUNCTION: STBC 0x007d1e20 _$E23

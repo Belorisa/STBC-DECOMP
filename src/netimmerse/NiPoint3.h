@@ -17,6 +17,7 @@
 
 #include <math.h>
 #include "NiMath.h"
+#include "NiStream.h"
 
 class NiStream;
 
@@ -28,14 +29,13 @@ public:
 
 					NiPoint3() {}
 					NiPoint3( float x_, float y_, float z_ );
-	// FUNCTION: STBC 0x00423480 ??0NiPoint3@@QAE@ABV0@@Z @game/TorpedoTube
+	// FUNCTION: STBC 0x00423480 ??0NiPoint3@@QAE@ABV0@@Z @game/CameraMode
 					NiPoint3( const NiPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
 
 	// Gamebryo 1.1.2: NiPoint3::operator[] (the components by index)
 	float &			operator[]( int i ) const { const float *base = &x; return (float &)base[i]; }
 
-	// FUNCTION: STBC 0x00414560 ??4NiPoint3@@QAEAAV0@ABV0@@Z @netimmerse/NiBound
-	NiPoint3 &		operator=( const NiPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; return *this; }
+	NiPoint3 &		operator=( const NiPoint3 &pt );
 
 	// bool, as Gamebryo 1.1.2 declares them: ShipSubsystem::UpdateDamagePoint tests
 	// the out-of-line operator=='s result with test al, al.
@@ -95,11 +95,19 @@ NiPoint3 inlines
 Defined after the class, as Gamebryo 1.1.2's NiPoint3.inl.
 ================
 */
-// FUNCTION: STBC 0x00414540 ??0NiPoint3@@QAE@MMM@Z @netimmerse/NiBound
+// FUNCTION: STBC 0x00414540 ??0NiPoint3@@QAE@MMM@Z @game/SetClass
 inline NiPoint3::NiPoint3( float x_, float y_, float z_ ) {
 	x = x_;
 	y = y_;
 	z = z_;
+}
+
+// FUNCTION: STBC 0x00414560 ??4NiPoint3@@QAEAAV0@ABV0@@Z @game/SetClass
+inline NiPoint3 &NiPoint3::operator=( const NiPoint3 &pt ) {
+	x = pt.x;
+	y = pt.y;
+	z = pt.z;
+	return *this;
 }
 
 // FUNCTION: STBC 0x0056ce70 ??8NiPoint3@@QBE_NABV0@@Z @game/ShipSubsystem
@@ -107,12 +115,12 @@ inline bool NiPoint3::operator==( const NiPoint3 &pt ) const {
 	return x == pt.x && y == pt.y && z == pt.z;
 }
 
-// FUNCTION: STBC 0x00426c30 ??HNiPoint3@@QBE?AV0@ABV0@@Z @netimmerse/NiBound
+// FUNCTION: STBC 0x00426c30 ??HNiPoint3@@QBE?AV0@ABV0@@Z @game/CameraMode
 inline NiPoint3 NiPoint3::operator+( const NiPoint3 &pt ) const {
 	return NiPoint3( x + pt.x, y + pt.y, z + pt.z );
 }
 
-// FUNCTION: STBC 0x004695f0 ??GNiPoint3@@QBE?AV0@ABV0@@Z @netimmerse/NiTCBPosKey
+// FUNCTION: STBC 0x004695f0 ??GNiPoint3@@QBE?AV0@ABV0@@Z @game/OBBRoot
 inline NiPoint3 NiPoint3::operator-( const NiPoint3 &pt ) const {
 	return NiPoint3( x - pt.x, y - pt.y, z - pt.z );
 }
@@ -123,7 +131,7 @@ inline float NiPoint3::operator*( const NiPoint3 &pt ) const {
 	return x * pt.x + y * pt.y + z * pt.z;
 }
 
-// FUNCTION: STBC 0x0041cbd0 ??DNiPoint3@@QBE?AV0@M@Z @netimmerse/NiOBBLeaf
+// FUNCTION: STBC 0x0041cbd0 ??DNiPoint3@@QBE?AV0@M@Z @game/AsteroidTile
 inline NiPoint3 NiPoint3::operator*( float scalar ) const {
 	return NiPoint3( scalar * x, scalar * y, scalar * z );
 }
@@ -139,7 +147,7 @@ inline NiPoint3 NiPoint3::operator-() const {
 	return NiPoint3( -x, -y, -z );
 }
 
-// FUNCTION: STBC 0x004234a0 ??D@YA?AVNiPoint3@@MABV0@@Z @netimmerse/NiBound
+// FUNCTION: STBC 0x004234a0 ??D@YA?AVNiPoint3@@MABV0@@Z @game/CameraMode
 inline NiPoint3 operator*( float scalar, const NiPoint3 &pt ) {
 	return NiPoint3( scalar * pt.x, scalar * pt.y, scalar * pt.z );
 }
@@ -152,7 +160,7 @@ inline NiPoint3 &NiPoint3::operator+=( const NiPoint3 &pt ) {
 	return *this;
 }
 
-// FUNCTION: STBC 0x00423500 ??ZNiPoint3@@QAEAAV0@ABV0@@Z @game/AnimatedTriShapeParticles
+// FUNCTION: STBC 0x00423500 ??ZNiPoint3@@QAEAAV0@ABV0@@Z @game/CameraMode
 inline NiPoint3 &NiPoint3::operator-=( const NiPoint3 &pt ) {
 	x -= pt.x;
 	y -= pt.y;
@@ -176,7 +184,7 @@ inline NiPoint3 &NiPoint3::operator/=( float scalar ) {
 	return *this;
 }
 
-// FUNCTION: STBC 0x004145b0 ?Length@NiPoint3@@QBEMXZ @netimmerse/NiBound
+// FUNCTION: STBC 0x004145b0 ?Length@NiPoint3@@QBEMXZ @game/SetClass
 inline float NiPoint3::Length() const {
 	return NiSqrt( x * x + y * y + z * z );
 }
@@ -186,7 +194,7 @@ inline float NiPoint3::SqrLength() const {
 	return x * x + y * y + z * z;
 }
 
-// FUNCTION: STBC 0x00428160 ?Dot@NiPoint3@@QBEMABV1@@Z @netimmerse/NiTriIntersect
+// FUNCTION: STBC 0x00428160 ?Dot@NiPoint3@@QBEMABV1@@Z @game/CameraMode
 inline float NiPoint3::Dot( const NiPoint3 &pt ) const {
 	return x * pt.x + y * pt.y + z * pt.z;
 }
@@ -204,7 +212,7 @@ TGPoint3::GetRandomUnitVector (0x45E7B0). Length goes through NiSqrt, as
 Gamebryo 1.1.2 writes it.
 ================
 */
-// FUNCTION: STBC 0x00423560 ?Unitize@NiPoint3@@QAEMXZ @game/PulseWeapon
+// FUNCTION: STBC 0x00423560 ?Unitize@NiPoint3@@QAEMXZ @game/CameraMode
 inline float NiPoint3::Unitize() {
 	float length = Length();
 	if ( length > 1e-06f ) {

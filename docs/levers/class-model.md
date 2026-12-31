@@ -73,7 +73,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **A vtable pointer followed by a double pads the first member to 8:** retail's members at 0x08 and 0x10 with nothing
   stored at 0x04 mean no member there (TimeSliceProcess's `double delay`).
 - **A key type's RegisterLoader filling table index 6** means the tables have 7 entries; check the table size before
-  treating a register as an overrun (NiKeyType6FloatKey).
+  treating a register as an overrun (NiCubicMorphKey).
 - **VC6 rejecting `delete p[i][j][k]`** on a `T ***` means one pointer level is missing from the declared type.
 - **A by-value class argument filled through an out-of-line 16-byte copy** proves the parameter is an object, not four
   floats: `TGColorA( NiColorA )` at 0x5AF390 is byte-identical to NiColorA's four-float constructor; only the caller
@@ -109,6 +109,11 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   NiAppWindow::CreateMainWindow closed when `GetWindowStyle()` and `GetWindowCaption()` (Gamebryo 1.1.2,
   NiAppWindow.inl, with the lineage's const-ness) replaced the member reads at AdjustWindowRect and both
   CreateWindowEx calls; the residue had read as schedule and registers.
+  Gamebryo renamed some of 3.1's classes, so a search by class name misses them: NiMultiTextureProperty is NiTexturingProperty, NiRawImageData is
+  NiPixelData, NiImage is NiSourceTexture and NiTexture.
+- **An accessor of ours that takes an index the callers always write as a constant is several named ones:** SetMap( index, map ) and
+  RemoveMap( index ) stood for NiMultiTextureProperty's SetGlossMap, SetDetailMap and SetGlowAlphaMap (expanded in 0x45C8D0, 0x58DB00 and 0x45C290), and
+  removing was the setter given NULL (0x45CD20). The lineage names them.
 - **A copy constructor that copies byte flags all through `al`** copies them through the class's own setter and
   getter pairs, `SetSFX( original->IsSFX() ); SetLooping( original->GetLooping() );`; the setters are also the inline
   sites after the list insertion that keep a nested constructor out of line (TGSound::TGSound, both constructors).
@@ -287,6 +292,10 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   non-inline member defined in that .cpp, not a header inline (SimpleFeatureCollector::PushVert / PushTri).
 - **A retail function that nothing calls has external linkage:** VC6 drops an unreferenced `static` function, so
   the dead helper is a plain free function (CharacterClass.cpp's texture-property walker 0x66D830).
+- **An unreferenced function of a few bytes is identified by its neighbours, since its bytes fit anything:** the function
+  before it and its twin in another class (the empty pair behind TractorBeamProjector's StopFiring is PhaserBank's), then DamageTool's
+  symbols for the same place (MetaSurfacePolygonizer::UnhideTris, behind PointInHole). A `ret N` gives the size of the
+  arguments and nothing else. Without a neighbour that explains it, it stays unwritten: an exact `ret` proves no name and no class.
 - **Header math helpers seen whole inside SWIG wrappers** are inline statics of a utility class named by the SWIG
   strings (TGModelUtils, TGGeomUtils); where chained inline members stay a call, spell the whole body as one
   expression (LocalToLocalUnitVector).
@@ -309,11 +318,11 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 
 ### The class model: headers and pragmas
 
-- **Windows headers.** When the bytes need a real system type as a member ( `in_addr`, `WSADATA`), include the header
-  and `#undef GetClassName`, `GetObject` and `PlaySound` after it, as TGApplication.h does; otherwise forward-declare
-  (TGWinsockNetwork). Never include `<windows.h>` in game headers: its PlaySound macro breaks AppWrap. winbase.h's
-  `GetCurrentTime()` macro renames an accessor of that name to `GetTickCount`: `#undef GetCurrentTime` after
-  `<windows.h>` (NiApplication). A unit that reaches `<windows.h>` through a third-party header renames
+- **Windows headers.** NiSystem.h reads the whole `<windows.h>` and the engine's containers read NiSystem.h, so the framework and the
+  game see it ahead of their first class. Its macros rename methods alike everywhere (GetClassName compiles as GetClassNameA, GetObject
+  as GetObjectA, PlaySound as PlaySoundA, NiApplication's GetCurrentTime as GetTickCount): the source keeps the plain name, the
+  annotation carries the compiled one, and no `#undef` is needed. A header that declares such a method must come behind it, or an
+  override becomes a slot of its own. A unit that reaches `<windows.h>` through a third-party header renames
   `GetClassName`/`GetMessage` methods: an extra vtable slot (R13) or a broken call elsewhere; keep the SDK header out
   of shared game headers and include it last in the `.cpp` (GameSpy). Include the renderer (Windows/D3D) headers after
   the game headers: with `Glow.h` (NiDirect3D.h) first in SetClass.cpp every `ObjectClass` virtual call shifted by 4,
@@ -342,11 +351,11 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   not (TorpedoTube::CreateTorpedo, CreateNetTorpedo, PulseWeapon::CreatePulse, CreateNetPulse). The state
   numbers and their stores record which destructible objects exist, in what order and scope: compare them
   (`tools/ehcompare.py --addr`, `behave.py`'s per-call EH states) before reading such a function as a register wall.
-- **A difference in the NUMBER of unwind states is usually an inline boundary, not a source object.** The nine
-  open functions whose state count differs from retail's (`tools/ehcompare.py`) each traced to a constructor or
+- **A difference in the NUMBER of unwind states is usually an inline boundary, not a source object.** Nine
+  functions whose state count differed from retail's (`tools/ehcompare.py`) each traced to a constructor or
   helper one side expands and the other calls (NiProperty's base states, NiZBufferProperty's constructor, an
   AddPoint's `new`), or to the unit's build mode (the AtmosphereShockWave, AtmosphereStreaks and MotionBlurPass
-  constructors *(open)*). What does show a source object is the state TREE: a state stored as a dword with parent
+  constructors). What does show a source object is the state TREE: a state stored as a dword with parent
   -1 between two calls that each take `&TGPoint3` means two temporaries, each of its own call
   (`tube->SetDirection( &TGPoint3( direction ) )`), where two named locals in one scope nest the second state
   under the first (ShipClass::SetupProperty *(open)*). `ehcompare --addr` misreads retail's funclet targets once the

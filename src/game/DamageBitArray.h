@@ -38,7 +38,7 @@ struct DamageBitArray {
 								bits = NULL;
 							}
 						}
-						// FUNCTION: STBC 0x004bb2a0 ??1DamageBitArray@@QAE@XZ @game/DamagePolygonizer
+						// FUNCTION: STBC 0x004bb2a0 ??1DamageBitArray@@QAE@XZ @game/VisibleDamageBuilder
 						~DamageBitArray() { delete [] bits; }
 
 	unsigned int		GetByteCount( unsigned int bitCount ) const { return ( bitCount >> 3 ) + ( ( bitCount & 7 ) > 0 ); }
@@ -47,7 +47,7 @@ struct DamageBitArray {
 	// Each bit operation takes the byte index before the mask: retail copies
 	// the index for the shift and consumes the original in the mask (the
 	// inline copies in 0x4B48C0, 0x4B4660, 0x4B45E0, 0x4C4D70)
-	// FUNCTION: STBC 0x004bb2f0 ?IsSet@DamageBitArray@@QBE_NI@Z @game/DamagePolygonizer
+	// FUNCTION: STBC 0x004bb2f0 ?IsSet@DamageBitArray@@QBE_NI@Z @game/VisibleDamageBuilder
 	bool				IsSet( unsigned int index ) const {
 							unsigned int byteIndex = index >> 3;
 							unsigned char mask = 1 << ( index & 7 );

@@ -37,12 +37,6 @@
 
 #include "NiApplication.h"
 
-// NiApplication.h brings in <windows.h>, whose ANSI/wide macros would rename
-// the game's own methods of the same names.
-#undef GetClassName
-#undef GetObject
-#undef PlaySound
-
 // the pause state: Pause asks, OnIdle carries it out at the next frame
 enum pauseState_t {
 	PAUSE_STATE_RUNNING,			// not paused
@@ -51,7 +45,7 @@ enum pauseState_t {
 	PAUSE_STATE_RESUMING			// running again at the next frame
 };
 
-// FUNCTION: STBC 0x006CDAF0 ??_GTGApplication@@UAEPAXI@Z
+// FUNCTION: STBC 0x006CDAF0 ??_GTGApplication@@UAEPAXI@Z @game/TGApplication
 class TGApplication : public NiApplication {
 public:
 							TGApplication( const char *caption, unsigned int width, unsigned int height,
@@ -76,7 +70,9 @@ public:
 	// FUNCTION: STBC 0x00439af0 ?OnPause@TGApplication@@UAEXXZ @game/UtopiaApp
 	virtual void			OnPause() {}
 	// the pause has ended
-	virtual void			OnUnpause();
+	// The pause has ended; nothing to do here.
+	// FUNCTION: STBC 0x006cdae0 ?OnUnpause@TGApplication@@UAEXXZ @game/TGApplication
+	virtual void			OnUnpause() {}
 	// a wheel step from OnDefault's WM_MOUSEWHEEL (name invented)
 	virtual bool			OnMouseWheel( int delta, unsigned int modifiers );
 
@@ -96,6 +92,11 @@ public:
 	// Looks for the file on each CD-ROM drive: the letter of the drive that
 	// has it, or 0 (UtopiaModule_CDCheck calls it on the application).
 	char					CDCheck( char *file );
+
+	// VTune's sampling, off and on (names invented, after the library's
+	// VtPauseSampling and VtResumeSampling)
+	void					PauseSampling( void );
+	void					ResumeSampling( void );
 
 protected:
 	bool					NonClientToClient( int &x, int &y );

@@ -41,9 +41,12 @@
 #define TGTRACE_ALL_OUTPUTS		0x10		// both the debugger's log and the log file
 #define TGTRACE_RAW				0x20		// the format is taken as it is
 
-// The message types the callers pass (invented names).
-#define TGTRACE_TYPE_MODEL		0x08		// TGModelContainer
-#define TGTRACE_TYPE_UI			0x20		// TGUIObject::Print
+// The message types the callers pass. TGANIMATION and TGUI are SWON's names
+// for the bits: Tesla_pt.exe 0xCEDA82 (TGTrace.cpp) labels each message with the
+// names of its type's bits from a table, "TGANIMATION" for bit 3 and "TGUI" for
+// bit 5.
+#define TGANIMATION				0x08		// TGModelContainer
+#define TGUI					0x20		// TGUIObject::Print
 #define TGTRACE_TYPE_DEBUG		0x40		// the debug dumps TGTRACE sends (invented)
 
 // A trace message in a debug build; nothing at all in the release build
@@ -69,14 +72,14 @@
 // the call sites does too, one inline level short. The assignment from text
 // is the derived class's own operator= (VC6 rejects a qualified call of
 // basic_string's operator= here: C2352).
-// FUNCTION: STBC 0x00720b50 ??1TGTraceFileName@@QAE@XZ
+// FUNCTION: STBC 0x00720b50 ??1TGTraceFileName@@QAE@XZ @game/TGTrace
 class TGTraceFileName : public std::string {
 public:
 	TGTraceFileName &	operator=( const char *text ) { assign( text ); return *this; }
 };
 
 // The trace options, read once.
-// FUNCTION: STBC 0x007209c0 ??_GTGTraceOptions@@UAEPAXI@Z
+// FUNCTION: STBC 0x007209c0 ??_GTGTraceOptions@@UAEPAXI@Z @game/TGTrace
 class TGTraceOptions {
 public:
 					TGTraceOptions( void );

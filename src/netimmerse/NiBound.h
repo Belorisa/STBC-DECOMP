@@ -17,12 +17,12 @@
 #ifndef __NIBOUND_H__
 #define __NIBOUND_H__
 
-#include "NiPlane.h"
 #include "NiPoint3.h"
 
 template <class T> class NiTArray;
 
 class NiMatrix3;
+class NiPlane;		// declared, not included: Gamebryo 1.1.2's NiBound.h includes NiPoint3.h only
 class NiStream;
 
 // FUNCTION: STBC 0x804AE0 ??_ENiBound@@QAEPAXI@Z @netimmerse/NiSkinController

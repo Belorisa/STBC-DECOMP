@@ -56,9 +56,9 @@ class TGStream;
 #define ET_TORPEDO_START_HOMING	0x800086
 
 // The adjustor thunks of WeaponPayload's vtable in a Torpedo:
-// FUNCTION: STBC 0x0057adb0 ?Serialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
-// FUNCTION: STBC 0x0057adc0 ?UnSerialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
-// FUNCTION: STBC 0x0057add0 ??_ETorpedo@@WBAI@AEPAXI@Z
+// FUNCTION: STBC 0x0057adb0 ?Serialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z @game/Torpedo
+// FUNCTION: STBC 0x0057adc0 ?UnSerialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z @game/Torpedo
+// FUNCTION: STBC 0x0057add0 ??_ETorpedo@@WBAI@AEPAXI@Z @game/Torpedo
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class Torpedo : public PhysicsObjectClass, public WeaponPayload {
 public:
@@ -66,16 +66,27 @@ public:
 	virtual			~Torpedo( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00578530 ?GetObjType@Torpedo@@UAEHXZ @game/Torpedo
+	virtual int		GetObjType( void ) { return CT_TORPEDO; }
+	// FUNCTION: STBC 0x00578540 ?IsTypeOf@Torpedo@@UAE_NH@Z @game/Torpedo
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORPEDO ) {
+			return true;
+		}
+		return PhysicsObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// also WeaponPayload's
 	virtual bool	UnSerialize( TGStream *stream );		// also WeaponPayload's
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005785a0 ?GetClassNameA@Torpedo@@UAEPADXZ @game/Torpedo
+	virtual char *	GetClassName( void ) { return "Torpedo"; }
+	// FUNCTION: STBC 0x005785b0 ?GetSwigTypeName@Torpedo@@UAEPADXZ @game/Torpedo
+	virtual char *	GetSwigTypeName( void ) { return "_p_Torpedo"; }
+	// FUNCTION: STBC 0x005785c0 ?GetPythonClassName@Torpedo@@UAEPADXZ @game/Torpedo
+	virtual char *	GetPythonClassName( void ) { return "TorpedoPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x005785d0 ?GetClassHandlers@Torpedo@@UAEPAVTGEventHandlerTable@@XZ @game/Torpedo
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -90,7 +101,12 @@ public:
 	virtual int		ReadNetHeader( TGStream *stream );
 	virtual int		ReadNetState( TGStream *stream );
 	virtual TGMessage *	CreateUpdateMessage( MultiplayerPlayer *player );
-	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up );
+	// FUNCTION: STBC 0x005785e0 ?TurnTowardOrientation@Torpedo@@UAEMPAVTGPoint3@@0@Z @game/Torpedo
+	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up ) {
+		NiPoint3 upCopy = *up;
+		NiPoint3 forwardCopy = *forward;
+		return TurnTowardOrientation( &forwardCopy, &upCopy );
+	}
 
 	// A torpedo from its script, at the position; it starts homing on its
 	// target after the delay, in seconds (the SWIG wrapper Torpedo_Create).

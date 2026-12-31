@@ -27,10 +27,10 @@
 #define __CLOAKINGSUBSYSTEM_H__
 
 #include "PoweredSubsystem.h"
-#include "CloakingSubsystemProperty.h"
 #include "NiAmbientLight.h"
 #include "NiPointer.h"
 
+class CloakingSubsystemProperty;
 class TGObject;
 class NiObject;
 
@@ -60,16 +60,27 @@ public:
 	virtual			~CloakingSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0055e350 ?GetObjType@CloakingSubsystem@@UAEHXZ @game/CloakingSubsystem
+	virtual int		GetObjType( void ) { return CT_CLOAKING_SUBSYSTEM; }
+	// FUNCTION: STBC 0x0055e360 ?IsTypeOf@CloakingSubsystem@@UAE_NH@Z @game/CloakingSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CLOAKING_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0055e3c0 ?GetClassNameA@CloakingSubsystem@@UAEPADXZ @game/CloakingSubsystem
+	virtual char *	GetClassName( void ) { return "CloakingSubsystem"; }
+	// FUNCTION: STBC 0x0055e3d0 ?GetSwigTypeName@CloakingSubsystem@@UAEPADXZ @game/CloakingSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_CloakingSubsystem"; }
+	// FUNCTION: STBC 0x0055e3e0 ?GetPythonClassName@CloakingSubsystem@@UAEPADXZ @game/CloakingSubsystem
+	virtual char *	GetPythonClassName( void ) { return "CloakingSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0055e3f0 ?GetClassHandlers@CloakingSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/CloakingSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
 	virtual void	SetParentShip( ShipClass *ship );
@@ -136,18 +147,5 @@ protected:
 	static float	shieldDelay;			// seconds
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-CloakingSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0055e360
-inline bool CloakingSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_CLOAKING_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__CLOAKINGSUBSYSTEM_H__ */

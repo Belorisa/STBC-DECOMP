@@ -17,6 +17,14 @@
 // FUNCTION: STBC 0x0086e520 _$E23
 // FUNCTION: STBC 0x0086e540 _$E21
 
+// The library's copyright and version, which nothing reads. DamageTool.exe's symbol
+// table has both names in this file's object, and Gamebryo keeps the pair at the head
+// of NiSystem.cpp.
+// DATA: STBC 0x97DB0C _NDLCopyRight
+static char NDLCopyRight[] = "Copyright 2000 Numerical Design, Ltd.";
+// DATA: STBC 0x97DB34 _NetImmerseVersion
+static char NetImmerseVersion[] = "NiSystem NetImmerse Version 3.1";
+
 /*
 ================
 NiGetCurrentTimeInSec

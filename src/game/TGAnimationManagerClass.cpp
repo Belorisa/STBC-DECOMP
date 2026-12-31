@@ -19,30 +19,30 @@
 // and the locale-id pair: retail lays them out after the unit's code, then
 // the key registrations of TGAnimationEntry.h, whose stores follow the
 // unit's <iostream> bytes (0x9979A4).
-// FUNCTION: STBC 0x006c8d40 _$E32
-// FUNCTION: STBC 0x006c8d50 _$E29
-// FUNCTION: STBC 0x006c8d60 _$E31
-// FUNCTION: STBC 0x006c8d70 _$E30
-// FUNCTION: STBC 0x006c8d80 _$E38
-// FUNCTION: STBC 0x006c8d90 _$E35
-// FUNCTION: STBC 0x006c8da0 _$E37
-// FUNCTION: STBC 0x006c8db0 _$E36
-// FUNCTION: STBC 0x006c8dc0 _$E92
-// FUNCTION: STBC 0x006c8de0 _$E91
+// FUNCTION: STBC 0x006c8d40 _$E36
+// FUNCTION: STBC 0x006c8d50 _$E33
+// FUNCTION: STBC 0x006c8d60 _$E35
+// FUNCTION: STBC 0x006c8d70 _$E34
+// FUNCTION: STBC 0x006c8d80 _$E42
+// FUNCTION: STBC 0x006c8d90 _$E39
+// FUNCTION: STBC 0x006c8da0 _$E41
+// FUNCTION: STBC 0x006c8db0 _$E40
+// FUNCTION: STBC 0x006c8dc0 _$E119
+// FUNCTION: STBC 0x006c8de0 _$E118
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c8df0 _$E54
-// FUNCTION: STBC 0x006c8e00 _$E53
-// FUNCTION: STBC 0x006c8e10 _$E68
-// FUNCTION: STBC 0x006c8e20 _$E67
-// FUNCTION: STBC 0x006c8e30 _$E77
-// FUNCTION: STBC 0x006c8e40 _$E76
+// FUNCTION: STBC 0x006c8df0 _$E84
+// FUNCTION: STBC 0x006c8e00 _$E83
+// FUNCTION: STBC 0x006c8e10 _$E98
+// FUNCTION: STBC 0x006c8e20 _$E97
+// FUNCTION: STBC 0x006c8e30 _$E107
+// FUNCTION: STBC 0x006c8e40 _$E106
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006c7d90 _$E85
-// FUNCTION: STBC 0x006c7da0 _$E82
-// FUNCTION: STBC 0x006c7db0 _$E84
-// FUNCTION: STBC 0x006c7dc0 _$E83
+// FUNCTION: STBC 0x006c7d90 _$E112
+// FUNCTION: STBC 0x006c7da0 _$E109
+// FUNCTION: STBC 0x006c7db0 _$E111
+// FUNCTION: STBC 0x006c7dc0 _$E110
 // DATA: STBC 0x997988 ?g_kAnimationManager@@3VTGAnimationManagerClass@@A
 TGAnimationManagerClass g_kAnimationManager;
 
@@ -54,6 +54,15 @@ TGAnimationManagerClass::ClearAnimations
 // FUNCTION: STBC 0x006c7dd0 ?ClearAnimations@TGAnimationManagerClass@@QAEXXZ
 void TGAnimationManagerClass::ClearAnimations( void ) {
 	animations.DeleteAll();
+}
+
+/*
+================
+TGAnimationManagerClass::TGAnimationManagerClass
+================
+*/
+// FUNCTION: STBC 0x006c7e40
+TGAnimationManagerClass::TGAnimationManagerClass( void ) {
 }
 
 /*

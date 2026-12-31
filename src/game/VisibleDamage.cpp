@@ -19,60 +19,60 @@
 #include "NiFlipController.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004b2070 _$E32
-// FUNCTION: STBC 0x004b2080 _$E29
-// FUNCTION: STBC 0x004b2090 _$E31
-// FUNCTION: STBC 0x004b20a0 _$E30
-// FUNCTION: STBC 0x004b20b0 _$E38
-// FUNCTION: STBC 0x004b20c0 _$E35
-// FUNCTION: STBC 0x004b20d0 _$E37
-// FUNCTION: STBC 0x004b20e0 _$E36
+// FUNCTION: STBC 0x004b2070 _$E36
+// FUNCTION: STBC 0x004b2080 _$E33
+// FUNCTION: STBC 0x004b2090 _$E35
+// FUNCTION: STBC 0x004b20a0 _$E34
+// FUNCTION: STBC 0x004b20b0 _$E42
+// FUNCTION: STBC 0x004b20c0 _$E39
+// FUNCTION: STBC 0x004b20d0 _$E41
+// FUNCTION: STBC 0x004b20e0 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b21d0 _$E68
-// FUNCTION: STBC 0x004b21e0 _$E67
-// FUNCTION: STBC 0x004b21f0 _$E75
-// FUNCTION: STBC 0x004b2200 _$E74
-// FUNCTION: STBC 0x004b2210 _$E88
-// FUNCTION: STBC 0x004b2220 _$E87
-// FUNCTION: STBC 0x004b2230 _$E92
-// FUNCTION: STBC 0x004b2240 _$E91
-// FUNCTION: STBC 0x004b2250 _$E96
-// FUNCTION: STBC 0x004b2260 _$E95
-// FUNCTION: STBC 0x004b2420 _$E100
-// FUNCTION: STBC 0x004b2430 _$E99
-// FUNCTION: STBC 0x004b2440 _$E104
-// FUNCTION: STBC 0x004b2450 _$E103
-// FUNCTION: STBC 0x004b2460 _$E109
-// FUNCTION: STBC 0x004b2470 _$E108
-// FUNCTION: STBC 0x004b25d0 _$E133
-// FUNCTION: STBC 0x004b25e0 _$E132
-// FUNCTION: STBC 0x004b25f0 _$E138
-// FUNCTION: STBC 0x004b2600 _$E137
-// FUNCTION: STBC 0x004b2610 _$E142
-// FUNCTION: STBC 0x004b2620 _$E141
-// FUNCTION: STBC 0x004b2630 _$E155
-// FUNCTION: STBC 0x004b2640 _$E154
-// FUNCTION: STBC 0x004b2650 _$E159
-// FUNCTION: STBC 0x004b2660 _$E158
-// FUNCTION: STBC 0x004b2670 _$E163
-// FUNCTION: STBC 0x004b2680 _$E162
-// FUNCTION: STBC 0x004b2690 _$E170
-// FUNCTION: STBC 0x004b26a0 _$E169
-// FUNCTION: STBC 0x004b26b0 _$E174
-// FUNCTION: STBC 0x004b26c0 _$E173
-// FUNCTION: STBC 0x004b26d0 _$E180
-// FUNCTION: STBC 0x004b26e0 _$E179
-// FUNCTION: STBC 0x004b26f0 _$E189
-// FUNCTION: STBC 0x004b2700 _$E188
-// FUNCTION: STBC 0x004b2710 _$E193
-// FUNCTION: STBC 0x004b2720 _$E192
-// FUNCTION: STBC 0x004b2730 _$E197
-// FUNCTION: STBC 0x004b2740 _$E196
+// FUNCTION: STBC 0x004b21d0 _$E75
+// FUNCTION: STBC 0x004b21e0 _$E74
+// FUNCTION: STBC 0x004b21f0 _$E82
+// FUNCTION: STBC 0x004b2200 _$E81
+// FUNCTION: STBC 0x004b2210 _$E96
+// FUNCTION: STBC 0x004b2220 _$E95
+// FUNCTION: STBC 0x004b2230 _$E100
+// FUNCTION: STBC 0x004b2240 _$E99
+// FUNCTION: STBC 0x004b2250 _$E104
+// FUNCTION: STBC 0x004b2260 _$E103
+// FUNCTION: STBC 0x004b2420 _$E108
+// FUNCTION: STBC 0x004b2430 _$E107
+// FUNCTION: STBC 0x004b2440 _$E112
+// FUNCTION: STBC 0x004b2450 _$E111
+// FUNCTION: STBC 0x004b2460 _$E117
+// FUNCTION: STBC 0x004b2470 _$E116
+// FUNCTION: STBC 0x004b25d0 _$E139
+// FUNCTION: STBC 0x004b25e0 _$E138
+// FUNCTION: STBC 0x004b25f0 _$E146
+// FUNCTION: STBC 0x004b2600 _$E145
+// FUNCTION: STBC 0x004b2610 _$E150
+// FUNCTION: STBC 0x004b2620 _$E149
+// FUNCTION: STBC 0x004b2630 _$E164
+// FUNCTION: STBC 0x004b2640 _$E163
+// FUNCTION: STBC 0x004b2650 _$E174
+// FUNCTION: STBC 0x004b2660 _$E173
+// FUNCTION: STBC 0x004b2670 _$E178
+// FUNCTION: STBC 0x004b2680 _$E177
+// FUNCTION: STBC 0x004b2690 _$E185
+// FUNCTION: STBC 0x004b26a0 _$E184
+// FUNCTION: STBC 0x004b26b0 _$E189
+// FUNCTION: STBC 0x004b26c0 _$E188
+// FUNCTION: STBC 0x004b26d0 _$E195
+// FUNCTION: STBC 0x004b26e0 _$E194
+// FUNCTION: STBC 0x004b26f0 _$E206
+// FUNCTION: STBC 0x004b2700 _$E205
+// FUNCTION: STBC 0x004b2710 _$E210
+// FUNCTION: STBC 0x004b2720 _$E209
+// FUNCTION: STBC 0x004b2730 _$E214
+// FUNCTION: STBC 0x004b2740 _$E213
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004b23f0 _$E205
-// FUNCTION: STBC 0x004b2410 _$E204
+// FUNCTION: STBC 0x004b23f0 _$E224
+// FUNCTION: STBC 0x004b2410 _$E223
 
 /*
 ================
@@ -172,7 +172,7 @@ Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
 
 	NiBinaryVoxelExtraData *data = new NiBinaryVoxelExtraData;
 	data->SetVoxelData( polygonizer->voxelData->GetVoxelData() );
-	clone->polygonizer->SetVoxelData( data, false );
+	clone->polygonizer->SetClippingVolume( data, false );
 
 	builder->CopyPiecesInGrid( grid, clone->builder );
 	clone->builder->SetScorchLevel( builder->GetScorchLevel() );
@@ -284,6 +284,21 @@ bool Damage::HasVoxelData( void ) {
 
 /*
 ================
+Damage::GetSetFraction
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x004b1b60
+float Damage::GetSetFraction( void ) {
+	// MATCH-PENDING: R17, only the registers show the local for the polygonizer (an inline member of the polygonizer would do the same)
+	MetaVolumePolygonizer *volumes = polygonizer;
+	// BUG: the count is divided by itself: 1, or not a number for an empty grid
+	return (float)volumes->grid->setCount / (float)volumes->grid->setCount;
+}
+
+/*
+================
 Damage::ClipToGrid
 
 (name invented, as the polygonizer's and the builder's)
@@ -297,12 +312,24 @@ void Damage::ClipToGrid( DamageVoxelGrid *grid ) {
 
 /*
 ================
+Damage::GetGrid
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x004b1bb0
+DamageVoxelGrid *Damage::GetGrid( void ) {
+	return polygonizer->grid;
+}
+
+/*
+================
 Damage::Preprocess
 ================
 */
 // FUNCTION: STBC 0x004b1bc0
-bool Damage::Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
-								   unsigned short *corner2, TriShapeInfo **piece ) {
+bool Damage::Preprocess( NiTriShape *shape, int triangle, unsigned short &corner, unsigned short &corner1,
+								   unsigned short &corner2, MetaSurfacePolygonizer::TriShapeInfo **piece ) {
 	return builder->Preprocess( shape, triangle, corner, corner1, corner2, piece );
 }
 
@@ -349,7 +376,7 @@ Damage::RayIntersectsTriangle
 */
 // FUNCTION: STBC 0x004b1c20
 int Damage::RayIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
-								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece ) {
+								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, MetaSurfacePolygonizer::TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
@@ -363,7 +390,7 @@ Damage::SegmentIntersectsTriangle
 */
 // FUNCTION: STBC 0x004b1c80
 int Damage::SegmentIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
-								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece ) {
+								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, MetaSurfacePolygonizer::TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
@@ -437,7 +464,7 @@ Damage::SetVolumeClipper
 */
 // FUNCTION: STBC 0x004b1e10
 void Damage::SetVolumeClipper( NiBinaryVoxelExtraData *data ) {
-	polygonizer->SetVoxelData( data, true );
+	polygonizer->SetClippingVolume( data, true );
 	builder->grid = polygonizer->grid;
 }
 
@@ -526,6 +553,18 @@ Damage::SetSurfaceDamageRes
 // FUNCTION: STBC 0x004b1fc0
 void Damage::SetSurfaceDamageRes( float value ) {
 	builder->SetDamageRes( value );
+}
+
+/*
+================
+Damage::SetVolumeBreakLevel
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x004b1fd0
+void Damage::SetVolumeBreakLevel( float value ) {
+	polygonizer->breakLevel = value;
 }
 
 /*

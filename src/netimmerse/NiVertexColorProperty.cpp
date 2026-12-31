@@ -8,22 +8,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080fe80 _$E98
+// FUNCTION: STBC 0x0080fe80 _$E101
 // FUNCTION: STBC 0x0080fea0 _$E17
 // FUNCTION: STBC 0x0080fec0 _$E15
 // FUNCTION: STBC 0x0080fed0 _$E23
 // FUNCTION: STBC 0x0080fef0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080ff00 _$E53
-// FUNCTION: STBC 0x0080ff10 _$E57
-// FUNCTION: STBC 0x0080ff20 _$E61
-// FUNCTION: STBC 0x0080ff30 _$E65
-// FUNCTION: STBC 0x0080ff40 _$E69
-// FUNCTION: STBC 0x0080ff50 _$E74
+// FUNCTION: STBC 0x0080ff00 _$E56
+// FUNCTION: STBC 0x0080ff10 _$E60
+// FUNCTION: STBC 0x0080ff20 _$E64
+// FUNCTION: STBC 0x0080ff30 _$E68
+// FUNCTION: STBC 0x0080ff40 _$E72
+// FUNCTION: STBC 0x0080ff50 _$E77
 
-// FUNCTION: STBC 0x0080f690 _$E80
-// FUNCTION: STBC 0x0080f6b0 _$E77
+// FUNCTION: STBC 0x0080f690 _$E83
+// FUNCTION: STBC 0x0080f6b0 _$E80
 // DATA: STBC 0x9A2758 ?rtti@NiVertexColorProperty@@2VNiRTTI@@B
 const NiRTTI NiVertexColorProperty::rtti( "NiVertexColorProperty", &NiProperty::rtti );
 
@@ -35,15 +35,15 @@ NiVertexColorProperty::RegisterLoader
 // FUNCTION: STBC 0x80F6D0 ?RegisterLoader@NiVertexColorProperty@@SAHXZ
 NiImplementRegister( NiVertexColorProperty )
 
-// FUNCTION: STBC 0x0080f820 _$E86
-// FUNCTION: STBC 0x0080f840 _$E83
+// FUNCTION: STBC 0x0080f820 _$E89
+// FUNCTION: STBC 0x0080f840 _$E86
 // DATA: STBC 0x9A2750
 NiPointer<NiVertexColorProperty> NiVertexColorProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiVertexColorPropertyInit (DamageTool.exe's name)
+	_NiVertexColorPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -57,9 +57,9 @@ public:
 	~_NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x0080f880 _$E91
-// FUNCTION: STBC 0x0080f950 _$E89
-static _NiVertexColorPropertyInit init;
+// FUNCTION: STBC 0x0080f880 _$E94
+// FUNCTION: STBC 0x0080f950 _$E92
+static _NiVertexColorPropertyInit _NiVertexColorPropertyInitObject;
 
 /*
 ================

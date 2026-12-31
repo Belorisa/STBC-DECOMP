@@ -29,7 +29,7 @@
 
 class NiProvider_Info;
 
-// FUNCTION: STBC 0x0078CDF0 ??_GNiListener@@UAEPAXI@Z
+// FUNCTION: STBC 0x0078CDF0 ??_GNiListener@@UAEPAXI@Z @netimmerse/NiListener
 class NiListener : public NiAVObject {
 public:
 	/*
@@ -40,12 +40,12 @@ public:
 	its own (0x898018). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x78D300 ??_GLinkRecord@NiListener@@UAEPAXI@Z
-	// FUNCTION: STBC 0x78D320 ??1LinkRecord@NiListener@@UAE@XZ
+	// FUNCTION: STBC 0x78D300 ??_GLinkRecord@NiListener@@UAEPAXI@Z @netimmerse/NiListener
+	// FUNCTION: STBC 0x78D320 ??1LinkRecord@NiListener@@UAE@XZ @netimmerse/NiListener
 	class LinkRecord : public NiAVObject::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x78D610 ?GetRTTI@NiListener@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x78D610 ?GetRTTI@NiListener@@UBEPBVNiRTTI@@XZ @netimmerse/NiListener
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -57,8 +57,7 @@ public:
 
 	virtual					~NiListener();
 
-	// FUNCTION: STBC 0x78D640 ?IsVisualObject@NiListener@@UAE_NXZ
-	virtual bool			IsVisualObject() { return false; }
+	virtual bool			IsVisualObject();
 
 							NiListener();
 
@@ -91,5 +90,15 @@ protected:
 };
 
 NiRegisterStream( NiListener );
+
+/*
+================
+NiListener::IsVisualObject
+================
+*/
+// FUNCTION: STBC 0x78D640 ?IsVisualObject@NiListener@@UAE_NXZ @netimmerse/NiListener
+inline bool NiListener::IsVisualObject() {
+	return false;
+}
 
 #endif /* !__NILISTENER_H__ */

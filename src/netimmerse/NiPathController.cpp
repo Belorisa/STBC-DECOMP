@@ -9,8 +9,8 @@
 #include "NiAVObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007ae710 _$E140
-// FUNCTION: STBC 0x007ae730 _$E139
+// FUNCTION: STBC 0x007ae710 _$E143
+// FUNCTION: STBC 0x007ae730 _$E142
 // FUNCTION: STBC 0x007ae610 _$E17
 // FUNCTION: STBC 0x007ae620 _$E14
 // FUNCTION: STBC 0x007ae630 _$E16
@@ -21,33 +21,33 @@
 // FUNCTION: STBC 0x007ae680 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ae760 _$E53
-// FUNCTION: STBC 0x007ae770 _$E52
-// FUNCTION: STBC 0x007ae780 _$E57
-// FUNCTION: STBC 0x007ae790 _$E56
-// FUNCTION: STBC 0x007ae7a0 _$E61
-// FUNCTION: STBC 0x007ae7b0 _$E60
-// FUNCTION: STBC 0x007ae7c0 _$E65
-// FUNCTION: STBC 0x007ae7d0 _$E64
-// FUNCTION: STBC 0x007ae7e0 _$E69
-// FUNCTION: STBC 0x007ae7f0 _$E68
-// FUNCTION: STBC 0x007ae800 _$E91
-// FUNCTION: STBC 0x007ae810 _$E90
-// FUNCTION: STBC 0x007ae820 _$E105
-// FUNCTION: STBC 0x007ae830 _$E104
-// FUNCTION: STBC 0x007ae840 _$E109
-// FUNCTION: STBC 0x007ae850 _$E108
-// FUNCTION: STBC 0x007ae880 _$E118
-// FUNCTION: STBC 0x007ae890 _$E117
-// FUNCTION: STBC 0x007ae8a0 _$E122
-// FUNCTION: STBC 0x007ae8b0 _$E121
-// FUNCTION: STBC 0x007ae920 _$E126
-// FUNCTION: STBC 0x007ae930 _$E125
+// FUNCTION: STBC 0x007ae760 _$E72
+// FUNCTION: STBC 0x007ae770 _$E71
+// FUNCTION: STBC 0x007ae780 _$E76
+// FUNCTION: STBC 0x007ae790 _$E75
+// FUNCTION: STBC 0x007ae7a0 _$E80
+// FUNCTION: STBC 0x007ae7b0 _$E79
+// FUNCTION: STBC 0x007ae7c0 _$E84
+// FUNCTION: STBC 0x007ae7d0 _$E83
+// FUNCTION: STBC 0x007ae7e0 _$E88
+// FUNCTION: STBC 0x007ae7f0 _$E87
+// FUNCTION: STBC 0x007ae800 _$E94
+// FUNCTION: STBC 0x007ae810 _$E93
+// FUNCTION: STBC 0x007ae820 _$E108
+// FUNCTION: STBC 0x007ae830 _$E107
+// FUNCTION: STBC 0x007ae840 _$E112
+// FUNCTION: STBC 0x007ae850 _$E111
+// FUNCTION: STBC 0x007ae880 _$E121
+// FUNCTION: STBC 0x007ae890 _$E120
+// FUNCTION: STBC 0x007ae8a0 _$E125
+// FUNCTION: STBC 0x007ae8b0 _$E124
+// FUNCTION: STBC 0x007ae920 _$E129
+// FUNCTION: STBC 0x007ae930 _$E128
 
-// FUNCTION: STBC 0x007acb20 _$E132
-// FUNCTION: STBC 0x007acb30 _$E128
-// FUNCTION: STBC 0x007acb50 _$E131
-// FUNCTION: STBC 0x007acb60 _$E129
+// FUNCTION: STBC 0x007acb20 _$E135
+// FUNCTION: STBC 0x007acb30 _$E131
+// FUNCTION: STBC 0x007acb50 _$E134
+// FUNCTION: STBC 0x007acb60 _$E132
 // DATA: STBC 0x9A0720 ?rtti@NiPathController@@2VNiRTTI@@B
 const NiRTTI NiPathController::rtti( "NiPathController", &NiTimeController::rtti );
 
@@ -752,16 +752,4 @@ NiPathController::GetViewerStrings
 void NiPathController::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiTimeController::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiPathController::TargetIsRequiredType
-
-The target must be an NiAVObject.
-================
-*/
-// FUNCTION: STBC 0x7AE940
-bool NiPathController::TargetIsRequiredType() const {
-	return NiIsKindOf( NiAVObject, target );
 }

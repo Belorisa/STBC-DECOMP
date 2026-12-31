@@ -43,7 +43,7 @@ public:
 	// whose constructor is 0x4AE640 and Update 0x4AE660)
 	class MaterialObj {
 	public:
-								MaterialObj( const NiMaterialProperty &property ) { revision = 0; Update( property ); }
+								MaterialObj( const NiMaterialProperty &property );
 
 		// copies the property's colors when its revision changed; true when
 		// they were copied (DamageTool.exe's name)
@@ -59,6 +59,8 @@ public:
 							D3DMaterialState();
 							~D3DMaterialState();
 
+	// the current material as the device takes it (DamageTool.exe's name, 0x4AEA40)
+	D3DMATERIAL7 *			GetCurrentMaterial();
 	// sets the current material on the device when it changed (DamageTool.exe's name)
 	void					UpdateToDevice( IDirect3DDevice7 *device );
 	// makes the property's material the current one (DamageTool.exe's name)

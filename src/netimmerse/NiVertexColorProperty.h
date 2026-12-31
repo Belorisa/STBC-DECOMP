@@ -23,10 +23,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x430530 ??_GNiVertexColorProperty@@UAEPAXI@Z @game/AnimTSParticleController
-// FUNCTION: STBC 0x430550 ??1NiVertexColorProperty@@UAE@XZ @game/AnimTSParticleController
+// FUNCTION: STBC 0x430530 ??_GNiVertexColorProperty@@UAEPAXI@Z @game/SpaceCamera
+// FUNCTION: STBC 0x430550 ??1NiVertexColorProperty@@UAE@XZ @game/SpaceCamera
 class NiVertexColorProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x430520 ?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ @game/SpaceCamera
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiVertexColorProperty );
+public:
+
 	/*
 	================
 	NiVertexColorProperty::LinkRecord
@@ -36,14 +42,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x0080fad0 ??_GLinkRecord@NiVertexColorProperty@@UAEPAXI@Z @netimmerse/NiVertexColorProperty
+	// FUNCTION: STBC 0x80FAF0 ??1LinkRecord@NiVertexColorProperty@@UAE@XZ @netimmerse/NiVertexColorProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x430520 ?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -53,9 +54,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x430580 ?Type@NiVertexColorProperty@@UAEHXZ @game/AnimTSParticleController
-	virtual int				Type() { return VERTEX_COLOR; }
-	static int				GetType() { return VERTEX_COLOR; }
+	virtual int				Type();
+	static int				GetType();
 
 	enum SourceVertexMode {
 		SOURCE_IGNORE,
@@ -70,21 +70,16 @@ public:
 		LIGHTING_NUM_MODES
 	};
 
-							// FUNCTION: STBC 0x46C680 ??0NiVertexColorProperty@@QAE@XZ @game/OBBRoot
-							NiVertexColorProperty() {
-								source = SOURCE_IGNORE;
-								lighting = LIGHTING_E_A_D;
-							}
+							NiVertexColorProperty();
 
 	// accessors (Gamebryo lineage names)
-	SourceVertexMode		GetSourceMode() const { return source; }
-	LightingMode			GetLightingMode() const { return lighting; }
-	void					SetSourceMode( SourceVertexMode mode ) { source = mode; }
-	void					SetLightingMode( LightingMode mode ) { lighting = mode; }
+	SourceVertexMode		GetSourceMode() const;
+	LightingMode			GetLightingMode() const;
+	void					SetSourceMode( SourceVertexMode mode );
+	void					SetLightingMode( LightingMode mode );
 
 	// the vertexcolor property of objects without one
-	// FUNCTION: STBC 0x820D70 ?GetDefault@NiVertexColorProperty@@SA?AV?$NiPointer@VNiVertexColorProperty@@@@XZ
-	static NiPointer<NiVertexColorProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiVertexColorProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -93,10 +88,7 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiVertexColorProperty>	defaultProperty;	// name invented
-
-protected:
-	void					CopyMembers( NiVertexColorProperty *dest );
+	static NiPointer<NiVertexColorProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 public:
 	// "prefix = MODE" in a new block
@@ -109,5 +101,81 @@ protected:
 };
 
 NiRegisterStream( NiVertexColorProperty );
+
+/*
+================
+NiVertexColorProperty::NiVertexColorProperty
+================
+*/
+// FUNCTION: STBC 0x46C680 ??0NiVertexColorProperty@@QAE@XZ @game/OBBRoot
+inline NiVertexColorProperty::NiVertexColorProperty() {
+	source = SOURCE_IGNORE;
+	lighting = LIGHTING_E_A_D;
+}
+
+/*
+================
+NiVertexColorProperty::GetType
+================
+*/
+inline int NiVertexColorProperty::GetType() {
+	return VERTEX_COLOR;
+}
+
+/*
+================
+NiVertexColorProperty::GetSourceMode
+================
+*/
+inline NiVertexColorProperty::SourceVertexMode NiVertexColorProperty::GetSourceMode() const {
+	return source;
+}
+
+/*
+================
+NiVertexColorProperty::GetLightingMode
+================
+*/
+inline NiVertexColorProperty::LightingMode NiVertexColorProperty::GetLightingMode() const {
+	return lighting;
+}
+
+/*
+================
+NiVertexColorProperty::SetSourceMode
+================
+*/
+inline void NiVertexColorProperty::SetSourceMode( SourceVertexMode mode ) {
+	source = mode;
+}
+
+/*
+================
+NiVertexColorProperty::SetLightingMode
+================
+*/
+inline void NiVertexColorProperty::SetLightingMode( LightingMode mode ) {
+	lighting = mode;
+}
+
+/*
+================
+NiVertexColorProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820D70 ?GetDefault@NiVertexColorProperty@@SA?AV?$NiPointer@VNiVertexColorProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiVertexColorProperty> NiVertexColorProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiVertexColorProperty::Type
+================
+*/
+// FUNCTION: STBC 0x430580 ?Type@NiVertexColorProperty@@UAEHXZ @game/SpaceCamera
+inline int NiVertexColorProperty::Type() {
+	return VERTEX_COLOR;
+}
 
 #endif /* !__NIVERTEXCOLORPROPERTY_H__ */

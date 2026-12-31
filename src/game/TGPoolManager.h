@@ -27,12 +27,6 @@
 
 #include <stddef.h>
 
-// Allocations above this size bypass the pools (cmp 0x80 in every path).
-#define MAX_POOLED_SIZE		0x80
-
-// The largest number of objects a pool adds in one block.
-#define MAX_POOL_GROWTH		64
-
 // Called for each object still in use; see TGPool::WalkObjects.
 typedef void ( *TGPoolObjectCallback )( void *object, unsigned int objectSize, void *userData );
 
@@ -91,6 +85,12 @@ public:
 	void *			freeList;		// 0x1C
 	unsigned short	growth;			// 0x20 objects in the first block
 	unsigned short	maxGrowth;		// 0x22 objects in any later block, at most
+
+	// The number of objects in a pool's first block and the largest number in
+	// any later one. Retail keeps the two at 0x896ACC, unread (names invented;
+	// that the first, 2, is initialGrowth's start is read from its place).
+	static const int	INITIAL_GROWTH;
+	static const int	MAX_GROWTH;
 };
 
 /*
@@ -139,6 +139,12 @@ public:
 	static bool				isAlive;			// cleared by the destructor
 	static unsigned int		highWaterDumpStep;
 	static unsigned short	initialGrowth;
+
+	// Allocations above the first size bypass the pools; a pooled block that
+	// shrinks by the second or more moves. Retail keeps the two at 0x896AD4,
+	// unread (names invented).
+	static const int		MAX_POOLED_SIZE;
+	static const int		MIN_SHRINK;
 
 	// Classes with their own operator new and delete (TGObject, TGMessage and
 	// the rest: about 970 sites) allocate from the pool of their size

@@ -20,9 +20,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004164b0 ??_GNiWireframeProperty@@UAEPAXI@Z @netimmerse/NiWireframeProperty
+// FUNCTION: STBC 0x004164b0 ??_GNiWireframeProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x4164D0 ??1NiWireframeProperty@@UAE@XZ @game/SetClass
 class NiWireframeProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x4164A0 ?GetRTTI@NiWireframeProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiWireframeProperty );
+public:
+
 	/*
 	================
 	NiWireframeProperty::LinkRecord
@@ -32,14 +39,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x00810b20 ??_GLinkRecord@NiWireframeProperty@@UAEPAXI@Z @netimmerse/NiWireframeProperty
+	// FUNCTION: STBC 0x810B40 ??1LinkRecord@NiWireframeProperty@@UAE@XZ @netimmerse/NiWireframeProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x4164A0 ?GetRTTI@NiWireframeProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -49,19 +51,16 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x416500 ?Type@NiWireframeProperty@@UAEHXZ
-	virtual int				Type() { return WIREFRAME; }
-	static int				GetType() { return WIREFRAME; }
+	virtual int				Type();
+	static int				GetType();
 
-							// FUNCTION: STBC 0x46C610 ??0NiWireframeProperty@@QAE@XZ @game/OBBRoot
-							NiWireframeProperty() { SetWireframe( false ); }
+													NiWireframeProperty();
 
-	void					SetWireframe( bool wireframe ) { SetBit( wireframe, WIREFRAME_POS ); }
-	bool					GetWireframe() const { return GetBit( WIREFRAME_POS ); }
+	void					SetWireframe( bool wireframe );
+	bool					GetWireframe() const;
 
 	// the wireframe property of objects without one
-	// FUNCTION: STBC 0x820CE0 ?GetDefault@NiWireframeProperty@@SA?AV?$NiPointer@VNiWireframeProperty@@@@XZ
-	static NiPointer<NiWireframeProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiWireframeProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -70,11 +69,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiWireframeProperty>	defaultProperty;	// name invented
+	static NiPointer<NiWireframeProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiWireframeProperty *dest );
-
 	// the fields of the flags
 	enum {
 		WIREFRAME_POS		= 0
@@ -82,5 +79,62 @@ protected:
 };
 
 NiRegisterStream( NiWireframeProperty );
+
+/*
+================
+NiWireframeProperty::GetType
+================
+*/
+inline int NiWireframeProperty::GetType() {
+	return WIREFRAME;
+}
+
+/*
+================
+NiWireframeProperty::NiWireframeProperty
+================
+*/
+// FUNCTION: STBC 0x46C610 ??0NiWireframeProperty@@QAE@XZ @game/OBBRoot
+inline NiWireframeProperty::NiWireframeProperty() {
+	SetWireframe( false );
+}
+
+/*
+================
+NiWireframeProperty::SetWireframe
+================
+*/
+inline void NiWireframeProperty::SetWireframe( bool wireframe ) {
+	SetBit( wireframe, WIREFRAME_POS );
+}
+
+/*
+================
+NiWireframeProperty::GetWireframe
+================
+*/
+inline bool NiWireframeProperty::GetWireframe() const {
+	return GetBit( WIREFRAME_POS );
+}
+
+/*
+================
+NiWireframeProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820CE0 ?GetDefault@NiWireframeProperty@@SA?AV?$NiPointer@VNiWireframeProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiWireframeProperty> NiWireframeProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiWireframeProperty::Type
+================
+*/
+// FUNCTION: STBC 0x416500 ?Type@NiWireframeProperty@@UAEHXZ @game/SetClass
+inline int NiWireframeProperty::Type() {
+	return WIREFRAME;
+}
 
 #endif /* !__NIWIREFRAMEPROPERTY_H__ */

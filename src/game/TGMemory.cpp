@@ -1,4 +1,4 @@
-#include "NiMain.h"
+#include "TGMemory.h"
 
 /*
 ===============================================================================
@@ -24,6 +24,20 @@ operator new
 // FUNCTION: STBC 0x00718cb0 ??2@YAPAXI@Z
 void *operator new( size_t size ) {
 	return g_kPoolManager.Malloc( size, TGMEMORY_FILE, TGMEMORY_LINE );
+}
+
+/*
+================
+operator new
+
+With the caller's file and line, for a TGMEMORY_DEBUG build: nothing in
+retail calls it. A later Totally Games debug build passes __FILE__ and
+__LINE__ to the same operator at its new-expressions (Tesla_pt.exe 0xCE8BEA).
+================
+*/
+// FUNCTION: STBC 0x00718cd0 ??2@YAPAXIPBDH@Z
+void *operator new( size_t size, const char *file, int line ) {
+	return g_kPoolManager.Malloc( size, file, line );
 }
 
 /*

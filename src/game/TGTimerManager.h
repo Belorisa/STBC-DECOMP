@@ -19,13 +19,14 @@ class TGObject;
 class TGEventHandlerObject;
 
 // The timers of a manager, in ascending order of the time they are due next,
-// linked through TGTimer's next member (invented name). The manager's
-// wrappers forward to it: AddTimer (0x6DC3F0) to 0x6DF000, RemoveTimer(timer)
+// linked through TGTimer's next member. SWON's name: Tesla_pt.exe 0xD343C0 reports
+// "TGTimerManager::TGTimerManager: ERROR:  Error allocating memory for new
+// TGTimerQueue." The manager's wrappers forward to it: AddTimer (0x6DC3F0) to 0x6DF000, RemoveTimer(timer)
 // to 0x6DF150, RemoveTimer(ID) to 0x6DF0E0 and DeleteTimer to 0x6DF170.
-class TGTimerList {
+class TGTimerQueue {
 public:
-				TGTimerList( void );
-				~TGTimerList( void );
+				TGTimerQueue( void );
+				~TGTimerQueue( void );
 	bool	AddTimer( TGTimer *timer );				// before the first timer due later; true
 	bool	RemoveTimer( long id );					// unlinks the timer of the ID; false when there is none
 	bool	RemoveTimer( TGTimer *timer );			// by its ID; false for NULL
@@ -44,8 +45,8 @@ public:
 	bool		DeleteTimersForDestination( TGEventHandlerObject *destination, int eventType );
 	// Clears the source of the timers' events from the object; true when one had it (invented name).
 	bool		ClearSource( TGObject *source );
-	bool		IsTimerInList( TGTimer *timer );			// invented name
-	// The links agree with the count (invented name).
+	bool		IsInQueue( TGTimer *timer );				// SWON's name (Tesla_pt.exe 0xD3D2A5, TGTimerQueue.cpp: "!IsInQueue(pTimer)")
+	// The links agree with the count. SWON's name: the queue's functions assert "IsValid()" (0xD3CF35).
 	bool		IsValid( void );
 	// Forgets the timers without deleting them (invented name).
 	void		ForgetAll( void );	// invented name, after TGTimerManager::ForgetAll
@@ -71,8 +72,8 @@ public:
 	// when it is not 0; false before the manager is set up (invented name;
 	// WeaponsDisplay's StopWatchingShip expands it).
 	bool	DeleteTimersForDestination( TGEventHandlerObject *destination, int eventType ) {
-		if ( timers != NULL ) {
-			return timers->DeleteTimersForDestination( destination, eventType );
+		if ( timerQueue != NULL ) {
+			return timerQueue->DeleteTimersForDestination( destination, eventType );
 		}
 		return false;
 	}
@@ -100,7 +101,7 @@ public:
 	void	ForgetAll( void );
 
 protected:
-	TGTimerList *	timers;			// 0x00 NULL until the manager is set up
+	TGTimerQueue *	timerQueue;			// 0x00 NULL until the manager is set up (SWON's m_pTimerQueue: Tesla_pt.exe 0xD34AE2)
 	float			lastUpdate;		// 0x04 the time of the last update (SWON's m_fLastUpdate, Tesla_pt.exe 0xD34AE2)
 	TGEventManager *	eventManager;	// 0x08 the manager the timers' events go to (invented name; the SWIG setter g_kTimerManager_set copies 12 bytes)
 };

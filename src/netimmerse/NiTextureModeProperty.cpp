@@ -7,22 +7,22 @@
 #include <string.h>
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00801c10 _$E98
+// FUNCTION: STBC 0x00801c10 _$E101
 // FUNCTION: STBC 0x00801c30 _$E17
 // FUNCTION: STBC 0x00801c50 _$E15
 // FUNCTION: STBC 0x00801c60 _$E23
 // FUNCTION: STBC 0x00801c80 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00801c90 _$E53
-// FUNCTION: STBC 0x00801ca0 _$E57
-// FUNCTION: STBC 0x00801cb0 _$E61
-// FUNCTION: STBC 0x00801cc0 _$E65
-// FUNCTION: STBC 0x00801cd0 _$E69
-// FUNCTION: STBC 0x00801ce0 _$E74
+// FUNCTION: STBC 0x00801c90 _$E56
+// FUNCTION: STBC 0x00801ca0 _$E60
+// FUNCTION: STBC 0x00801cb0 _$E64
+// FUNCTION: STBC 0x00801cc0 _$E68
+// FUNCTION: STBC 0x00801cd0 _$E72
+// FUNCTION: STBC 0x00801ce0 _$E77
 
-// FUNCTION: STBC 0x008010e0 _$E80
-// FUNCTION: STBC 0x00801100 _$E77
+// FUNCTION: STBC 0x008010e0 _$E83
+// FUNCTION: STBC 0x00801100 _$E80
 // DATA: STBC 0x9A2228 ?rtti@NiTextureModeProperty@@2VNiRTTI@@B
 const NiRTTI NiTextureModeProperty::rtti( "NiTextureModeProperty", &NiProperty::rtti );
 
@@ -34,15 +34,15 @@ NiTextureModeProperty::RegisterLoader
 // FUNCTION: STBC 0x801120 ?RegisterLoader@NiTextureModeProperty@@SAHXZ
 NiImplementRegister( NiTextureModeProperty )
 
-// FUNCTION: STBC 0x00801270 _$E86
-// FUNCTION: STBC 0x00801290 _$E83
+// FUNCTION: STBC 0x00801270 _$E89
+// FUNCTION: STBC 0x00801290 _$E86
 // DATA: STBC 0x9A2214
 NiPointer<NiTextureModeProperty> NiTextureModeProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiTextureModePropertyInit (DamageTool.exe's name)
+	_NiTextureModePropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -56,9 +56,9 @@ public:
 	~_NiTextureModePropertyInit() { NiTextureModeProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x008012d0 _$E91
-// FUNCTION: STBC 0x008013a0 _$E89
-static _NiTextureModePropertyInit init;
+// FUNCTION: STBC 0x008012d0 _$E94
+// FUNCTION: STBC 0x008013a0 _$E92
+static _NiTextureModePropertyInit _NiTextureModePropertyInitObject;
 
 /*
 ================

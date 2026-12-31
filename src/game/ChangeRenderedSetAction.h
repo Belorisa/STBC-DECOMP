@@ -31,20 +31,30 @@
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class SetClass;
-// FUNCTION: STBC 0x004010e0 ??_GChangeRenderedSetAction@@UAEPAXI@Z
+// FUNCTION: STBC 0x004010e0 ??_GChangeRenderedSetAction@@UAEPAXI@Z @game/ChangeRenderedSetAction
 class ChangeRenderedSetAction : public TGAction {
 public:
 					ChangeRenderedSetAction( long id = 0 );
 	virtual			~ChangeRenderedSetAction( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00401070 ?GetObjType@ChangeRenderedSetAction@@UAEHXZ @game/ChangeRenderedSetAction
+	virtual int		GetObjType( void ) { return CT_CHANGE_RENDERED_SET_ACTION; }
+	// FUNCTION: STBC 0x00401080 ?IsTypeOf@ChangeRenderedSetAction@@UAE_NH@Z @game/ChangeRenderedSetAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CHANGE_RENDERED_SET_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004010b0 ?GetClassNameA@ChangeRenderedSetAction@@UAEPADXZ @game/ChangeRenderedSetAction
+	virtual char *	GetClassName( void ) { return "ChangeRenderedSetAction"; }
+	// FUNCTION: STBC 0x004010c0 ?GetSwigTypeName@ChangeRenderedSetAction@@UAEPADXZ @game/ChangeRenderedSetAction
+	virtual char *	GetSwigTypeName( void ) { return "_p_ChangeRenderedSetAction"; }
+	// FUNCTION: STBC 0x004010d0 ?GetPythonClassName@ChangeRenderedSetAction@@UAEPADXZ @game/ChangeRenderedSetAction
+	virtual char *	GetPythonClassName( void ) { return "ChangeRenderedSetActionPtr"; }
 
 	// TGAction
 	virtual void	Play( void );

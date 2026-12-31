@@ -29,6 +29,9 @@
 class EnergyWeaponProperty;
 class TGObject;
 
+// GetObjType's value for an EnergyWeapon.
+#define CT_ENERGY_WEAPON		0x802B
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class EnergyWeapon : public Weapon {
 public:
@@ -43,27 +46,46 @@ public:
 	virtual			~EnergyWeapon( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0056fa50 ?GetObjType@EnergyWeapon@@UAEHXZ @game/EnergyWeapon
+	virtual int		GetObjType( void ) { return CT_ENERGY_WEAPON; }
+	// FUNCTION: STBC 0x0056fa60 ?IsTypeOf@EnergyWeapon@@UAE_NH@Z @game/EnergyWeapon
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ENERGY_WEAPON ) {
+			return true;
+		}
+		return Weapon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0056fac0 ?GetClassNameA@EnergyWeapon@@UAEPADXZ @game/EnergyWeapon
+	virtual char *	GetClassName( void ) { return "EnergyWeapon"; }
+	// FUNCTION: STBC 0x0056fad0 ?GetSwigTypeName@EnergyWeapon@@UAEPADXZ @game/EnergyWeapon
+	virtual char *	GetSwigTypeName( void ) { return "_p_EnergyWeapon"; }
+	// FUNCTION: STBC 0x0056fae0 ?GetPythonClassName@EnergyWeapon@@UAEPADXZ @game/EnergyWeapon
+	virtual char *	GetPythonClassName( void ) { return "EnergyWeaponPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0056faf0 ?GetClassHandlers@EnergyWeapon@@UAEPAVTGEventHandlerTable@@XZ @game/EnergyWeapon
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
 	virtual void	SetProperty( SubsystemProperty *property_ );
 	virtual void	Update( float deltaTime );
 
-	// Weapon
-	virtual float	CalculateWeaponAppeal( void );
+	// FUNCTION: STBC 0x0056fb00 ?SetPowerSetting@EnergyWeapon@@UAEXH@Z @game/EnergyWeapon
+	virtual void	SetPowerSetting( int powerSetting_ ) { powerSetting = powerSetting_; }
 
-	virtual void	SetPowerSetting( int powerSetting_ );
+	// Weapon
+	// The charge percentage, while the weapon can fire.
+	// FUNCTION: STBC 0x0056fb10 ?CalculateWeaponAppeal@EnergyWeapon@@UAEMXZ @game/EnergyWeapon
+	virtual float	CalculateWeaponAppeal( void ) {
+		if ( CanFire() ) {
+			return GetChargePercentage();
+		}
+		return 0.0f;
+	}
 
 	static EnergyWeapon *	Cast( TGObject * );
 	EnergyWeaponProperty *	GetProperty( void );
@@ -101,21 +123,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-// GetObjType's value for an EnergyWeapon.
-#define CT_ENERGY_WEAPON		0x802B
-
-/*
-================
-EnergyWeapon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0056fa60
-inline bool EnergyWeapon::IsTypeOf( int type ) {
-	if ( type == CT_ENERGY_WEAPON ) {
-		return true;
-	}
-	return Weapon::IsTypeOf( type );
-}
 
 #endif /* !__ENERGYWEAPON_H__ */

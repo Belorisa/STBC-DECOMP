@@ -5,8 +5,8 @@
 #include "NiColorData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079de90 _$E82
-// FUNCTION: STBC 0x0079deb0 _$E81
+// FUNCTION: STBC 0x0079de90 _$E85
+// FUNCTION: STBC 0x0079deb0 _$E84
 // FUNCTION: STBC 0x0079dec0 _$E17
 // FUNCTION: STBC 0x0079ded0 _$E14
 // FUNCTION: STBC 0x0079dee0 _$E16
@@ -17,17 +17,17 @@
 // FUNCTION: STBC 0x0079df30 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079df40 _$E53
-// FUNCTION: STBC 0x0079df50 _$E52
-// FUNCTION: STBC 0x0079df60 _$E65
-// FUNCTION: STBC 0x0079df70 _$E64
-// FUNCTION: STBC 0x0079dfb0 _$E69
-// FUNCTION: STBC 0x0079dfc0 _$E68
+// FUNCTION: STBC 0x0079df40 _$E56
+// FUNCTION: STBC 0x0079df50 _$E55
+// FUNCTION: STBC 0x0079df60 _$E68
+// FUNCTION: STBC 0x0079df70 _$E67
+// FUNCTION: STBC 0x0079dfb0 _$E72
+// FUNCTION: STBC 0x0079dfc0 _$E71
 
-// FUNCTION: STBC 0x0079d800 _$E75
-// FUNCTION: STBC 0x0079d810 _$E71
-// FUNCTION: STBC 0x0079d830 _$E74
-// FUNCTION: STBC 0x0079d840 _$E72
+// FUNCTION: STBC 0x0079d800 _$E78
+// FUNCTION: STBC 0x0079d810 _$E74
+// FUNCTION: STBC 0x0079d830 _$E77
+// FUNCTION: STBC 0x0079d840 _$E75
 // DATA: STBC 0x9A02E0 ?rtti@NiColorData@@2VNiRTTI@@B
 const NiRTTI NiColorData::rtti( "NiColorData", &NiObject::rtti );
 
@@ -60,6 +60,18 @@ NiColorData::CreateClone
 // FUNCTION: STBC 0x79DA00
 NiObject *NiColorData::CreateClone() {
 	return this;
+}
+
+/*
+================
+NiColorData::CopyMembers
+
+Never called: the clone is the data itself (the assert: AnimOnly.exe 0x4880DE).
+================
+*/
+// FUNCTION: STBC 0x79DA10
+void NiColorData::CopyMembers( NiColorData *dest ) {
+	assert( false );
 }
 
 /*

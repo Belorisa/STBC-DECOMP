@@ -18,8 +18,7 @@
 	"TGPythonInstanceWrapper", "_p_TGPythonInstanceWrapper" and
 	"TGPythonInstanceWrapperPtr"; the destructor is the implicit one (0x6D4B10
 	only jumps to TGEventHandlerObject's). The copies of the inline virtuals
-	and of the deleting destructor (0x6D4A40-0x6D4B10) sit in a unit not
-	reconstructed yet.
+	and of the deleting destructor (0x6D4A40-0x6D4B10) are TGEventModule's.
 
 ===============================================================================
 */
@@ -33,8 +32,8 @@
 #define CT_TG_PYTHON_INSTANCE_WRAPPER	0x10B
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006d4ae0 ??_GTGPythonInstanceWrapper@@UAEPAXI@Z @game/TGPythonInstanceWrapper
-// FUNCTION: STBC 0x006d4b10 ??1TGPythonInstanceWrapper@@UAE@XZ @game/TGPythonInstanceWrapper
+// FUNCTION: STBC 0x006d4ae0 ??_GTGPythonInstanceWrapper@@UAEPAXI@Z @game/TGEventModule
+// FUNCTION: STBC 0x006d4b10 ??1TGPythonInstanceWrapper@@UAE@XZ @game/TGEventModule
 class TGPythonInstanceWrapper : public TGEventHandlerObject {
 public:
 					TGPythonInstanceWrapper( void );
@@ -42,24 +41,30 @@ public:
 					TGPythonInstanceWrapper( long id ) : TGEventHandlerObject( id ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x006d4a40 ?GetObjType@TGPythonInstanceWrapper@@UAEHXZ @game/TGPythonInstanceWrapper
+	// FUNCTION: STBC 0x006d4a40 ?GetObjType@TGPythonInstanceWrapper@@UAEHXZ @game/TGEventModule
 	virtual int		GetObjType( void ) { return CT_TG_PYTHON_INSTANCE_WRAPPER; }
-	// FUNCTION: STBC 0x006d4a50 ?IsTypeOf@TGPythonInstanceWrapper@@UAE_NH@Z @game/TGPythonInstanceWrapper
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006d4a50 ?IsTypeOf@TGPythonInstanceWrapper@@UAE_NH@Z @game/TGEventModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_PYTHON_INSTANCE_WRAPPER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
-	// The wrapped instance, with a new reference.
-	// FUNCTION: STBC 0x006d4ad0 ?GetPythonInstance@TGPythonInstanceWrapper@@UAEPAU_object@@XZ @game/TGPythonInstanceWrapper
-	virtual PyObject *	GetPythonInstance( void ) { Py_INCREF( instance ); return instance; }
-	// FUNCTION: STBC 0x006d4a90 ?GetClassName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGPythonInstanceWrapper
+	// FUNCTION: STBC 0x006d4a90 ?GetClassNameA@TGPythonInstanceWrapper@@UAEPADXZ @game/TGEventModule
 	virtual char *	GetClassName( void ) { return "TGPythonInstanceWrapper"; }
-	// FUNCTION: STBC 0x006d4aa0 ?GetSwigTypeName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGPythonInstanceWrapper
+	// FUNCTION: STBC 0x006d4aa0 ?GetSwigTypeName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGEventModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGPythonInstanceWrapper"; }
-	// FUNCTION: STBC 0x006d4ab0 ?GetPythonClassName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGPythonInstanceWrapper
+	// FUNCTION: STBC 0x006d4ab0 ?GetPythonClassName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGEventModule
 	virtual char *	GetPythonClassName( void ) { return "TGPythonInstanceWrapperPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x006d4ac0 ?GetClassHandlers@TGPythonInstanceWrapper@@UAEPAVTGEventHandlerTable@@XZ @game/TGPythonInstanceWrapper
+	// FUNCTION: STBC 0x006d4ac0 ?GetClassHandlers@TGPythonInstanceWrapper@@UAEPAVTGEventHandlerTable@@XZ @game/TGEventModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
+
+	// The wrapped instance, with a new reference.
+	// FUNCTION: STBC 0x006d4ad0 ?GetPythonInstance@TGPythonInstanceWrapper@@UAEPAU_object@@XZ @game/TGEventModule
+	virtual PyObject *	GetPythonInstance( void ) { Py_INCREF( instance ); return instance; }
 
 	// The state functions of the shadow instances (PyEmbed::AddGetStateFunction):
 	// a pickled instance that owns its wrapper saves the wrapper beside the
@@ -83,18 +88,6 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// 0x998D90 (invented name)
 };
-
-/*
-================
-TGPythonInstanceWrapper::IsTypeOf
-================
-*/
-inline bool TGPythonInstanceWrapper::IsTypeOf( int type ) {
-	if ( type == CT_TG_PYTHON_INSTANCE_WRAPPER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 // The Python method SetPyWrapper of the shadow class: sets the instance a
 // wrapper wraps (PyEmbed::AddClassMethod from TGEventModule's startup).

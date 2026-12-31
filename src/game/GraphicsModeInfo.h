@@ -78,6 +78,12 @@ public:
 	int				height;						// 0x10
 	int				colorDepth;					// 0x14 (GraphicsModeInfo_GetColorDepth)
 	bool			highZBuffer;				// 0x18 (GraphicsModeInfo_IsHighZBuffer)
+
+	// The mode without a renderer's to copy: 16 bits, 640 by 480. Retail keeps
+	// the three at 0x88B9EC, unread (names invented).
+	static const int	DEFAULT_COLOR_DEPTH;
+	static const int	DEFAULT_WIDTH;
+	static const int	DEFAULT_HEIGHT;
 };
 
 #endif /* !__GRAPHICSMODEINFO_H__ */

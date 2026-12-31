@@ -147,7 +147,7 @@ TGMessage::GetType
 The message's type byte.
 ================
 */
-// FUNCTION: STBC 0x006b9430
+// FUNCTION: STBC 0x006b9430 @game/TGMessage
 inline int TGMessage::GetType( void ) {
 	return TGMESSAGE_TYPE;
 }
@@ -159,7 +159,7 @@ TGMessage::Merge
 A plain message merges with nothing.
 ================
 */
-// FUNCTION: STBC 0x006b9440
+// FUNCTION: STBC 0x006b9440 @game/TGMessage
 inline bool TGMessage::Merge( TGMessage *message ) {
 	return false;
 }
@@ -169,7 +169,7 @@ inline bool TGMessage::Merge( TGMessage *message ) {
 TGMessage::OverrideOldPackets
 ================
 */
-// FUNCTION: STBC 0x006b9450
+// FUNCTION: STBC 0x006b9450 @game/TGMessage
 inline bool TGMessage::OverrideOldPackets( void ) {
 	return false;
 }

@@ -90,7 +90,7 @@ public:
 // files (invented name).
 extern bool		skipChecksum;
 
-// FUNCTION: STBC 0x006a3280 ??_GNetFile@@UAEPAXI@Z
+// FUNCTION: STBC 0x006a3280 ??_GNetFile@@UAEPAXI@Z @game/NetFile
 class NetFile : public TGEventHandlerObject {
 public:
 	TGPOOL_ALLOCATION
@@ -108,11 +108,9 @@ public:
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
 					}
-	// FUNCTION: STBC 0x006a3590 ?Serialize@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
-	virtual bool	Serialize( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x006a35a0 ?UnSerialize@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
-	virtual bool	UnSerialize( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x006a3240 ?GetClassName@NetFile@@UAEPADXZ @game/NetFile
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// FUNCTION: STBC 0x006a3240 ?GetClassNameA@NetFile@@UAEPADXZ @game/NetFile
 	virtual char *	GetClassName( void ) { return "NetFile"; }
 	// FUNCTION: STBC 0x006a3250 ?GetSwigTypeName@NetFile@@UAEPADXZ @game/NetFile
 	virtual char *	GetSwigTypeName( void ) { return "_p_NetFile"; }

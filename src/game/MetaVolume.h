@@ -35,17 +35,17 @@
 #define __METAVOLUME_H__
 
 #include "NiObject.h"
+#include "NiAVObject.h"		// ahead of the class: retail keeps its copies behind NiAVObject's registration (GetRTTI 0x4BCA90 behind 0x4BCA80, GetSampleAt 0x4BAED0 behind 0x4BAEC0)
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTArray.h"
 
-class NiAVObject;
 class NiTriShape;
 
-// FUNCTION: STBC 0x004bbe60 ??_GMetaVolume@@UAEPAXI@Z
+// FUNCTION: STBC 0x004bbe60 ??_GMetaVolume@@UAEPAXI@Z @game/MetaVolume
 class MetaVolume : public NiObject {
 public:
-	// FUNCTION: STBC 0x004bca90 ?GetRTTI@MetaVolume@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004bca90 ?GetRTTI@MetaVolume@@UBEPBVNiRTTI@@XZ @game/MetaVolume
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual					~MetaVolume();
@@ -126,10 +126,10 @@ protected:
 	static void				BuildUnitSphere( void );
 	static void				BuildSubdividedSphereModel( void );
 
-	// the sphere a volume is drawn with, built on first use (invented name;
-	// a class static: its exit-time release, 0x4BBDA0, takes the guard
+	// the sphere a volume is drawn with, built on first use (DamageTool.exe's
+	// m_spUnitSphere, an NiPointer<NiAVObject> there; a class static: its exit-time release, 0x4BBDA0, takes the guard
 	// byte's second bit after the NiRTTI's)
-	static NiPointer<NiTriShape>	sphereModel;
+	static NiPointer<NiTriShape>	unitSphere;
 
 	NiPoint3				center;				// 0x08
 	float					radius;				// 0x14
@@ -157,8 +157,8 @@ instructions.
 class MetaVolumePool : public NiObject {
 public:
 					MetaVolumePool( void ) {}
-	// FUNCTION: STBC 0x00590e40 ??1MetaVolumePool@@UAE@XZ
-	// FUNCTION: STBC 0x00590e20 ??_GMetaVolumePool@@UAEPAXI@Z
+	// FUNCTION: STBC 0x00590e40 ??1MetaVolumePool@@UAE@XZ @game/DamageableObject
+	// FUNCTION: STBC 0x00590e20 ??_GMetaVolumePool@@UAEPAXI@Z @game/DamageableObject
 	virtual			~MetaVolumePool( void ) {}
 
 	// the volumes' strengths at a point, added up; the list must not be

@@ -60,18 +60,30 @@ public:
 	virtual			~CameraObjectClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00429d40 ?GetObjType@CameraObjectClass@@UAEHXZ @game/CameraObjectClass
+	virtual int		GetObjType( void ) { return CT_CAMERA_OBJECT; }
+	// Inline: ZoomCameraObjectClass's IsTypeOf expands the chain.
+	// FUNCTION: STBC 0x00429d50 ?IsTypeOf@CameraObjectClass@@UAE_NH@Z @game/CameraObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CAMERA_OBJECT ) {
+			return true;
+		}
+		return BaseObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00429da0 ?GetClassNameA@CameraObjectClass@@UAEPADXZ @game/CameraObjectClass
+	virtual char *	GetClassName( void ) { return "CameraObjectClass"; }
+	// FUNCTION: STBC 0x00429db0 ?GetSwigTypeName@CameraObjectClass@@UAEPADXZ @game/CameraObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_CameraObjectClass"; }
+	// FUNCTION: STBC 0x00429dc0 ?GetPythonClassName@CameraObjectClass@@UAEPADXZ @game/CameraObjectClass
+	virtual char *	GetPythonClassName( void ) { return "CameraObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00429dd0 ?GetClassHandlers@CameraObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/CameraObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 	// The class's handler methods by name, and in the class's table (invented names).
@@ -225,20 +237,5 @@ public:
 	// over the time, through StartSweep (0x42B360; name invented)
 	void	SweepTo( NiPoint3 *position, float time );
 };
-
-/*
-================
-CameraObjectClass::IsTypeOf
-
-Inline: ZoomCameraObjectClass's IsTypeOf expands the chain.
-================
-*/
-// FUNCTION: STBC 0x00429d50 ?IsTypeOf@CameraObjectClass@@UAE_NH@Z @game/CameraObjectClass
-inline bool CameraObjectClass::IsTypeOf( int type ) {
-	if ( type == CT_CAMERA_OBJECT ) {
-		return true;
-	}
-	return BaseObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__CAMERAOBJECTCLASS_H__ */

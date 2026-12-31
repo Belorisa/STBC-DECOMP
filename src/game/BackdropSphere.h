@@ -32,14 +32,24 @@ public:
 	virtual			~BackdropSphere( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0058d320 ?GetObjType@BackdropSphere@@UAEHXZ @game/BackdropSphere
+	virtual int		GetObjType( void ) { return CT_BACKDROP_SPHERE; }
+	// FUNCTION: STBC 0x0058d330 ?IsTypeOf@BackdropSphere@@UAE_NH@Z @game/BackdropSphere
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BACKDROP_SPHERE ) {
+			return true;
+		}
+		return Backdrop::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0058d390 ?GetClassNameA@BackdropSphere@@UAEPADXZ @game/BackdropSphere
+	virtual char *	GetClassName( void ) { return "BackdropSphere"; }
+	// FUNCTION: STBC 0x0058d3a0 ?GetSwigTypeName@BackdropSphere@@UAEPADXZ @game/BackdropSphere
+	virtual char *	GetSwigTypeName( void ) { return "_p_BackdropSphere"; }
+	// FUNCTION: STBC 0x0058d3b0 ?GetPythonClassName@BackdropSphere@@UAEPADXZ @game/BackdropSphere
+	virtual char *	GetPythonClassName( void ) { return "BackdropSpherePtr"; }
 
 	// BaseObjectClass
 	virtual void	AddToSet( SetClass *set );
@@ -72,6 +82,7 @@ public:
 	void	SetTargetPolyCount( int );
 	static BackdropSphere *	GetObject( SetClass *set, char *name );
 	static BackdropSphere *	GetObjectByID( SetClass *set, long id );		// invented name
+	static BackdropSphere **	GetClassObjects( SetClass *set, int *count );	// invented name
 	static int	GetNumClassObjects( SetClass *set );
 	void	SetAlphaBlendModes( int, int );
 
@@ -112,28 +123,5 @@ protected:
 	bool			decimate;			// 0x9C false at first (SetDecimate does nothing)
 	int				targetPolyCount;	// 0xA0 256 at first
 };
-
-/*
-================
-BackdropSphere::GetObjType
-================
-*/
-// FUNCTION: STBC 0x0058d320
-inline int BackdropSphere::GetObjType( void ) {
-	return CT_BACKDROP_SPHERE;
-}
-
-/*
-================
-BackdropSphere::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0058d330
-inline bool BackdropSphere::IsTypeOf( int type ) {
-	if ( type == CT_BACKDROP_SPHERE ) {
-		return true;
-	}
-	return Backdrop::IsTypeOf( type );
-}
 
 #endif /* !__BACKDROPSPHERE_H__ */

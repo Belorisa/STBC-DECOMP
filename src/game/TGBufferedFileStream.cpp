@@ -12,18 +12,18 @@
 #include "TGBufferedFileStream.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006d3250 _$E32
-// FUNCTION: STBC 0x006d3260 _$E29
-// FUNCTION: STBC 0x006d3270 _$E31
-// FUNCTION: STBC 0x006d3280 _$E30
-// FUNCTION: STBC 0x006d3290 _$E38
-// FUNCTION: STBC 0x006d32a0 _$E35
-// FUNCTION: STBC 0x006d32b0 _$E37
-// FUNCTION: STBC 0x006d32c0 _$E36
+// FUNCTION: STBC 0x006d3250 _$E36
+// FUNCTION: STBC 0x006d3260 _$E33
+// FUNCTION: STBC 0x006d3270 _$E35
+// FUNCTION: STBC 0x006d3280 _$E34
+// FUNCTION: STBC 0x006d3290 _$E42
+// FUNCTION: STBC 0x006d32a0 _$E39
+// FUNCTION: STBC 0x006d32b0 _$E41
+// FUNCTION: STBC 0x006d32c0 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006d3a60 _$E45
-// FUNCTION: STBC 0x006d3a80 _$E44
+// FUNCTION: STBC 0x006d3a60 _$E49
+// FUNCTION: STBC 0x006d3a80 _$E48
 
 /*
 ================
@@ -101,7 +101,7 @@ void TGBufferedFileStream::SetBufferSize( int size ) {
 	bufferSize = size;
 	buffer = new char[size + 1];
 	if ( !writing ) {
-		TGStream::SetPos( bufferPos + filePos, SEEK_SET );
+		TGStream::SetPosition( bufferPos + filePos, SEEK_SET );
 		Refill();
 	}
 }
@@ -132,7 +132,7 @@ Reads the next buffer's worth from where the buffer left off.
 // FUNCTION: STBC 0x006d34a0
 void TGBufferedFileStream::Refill( void ) {
 	if ( bufferPos > 0 ) {
-		TGStream::SetPos( filePos + bufferPos, SEEK_SET );
+		TGStream::SetPosition( filePos + bufferPos, SEEK_SET );
 	}
 	filePos = TGStream::GetPos();
 	bufferPos = 0;
@@ -149,7 +149,7 @@ A read as big as the buffer skips it.
 // FUNCTION: STBC 0x006d34e0
 void TGBufferedFileStream::Read( void *data, int size ) {
 	if ( size >= bufferSize ) {
-		TGStream::SetPos( bufferPos + filePos, SEEK_SET );
+		TGStream::SetPosition( bufferPos + filePos, SEEK_SET );
 		TGStream::Read( data, size );
 		filePos = TGStream::GetPos();
 		Refill();
@@ -173,7 +173,7 @@ A write as big as the buffer skips it.
 void TGBufferedFileStream::Write( void *data, int size ) {
 	if ( size >= bufferSize ) {
 		Flush();
-		TGStream::SetPos( bufferPos + filePos, SEEK_SET );
+		TGStream::SetPosition( bufferPos + filePos, SEEK_SET );
 		TGStream::Write( data, size );
 		filePos = TGStream::GetPos();
 		return;
@@ -273,6 +273,16 @@ char TGBufferedFileStream::ReadChar( void ) {
 	char value = buffer[bufferPos];
 	bufferPos++;
 	return value;
+}
+
+/*
+================
+TGBufferedFileStream::ReadWChar
+================
+*/
+// FUNCTION: STBC 0x006d3740
+short TGBufferedFileStream::ReadWChar( void ) {
+	return ReadShort();
 }
 
 /*
@@ -383,6 +393,16 @@ void TGBufferedFileStream::WriteChar( char value ) {
 
 /*
 ================
+TGBufferedFileStream::WriteWChar
+================
+*/
+// FUNCTION: STBC 0x006d3880
+void TGBufferedFileStream::WriteWChar( unsigned short c ) {
+	WriteShort( c );
+}
+
+/*
+================
 TGBufferedFileStream::WriteShort
 ================
 */
@@ -476,17 +496,17 @@ long TGBufferedFileStream::GetPos( void ) {
 
 /*
 ================
-TGBufferedFileStream::SetPos
+TGBufferedFileStream::SetPosition
 
 Moves to offset, dropping the buffer.
 ================
 */
 // FUNCTION: STBC 0x006d39f0
-void TGBufferedFileStream::SetPos( long offset, int origin ) {
+void TGBufferedFileStream::SetPosition( long offset, int origin ) {
 	if ( writing ) {
 		Flush();
 	}
-	TGStream::SetPos( offset, origin );
+	TGStream::SetPosition( offset, origin );
 	filePos = TGStream::GetPos();
 	bufferPos = 0;
 	if ( !writing ) {

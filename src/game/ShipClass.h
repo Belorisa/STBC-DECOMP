@@ -104,18 +104,29 @@ public:
 	};
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005abe60 ?GetObjType@ShipClass@@UAEHXZ @game/ShipClass
+	virtual int		GetObjType( void ) { return CT_SHIP; }
+	// FUNCTION: STBC 0x005abe70 ?IsTypeOf@ShipClass@@UAE_NH@Z @game/ShipClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIP ) {
+			return true;
+		}
+		return DamageableObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005abee0 ?GetClassNameA@ShipClass@@UAEPADXZ @game/ShipClass
+	virtual char *	GetClassName( void ) { return "ShipClass"; }
+	// FUNCTION: STBC 0x005abef0 ?GetSwigTypeName@ShipClass@@UAEPADXZ @game/ShipClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_ShipClass"; }
+	// FUNCTION: STBC 0x005abf00 ?GetPythonClassName@ShipClass@@UAEPADXZ @game/ShipClass
+	virtual char *	GetPythonClassName( void ) { return "ShipClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x005abf10 ?GetClassHandlers@ShipClass@@UAEPAVTGEventHandlerTable@@XZ @game/ShipClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -127,11 +138,18 @@ public:
 	virtual void	RemoveFromSet( SetClass *set );
 
 	// ObjectClass
-	// FUNCTION: STBC 0x005abf20 ?IsTargetable@ShipClass@@UAE_NXZ
+	// FUNCTION: STBC 0x005abf20 ?IsTargetable@ShipClass@@UAE_NXZ @game/ShipClass
 	virtual bool	IsTargetable( void ) { return targetable; }
 	virtual bool	CanTargetObject( ObjectClass *object );
 	virtual void	GetWorldBox( NiPoint3 *point1, NiPoint3 *point2 );
 	virtual void	Restore( void );
+
+	// Drives the ship at the acceleration, shortened to the impulse engines'
+	// maximum, in place of the impulse (name invented). A NiPoint3, not a
+	// TGPoint3: PlanetCollisionHandler passes it with no destructor to unwind.
+	virtual void	SetLimitedAcceleration( NiPoint3 requested );
+	// FUNCTION: STBC 0x005abf30 ?SetAcceleration@ShipClass@@UAEXVTGPoint3@@@Z @game/ShipClass
+	virtual void	SetAcceleration( TGPoint3 acceleration ) { SetLimitedAcceleration( acceleration ); }
 
 	// PhysicsObjectClass
 	virtual int		WriteNetState( TGStream *stream );	// writes the object's state to a network message
@@ -140,7 +158,12 @@ public:
 	virtual TGMessage *	CreateUpdateMessage( MultiplayerPlayer *player );
 	virtual void	ReadUpdateMessage( TGMessage *message );
 	virtual void	SetupModel( char *modelName );
-	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up );
+	// FUNCTION: STBC 0x005abf90 ?TurnTowardOrientation@ShipClass@@UAEMPAVTGPoint3@@0@Z @game/ShipClass
+	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up ) {
+		NiPoint3 upCopy = *up;
+		NiPoint3 forwardCopy = *forward;
+		return TurnTowardOrientation( &forwardCopy, &upCopy );
+	}
 	virtual int		SetAI( ArtificialIntelligence *ai, bool keepOldAI = true, bool unknown2 = true );
 	virtual void	ClearAI( bool deleteAI = true, ArtificialIntelligence *ai = NULL );
 
@@ -154,13 +177,6 @@ public:
 	virtual void	DamageRefreshed( void );
 	virtual void	SetupProperty( TGModelProperty *property );
 	virtual void	FinishSetupProperties( void );
-
-	// Drives the ship at the acceleration, shortened to the impulse engines'
-	// maximum, in place of the impulse (name invented). A NiPoint3, not a
-	// TGPoint3: PlanetCollisionHandler passes it with no destructor to unwind.
-	virtual void	SetLimitedAcceleration( NiPoint3 requested );
-	// FUNCTION: STBC 0x005abf30 ?SetAcceleration@ShipClass@@UAEXVTGPoint3@@@Z
-	virtual void	SetAcceleration( TGPoint3 acceleration ) { SetLimitedAcceleration( acceleration ); }
 
 					ShipClass( char *modelName );
 					ShipClass( long id );
@@ -436,20 +452,6 @@ public:
 	// the scripts' form: the SWIG wrapper ShipClass_TurnTowardDifference passes a copy of the TGPoint3
 	float	TurnTowardDifference( TGPoint3 *difference ) { NiPoint3 point = *difference; return TurnTowardDifference( &point ); }
 };
-
-/*
-================
-ShipClass::IsTypeOf
-
-================
-*/
-// FUNCTION: STBC 0x005abe70
-inline bool ShipClass::IsTypeOf( int type ) {
-	if ( type == CT_SHIP ) {
-		return true;
-	}
-	return DamageableObject::IsTypeOf( type );
-}
 
 struct _object;
 typedef _object PyObject;

@@ -38,25 +38,37 @@ class TGIconPoly;
 #define TGICON_TYPE				0x202
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726730 ??_GTGIcon@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726730 ??_GTGIcon@@UAEPAXI@Z @game/TGUIModule
 class TGIcon : public TGUIObject {
 public:
-	// FUNCTION: STBC 0x00726670 ??0TGIcon@@QAE@J@Z
+	// FUNCTION: STBC 0x00726670 ??0TGIcon@@QAE@J@Z @game/TGUIModule
 					TGIcon( long id = 0 ) : TGUIObject( id ) {}
 					TGIcon( char *groupName, int iconNum, NiColorA *color = NULL );
 	virtual			~TGIcon( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007266a0 ?GetObjType@TGIcon@@UAEHXZ @game/TGUIModule
+	virtual int		GetObjType( void ) { return TGICON_TYPE; }
+	// FUNCTION: STBC 0x007266b0 ?IsTypeOf@TGIcon@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGICON_TYPE ) {
+			return true;
+		}
+		return TGUIObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00726700 ?GetClassNameA@TGIcon@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetClassName( void ) { return "TGIcon"; }
+	// FUNCTION: STBC 0x00726710 ?GetSwigTypeName@TGIcon@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGIcon"; }
+	// FUNCTION: STBC 0x00726720 ?GetPythonClassName@TGIcon@@UAEPADXZ @game/TGUIModule
+	virtual char *	GetPythonClassName( void ) { return "TGIconPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// The linker kept a copy of this inline emitted outside the icon's unit.
+	// FUNCTION: STBC 0x0053b4e0 ?GetClassHandlers@TGIcon@@UAEPAVTGEventHandlerTable@@XZ @game/STTiledIcon
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	SetPosition( float x, float y, bool layout = true );
@@ -93,70 +105,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGIcon::GetObjType
-================
-*/
-// FUNCTION: STBC 0x007266a0
-inline int TGIcon::GetObjType( void ) {
-	return TGICON_TYPE;
-}
-
-/*
-================
-TGIcon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x007266b0
-inline bool TGIcon::IsTypeOf( int type ) {
-	if ( type == TGICON_TYPE ) {
-		return true;
-	}
-	return TGUIObject::IsTypeOf( type );
-}
-
-/*
-================
-TGIcon::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00726700
-inline char *TGIcon::GetClassName( void ) {
-	return "TGIcon";
-}
-
-/*
-================
-TGIcon::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00726710
-inline char *TGIcon::GetSwigTypeName( void ) {
-	return "_p_TGIcon";
-}
-
-/*
-================
-TGIcon::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00726720
-inline char *TGIcon::GetPythonClassName( void ) {
-	return "TGIconPtr";
-}
-
-/*
-================
-TGIcon::GetClassHandlers
-
-The linker kept a copy of this inline emitted outside the icon's unit.
-================
-*/
-// FUNCTION: STBC 0x0053b4e0
-inline TGEventHandlerTable *TGIcon::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__TGICON_H__ */

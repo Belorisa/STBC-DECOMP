@@ -22,9 +22,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004127c0 ??_GNiFogProperty@@UAEPAXI@Z @netimmerse/NiFogProperty
+// FUNCTION: STBC 0x004127c0 ??_GNiFogProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x4127E0 ??1NiFogProperty@@UAE@XZ @game/SetClass
 class NiFogProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x4127B0 ?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiFogProperty );
+public:
+
 	/*
 	================
 	NiFogProperty::LinkRecord
@@ -34,14 +41,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007fdd40 ??_GLinkRecord@NiFogProperty@@UAEPAXI@Z @netimmerse/NiFogProperty
+	// FUNCTION: STBC 0x7FDD60 ??1LinkRecord@NiFogProperty@@UAE@XZ @netimmerse/NiFogProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x4127B0 ?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -51,9 +53,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x412810 ?Type@NiFogProperty@@UAEHXZ
-	virtual int				Type() { return FOG; }
-	static int				GetType() { return FOG; }
+	virtual int				Type();
+	static int				GetType();
 
 	// the fields of the flags
 	enum {
@@ -81,18 +82,17 @@ public:
 							}
 
 	// accessors (Gamebryo lineage names)
-	void					SetFog( bool fog ) { SetBit( fog, FOG_ENABLE_POS ); }
-	void					SetFogFunction( FogFunction function ) { SetField( (unsigned short)function, FOG_FUNCTION_MASK >> FOG_FUNCTION_POS, FOG_FUNCTION_POS ); }
-	bool					GetFog() const { return ( flags & FOG_ENABLE_MASK ) != 0; }
-	FogFunction				GetFogFunction() const { return (FogFunction)( ( flags & FOG_FUNCTION_MASK ) >> FOG_FUNCTION_POS ); }
-	void					SetDepth( float depth_ ) { depth = depth_; }
-	float					GetDepth() const { return depth; }
-	const NiColor &			GetFogColor() const { return color; }
-	void					SetFogColor( const NiColor &color_ ) { color = color_; }
+	void					SetFog( bool fog );
+	void					SetFogFunction( FogFunction function );
+	bool					GetFog() const;
+	FogFunction				GetFogFunction() const;
+	void					SetDepth( float depth_ );
+	float					GetDepth() const;
+	const NiColor &			GetFogColor() const;
+	void					SetFogColor( const NiColor &color_ );
 
 	// the fog property of objects without one
-	// FUNCTION: STBC 0x820BC0 ?GetDefault@NiFogProperty@@SA?AV?$NiPointer@VNiFogProperty@@@@XZ
-	static NiPointer<NiFogProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiFogProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -101,17 +101,117 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiFogProperty>	defaultProperty;	// name invented
+	static NiPointer<NiFogProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 	// "<prefix> = <function>" in a new string that the caller deletes
 	static char *			GetViewerString( const char *prefix, FogFunction function );
 protected:
 
-	void					CopyMembers( NiFogProperty *dest );
 	float					depth;		// 1.0 after construction
 	NiColor					color;
 };
 
 NiRegisterStream( NiFogProperty );
+
+/*
+================
+NiFogProperty::GetType
+================
+*/
+inline int NiFogProperty::GetType() {
+	return FOG;
+}
+
+/*
+================
+NiFogProperty::SetFog
+================
+*/
+inline void NiFogProperty::SetFog( bool fog ) {
+	SetBit( fog, FOG_ENABLE_POS );
+}
+
+/*
+================
+NiFogProperty::SetFogFunction
+================
+*/
+inline void NiFogProperty::SetFogFunction( FogFunction function ) {
+	SetField( (unsigned short)function, FOG_FUNCTION_MASK >> FOG_FUNCTION_POS, FOG_FUNCTION_POS );
+}
+
+/*
+================
+NiFogProperty::GetFog
+================
+*/
+inline bool NiFogProperty::GetFog() const {
+	return ( flags & FOG_ENABLE_MASK ) != 0;
+}
+
+/*
+================
+NiFogProperty::GetFogFunction
+================
+*/
+inline NiFogProperty::FogFunction NiFogProperty::GetFogFunction() const {
+	return (FogFunction)( ( flags & FOG_FUNCTION_MASK ) >> FOG_FUNCTION_POS );
+}
+
+/*
+================
+NiFogProperty::SetDepth
+================
+*/
+inline void NiFogProperty::SetDepth( float depth_ ) {
+	depth = depth_;
+}
+
+/*
+================
+NiFogProperty::GetDepth
+================
+*/
+inline float NiFogProperty::GetDepth() const {
+	return depth;
+}
+
+/*
+================
+NiFogProperty::GetFogColor
+================
+*/
+inline const NiColor &NiFogProperty::GetFogColor() const {
+	return color;
+}
+
+/*
+================
+NiFogProperty::SetFogColor
+================
+*/
+inline void NiFogProperty::SetFogColor( const NiColor &color_ ) {
+	color = color_;
+}
+
+/*
+================
+NiFogProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820BC0 ?GetDefault@NiFogProperty@@SA?AV?$NiPointer@VNiFogProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiFogProperty> NiFogProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiFogProperty::Type
+================
+*/
+// FUNCTION: STBC 0x412810 ?Type@NiFogProperty@@UAEHXZ @game/SetClass
+inline int NiFogProperty::Type() {
+	return FOG;
+}
 
 #endif /* !__NIFOGPROPERTY_H__ */

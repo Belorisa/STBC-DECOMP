@@ -5,8 +5,8 @@
 #include "NiFloatData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007956c0 _$E79
-// FUNCTION: STBC 0x007956e0 _$E78
+// FUNCTION: STBC 0x007956c0 _$E82
+// FUNCTION: STBC 0x007956e0 _$E81
 // FUNCTION: STBC 0x007956f0 _$E17
 // FUNCTION: STBC 0x00795700 _$E14
 // FUNCTION: STBC 0x00795710 _$E16
@@ -17,17 +17,17 @@
 // FUNCTION: STBC 0x00795760 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00795770 _$E53
-// FUNCTION: STBC 0x00795780 _$E52
-// FUNCTION: STBC 0x00795790 _$E62
-// FUNCTION: STBC 0x007957a0 _$E61
-// FUNCTION: STBC 0x007957b0 _$E66
-// FUNCTION: STBC 0x007957c0 _$E65
+// FUNCTION: STBC 0x00795770 _$E56
+// FUNCTION: STBC 0x00795780 _$E55
+// FUNCTION: STBC 0x00795790 _$E65
+// FUNCTION: STBC 0x007957a0 _$E64
+// FUNCTION: STBC 0x007957b0 _$E69
+// FUNCTION: STBC 0x007957c0 _$E68
 
-// FUNCTION: STBC 0x00794fb0 _$E72
-// FUNCTION: STBC 0x00794fc0 _$E68
-// FUNCTION: STBC 0x00794fe0 _$E71
-// FUNCTION: STBC 0x00794ff0 _$E69
+// FUNCTION: STBC 0x00794fb0 _$E75
+// FUNCTION: STBC 0x00794fc0 _$E71
+// FUNCTION: STBC 0x00794fe0 _$E74
+// FUNCTION: STBC 0x00794ff0 _$E72
 // DATA: STBC 0x9A0110 ?rtti@NiFloatData@@2VNiRTTI@@B
 const NiRTTI NiFloatData::rtti( "NiFloatData", &NiObject::rtti );
 
@@ -88,6 +88,18 @@ NiFloatData::CreateClone
 // FUNCTION: STBC 0x795230
 NiObject *NiFloatData::CreateClone() {
 	return this;
+}
+
+/*
+================
+NiFloatData::CopyMembers
+
+Never called: the clone is the data itself (the assert: AnimOnly.exe 0x479825).
+================
+*/
+// FUNCTION: STBC 0x795240
+void NiFloatData::CopyMembers( NiFloatData *dest ) {
+	assert( false );
 }
 
 /*

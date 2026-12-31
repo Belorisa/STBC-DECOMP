@@ -6,8 +6,11 @@
 	The module of the framework's system services: at its start it reads the
 	trace configuration, hands the system wrapper the render window and the
 	renderer and seeds the random numbers; at the shutdown it ends the
-	profiling and deletes the trace outputs. The class and its names are
-	invented.
+	profiling and deletes the trace outputs. The name is SWON's file name for
+	the same module (Tesla_pt.exe, TGSystemModule.cpp: 0xCF0CC5 reads the trace
+	configuration and seeds the random numbers, 0xCF0D30 ends the profiling and
+	deletes the trace outputs), whose modules are named after their files
+	("TGObjectModule::Initialize() done.").
 
 	Evidence: the one instance at 0x99BFC8 is built by 0x715FD0 (TGModule's
 	constructor with the priority 0xA0000000, then the vtable 0x896AA8) and
@@ -23,11 +26,10 @@
 
 #include "TGModule.h"
 
-// FUNCTION: STBC 0x715FC0 ??1TGSystemModule@@QAE@XZ
+// FUNCTION: STBC 0x715FC0 ??1TGSystemModule@@QAE@XZ @game/TGSystemModule
 class TGSystemModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x715FD0 ??0TGSystemModule@@QAE@XZ
-					TGSystemModule( void ) : TGModule( 0xA0000000 ) {}
+					TGSystemModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the trace configuration, the window and renderer, the seed

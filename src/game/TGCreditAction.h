@@ -79,13 +79,23 @@ public:
 					}
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006b1d50 ?GetObjType@TGCreditAction@@UAEHXZ @game/TGCreditAction
+	virtual int		GetObjType( void ) { return CT_TG_CREDIT_ACTION; }
+	// FUNCTION: STBC 0x006b1d60 ?IsTypeOf@TGCreditAction@@UAE_NH@Z @game/TGCreditAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_CREDIT_ACTION ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006b1da0 ?GetClassNameA@TGCreditAction@@UAEPADXZ @game/TGCreditAction
+	virtual char *	GetClassName( void ) { return "TGCreditAction"; }
+	// FUNCTION: STBC 0x006b1db0 ?GetSwigTypeName@TGCreditAction@@UAEPADXZ @game/TGCreditAction
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGCreditAction"; }
+	// FUNCTION: STBC 0x006b1dc0 ?GetPythonClassName@TGCreditAction@@UAEPADXZ @game/TGCreditAction
+	virtual char *	GetPythonClassName( void ) { return "TGCreditActionPtr"; }
 
 	// TGAction
 	virtual void	Play( void );

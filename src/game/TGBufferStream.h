@@ -61,7 +61,7 @@ public:
 	virtual long	ReadID( void );
 	virtual void	WriteID( long id );
 	virtual long	GetPos( void );
-	virtual void	SetPos( long offset, int origin );
+	virtual void	SetPosition( long offset, int origin );
 	virtual int		GetLength( void );
 	virtual bool	Eof( void );
 
@@ -73,8 +73,10 @@ public:
 
 protected:
 	char *			buffer;			// 0x1C
-	int				size;			// 0x20
-	int				position;		// 0x24
+	// SWON's m_iBufferSize and m_iOffset: Tesla_pt.exe 0xD23621, Read, asserts
+	// "m_iOffset >= 0 && m_iOffset < m_iBufferSize".
+	int				bufferSize;		// 0x20
+	int				offset;			// 0x24
 	int				boolPosition;	// 0x28 the byte the packed bools go to
 	unsigned char	boolMask;		// 0x2C the next bool's bit; 0 starts a new byte
 };

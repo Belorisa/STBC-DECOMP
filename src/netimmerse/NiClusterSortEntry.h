@@ -17,7 +17,7 @@
 	0x822A90, 0x822AD0) read the minimum corner, the cluster splits and the
 	depth comparison both corners. FinishedWithList (0x822860) returns them
 	through the pool's operator delete (0x825CC0). The pool (0x825C30)
-	hands out 0x28-byte entries from blocks of blockSize (0x9798A4, 4),
+	hands out 0x28-byte entries from blocks of growFreeListBy (0x9798A4, 4),
 	chained through their last word (free list 0x9B2E6C, blocks listed at
 	0x9B2E60); other sizes go to the heap.
 
@@ -36,6 +36,8 @@ class NiDrawableItem;
 class NiBoxSortableItem {
 public:
 	// the pool of 0x28-byte entries
+	// (DamageTool.exe's operator new takes the size alone; retail's caller
+	// pushes a line, a file and the size, 0x82270D)
 	static void *			operator new( size_t size, const char *file, int line );
 	static void				operator delete( void *block );
 
@@ -48,7 +50,7 @@ public:
 
 	static NiBoxSortableItem *	freeList;
 	static NiTSimpleList<char *>	blocks;	// every heap block, to be freed at exit
-	static int				blockSize;		// entries per heap block
+	static int				growFreeListBy;	// entries per heap block (DamageTool.exe's ms_iGrowFreeListBy)
 };
 
 #endif /* !__NICLUSTERSORTENTRY_H__ */

@@ -5,8 +5,8 @@
 #include "NiVisData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b61b0 _$E70
-// FUNCTION: STBC 0x007b61d0 _$E69
+// FUNCTION: STBC 0x007b61b0 _$E73
+// FUNCTION: STBC 0x007b61d0 _$E72
 // FUNCTION: STBC 0x007b61e0 _$E17
 // FUNCTION: STBC 0x007b61f0 _$E14
 // FUNCTION: STBC 0x007b6200 _$E16
@@ -17,15 +17,15 @@
 // FUNCTION: STBC 0x007b6250 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b6260 _$E53
-// FUNCTION: STBC 0x007b6270 _$E52
-// FUNCTION: STBC 0x007b6280 _$E57
-// FUNCTION: STBC 0x007b6290 _$E56
+// FUNCTION: STBC 0x007b6260 _$E56
+// FUNCTION: STBC 0x007b6270 _$E55
+// FUNCTION: STBC 0x007b6280 _$E60
+// FUNCTION: STBC 0x007b6290 _$E59
 
-// FUNCTION: STBC 0x007b5b40 _$E63
-// FUNCTION: STBC 0x007b5b50 _$E59
-// FUNCTION: STBC 0x007b5b70 _$E62
-// FUNCTION: STBC 0x007b5b80 _$E60
+// FUNCTION: STBC 0x007b5b40 _$E66
+// FUNCTION: STBC 0x007b5b50 _$E62
+// FUNCTION: STBC 0x007b5b70 _$E65
+// FUNCTION: STBC 0x007b5b80 _$E63
 // DATA: STBC 0x9A0858 ?rtti@NiVisData@@2VNiRTTI@@B
 const NiRTTI NiVisData::rtti( "NiVisData", &NiObject::rtti );
 
@@ -82,6 +82,18 @@ NiVisData::CreateClone
 // FUNCTION: STBC 0x7B5D90
 NiObject *NiVisData::CreateClone() {
 	return this;
+}
+
+/*
+================
+NiVisData::CopyMembers
+
+Never called: the clone is the data itself (the assert: AnimOnly.exe 0x4A738D).
+================
+*/
+// FUNCTION: STBC 0x7B5DA0
+void NiVisData::CopyMembers( NiVisData *dest ) {
+	assert( false );
 }
 
 /*

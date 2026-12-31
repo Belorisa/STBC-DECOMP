@@ -39,31 +39,37 @@ class TGObject;
 #define TGBUTTONBASE_TYPE		0x206
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00726860 ??_GTGButtonBase@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726860 ??_GTGButtonBase@@UAEPAXI@Z @game/TGUIModule
 class TGButtonBase : public TGPane {
 public:
-	// FUNCTION: STBC 0x00726790 ??0TGButtonBase@@QAE@J@Z
+	// FUNCTION: STBC 0x00726790 ??0TGButtonBase@@QAE@J@Z @game/TGUIModule
 					TGButtonBase( long id ) : TGPane( id ) {}
 					TGButtonBase( float width = 0.0f, float height = 0.0f );
 	virtual			~TGButtonBase( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x007267b0 ?GetObjType@TGButtonBase@@UAEHXZ
+	// FUNCTION: STBC 0x007267b0 ?GetObjType@TGButtonBase@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGBUTTONBASE_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007267c0 ?IsTypeOf@TGButtonBase@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGBUTTONBASE_TYPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00726820 ?GetClassName@TGButtonBase@@UAEPADXZ
+	// FUNCTION: STBC 0x00726820 ?GetClassNameA@TGButtonBase@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGButtonBase"; }
-	// FUNCTION: STBC 0x00726830 ?GetSwigTypeName@TGButtonBase@@UAEPADXZ
+	// FUNCTION: STBC 0x00726830 ?GetSwigTypeName@TGButtonBase@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGButtonBase"; }
-	// FUNCTION: STBC 0x00726840 ?GetPythonClassName@TGButtonBase@@UAEPADXZ
+	// FUNCTION: STBC 0x00726840 ?GetPythonClassName@TGButtonBase@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGButtonBasePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00726850 ?GetClassHandlers@TGButtonBase@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00726850 ?GetClassHandlers@TGButtonBase@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -72,7 +78,7 @@ public:
 	virtual void	ClearActivationEvent( void );
 	virtual void	SetActivationEvent( TGEvent *event );
 	virtual void	SendActivationEvent( void );
-	// FUNCTION: STBC 0x0051b3e0 ?GetActivationEvent@TGButtonBase@@UAEPAVTGEvent@@XZ
+	// FUNCTION: STBC 0x0051b3e0 ?GetActivationEvent@TGButtonBase@@UAEPAVTGEvent@@XZ @game/STButton
 	virtual TGEvent *	GetActivationEvent( void ) { return activationEvent; }
 	virtual void	SetMouseDownEvent( TGEvent *event );
 	virtual void	SendMouseDownEvent( void );
@@ -102,18 +108,5 @@ protected:
 public:
 	static TGButtonBase *	Create( float width, float height ) { return new TGButtonBase( width, height ); }	// the SWIG wrapper TGButtonBase_Create expands it
 };
-
-/*
-================
-TGButtonBase::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x007267c0
-inline bool TGButtonBase::IsTypeOf( int type ) {
-	if ( type == TGBUTTONBASE_TYPE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__TGBUTTONBASE_H__ */

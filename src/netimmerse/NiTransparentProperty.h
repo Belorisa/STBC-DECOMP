@@ -23,8 +23,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x0080b0e0 ??_GNiTransparentProperty@@UAEPAXI@Z @netimmerse/NiTransparentProperty
+// FUNCTION: STBC 0x80B100 ??1NiTransparentProperty@@UAE@XZ @netimmerse/NiTransparentProperty
 class NiTransparentProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x80B0D0 ?GetRTTI@NiTransparentProperty@@UBEPBVNiRTTI@@XZ @netimmerse/NiTransparentProperty
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTransparentProperty );
+public:
+
 	/*
 	================
 	NiTransparentProperty::LinkRecord
@@ -34,14 +41,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x0080ad00 ??_GLinkRecord@NiTransparentProperty@@UAEPAXI@Z @netimmerse/NiTransparentProperty
+	// FUNCTION: STBC 0x80AD20 ??1LinkRecord@NiTransparentProperty@@UAE@XZ @netimmerse/NiTransparentProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80B0D0 ?GetRTTI@NiTransparentProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -51,19 +53,17 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x80B120 ?Type@NiTransparentProperty@@UAEHXZ
-	virtual int				Type() { return TRANSPARENCY; }
-	static int				GetType() { return TRANSPARENCY; }
+	virtual int				Type();
+	static int				GetType();
 
-							NiTransparentProperty() { SetTransparent( false ); color = 0; }
+							NiTransparentProperty();
 
-	void					SetTransparent( bool transparent ) { SetBit( transparent, TRANSPARENT_POS ); }
-	bool					GetTransparent() const { return GetBit( TRANSPARENT_POS ); }
-	unsigned int			GetColor() const { return color; }
+	void					SetTransparent( bool transparent );
+	bool					GetTransparent() const;
+	unsigned int			GetColor() const;
 
 	// the transparent property of objects without one
-	// FUNCTION: STBC 0x820CB0 ?GetDefault@NiTransparentProperty@@SA?AV?$NiPointer@VNiTransparentProperty@@@@XZ
-	static NiPointer<NiTransparentProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiTransparentProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -72,11 +72,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiTransparentProperty>	defaultProperty;	// name invented
+	static NiPointer<NiTransparentProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiTransparentProperty *dest );
-
 	unsigned int			color;			// the key colour, packed
 
 	// the fields of the flags
@@ -86,5 +84,71 @@ protected:
 };
 
 NiRegisterStream( NiTransparentProperty );
+
+/*
+================
+NiTransparentProperty::GetType
+================
+*/
+inline int NiTransparentProperty::GetType() {
+	return TRANSPARENCY;
+}
+
+/*
+================
+NiTransparentProperty::NiTransparentProperty
+================
+*/
+inline NiTransparentProperty::NiTransparentProperty() {
+	SetTransparent( false );
+	color = 0;
+}
+
+/*
+================
+NiTransparentProperty::SetTransparent
+================
+*/
+inline void NiTransparentProperty::SetTransparent( bool transparent ) {
+	SetBit( transparent, TRANSPARENT_POS );
+}
+
+/*
+================
+NiTransparentProperty::GetTransparent
+================
+*/
+inline bool NiTransparentProperty::GetTransparent() const {
+	return GetBit( TRANSPARENT_POS );
+}
+
+/*
+================
+NiTransparentProperty::GetColor
+================
+*/
+inline unsigned int NiTransparentProperty::GetColor() const {
+	return color;
+}
+
+/*
+================
+NiTransparentProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820CB0 ?GetDefault@NiTransparentProperty@@SA?AV?$NiPointer@VNiTransparentProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiTransparentProperty> NiTransparentProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiTransparentProperty::Type
+================
+*/
+// FUNCTION: STBC 0x80B120 ?Type@NiTransparentProperty@@UAEHXZ @netimmerse/NiTransparentProperty
+inline int NiTransparentProperty::Type() {
+	return TRANSPARENCY;
+}
 
 #endif /* !__NITRANSPARENTPROPERTY_H__ */

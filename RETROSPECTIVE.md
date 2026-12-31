@@ -1,6 +1,6 @@
 # Rebuilding Star Trek: Bridge Commander — what worked and what we learned
 
-This is the story of the project so far, from 26 October to 28 December 2026, written for anyone curious about how it
+This is the story of the project so far, from 26 October to 31 December 2026, written for anyone curious about how it
 was done and especially for people starting a similar project. It covers what produced results, what didn't, what
 fooled us, and what we would do differently. If you read only one section, read "The biggest lesson: do the research
 before you start".
@@ -26,10 +26,10 @@ A few words used below:
 
 ## The numbers over time
 
-98.8% of the functions written so far are rebuilt exactly (91.1% of the code by volume). Of the others, 239 already give
-the original bytes but are held back until their source is proven or reads properly, and 28 are on average 94% identical
-to the original, instruction for instruction. One routine with inline assembly, listed apart, isn't exact either, and
-about 30 very small pieces of code have no source yet.
+98.8% of the functions written so far are rebuilt exactly. Most of the others already give the original bytes but are held
+back until their source is proven or reads properly; fewer than thirty are still different, on average 95% identical to the
+original, instruction for instruction (today's counts: [docs/project-status.md](docs/project-status.md)). One routine with
+inline assembly, listed apart, isn't exact either, and 12 tiny pieces of the game's code have no source yet.
 
 | date | functions matched | share of the code rebuilt | what drove it |
 |---|---|---|---|
@@ -41,16 +41,17 @@ about 30 very small pieces of code have no source yet.
 | 6 Dec | 22,414 | 87.0% | the hardest leftovers, one at a time |
 | 10 Dec | 22,458 | 87.5% | behaviour fixes; the rebuilt game tested against the original |
 | 25 Dec | 22,642 | 90.5% | a newer worker model, one compiler mechanism at a time; the engine's published text; a later game's tool build |
-| 28 Dec | 22,646 | 91.1% | the last unfinished functions two or three at a time; matched code reread against the engine's debug build |
+| 28 Dec | 22,784 | 91.2% | the last unfinished functions two or three at a time; matched code reread against the engine's debug build |
+| 31 Dec | 22,790 | 91.3% | how the original was built: which headers its files read, in what order, precompiled how |
 
-The repository has about 10,800 commits and 1,040 merged lanes. The curve has four phases:
+The repository has about 11,200 commits and 1,120 merged lanes. The curve has four phases:
 
 - **The first week:** 1,000 to 4,500 functions a day, whole modules at a time, wherever an existing source or a code
   generator could produce them.
 - **Mid-November:** 100 to 1,700 a day, drafting the rest of the program function by function.
 - **From late November:** about 10 a day, with empty days. Every function left had already beaten at least one worker.
 - **Since 27 December:** the count hardly moves, by design. The work went into making matched code say what the original
-  said (see "When the count stops being the goal").
+  said (see "When the count stops being the goal"), and into how the original was put together (see "Rebuilding the build").
 
 ## The biggest lesson: do the research before you start
 
@@ -71,7 +72,8 @@ What a research phase should look for, and what each kind of source gave us:
 | **Other games on the same engine** | Tennis Masters Series and Dark Age of Camelot, both on NetImmerse 3.1 | which engine code was stock and which the studio changed; in Tennis Masters, 5,400 engine functions compiled exactly like ours | 5 December |
 | **The engine's later versions** | Gamebryo 1.1.2 libraries and 1.2.2 source | about three times the yield on engine lanes; names and structure | early November |
 | **The studio's other games** | Secret Weapons Over Normandy (Totally Games, 2003): its demo, and an editor build of the full game with checks and source paths | names of methods and members of the studio's shared framework (events, timers, streams), confirmed against a second codebase | 27 November |
-| **Projects built with the same compiler** | the Black & White decompilation (also Visual C++ 6.0) | independent measurements of the same compiler's behaviour, confirming ours | 18 November |
+| **Projects built with the same compiler** | the Black & White decompilation (also Visual C++ 6.0) | independent measurements of the same compiler's behaviour, confirming ours; on a second reading, two checks on precompiled headers we had overlooked | 18 November, read again 31 December |
+| **Plug-ins and exporters** | the modding kit's 3ds Max exporter, linked with its own copy of the engine | engine functions the game never calls, so that its own code can't show them | in the kit from the start, its own code read on 30 December |
 | **Fan reverse-engineering and behaviour studies** | community documentation, a reimplementation of the engine, a measurement harness that records how the original game behaves | leads for class layouts and behaviour, and finally a way to test our rebuilt game against the original | throughout |
 
 And what we looked for and did not find: no beta build, no debug symbols (PDB) and no source of the game exist online,
@@ -206,15 +208,45 @@ By late December almost everything matched, and the interesting question changed
   had made up.
 - **The program itself records which headers each file read, and in what order.** The original's start-up table lists
   every class in the order its header came in. Checked against it, 202 of our files had their includes in another order;
-  29 are left. Nobody had thought of the table as evidence about source files until late in the project.
+  27 are left. Nobody had thought of the table as evidence about source files until late in the project.
 - **A right change can cost a match.** Some functions change their machine code when an unrelated header declares one
   thing more or less. Correcting a header on good evidence broke a few functions whose own source was untouched, and
   later corrections brought most of them back. For weeks such corrections were held back to protect the count. The rule
   now is the reverse: strong evidence goes in, the losses are listed, and the lost functions are worked again on the
   better base.
-- **What stays unproven is listed, not claimed.** 239 functions give the right bytes but contain something the original
+- **An original tool kept the names.** A modding tool of the studio's still holds its full symbol table. Going through
+  all of it, instead of looking up one name at a time, gave the original types of some 60 functions, about 30 variable
+  names, a base class nobody had turned into code, and five functions of the game missing from our source. Following
+  that trail turned up 115 more. Only 24 of these 120 are code somebody wrote; most of the rest are destructors and
+  other small functions the compiler makes by itself, so a jump in the count is not always a jump in the work.
+- **What stays unproven is listed, not claimed.** Some 245 functions give the right bytes but contain something the original
   doesn't show, usually a named variable or a small helper. They are sorted by the kind of doubt, so that one decision
   can settle a whole group.
+
+## Rebuilding the build
+
+In the last days of December the question moved once more: not what a function said, but how the whole was put together.
+Two functions with identical source can compile differently because of what the compiler read *before* them, so the last
+stubborn differences pointed at the headers.
+
+- **One list of headers, read first by most files.** Studios of that time let the compiler digest common headers once and
+  reuse the result (a *precompiled header*). The original's own layout shows it: 224 of our game files fit one agreed list
+  of engine, framework and audio headers. Putting that list in moved more than 32,000 small start-up routines to new
+  numbers, solved a function no rewording had reached, and cut the number of functions standing out of the original's
+  order by two fifths. Nobody could have seen it one function at a time.
+- **A tool's symbol numbers weighed a header we couldn't see.** The compiler numbers everything it declares, and one of the
+  studio's tools still carries those numbers. The engine's files start some 41,000 higher than ours did. That is the size of
+  one particular header, the Windows one. It went in, and two dozen lines of workarounds in our source became unnecessary.
+- **The order of variables gives names away.** The compiler lays certain variables out by a formula computed from their
+  *names*. Once we had the formula, more than a million pairs of known names agreed with it, and names
+  we had invented could be tested for the first time. It showed that we had put a real class name on the wrong class. The
+  proof had been in our own notes for days; nobody had put the two together.
+- **It can refute a name, not prove one.** If you try enough words, one will fit. We only accept a name that comes from a
+  source and fits as well.
+- **Decide how you will choose before you see the score.** The Windows header could be placed in two ways, and the one with
+  less behind it kept one more match. The order of preference had been written down beforehand, so that didn't decide it.
+- **Several good theories were wrong.** One header "obviously" too heavy was fine: the measurement gave the same answer on our
+  own files, where the right answer was known. Test a measuring method on something you already know before believing it.
 
 ## The history cards: helpful early, harmful late
 
@@ -287,6 +319,8 @@ What that taught us:
 | Lanes that only studied compiler internals on near-misses | 6 lanes, no matches |
 | Scanning the whole code base for a pattern found once | 0 or 1 more each time |
 | Trying the plain version of about 100 held-back functions again after the headers had improved | none matched |
+| Scoring 2,300 old rejected versions again after the build settings had changed | none exact without something unproven in it |
+| Eight small models writing new versions of three stubborn functions | 96 versions, none better than ours |
 
 The common thread: a method that changes one thing across many functions finds the few functions sensitive to that
 one thing. After that it finds nothing, and only a new kind of evidence (another build, a symbol table, a text) or a
@@ -296,6 +330,15 @@ new pattern gets things moving again.
 
 - **One judge, owned by the coordinator.** Workers never touch the checker or the records, and the merge verifies
   they didn't. Every number reported comes from the checker's own output.
+- **Old notes send new workers the wrong way.** The page every worker reads still said a question was closed and two functions
+  off limits after both had been solved, and one lane repeated part of a sweep because the first one was written down in
+  another file. Now one page lists what has been tried, what is settled and what would reopen it, and it is updated at every merge.
+- **Small models are good readers.** Ten of them reviewed the documentation side by side, one part each, with a list of
+  today's facts, five kinds of finding allowed and proof asked for every line. They reported about 110 spots and invented none; two
+  thirds led to a correction, among them two pairs of notes that contradicted each other. What they can't do is judge: they take "this example has been
+  solved since" for "this text is wrong", so a stronger model has to decide.
+- **Read the output before you report.** The coordinator once said a check was running while the command had been stuck on a
+  stray character for an hour. "It should be done by now" is not a result.
 - **Workers don't share files.** Two lanes editing one shared header cost matches more than once. When merging
   conflicting changes, resolve them piece by piece, never by taking one side wholesale.
 - **Workers don't start their own helper agents.** One lane's helpers used up a whole usage window. Pace rounds to the
@@ -311,18 +354,18 @@ new pattern gets things moving again.
 - **Let long runs work without you.** Tests that needed the game window in front broke every time the owner sat down.
   Making the game believe it was in front, from inside its own process, let the tests run in the background with
   identical results.
-- **Keep the tests of the tools themselves current.** One now fails because the facts it checks have moved on; they
+- **Keep the tests of the tools themselves current.** Two failed because the facts they checked had moved on; they
   need the same regular review as the notebook.
 - **Write for two audiences.** The README is for people; `AGENTS.md` and `docs/project-status.md` hold the detail
   agents need.
 
 ## Where it stands
 
-On 28 December: 22,646 functions matched (91.1% of the program's code rebuilt from source), 239 more with the right
-bytes but held back until their source is proven or reads properly, and 28 still unfinished. The rebuilt source links
-into a game that plays, agreed with the original on 151 of 152 measured scenarios on 10 December, and has its first list of the
-original game's own bugs. Next: the remaining corrections the other builds prove, the held-back functions, group by
-group, and a new comparison of the current build with the original.
+On 31 December: 22,790 functions matched, 91.3% of the program's code rebuilt from source. The rest is either exact and held back
+until its source is proven, or among the fewer than thirty still different ([docs/project-status.md](docs/project-status.md) has
+the counts). The rebuilt source links into a game that plays; the build of 10 December agreed with the original on 151 of 152 measured
+scenarios, and that comparison hasn't been repeated since. Next: the names the new test shows to be wrong, the variables the original
+gave a starting value and ours don't, what is left of the header lists, and the held-back functions.
 
 The count will move little from here, and sometimes down when a correction costs a match. Some of the last functions may
 never match without a trick, because the decision that set their bytes left no evidence of what the original code said.

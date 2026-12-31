@@ -29,8 +29,8 @@ class TGEventHandlerTable;
 // GetObjType's value for a ConsoleWindow.
 #define CT_CONSOLE_WINDOW		0x8113
 
-// FUNCTION: STBC 0x0050ed80 ??_GConsoleWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x0050edb0 ??1ConsoleWindow@@UAE@XZ
+// FUNCTION: STBC 0x0050ed80 ??_GConsoleWindow@@UAEPAXI@Z @game/TopWindow
+// FUNCTION: STBC 0x0050edb0 ??1ConsoleWindow@@UAE@XZ @game/TopWindow
 class ConsoleWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -42,14 +42,25 @@ public:
 					ConsoleWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0050ecd0 ?GetObjType@ConsoleWindow@@UAEHXZ @game/TopWindow
+	virtual int		GetObjType( void ) { return CT_CONSOLE_WINDOW; }
+	// FUNCTION: STBC 0x0050ece0 ?IsTypeOf@ConsoleWindow@@UAE_NH@Z @game/TopWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CONSOLE_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0050ed40 ?GetClassNameA@ConsoleWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetClassName( void ) { return "ConsoleWindow"; }
+	// FUNCTION: STBC 0x0050ed50 ?GetSwigTypeName@ConsoleWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_ConsoleWindow"; }
+	// FUNCTION: STBC 0x0050ed60 ?GetPythonClassName@ConsoleWindow@@UAEPADXZ @game/TopWindow
+	virtual char *	GetPythonClassName( void ) { return "ConsoleWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0050ed70 ?GetClassHandlers@ConsoleWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TopWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGPane
 	// The focus always goes to the first child, the console.

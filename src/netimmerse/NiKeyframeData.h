@@ -30,9 +30,15 @@
 #include "NiFloatKey.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x00792AA0 ??_GNiKeyframeData@@UAEPAXI@Z
+// FUNCTION: STBC 0x00792AA0 ??_GNiKeyframeData@@UAEPAXI@Z @netimmerse/NiKeyframeData
 class NiKeyframeData : public NiObject {
 public:
+	// FUNCTION: STBC 0x00792A90 ?GetRTTI@NiKeyframeData@@UBEPBVNiRTTI@@XZ @netimmerse/NiKeyframeData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiKeyframeData );
+public:
+
 	/*
 	================
 	NiKeyframeData::LinkRecord
@@ -41,15 +47,10 @@ public:
 	of its own (0x898198). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x007922F0 ??_GLinkRecord@NiKeyframeData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007922F0 ??_GLinkRecord@NiKeyframeData@@UAEPAXI@Z @netimmerse/NiKeyframeData
+	// FUNCTION: STBC 0x792310 ??1LinkRecord@NiKeyframeData@@UAE@XZ @netimmerse/NiKeyframeData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x00792A90 ?GetRTTI@NiKeyframeData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

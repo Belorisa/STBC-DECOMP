@@ -41,7 +41,7 @@ public:
 						cachedIndex = -1;
 						cursor = NULL;
 					}
-					// FUNCTION: STBC 0x006b3400 ??1?$TGLinkedList@VTGMessage@@@@QAE@XZ @game/TGNetwork
+					// FUNCTION: STBC 0x006b3400 ??1?$TGLinkedList@VTGMessage@@@@QAE@XZ @game/TGNetworkModule
 					~TGLinkedList( void ) { DeleteAll(); }
 
 	// Deletes every element and empties the list (invented name).

@@ -161,6 +161,82 @@ class Evidence(unittest.TestCase):
         self.assertEqual(names.key_kind(("Button", "unknown134"), src), "member")
 
 
+class DamageToolNames(unittest.TestCase):
+    """--damagetool: what DamageTool.exe's decorated names say exists and our source doesn't use."""
+
+    SYMBOLS = {
+        "?SetViewPoint@Window@@QAEXVViewPoint@@@Z": 0x401000,
+        "?Fill@Window@@QAEXPAV?$NiTList@PAUCell@Grid@@@@W4Mode@1@@Z": 0x401010,
+        "??0Window@@QAE@XZ": 0x401020,
+        "?ms_uiNextID@Window@@1IA": 0x4C5000,
+        "?ms_pMode@Window@@1PAVPicker@@A": 0x4C5004,
+        "?Pack@Slice@Voxel@@QAEXXZ": 0x401030,
+        "?Close@Frame@@QAEXXZ": 0x401040,
+        "?Lock@CWnd@@QAEXXZ": 0x401050,
+    }
+    CODE = """
+class Window {
+public:
+	void				SetViewPoint( ViewPoint viewPoint, int nextID );
+	static Picker *		mode;
+};
+struct NiVoxelData::Slice { int first; };
+NiTList<int> list;
+"""
+
+    def items(self):
+        return names.decorated_items(self.SYMBOLS, [".?AVPanel@@", ".?AV?$NiTMap@HVKey@@@@"], {"Voxel": "NiVoxelData"})
+
+    def words(self, code, comments=()):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "game").mkdir()
+            (Path(d) / "python").mkdir()
+            (Path(d) / "game" / "Window.h").write_text(code + "".join("// %s\n" % c for c in comments))
+            (Path(d) / "python" / "other.c").write_text("int Panel;\n")
+            src, names.SRC = names.SRC, Path(d)
+            try:
+                return names.scan_words()
+            finally:
+                names.SRC = src
+
+    def unused(self, **kw):
+        rows, foreign = names.unused_names(self.items(), self.words(self.CODE, **kw))
+        return {(r["kind"], r["name"]): r for r in rows}, foreign
+
+    def test_types_are_read_whole_from_the_undecorated_text(self):
+        self.assertEqual(names.type_names("void A::F(class NiTList<struct B::C *>::Block *,enum A::Mode)"),
+                         [("class", ("NiTList", "Block")), ("struct", ("B", "C")), ("enum", ("A", "Mode"))])
+
+    def test_a_name_after_a_type_letter_is_not_cut(self):
+        classes = {q for kind, q in self.items() if kind == "class"}
+        self.assertIn(("ViewPoint",), classes)      # `VViewPoint@@`: read from its second V it was "iewPoint"
+        self.assertNotIn(("iewPoint",), classes)
+        self.assertEqual(classes, {("ViewPoint",), ("Window",), ("NiTList",), ("Grid", "Cell"), ("Picker",), ("Frame",),
+                                   ("NiVoxelData", "Slice"), ("CWnd",), ("Panel",), ("NiTMap",), ("Key",)})
+
+    def test_members_keep_their_address_and_constructors_are_none(self):
+        items = self.items()
+        self.assertEqual(items[("static", ("Window", "ms_uiNextID"))], ("?ms_uiNextID@Window@@1IA", 0x4C5000))
+        self.assertEqual(items[("method", ("Window", "Fill"))][1], 0x401010)
+        self.assertIn(("enum", ("Window", "Mode")), items)
+        self.assertFalse([q for _, q in items if q[-1].startswith("{")])
+
+    def test_what_our_source_lacks(self):
+        found, foreign = self.unused()
+        self.assertEqual(set(found), {("class", "Grid::Cell"), ("class", "Frame"), ("class", "Panel"), ("class", "NiTMap"),
+                                      ("class", "Key"), ("enum", "Window::Mode"), ("method", "Window::Fill"),
+                                      ("static", "Window::ms_uiNextID"), ("method", "NiVoxelData::Slice::Pack")})
+        self.assertEqual(foreign, 1)    # MFC's CWnd
+
+    def test_a_parameter_of_that_name_is_no_static_member(self):
+        row_ = self.unused()[0][("static", "Window::ms_uiNextID")]
+        self.assertEqual((row_["ours"], row_["where"], row_["address"]), ("nextID", "elsewhere", "0x4C5000"))
+
+    def test_a_name_only_a_comment_has(self):
+        self.assertEqual(self.unused(comments=["the Panel"])[0][("class", "Panel")]["where"], "in a comment")
+
+
 def row(addr, unit, status="MATCH", rules_=(), static=False, name="A::F"):
     r = {"addr": "0x%X" % addr, "name": name, "unit": unit, "status": status, "score": 100.0,
          "rules": [{"rule": ru, "tier": tier, "text": text} for ru, tier, text in rules_]}

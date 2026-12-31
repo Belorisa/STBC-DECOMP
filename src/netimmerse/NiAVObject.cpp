@@ -6,35 +6,39 @@
 
 #include "NiAVObject.h"
 #include "NiCamera.h"
-#include "NiCollisionRecord.h"
+// nothing here names its class: DamageTool.exe's initialiser numbers count one static member
+// behind NiCamera's registration, and Gamebryo 1.2.2's NiAVObject.cpp and NiAVObject_Win32.cpp
+// read NiCloningProcess.h, which took the class's place, behind NiCamera.h
+#include "NiCloneExtraData.h"
+#include "NiCollisionGroup.h"
 #include "NiNode.h"
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ddee0 _$E155
+// FUNCTION: STBC 0x007ddee0 _$E171
 // FUNCTION: STBC 0x007ddd30 _$E17
 // FUNCTION: STBC 0x007ddd50 _$E15
 // FUNCTION: STBC 0x007ddd60 _$E23
 // FUNCTION: STBC 0x007ddd80 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dddb0 _$E53
-// FUNCTION: STBC 0x007dddc0 _$E57
-// FUNCTION: STBC 0x007dddd0 _$E61
-// FUNCTION: STBC 0x007ddde0 _$E65
-// FUNCTION: STBC 0x007ddf00 _$E69
-// FUNCTION: STBC 0x007ddfc0 _$E91
-// FUNCTION: STBC 0x007ddfd0 _$E95
-// FUNCTION: STBC 0x007ddfe0 _$E102
-// FUNCTION: STBC 0x007ddff0 _$E115
-// FUNCTION: STBC 0x007de010 _$E127
-// FUNCTION: STBC 0x007de020 _$E131
-// FUNCTION: STBC 0x007de030 _$E135
-// FUNCTION: STBC 0x007de040 _$E142
-// FUNCTION: STBC 0x007de000 _$E120
+// FUNCTION: STBC 0x007dddb0 _$E72
+// FUNCTION: STBC 0x007dddc0 _$E76
+// FUNCTION: STBC 0x007dddd0 _$E80
+// FUNCTION: STBC 0x007ddde0 _$E84
+// FUNCTION: STBC 0x007ddf00 _$E88
+// FUNCTION: STBC 0x007ddfc0 _$E94
+// FUNCTION: STBC 0x007ddfd0 _$E98
+// FUNCTION: STBC 0x007ddfe0 _$E109
+// FUNCTION: STBC 0x007ddff0 _$E123
+// FUNCTION: STBC 0x007de010 _$E137
+// FUNCTION: STBC 0x007de020 _$E141
+// FUNCTION: STBC 0x007de030 _$E148
+// FUNCTION: STBC 0x007de040 _$E155
+// FUNCTION: STBC 0x007de000 _$E128
 
-// FUNCTION: STBC 0x007dbf30 _$E148
-// FUNCTION: STBC 0x007dbf50 _$E145
+// FUNCTION: STBC 0x007dbf30 _$E162
+// FUNCTION: STBC 0x007dbf50 _$E159
 // DATA: STBC 0x9A1578 ?rtti@NiAVObject@@2VNiRTTI@@B
 const NiRTTI NiAVObject::rtti( "NiAVObject", &NiObjectNET::rtti );
 
@@ -502,7 +506,7 @@ normals are not swapped back.
 ================
 */
 // FUNCTION: STBC 0x7DD0C0
-int NiAVObject::CollisionCallback( NiCollisionIntersect &intersect ) {
+int NiAVObject::CollisionCallback( NiCollisionGroup::Intersect &intersect ) {
 	int result0 = 0;
 	int result1 = 0;
 

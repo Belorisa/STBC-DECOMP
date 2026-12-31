@@ -23,6 +23,20 @@ describes.
   full set (140 slots), alphabetical but for NiTriShape. The stubs are byte-identical and `.bss` resolves at retail's address, so a byte match doesn't
   prove placement. Registration runs give header include order: NiNode.h includes NiDynamicEffect.h; NiCamera.h
   includes NiRender.h, NiNode.h, then NiScreenPolygon.h (Gamebryo 1.2.2 agrees).
+- **A `_$E` number counts every static data member declared ahead of it,** beside the numbers each static initialiser takes itself; nothing else
+  a header holds moves it (types, functions, inline bodies, `extern`s, file statics without an initialiser, templates not instantiated
+  are all 0; an instantiated template's static members count). So the difference between two registrations' numbers is the number of static
+  data members declared between them, the later class's `rtti` among them. DamageTool.exe keeps its objects' `_$E` names in its COFF
+  symbol table, so its numbers show what NetImmerse 3.1's headers held at each place, object by object: NiAVObject.h's points,
+  bounds and matrix stand ahead of NiExtraData's registration, NiPoint2.h ahead of NiScreenPolygon's, NiProcessorSpecificCode.h ahead of
+  NiGeometry's. Compare our object's numbers with DamageTool's: a difference is a static member, or a header that brings
+  some, missing or at another place. A header without static members leaves no trace there (NiPick.h). The names are in the same
+  table (`?ms_uiObjects@NiDynamicEffectState@@...`).
+  *Evidence required:* the numbers of every DamageTool object that reads the header, not one; DamageTool is a year older than retail, so retail's
+  table and copies must not contradict them.
+- **Behind a unit's last own function, header copies stand in the order the headers define them,** registrations among them, in retail and in
+  DamageTool: a copy after its class's registration was defined behind the class (Gamebryo's `.inl` files), one before it inside (NiTimeController's
+  DisplayComplete 0x455530 and OnPreDisplay 0x455540, behind its registration; the declarations keep the vtable's order).
 - **NiAVObject.h includes no property headers** (Gamebryo 1.1.2's declares NiPropertyState and NiRenderer): a unit
   that includes NiAVObject.h without NiMain.h registers only the property classes it includes for itself. A property
   registration in such a unit's retail run that its code doesn't explain is an include of its own, written with the
@@ -62,9 +76,8 @@ describes.
 - **`_$E` numbers count every static initialiser a unit sees, its headers' included,** so they shift whenever a header
   the unit includes gains one: a static data member (a class-scope `classHandlers` table; ProximityCheck's list; a
   NetImmerse header's static data member, such as NiBound's two, shifted every includer by +2), a class-scope `static
-  const float` with an out-of-class definition (PhaserBank's three damage factors moved every includer by 3), or an
-  inline function definition (eight NetImmerse accessors moved AppWrap by 8). A namespace-scope `extern`, an
-  out-of-line declaration, member functions, enums and operators don't. Removing a static member's declaration shifts
+  const float` with an out-of-class definition (PhaserBank's three damage factors moved every includer by 3), for one each. A namespace-scope `extern`, declarations, inline functions and member bodies, enums and operators don't (checked by a
+  scratch compile). Removing a static member's declaration shifts
   them the other way, except the stubs emitted before it (the `<iostream>` quads; TGObject::loadSizes made
   file-scope). A static added to the unit before an initialiser shifts it too (MetaVolumePolygonizer's `mesh`). Shifts
   stack across lanes. Run `statics.py renumber` after the build (`merge_lane.py` runs it); `regress` reports a missed
@@ -148,9 +161,57 @@ describes.
   ones included, among one unit's code is an explicit instantiation in that unit: `template class
   TGSortedList<TGNetPlayer, int>;` in ChangeRenderedSetAction.cpp (0x401630-0x401DB2; user's ruling), the placement
   evidence stated in a comment at the line, the original file that held it unknown.
+- **An explicit instantiation's copies show which members the class body defined, and in what order the rest came.** VC6 puts
+  the members defined inside the class first, right behind the unit's own functions, and those defined after the class later, in
+  declaration order, an overload set last declared first (inside the class a set keeps its order). Retail has
+  TGSortedList<TGNetPlayer, int>'s GetCount and GetItems at 0x401430 and 0x401440 and the other 22 from 0x401630 on, so only those
+  two stand inside the class. A member without a copy is not the original's (our GetAt). Compare the object's order with the addresses before
+  settling a template header; the form also moves count-sensitive functions of other units.
+- **A class's copies show the same for its inline virtuals:** after the constructor come the members the class body defines, in
+  declaration order, then `??_G` and the destructor, then what stands behind the class. The game's GetObjType, IsTypeOf, name strings and
+  GetClassHandlers come before `??_G` (inside the class); the engine's `Type()` and the controllers' TargetIsRequiredType
+  after it (behind the class, as Gamebryo's .inl files). A member among the unit's own functions, between two of the .cpp's, is one
+  of them (NiCamera::UpdateWorldBound, NiMorphController::PostLinkObject). A template's members come in declaration order wherever
+  their bodies stand (NiTList). `comdat.py census` counts what is left, only over copies that carry an `@unit`: label a copy before
+  judging its header, and take one form for a whole family (the property classes' WriteScript stands inside the class).
+- **Template classes come out in the order the unit first instantiates them,** so the `#include` order places their copies: one header
+  moved ahead of the unit's own put thirteen right (CameraObjectClass reads TGAnimationManagerClass.h first: NiTStringMap<char *>'s
+  copies at 0x42D8B0 stand ahead of NiTList<CameraMode *>'s at 0x42DC40). Name the two addresses in a comment at the include. Where
+  several headers would do, retail doesn't say which: leave it (BuilderAI). A static member's declaration order counts too
+  (WeaponSystem's visibleTargets ahead of its target list).
+- **A module's global shows where its constructor was written.** Constructor between the global's initialisers: inline in the class
+  (TGEventModule, PyEmbedModule). The initialisers together, then the implicit destructor, then the constructor: defined in the .cpp
+  behind the global (TGNetworkModule 0x6B2560, 0x6B2570, and nine more; UtopiaModule).
+- **`??_G` beside GetRTTI, behind the unit's code, is the mark of an inline constructor body in the class** that no code calls: the
+  engine's classes with CreateClone and CopyMembers have it (NiVisController 0x7B6C20; NiDeclareClone in NiClone.h stands for the
+  lost text), those without the pair don't (NiRender), and an empty default constructor gives it as well (NiSequenceStreamHelper).
+  Game classes that derive from the engine's show it too (BoneStateController 0x65FCF0, 0x65FD00; TGAnimNode 0x6C5A40, 0x6C5A50); one with an inline
+  constructor or destructor of its own needs no macro (TGDimmerController, TGFuzzyTriShape), and a copy at the class's first use decides nothing.
+- **Copies beside a unit's `_$E` block that no source order moves are the precompiled header's** (inferred; the build mode is settled in
+  docs/rulings.md). Sort a unit's misplaced copies by their neighbours first: only those among ordinary code are worth a try. A scratch
+  compile with /YX over the unit's own include list tells: a copy it puts right has no cause in the source (TGAnimBlender, PlacementObject).
+- **A fit of header sizes is run on our own objects first,** where every shift is 0 by construction. One that counted explained stubs found a
+  surplus there too, and blamed DamageableObject.h for it; one on distances found none.
+- **`$T` numbers weigh a header.** VC6 numbers every symbol it declares, and DamageTool.exe's COFF table keeps the numbers (`$T<n>`) of
+  each original object: an object's first one against ours tells how many symbols its headers declared more. NiMain's objects start
+  some 41,000 higher than ours, what the whole `<windows.h>` adds (WIN32_LEAN_AND_MEAN: 16,000); NiFile's only 1,141, so it didn't
+  read it. They weigh, they don't name: a header is named only when no other has its count, and which header included it stays open.
+- **A name can be tested by the `.bss` order.** Over the characters `v = (v << 2) + (v >> 4) + c` (32 bits), bucket `(v ^ v >> 16) & 1023`:
+  uninitialised statics stand by rising bucket, in one bucket the later declaration first. A file static or a global is hashed by its plain name,
+  a static member and a function's static by the whole decorated name (class, access and type with it); a template's member is outside
+  the order, and data written `= 0` follow in definition order. Retail's known names keep it without exception, so a name out of its place is
+  wrong, or its datum's form is (an initialiser, private against public). A name that fits isn't proven: one word in some dozens fits, so it
+  needs a source of its own.
+- **Lighter includes rest on the header's text, not on retail's weight.** A class held only by pointer is declared forward because the
+  header needs no more; of 125 files made lighter that way 40 came nearer to retail's weight and 84 went further away.
+- **A net count of misplaced functions hides what a change does:** list those put right and those put wrong apart. Own `/YX` on 56 framework
+  units was 8 better in all, 44 right and 36 wrong, so it was kept only on the units whose
+  initialisers it puts at retail's place.
+- **A copy far from its unit's other copies has the wrong `@unit`** before it is a wrong header: name the first unit in link order that
+  defines the symbol and whose code surrounds the address (NiTMap<const char *, long>'s at 0x4172E0 are SetClass's, not CameraMode's).
 - **A registration retail lacks is a wrong include, and it can be proved class by class.** Retail's NiMultiTextureProperty unit
-  registers nine classes and no NiStencilProperty; ours had it from `NiMultiTextureProperty.h`. The include taken out, CreateClone went from 99.4 to
-  exact and nothing was lost. Compare the unit's run with retail's, take out the include that brings the extra class, give the
+  registers nine classes and no NiStencilProperty; ours had it from `NiMultiTextureProperty.h`. The include taken out, CreateClone became
+  exact (header changes have moved it since). Compare the unit's run with retail's, take out the include that brings the extra class, give the
   units that use the class their own include, and `statics.py renumber`. The registrations are the evidence; a match gained is not.
 - **NiMain.h comes before the game headers in most units:** 322 of the 341 retail runs of its size begin NiObject,
   NiAccumulator, NiExtraData, the order NiMain.h itself gives; a run that begins otherwise names the NetImmerse header the
@@ -161,8 +222,9 @@ describes.
   most: `<iostream>` or NiMain.h not first; a property or NiAVObject header after the class's own; a header's own includes
   in the wrong order (the controllers' headers, which Gamebryo 1.1.2 orders as retail does). `<string>` does not bring the `<iostream>`
   initialisers, so a simulation that lets it promises NiMain.h where `<iostream>` alone is enough. Keep a unit's change only
-  when the whole unit is in order. An entry of the unit's own statics out of place (DisplayModelExtraData, GameSpy,
-  TGDialogWindow) is no include. The table shows only headers that register something: where the others stand stays ours to choose.
+  when the whole unit is in order. An entry of the unit's own statics out of place is no include:
+  look first whether the unit's whole run is annotated one unit off, then at the order of the definitions in the `.cpp` (TGDialogWindow's `dragStart`
+  before its handler table, 0x738A20 and 0x738A40), then whether the object belongs to the next unit. The table shows only headers that register something: where the others stand stays ours to choose.
 - **A static object retail gives no initialiser has a class without a constructor.** The game's NiFrustum at 0x97EFE8 has none, and
   the debug engine's NiCamera constructor calls none (AnimOnly 0x42571E): NiFrustum has neither a default nor a six-float
   constructor, and its users fill a named object. An empty `NiFrustum() {}` of ours made an initialiser retail lacks.
@@ -180,7 +242,7 @@ describes.
   NiGeometry.h's stretch and came from TGIconGroup.h: read who uses the array's vtable instead.
   *Evidence required:* retail's pair in the unit's run and the header's own users; two worked examples (Game, ChangeRenderedSetAction).
 - **A unit's run sits either before its code or after it; read which from the evidence, not from the layout.** Both
-  orders occur among game units: run first (SetClass, Episode, ModelHelpers' neighbours in the property units) and
+  orders occur among game units: run first (SetClass, Episode) and
   code first, the run after the last function or before the last few (ScriptObject, SetObjectTable, TGNetPlayer, whose
   Copy follows its run, TGModelProperty's WriteScript). A NetImmerse unit is laid out code, then its `<iostream>` run,
   registrations and inline copies, often with its class's rtti quad just before its code (NiTextKeyExtraData 0x796BF0,
@@ -189,7 +251,9 @@ describes.
   stub-only unit at its end: VisibleDamage 0x4B2070 and DamageMesh 0x4B3510 (StaticsUnit4B3510); TGPlayerEvent
   0x6BB8E0 and TGPlayerList 0x6BBC30; TGGameSpyEvent 0x6C1910 and TGSocket 0x6C25D0; TGModelPropertyInstance 0x6ED680
   and TGModelPropertyList 0x6EE0D0; ImageUtils 0x459390 through BezierCurve 0x461120 (StreamInitUnit);
-  TGSystemWrapperClass 0x71BD20 and TGConfigMapping 0x71DCE0 (TGConfigUnit); TGModule 0x71E4E0. What decides it, in
+  TGSystemWrapperClass 0x71BD20 and TGConfigMapping 0x71DCE0 (TGConfigUnit); TGModule 0x71E4E0;
+  the property units, 29 runs from BlinkingLightProperty 0x67BB90 to WeaponSystemProperty 0x69B580; TGDirectory 0x71F970. A unit
+  with code and no entry in the table marks where a chain starts, or a file that is part of its neighbour. What decides it, in
   order: data among a block's stores (TGPoint3's constants inside the 0x45EC70 run's stores; TGSystemWrapperClass's
   handler object 0x99C6B0 inside 0x71BD20's), stores that interleave around one unit's `<iostream>` bytes (NiBezRotKey,
   NiEulerRotKey, NiMorpherController, NiParticleSystemController, D3DMaterialState), the registered classes the unit's
@@ -202,19 +266,21 @@ describes.
   in object order, and every object's list ends with its locale-id pair.** Cut the table at its locale pairs and each
   segment is one unit's: a pair annotated in the unit after the segment's is a shift (eight chains ran one unit late,
   MapWindow to TopWindow, STFileDialog to STNumericBar, STStylizedWindow to STToggle, PhaserBank to PhaserSystem,
-  TGEventModule to TGBroadcastHandler, TGAttrTable to PyEmbedModule, TGPhonemeSequence to TGSoundModule; the last pair
-  of each chain was left unannotated). One exception is systematic: a class-static or global-object quad defined in
-  the `.cpp` can be listed after the next object's run, and its `.bss` object and guard byte land among the next
-  object's stores, though its code sits in its own unit's text (GameSpy::classHandlers 0x69BF50 in
-  GameSpyServerList's segment and stores; TGModelPropertyModule 0x6E9530; DisplayModelExtraData 0x680FA0). So the
-  table proves ownership for locale pairs and registrations, and for a quad only together with its text.
+  TGEventModule to TGBroadcastListEntry, TGAttrTable to PyEmbedModule, TGPhonemeSequence to TGSoundModule; the last pair
+  of each chain was left unannotated). It holds for the quads of a unit's own globals too: one listed last in the next object's run is
+  that object's, its code at the head of that unit's text (g_kModelPropertyManager, 0x6E9530, is TGModelPropertyManager.cpp's, not the
+  module's before it). Every case once read as an exception was a wrong owner or a run annotated one unit late (GameSpy,
+  DisplayModelExtraData).
 - **Some retail objects hold several classes' `.cpp` code:** one `.CRT$XCU` list closed by one locale-id pair, with
   two classes' initialisers in it (their NiRTTIs, handler tables) or one class's code between the other's code and
   the pair, is one object, written as one `.cpp` in retail's definition order: SparkParticleController.cpp
   (with TexturedSparksController, 0x4D1C60-0x4D4120), TriShapeParticles.cpp (with TriShapeOrientedParticles),
   Planet.cpp (with Sun), TGMouseEvent.cpp (with TGKeyboardEvent and TGGamepadEvent), TGPhonemeSequence.cpp (with
-  TGOverlayAction). Two locale pairs are two objects, whatever their classes: GameSpy and GameSpyServerList stay
-  apart, GameSpy::classHandlers' quad being the class-static exception above.
+  TGOverlayAction), GameSpy.cpp (its server list callbacks too, 0x69BF50-0x69DDEA),
+  STMenu.cpp (its events), STSubPane.cpp (its stream functions), WeaponSystem.cpp (with FiringChain), TopWindow.cpp (with
+  MainWindow, ConsoleWindow and OptionsWindow), TorpedoSystemProperty.cpp (with TorpedoAmmoType) and BackdropSphere.cpp
+  (with StarSphere). A file of ours that compiles initialisers retail has no entry for is the sign. Two locale pairs are two objects, whatever
+  their classes; settle first that both pairs are theirs.
 - **An `<iostream>` quad is not always at the head of its unit's stub run:** it can sit inside the unit's code
   (STTopLevelMenu 0x53CDC0), trail it (STTargetMenuSubPane, STTiledIcon, STToggle) or come before it (STWarpButton,
   DamageDisplay). An `<iostream>` pair right after one unit's code and right before a registration run is usually the

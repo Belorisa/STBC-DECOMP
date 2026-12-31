@@ -36,14 +36,25 @@ class WarpSet : public SetClass {
 public:
 	virtual			~WarpSet( void );
 
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004d7930 ?GetObjType@WarpSet@@UAEHXZ @game/WarpSet
+	virtual int		GetObjType( void ) { return CT_WARP_SET; }
+	// FUNCTION: STBC 0x004d7940 ?IsTypeOf@WarpSet@@UAE_NH@Z @game/WarpSet
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WARP_SET ) {
+			return true;
+		}
+		return SetClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004d7990 ?GetClassNameA@WarpSet@@UAEPADXZ @game/WarpSet
+	virtual char *	GetClassName( void ) { return "WarpSet"; }
+	// FUNCTION: STBC 0x004d79a0 ?GetSwigTypeName@WarpSet@@UAEPADXZ @game/WarpSet
+	virtual char *	GetSwigTypeName( void ) { return "_p_WarpSet"; }
+	// FUNCTION: STBC 0x004d79b0 ?GetPythonClassName@WarpSet@@UAEPADXZ @game/WarpSet
+	virtual char *	GetPythonClassName( void ) { return "WarpSetPtr"; }
+	// FUNCTION: STBC 0x004d79c0 ?GetClassHandlers@WarpSet@@UAEPAVTGEventHandlerTable@@XZ @game/WarpSet
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

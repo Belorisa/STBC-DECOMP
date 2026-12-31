@@ -37,8 +37,8 @@ class NiCamera;
 class CameraObjectClass;
 
 // The destructor is the compiler's (it stores no vtable).
-// FUNCTION: STBC 0x006762b0 ??_GViewScreenNode@@UAEPAXI@Z
-// FUNCTION: STBC 0x006762d0 ??1ViewScreenNode@@UAE@XZ
+// FUNCTION: STBC 0x006762b0 ??_GViewScreenNode@@UAEPAXI@Z @game/ViewScreenNode
+// FUNCTION: STBC 0x006762d0 ??1ViewScreenNode@@UAE@XZ @game/ViewScreenNode
 class ViewScreenNode : public NiNode {
 public:
 					ViewScreenNode( void );

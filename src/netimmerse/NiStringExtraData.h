@@ -24,9 +24,15 @@
 #include "NiExtraData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x008089D0 ??_GNiStringExtraData@@UAEPAXI@Z
+// FUNCTION: STBC 0x008089D0 ??_GNiStringExtraData@@UAEPAXI@Z @netimmerse/NiStringExtraData
 class NiStringExtraData : public NiExtraData {
 public:
+	// FUNCTION: STBC 0x8089C0 ?GetRTTI@NiStringExtraData@@UBEPBVNiRTTI@@XZ @netimmerse/NiStringExtraData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiStringExtraData );
+public:
+
 	/*
 	================
 	NiStringExtraData::LinkRecord
@@ -35,16 +41,10 @@ public:
 	(0x89A1E0). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x808630 ??_GLinkRecord@NiStringExtraData@@UAEPAXI@Z
-	// FUNCTION: STBC 0x808650 ??1LinkRecord@NiStringExtraData@@UAE@XZ
+	// FUNCTION: STBC 0x808630 ??_GLinkRecord@NiStringExtraData@@UAEPAXI@Z @netimmerse/NiStringExtraData
+	// FUNCTION: STBC 0x808650 ??1LinkRecord@NiStringExtraData@@UAE@XZ @netimmerse/NiStringExtraData
 	class LinkRecord : public NiExtraData::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x8089C0 ?GetRTTI@NiStringExtraData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -70,11 +70,19 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiStringExtraData *dest );
-
 	char *					string;		// heap copy, owned
 };
 
 NiRegisterStream( NiStringExtraData );
+
+/*
+================
+NiStringExtraData::~NiStringExtraData
+================
+*/
+// FUNCTION: STBC 0x808A00 ??1NiStringExtraData@@UAE@XZ @netimmerse/NiStringExtraData
+inline NiStringExtraData::~NiStringExtraData() {
+	delete [] string;
+}
 
 #endif /* !__NISTRINGEXTRADATA_H__ */

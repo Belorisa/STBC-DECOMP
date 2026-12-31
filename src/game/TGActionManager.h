@@ -81,7 +81,7 @@ public:
 					~TGActionRecord( void ) { if ( name != NULL ) { delete [] name; } }
 
 	// TGSortedList's ordering: by the action's address.
-	int				CompareKey( TGAction *key ) { return (int)action - (int)key; }
+	int				Compare( TGAction *key ) { return (int)action - (int)key; }
 	int				Compare( TGActionRecord *other ) { return (int)action - (int)other->action; }
 
 	// Replaces the name with a copy of newName.
@@ -101,31 +101,37 @@ public:
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006fcfe0 ??_GTGActionManager@@UAEPAXI@Z
+// FUNCTION: STBC 0x006fcfe0 ??_GTGActionManager@@UAEPAXI@Z @game/TGActionModule
 class TGActionManager : public TGEventHandlerObject {
 public:
-	// FUNCTION: STBC 0x006fe550 ??0TGActionManager@@QAE@XZ
+	// FUNCTION: STBC 0x006fe550 ??0TGActionManager@@QAE@XZ @game/TGAction
 					TGActionManager( void ) {}
-	// FUNCTION: STBC 0x006fcf20 ??0TGActionManager@@QAE@J@Z
+	// FUNCTION: STBC 0x006fcf20 ??0TGActionManager@@QAE@J@Z @game/TGActionModule
 					TGActionManager( long id ) : TGEventHandlerObject( id ) {}
-	// FUNCTION: STBC 0x006fd010 ??1TGActionManager@@UAE@XZ
+	// FUNCTION: STBC 0x006fd010 ??1TGActionManager@@UAE@XZ @game/TGActionModule
 	virtual			~TGActionManager( void ) {}
 
 	// TGObject
-	// FUNCTION: STBC 0x006fcf50 ?GetObjType@TGActionManager@@UAEHXZ
+	// FUNCTION: STBC 0x006fcf50 ?GetObjType@TGActionManager@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_ACTION_MANAGER; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fcf60 ?IsTypeOf@TGActionManager@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_ACTION_MANAGER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x006fcfa0 ?GetClassName@TGActionManager@@UAEPADXZ
+	// FUNCTION: STBC 0x006fcfa0 ?GetClassNameA@TGActionManager@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGActionManager"; }
-	// FUNCTION: STBC 0x006fcfb0 ?GetSwigTypeName@TGActionManager@@UAEPADXZ
+	// FUNCTION: STBC 0x006fcfb0 ?GetSwigTypeName@TGActionManager@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGActionManager"; }
-	// FUNCTION: STBC 0x006fcfc0 ?GetPythonClassName@TGActionManager@@UAEPADXZ
+	// FUNCTION: STBC 0x006fcfc0 ?GetPythonClassName@TGActionManager@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetPythonClassName( void ) { return "TGActionManagerPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x006fcfd0 ?GetClassHandlers@TGActionManager@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x006fcfd0 ?GetClassHandlers@TGActionManager@@UAEPAVTGEventHandlerTable@@XZ @game/TGActionModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the module that links the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
@@ -179,18 +185,5 @@ protected:
 };
 
 extern TGActionManager	g_kTGActionManager;
-
-/*
-================
-TGActionManager::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fcf60 ?IsTypeOf@TGActionManager@@UAE_NH@Z
-inline bool TGActionManager::IsTypeOf( int type ) {
-	if ( type == CT_TG_ACTION_MANAGER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 #endif /* !__TGACTIONMANAGER_H__ */

@@ -26,10 +26,10 @@
 #include "NiLight.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004cdda0 ??_GExplodeParticleController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004cdda0 ??_GExplodeParticleController@@UAEPAXI@Z @game/ExplodeParticleController
 class ExplodeParticleController : public PointParticleController {
 public:
-	// FUNCTION: STBC 0x004cdd90 ?GetRTTI@ExplodeParticleController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004cdd90 ?GetRTTI@ExplodeParticleController@@UBEPBVNiRTTI@@XZ @game/ExplodeParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

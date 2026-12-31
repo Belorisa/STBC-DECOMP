@@ -43,7 +43,7 @@ struct TGModelPropertyFilterRecord {
 
 class TGStream;
 
-// FUNCTION: STBC 0x006e9570 ??1TGModelPropertyManager@@QAE@XZ @game/TGModelPropertyModule
+// FUNCTION: STBC 0x006e9570 ??1TGModelPropertyManager@@QAE@XZ @game/TGModelPropertyManager
 class TGModelPropertyManager {
 public:
 					TGModelPropertyManager( void );
@@ -72,6 +72,8 @@ public:
 	// the lists the registrations replace in (names invented)
 	NiTList<TGModelProperty *> *	GetGlobalTemplates( void );
 	NiTList<TGModelProperty *> *	GetLocalTemplates( void );
+	// the registered filters (name invented, as the two above)
+	NiTList<TGModelPropertyFilterRecord *> *	GetRegisteredFilters( void );
 
 	NiTList<TGModelPropertyFilterRecord *>	registeredFilters;	// 0x04
 	NiTList<modelPropertyFilter_t>	currentFilters;				// 0x1C

@@ -40,6 +40,7 @@
 #define __NITLIST_H__
 
 #include <assert.h>
+#include "NiSystem.h"
 
 // a position in a list: the item to return next, or NULL at the end
 typedef void *			NiTListIterator;
@@ -84,11 +85,12 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x417CE0 ??_GBlock@?$NiTList@PAVObjectClass@@@@QAEPAXI@Z @game/SetClass
+	// FUNCTION: STBC 0x596370 ??_GBlock@?$NiTList@PAVDamageVoxelGrid@@@@QAEPAXI@Z @game/DamageableObject
 	// FUNCTION: STBC 0x42E690 ??_GBlock@?$NiTList@PAVCameraMode@@@@QAEPAXI@Z @game/CameraObjectClass
 	// FUNCTION: STBC 0x478630 ??_GBlock@?$NiTList@J@@QAEPAXI@Z @game/BuilderAI
 	// FUNCTION: STBC 0x4817F0 ??_GBlock@?$NiTList@PAUAvoidanceCandidate@@@@QAEPAXI@Z @game/OptimizedAvoidObstacles
 	// FUNCTION: STBC 0x47AC80 ??_GBlock@?$NiTList@PAU_object@@@@QAEPAXI@Z @game/ConditionalAI
-	// FUNCTION: STBC 0x4BB9C0 ??_GBlock@?$NiTList@PAVTriShapeInfo@@@@QAEPAXI@Z @game/VisibleDamageBuilder
+	// FUNCTION: STBC 0x4BB9C0 ??_GBlock@?$NiTList@PAVTriShapeInfo@MetaSurfacePolygonizer@@@@QAEPAXI@Z @game/VisibleDamageBuilder
 	// FUNCTION: STBC 0x502250 ??_GBlock@?$NiTList@PAVShipClass@@@@QAEPAXI@Z @game/MapWindow
 	// FUNCTION: STBC 0x665B10 ??_GBlock@?$NiTList@V?$NiPointer@VNiLight@@@@@@QAEPAXI@Z @game/BridgeObjectClass
 	// FUNCTION: STBC 0x55BDC0 ??_GBlock@?$NiTList@PAUBoundKey@@@@QAEPAXI@Z @game/KeyboardBinding
@@ -100,10 +102,10 @@ public:
 	class Block {
 	public:
 		// allocates the nodes and chains them through their next links
-		// FUNCTION: STBC 0x7C9530 ??0Block@?$NiTList@PAVNi3DDeviceDesc@@@@QAE@I@Z
+		// FUNCTION: STBC 0x7C9530 ??0Block@?$NiTList@PBVNi3DDeviceDesc@@@@QAE@I@Z @netimmerse/renderer/DDDevice
 		// FUNCTION: STBC 0x417D10 ??0Block@?$NiTList@PAU_object@@@@QAE@I@Z @game/SetClass
 		// FUNCTION: STBC 0x434A00 ??0Block@?$NiTList@J@@QAE@I@Z @game/LightObjectClass
-		// FUNCTION: STBC 0x41bb20 ??0Block@?$NiTList@PAVShipClass@@@@QAE@I@Z @game/MapWindow
+		// FUNCTION: STBC 0x41bb20 ??0Block@?$NiTList@PAVShipClass@@@@QAE@I@Z @game/AsteroidField
 		// FUNCTION: STBC 0x46F010 ??0Block@?$NiTList@PAVNiTriShape@@@@QAE@I@Z @game/ModelMerge
 		// FUNCTION: STBC 0x735BA0 ??0Block@?$NiTList@PAVTGFontGroup@@@@QAE@I@Z @game/TGFontManager
 		// FUNCTION: STBC 0x478660 ??0Block@?$NiTList@PAD@@QAE@I@Z @game/BuilderAI
@@ -155,14 +157,17 @@ public:
 	void				AddTail( T element );
 	T					RemoveHead();
 	T					RemoveTail();
+	T					RemovePos( NiTListIterator &pos );
+	T					Remove( T element );
+	// frees every item at once (Gamebryo lineage name)
+	void				RemoveAll();
 
 	// walking the list
 	NiTListIterator		GetHeadPos() const { return head; }
 	NiTListIterator		GetTailPos() const { return tail; }
 	NiTListIterator		GetNextPos( NiTListIterator pos ) const { return pos ? ( (Node *)pos )->next : 0; }
 	NiTListIterator		GetPrevPos( NiTListIterator pos ) const { return pos ? ( (Node *)pos )->prev : 0; }
-	// FUNCTION: STBC 0x665470 ?GetHead@?$NiTList@V?$NiPointer@VNiTimeController@@@@@@QBE?AV?$NiPointer@VNiTimeController@@@@XZ @game/BridgeObjectClass
-	T					GetHead() const { return head->element; }	// the list must not be empty
+	T					GetHead() const;	// the list must not be empty
 	T					GetTail() const { return tail->element; }	// the list must not be empty
 	// the element at pos; an empty element at the end. Unlike Gamebryo
 	// 1.1.2's Get (an assert only), BC's tests pos like GetNextPos: retail
@@ -178,12 +183,6 @@ public:
 
 	NiTListIterator		InsertBefore( NiTListIterator pos, T element );
 	NiTListIterator		InsertAfter( NiTListIterator pos, T element );
-
-	T					RemovePos( NiTListIterator &pos );
-	T					Remove( T element );
-
-	// frees every item at once (Gamebryo lineage name)
-	void				RemoveAll();
 
 protected:
 	void				AllocNode( Node *&item );
@@ -202,9 +201,10 @@ protected:
 NiTList::NiTList
 ================
 */
-// FUNCTION: STBC 0x462920 ??0?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAE@I@Z
+// FUNCTION: STBC 0x462920 ??0?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QAE@I@Z @game/GraphicsModeInfo
 // FUNCTION: STBC 0x7C7330 ??0?$NiTList@PAVNiDDImageSurface@@@@QAE@I@Z @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x477C90 ??0?$NiTList@PAD@@QAE@I@Z @game/BuilderAI
+// FUNCTION: STBC 0x711D10 ??0?$NiTList@PAX@@QAE@I@Z @game/TGSoundManager
 // FUNCTION: STBC 0x665010 ??0?$NiTList@PAVTGNamedModelPropertyList@@@@QAE@I@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x66F4B0 ??0?$NiTList@PAUQueuedSound@@@@QAE@I@Z @game/CharacterClass
 // FUNCTION: STBC 0x4C41F0 ??0?$NiTList@PAVDamageVoxelGrid@@@@QAE@I@Z @game/DamagePolygonizer
@@ -230,7 +230,7 @@ NiTList::~NiTList
 // FUNCTION: STBC 0x409BE0 ??1?$NiTList@PAUPrecreatedShip@@@@QAE@XZ @game/Mission
 // FUNCTION: STBC 0x428780 ??1?$NiTList@PAVCameraLagTracker@@@@QAE@XZ @game/CameraMode
 // FUNCTION: STBC 0x428640 ??1?$NiTList@PAVTGObject@@@@QAE@XZ @game/CameraMode
-// FUNCTION: STBC 0x7D1DB0 ??1?$NiTList@PAVNiLight@@@@QAE@XZ
+// FUNCTION: STBC 0x7D1DB0 ??1?$NiTList@PAVNiLight@@@@QAE@XZ @netimmerse/renderer/D3DLightState
 // FUNCTION: STBC 0x46EDE0 ??1?$NiTList@PAVNiTriShape@@@@QAE@XZ @game/ModelMerge
 // FUNCTION: STBC 0x46EE20 ??1?$NiTList@PAV?$NiTList@PAVNiTriShape@@@@@@QAE@XZ @game/ModelMerge
 // FUNCTION: STBC 0x46D6A0 ??1?$NiTList@PAUDistanceRange@@@@QAE@XZ @game/DistanceModifier
@@ -238,10 +238,10 @@ NiTList::~NiTList
 // FUNCTION: STBC 0x541E80 ??1?$NiTList@PAVDamageIcon@@@@QAE@XZ @game/DamageDisplay
 // FUNCTION: STBC 0x4EFC40 ??1?$NiTList@PAX@@QAE@XZ @game/SpecularPass
 // FUNCTION: STBC 0x66F380 ??1?$NiTList@PAUCharacterAnimation@@@@QAE@XZ @game/CharacterClass
-// FUNCTION: STBC 0x7C7360 ??1?$NiTList@PAVNiDDImageSurface@@@@QAE@XZ
+// FUNCTION: STBC 0x7C7360 ??1?$NiTList@PAVNiDDImageSurface@@@@QAE@XZ @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x42DC40 ??1?$NiTList@PAVCameraMode@@@@QAE@XZ @game/CameraObjectClass
-// FUNCTION: STBC 0x7C4AD0 ??1?$NiTList@PAVNi3DDeviceDesc@@@@QAE@XZ @netimmerse/renderer/NiDirect3D
-// FUNCTION: STBC 0x462BA0 ??_G?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAEPAXI@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7C4AD0 ??1?$NiTList@PBVNi3DDeviceDesc@@@@QAE@XZ @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x462BA0 ??_G?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QAEPAXI@Z @game/GraphicsModeInfo
 // FUNCTION: STBC 0x70A760 ??1?$NiTList@PAUTGProviderReserve@@@@QAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x70A7A0 ??1?$NiTList@PAVTGSound@@@@QAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x477CC0 ??1?$NiTList@PAD@@QAE@XZ @game/BuilderAI
@@ -254,7 +254,7 @@ NiTList::~NiTList
 // FUNCTION: STBC 0x4178B0 ??1?$NiTList@PAU_object@@@@QAE@XZ @game/SetClass
 // FUNCTION: STBC 0x4813C0 ??1?$NiTList@PAUAvoidedObstacle@@@@QAE@XZ @game/OptimizedAvoidObstacles
 // FUNCTION: STBC 0x481480 ??1?$NiTList@PAUAvoidanceCandidate@@@@QAE@XZ @game/OptimizedAvoidObstacles
-// FUNCTION: STBC 0x54F660 ??1?$NiTList@PAVPoweredSubsystem@@@@QAE@XZ @game/PowerSubsystem
+// FUNCTION: STBC 0x54F660 ??1?$NiTList@PAVPoweredSubsystem@@@@QAE@XZ @game/EngPowerCtrl
 // FUNCTION: STBC 0x6B8B90 ??1?$NiTList@PAVTGMessage@@@@QAE@XZ @game/TGMessage
 // FUNCTION: STBC 0x70AB10 ??1?$NiTList@PAUTGMusicFade@@@@QAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x70CF70 ??1?$NiTList@PAUTGFadePoint@@@@QAE@XZ @game/TGSound
@@ -262,7 +262,7 @@ NiTList::~NiTList
 // FUNCTION: STBC 0x4C4220 ??1?$NiTList@PAVDamageVoxelGrid@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4190 ??1?$NiTList@UDamageCell@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4BB000 ??1?$NiTList@PAVMetaVolume@@@@QAE@XZ @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BB040 ??1?$NiTList@PAVTriShapeInfo@@@@QAE@XZ @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB040 ??1?$NiTList@PAVTriShapeInfo@MetaSurfacePolygonizer@@@@QAE@XZ @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4C4300 ??1?$NiTList@PAVClipedPoly@VoxelBsp@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4340 ??1?$NiTList@_J@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x5B39E0 ??1?$NiTList@PAVTractorBeamProjector@@@@QAE@XZ @game/ShipClass
@@ -317,7 +317,7 @@ body inline, outside a destructor.
 // FUNCTION: STBC 0x731150 ?RemoveAll@?$NiTList@PAVTGUIObject@@@@QAEXXZ @game/TGUIObject
 // FUNCTION: STBC 0x473600 ?RemoveAll@?$NiTList@PAVArtificialIntelligence@@@@QAEXXZ @game/AIManager
 // FUNCTION: STBC 0x478480 ?RemoveAll@?$NiTList@PAD@@QAEXXZ @game/BuilderAI
-// FUNCTION: STBC 0x7C4C40 ?RemoveAll@?$NiTList@PAVNi3DDeviceDesc@@@@QAEXXZ
+// FUNCTION: STBC 0x7C4C40 ?RemoveAll@?$NiTList@PBVNi3DDeviceDesc@@@@QAEXXZ @netimmerse/renderer/NiDirect3D
 // FUNCTION: STBC 0x46D7E0 ?RemoveAll@?$NiTList@PAUDistanceRange@@@@QAEXXZ @game/DistanceModifier
 // FUNCTION: STBC 0x4F0240 ?RemoveAll@?$NiTList@PAX@@QAEXXZ @game/SpecularPass
 // FUNCTION: STBC 0x5B3B60 ?RemoveAll@?$NiTList@PAVPoweredSubsystem@@@@QAEXXZ @game/ShipClass
@@ -334,7 +334,7 @@ body inline, outside a destructor.
 // FUNCTION: STBC 0x55BB40 ?RemoveAll@?$NiTList@PAUBoundKey@@@@QAEXXZ @game/KeyboardBinding
 // FUNCTION: STBC 0x55BBC0 ?RemoveAll@?$NiTList@PAUKeyBind@@@@QAEXXZ @game/KeyboardBinding
 // FUNCTION: STBC 0x486BA0 ?RemoveAll@?$NiTList@PAVShipSubsystem@@@@QAEXXZ @game/OptimizedFireScript
-// FUNCTION: STBC 0x554FD0 ?RemoveAll@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAEXXZ @game/GraphicsMenu
+// FUNCTION: STBC 0x554FD0 ?RemoveAll@?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QAEXXZ @game/GraphicsMenu
 // FUNCTION: STBC 0x4C4A90 ?RemoveAll@?$NiTList@PAVClipedPoly@VoxelBsp@@@@QAEXXZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4380 ?RemoveAll@?$NiTList@_J@@QAEXXZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4260 ?RemoveAll@?$NiTList@PAVDamageVoxelGrid@@@@QAEXXZ @game/DamagePolygonizer
@@ -377,7 +377,7 @@ list is empty.
 // FUNCTION: STBC 0x6EA670 ?AllocNode@?$NiTList@P6A_NPAVTGModelProperty@@@Z@@IAEXAAPAVNode@1@@Z @game/TGModelPropertyManager
 // FUNCTION: STBC 0x6EA750 ?AllocNode@?$NiTList@PAVTGModelProperty@@@@IAEXAAPAVNode@1@@Z @game/TGModelPropertyManager
 // FUNCTION: STBC 0x4BB410 ?AllocNode@?$NiTList@PAVMetaVolume@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BB870 ?AllocNode@?$NiTList@PAVTriShapeInfo@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB870 ?AllocNode@?$NiTList@PAVTriShapeInfo@MetaSurfacePolygonizer@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x417BF0 ?AllocNode@?$NiTList@PAVShipClass@@@@IAEXAAPAVNode@1@@Z @game/SetClass
 // FUNCTION: STBC 0x54CCE0 ?AllocNode@?$NiTList@PAUWeaponChargeChecks@@@@IAEXAAPAVNode@1@@Z @game/WeaponsDisplay
 // FUNCTION: STBC 0x6DFFB0 ?AllocNode@?$NiTList@PAUPyStreamCallback@@@@IAEXAAPAVNode@1@@Z @game/TGPythonInstanceWrapper
@@ -388,13 +388,13 @@ list is empty.
 // FUNCTION: STBC 0x4F0280 ?AllocNode@?$NiTList@PAX@@IAEXAAPAVNode@1@@Z @game/SpecularPass
 // FUNCTION: STBC 0x4AC660 ?AllocNode@?$NiTList@PAVClipedPoly@VoxelBsp@@@@IAEXAAPAVNode@1@@Z @game/NiBinaryVoxelData
 // FUNCTION: STBC 0x417B30 ?AllocNode@?$NiTList@PAVObjectClass@@@@IAEXAAPAVNode@1@@Z @game/SetClass
-// FUNCTION: STBC 0x7C9440 ?AllocNode@?$NiTList@PAVDDDeviceObject@@@@IAEXAAPAVNode@1@@Z
-// FUNCTION: STBC 0x7C79C0 ?AllocNode@?$NiTList@PAVNiDDImage@@@@IAEXAAPAVNode@1@@Z
-// FUNCTION: STBC 0x7C7690 ?AllocNode@?$NiTList@PAVNiDDImageSurface@@@@IAEXAAPAVNode@1@@Z
-// FUNCTION: STBC 0x7D79B0 ?AllocNode@?$NiTList@PAU_DPSetupTexture@D3DTextureManager@@@@IAEXAAPAVNode@1@@Z
-// FUNCTION: STBC 0x462C40 ?AllocNode@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@IAEXAAPAVNode@1@@Z @game/GraphicsModeInfo
+// FUNCTION: STBC 0x7C9440 ?AllocNode@?$NiTList@PAVDDDeviceObject@@@@IAEXAAPAVNode@1@@Z @netimmerse/renderer/DDDevice
+// FUNCTION: STBC 0x7C79C0 ?AllocNode@?$NiTList@PAVNiDDImage@@@@IAEXAAPAVNode@1@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7C7690 ?AllocNode@?$NiTList@PAVNiDDImageSurface@@@@IAEXAAPAVNode@1@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7D79B0 ?AllocNode@?$NiTList@PAU_DPSetupTexture@D3DTextureManager@@@@IAEXAAPAVNode@1@@Z @netimmerse/renderer/D3DTextureManager
+// FUNCTION: STBC 0x462C40 ?AllocNode@?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@IAEXAAPAVNode@1@@Z @game/GraphicsModeInfo
 // FUNCTION: STBC 0x7E1E80 ?AllocNode@?$NiTList@PAVNiRender@@@@IAEXAAPAVNode@1@@Z @netimmerse/renderer/NiImage
-// FUNCTION: STBC 0x54F720 ?AllocNode@?$NiTList@PAVPoweredSubsystem@@@@IAEXAAPAVNode@1@@Z @game/PowerSubsystem
+// FUNCTION: STBC 0x54F720 ?AllocNode@?$NiTList@PAVPoweredSubsystem@@@@IAEXAAPAVNode@1@@Z @game/EngPowerCtrl
 // FUNCTION: STBC 0x5420C0 ?AllocNode@?$NiTList@PAVDamageIcon@@@@IAEXAAPAVNode@1@@Z @game/DamageDisplay
 // FUNCTION: STBC 0x728EA0 ?AllocNode@?$NiTList@PAVTGUIObject@@@@IAEXAAPAVNode@1@@Z @game/TGRootPane
 // FUNCTION: STBC 0x502120 ?AllocNode@?$NiTList@PAUMapStalk@@@@IAEXAAPAVNode@1@@Z @game/MapWindow
@@ -410,19 +410,19 @@ list is empty.
 // FUNCTION: STBC 0x446F40 ?AllocNode@?$NiTList@PAUPyGetStateFunction@@@@IAEXAAPAVNode@1@@Z @game/UtopiaModule
 // FUNCTION: STBC 0x447000 ?AllocNode@?$NiTList@PAUPySetStateFunction@@@@IAEXAAPAVNode@1@@Z @game/UtopiaModule
 // FUNCTION: STBC 0x7153D0 ?AllocNode@?$NiTList@PAUTGMusicFade@@@@IAEXAAPAVNode@1@@Z @game/TGMusic
-// FUNCTION: STBC 0x434810 ?AllocNode@?$NiTList@J@@IAEXAAPAVNode@1@@Z @game/SensorSubsystem
+// FUNCTION: STBC 0x434810 ?AllocNode@?$NiTList@J@@IAEXAAPAVNode@1@@Z @game/LightObjectClass
 // FUNCTION: STBC 0x569DB0 ?AllocNode@?$NiTList@PAUSensorIdentification@@@@IAEXAAPAVNode@1@@Z @game/SensorSubsystem
-// FUNCTION: STBC 0x486880 ?AllocNode@?$NiTList@H@@IAEXAAPAVNode@1@@Z @game/TGInputManager
+// FUNCTION: STBC 0x486880 ?AllocNode@?$NiTList@H@@IAEXAAPAVNode@1@@Z @game/OptimizedFireScript
 // FUNCTION: STBC 0x719E80 ?AllocNode@?$NiTList@M@@IAEXAAPAVNode@1@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x719F40 ?AllocNode@?$NiTList@K@@IAEXAAPAVNode@1@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x6F1B60 ?AllocNode@?$NiTList@PAUTGFixUpCallback@@@@IAEXAAPAVNode@1@@Z @game/TGObject
-// FUNCTION: STBC 0x486BE0 ?AllocNode@?$NiTList@PAVShipSubsystem@@@@IAEXAAPAVNode@1@@Z @game/RepairSubsystem
+// FUNCTION: STBC 0x486BE0 ?AllocNode@?$NiTList@PAVShipSubsystem@@@@IAEXAAPAVNode@1@@Z @game/OptimizedFireScript
 // FUNCTION: STBC 0x487F00 ?AllocNode@?$NiTList@PAUPowerShare@@@@IAEXAAPAVNode@1@@Z @game/OptimizedManagePower
 // FUNCTION: STBC 0x48B2F0 ?AllocNode@?$NiTList@PAJ@@IAEXAAPAVNode@1@@Z @game/OptimizedSelectTarget
 // FUNCTION: STBC 0x58AA40 ?AllocNode@?$NiTList@PAVCollisionRecord@@@@IAEXAAPAVNode@1@@Z @game/CollisionRecorder
-// FUNCTION: STBC 0x486A60 ?AllocNode@?$NiTList@PAVNiPoint3@@@@IAEXAAPAVNode@1@@Z @game/CollisionRecorder
+// FUNCTION: STBC 0x486A60 ?AllocNode@?$NiTList@PAVNiPoint3@@@@IAEXAAPAVNode@1@@Z @game/OptimizedFireScript
 // FUNCTION: STBC 0x5B3AA0 ?AllocNode@?$NiTList@PAVTractorBeamProjector@@@@IAEXAAPAVNode@1@@Z @game/ShipClass
-// FUNCTION: STBC 0x439720 ?AllocNode@?$NiTList@PAVNiDrawableItem@@@@IAEXAAPAVNode@1@@Z @netimmerse/NiAlphaAccumulator
+// FUNCTION: STBC 0x439720 ?AllocNode@?$NiTList@PAVNiDrawableItem@@@@IAEXAAPAVNode@1@@Z @game/UtopiaApp
 // FUNCTION: STBC 0x475980 ?AllocNode@?$NiTList@PAUAILogTiming@@@@IAEXAAPAVNode@1@@Z @game/AILog
 // FUNCTION: STBC 0x481640 ?AllocNode@?$NiTList@PAUAvoidedObstacle@@@@IAEXAAPAVNode@1@@Z @game/OptimizedAvoidObstacles
 // FUNCTION: STBC 0x481700 ?AllocNode@?$NiTList@PAUAvoidanceCandidate@@@@IAEXAAPAVNode@1@@Z @game/OptimizedAvoidObstacles
@@ -452,16 +452,19 @@ NiTList::FreeNode
 Returns an item to the free list.
 ================
 */
-// FUNCTION: STBC 0x6EA8A0 ?FreeNode@?$NiTList@PAVTGModelProperty@@@@IAEXPAVNode@1@@Z
+// FUNCTION: STBC 0x6EA8A0 ?FreeNode@?$NiTList@PAVTGModelProperty@@@@IAEXPAVNode@1@@Z @game/TGModelPropertyManager
 // FUNCTION: STBC 0x429470 ?FreeNode@?$NiTList@PAUCameraLagSample@@@@IAEXPAVNode@1@@Z @game/CameraMode
+// FUNCTION: STBC 0x711F10 ?FreeNode@?$NiTList@PAX@@IAEXPAVNode@1@@Z @game/TGSoundManager
+// FUNCTION: STBC 0x712090 ?FreeNode@?$NiTList@PAVTGSound@@@@IAEXPAVNode@1@@Z @game/TGSoundManager
+// FUNCTION: STBC 0x72F200 ?FreeNode@?$NiTList@PAVTGUIObject@@@@IAEXPAVNode@1@@Z @game/TGPane
 // FUNCTION: STBC 0x475A40 ?FreeNode@?$NiTList@PAUAILogTiming@@@@IAEXPAVNode@1@@Z @game/AILog
 // FUNCTION: STBC 0x6F1B40 ?FreeNode@?$NiTList@PAVTGObject@@@@IAEXPAVNode@1@@Z @game/TGObject
 // FUNCTION: STBC 0x7154B0 ?FreeNode@?$NiTList@PAUTGMusicFade@@@@IAEXPAVNode@1@@Z @game/TGMusic
-// FUNCTION: STBC 0x7C9610 ?FreeNode@?$NiTList@PAVDDDeviceObject@@@@IAEXPAVNode@1@@Z
-// FUNCTION: STBC 0x7C7750 ?FreeNode@?$NiTList@PAVNiDDImageSurface@@@@IAEXPAVNode@1@@Z
-// FUNCTION: STBC 0x7C7B20 ?FreeNode@?$NiTList@PAVNiDDImage@@@@IAEXPAVNode@1@@Z
-// FUNCTION: STBC 0x7C4C80 ?FreeNode@?$NiTList@PAVNi3DDeviceDesc@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/NiDirect3D
-// FUNCTION: STBC 0x7D1ED0 ?FreeNode@?$NiTList@PAVNiLight@@@@IAEXPAVNode@1@@Z
+// FUNCTION: STBC 0x7C9610 ?FreeNode@?$NiTList@PAVDDDeviceObject@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/DDDevice
+// FUNCTION: STBC 0x7C7750 ?FreeNode@?$NiTList@PAVNiDDImageSurface@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7C7B20 ?FreeNode@?$NiTList@PAVNiDDImage@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7C4C80 ?FreeNode@?$NiTList@PBVNi3DDeviceDesc@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/NiDirect3D
+// FUNCTION: STBC 0x7D1ED0 ?FreeNode@?$NiTList@PAVNiLight@@@@IAEXPAVNode@1@@Z @netimmerse/renderer/D3DLightState
 // FUNCTION: STBC 0x47AB70 ?FreeNode@?$NiTList@PAU_object@@@@IAEXPAVNode@1@@Z @game/ConditionalAI
 // FUNCTION: STBC 0x487FC0 ?FreeNode@?$NiTList@PAUPowerShare@@@@IAEXPAVNode@1@@Z @game/OptimizedManagePower
 // FUNCTION: STBC 0x72B0B0 ?FreeNode@?$NiTList@PAVTGIconGroup@@@@IAEXPAVNode@1@@Z @game/TGIconManager
@@ -503,9 +506,9 @@ AddNodeHead). ShipClass::SetAlertLevel (0x5B0110) expands its 13 AddTails
 with one unit of its inline budget to spare.
 ================
 */
-// FUNCTION: STBC 0x462950 ?AddTail@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAEXPAVDisplayMode@Ni3DDeviceDesc@@@Z
+// FUNCTION: STBC 0x462950 ?AddTail@?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QAEXPBVDisplayMode@Ni3DDeviceDesc@@@Z @game/GraphicsModeInfo
 // FUNCTION: STBC 0x475360 ?AddTail@?$NiTList@PAUAILogTiming@@@@QAEXPAUAILogTiming@@@Z @game/AILog
-// FUNCTION: STBC 0x7C73A0 ?AddTail@?$NiTList@PAVNiDDImage@@@@QAEXPAVNiDDImage@@@Z
+// FUNCTION: STBC 0x7C73A0 ?AddTail@?$NiTList@PAVNiDDImage@@@@QAEXPAVNiDDImage@@@Z @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x5B3A20 ?AddTail@?$NiTList@PAVPoweredSubsystem@@@@QAEXPAVPoweredSubsystem@@@Z @game/ShipClass
 // FUNCTION: STBC 0x5699F0 ?AddTail@?$NiTList@J@@QAEXJ@Z @game/SensorSubsystem
 // FUNCTION: STBC 0x6650A0 ?AddTail@?$NiTList@V?$NiPointer@VNiLight@@@@@@QAEXV?$NiPointer@VNiLight@@@@@Z @game/BridgeObjectClass
@@ -550,9 +553,9 @@ sites with one unit to spare.
 // FUNCTION: STBC 0x6C4560 ?RemoveHead@?$NiTList@PAVTGModelContainer@@@@QAEPAVTGModelContainer@@XZ @game/TGModelManager
 // FUNCTION: STBC 0x46D6E0 ?RemoveHead@?$NiTList@PAUDistanceRange@@@@QAEPAUDistanceRange@@XZ @game/DistanceModifier
 // FUNCTION: STBC 0x569D70 ?RemoveHead@?$NiTList@J@@QAEJXZ @game/SensorSubsystem
-// FUNCTION: STBC 0x7C7AA0 ?RemoveHead@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@XZ
-// FUNCTION: STBC 0x7C9590 ?RemoveHead@?$NiTList@PAVDDDeviceObject@@@@QAEPAVDDDeviceObject@@XZ
-// FUNCTION: STBC 0x4629B0 ?RemoveHead@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAEPAVDisplayMode@Ni3DDeviceDesc@@XZ
+// FUNCTION: STBC 0x7C7AA0 ?RemoveHead@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@XZ @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7C9590 ?RemoveHead@?$NiTList@PAVDDDeviceObject@@@@QAEPAVDDDeviceObject@@XZ @netimmerse/renderer/DDDevice
+// FUNCTION: STBC 0x4629B0 ?RemoveHead@?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QAEPBVDisplayMode@Ni3DDeviceDesc@@XZ @game/GraphicsModeInfo
 // FUNCTION: STBC 0x477D00 ?RemoveHead@?$NiTList@PAD@@QAEPADXZ @game/BuilderAI
 // FUNCTION: STBC 0x78EE20 ?RemoveHead@?$NiTList@V?$NiPointer@VNiSource@@@@@@QAE?AV?$NiPointer@VNiSource@@@@XZ @netimmerse/NiSoundSystem
 // FUNCTION: STBC 0x6A75F0 ?RemoveHead@?$NiTList@PAVTGMessage@@@@QAEPAVTGMessage@@XZ @game/NetFile
@@ -584,10 +587,10 @@ empty.
 // FUNCTION: STBC 0x429370 ?RemoveTail@?$NiTList@PAUCameraLagSample@@@@QAEPAUCameraLagSample@@XZ @game/CameraMode
 // FUNCTION: STBC 0x72F250 ?RemoveTail@?$NiTList@PAVTGUIObject@@@@QAEPAVTGUIObject@@XZ @game/TGPane
 // FUNCTION: STBC 0x6C4600 ?RemoveTail@?$NiTList@PAVTGModelContainer@@@@QAEPAVTGModelContainer@@XZ @game/TGModelManager
-// FUNCTION: STBC 0x6EA860 ?RemoveTail@?$NiTList@PAVTGModelProperty@@@@QAEPAVTGModelProperty@@XZ
-// FUNCTION: STBC 0x7C7AE0 ?RemoveTail@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@XZ
+// FUNCTION: STBC 0x6EA860 ?RemoveTail@?$NiTList@PAVTGModelProperty@@@@QAEPAVTGModelProperty@@XZ @game/TGModelPropertyManager
+// FUNCTION: STBC 0x7C7AE0 ?RemoveTail@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@XZ @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x715390 ?RemoveTail@?$NiTList@PAUTGMusicFade@@@@QAEPAUTGMusicFade@@XZ @game/TGMusic
-// FUNCTION: STBC 0x7C95D0 ?RemoveTail@?$NiTList@PAVDDDeviceObject@@@@QAEPAVDDDeviceObject@@XZ
+// FUNCTION: STBC 0x7C95D0 ?RemoveTail@?$NiTList@PAVDDDeviceObject@@@@QAEPAVDDDeviceObject@@XZ @netimmerse/renderer/DDDevice
 // FUNCTION: STBC 0x47AAF0 ?RemoveTail@?$NiTList@PAU_object@@@@QAEPAU_object@@XZ @game/ConditionalAI
 // FUNCTION: STBC 0x78EEF0 ?RemoveTail@?$NiTList@V?$NiPointer@VNiSource@@@@@@QAE?AV?$NiPointer@VNiSource@@@@XZ @netimmerse/NiSoundSystem
 // FUNCTION: STBC 0x487EC0 ?RemoveTail@?$NiTList@PAUPowerShare@@@@QAEPAUPowerShare@@XZ @game/OptimizedManagePower
@@ -609,6 +612,16 @@ template <class T> inline T NiTList<T>::RemoveTail() {
 	return element;
 }
 
+
+/*
+================
+NiTList::GetHead
+================
+*/
+// FUNCTION: STBC 0x665470 ?GetHead@?$NiTList@V?$NiPointer@VNiTimeController@@@@@@QBE?AV?$NiPointer@VNiTimeController@@@@XZ @game/BridgeObjectClass
+template <class T> inline T NiTList<T>::GetHead() const {
+	return head->element;
+}
 /*
 ================
 NiTList::GetNext
@@ -621,9 +634,10 @@ statement, not Gamebryo's assert, and RepairSubsystem::
 HandleRepairCannotBeCompleted (0x565A80) calls it only at their cost.
 ================
 */
-// FUNCTION: STBC 0x4629F0 ?GetNext@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QBEPAVDisplayMode@Ni3DDeviceDesc@@AAPAX@Z
+// FUNCTION: STBC 0x4629F0 ?GetNext@?$NiTList@PBVDisplayMode@Ni3DDeviceDesc@@@@QBEPBVDisplayMode@Ni3DDeviceDesc@@AAPAX@Z @game/GraphicsModeInfo
 // FUNCTION: STBC 0x428880 ?GetNext@?$NiTList@PAVCameraLagTracker@@@@QBEPAVCameraLagTracker@@AAPAX@Z @game/CameraMode
-// FUNCTION: STBC 0x7C7400 ?GetNext@?$NiTList@PAVNiDDImage@@@@QBEPAVNiDDImage@@AAPAX@Z
+// FUNCTION: STBC 0x6A6B40 ?GetNext@?$NiTList@PAD@@QBEPADAAPAX@Z @game/NetFile
+// FUNCTION: STBC 0x7C7400 ?GetNext@?$NiTList@PAVNiDDImage@@@@QBEPAVNiDDImage@@AAPAX@Z @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x5B3A80 ?GetNext@?$NiTList@PAVPoweredSubsystem@@@@QBEPAVPoweredSubsystem@@AAPAX@Z @game/ShipClass
 // FUNCTION: STBC 0x5667A0 ?GetNext@?$NiTList@PAVShipSubsystem@@@@QBEPAVShipSubsystem@@AAPAX@Z @game/RepairSubsystem
 // FUNCTION: STBC 0x475300 ?GetNext@?$NiTList@PAUAILogScope@@@@QBEPAUAILogScope@@AAPAX@Z @game/AILog
@@ -764,9 +778,9 @@ unbraced tests go together (MetaSurfacePolygonizer::RemovePiece 0x4B9760
 needs the assert, DamageableObject::EnableCollisionsWith 0x5946F0 the tests).
 ================
 */
-// FUNCTION: STBC 0x4BB6C0 ?RemovePos@?$NiTList@PAVTriShapeInfo@@@@QAEPAVTriShapeInfo@@AAPAX@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB6C0 ?RemovePos@?$NiTList@PAVTriShapeInfo@MetaSurfacePolygonizer@@@@QAEPAVTriShapeInfo@MetaSurfacePolygonizer@@AAPAX@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4287C0 ?RemovePos@?$NiTList@PAVCameraLagTracker@@@@QAEPAVCameraLagTracker@@AAPAX@Z @game/CameraMode
-// FUNCTION: STBC 0x7C7770 ?RemovePos@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@AAPAX@Z
+// FUNCTION: STBC 0x7C7770 ?RemovePos@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@AAPAX@Z @netimmerse/renderer/NiDDImage
 // FUNCTION: STBC 0x7E33A0 ?RemovePos@?$NiTList@PAVNiRender@@@@QAEPAVNiRender@@AAPAX@Z @netimmerse/renderer/NiRender
 // FUNCTION: STBC 0x46D720 ?RemovePos@?$NiTList@PAUDistanceRange@@@@QAEPAUDistanceRange@@AAPAX@Z @game/DistanceModifier
 // FUNCTION: STBC 0x5453B0 ?RemovePos@?$NiTList@PAURadarBracket@@@@QAEPAURadarBracket@@AAPAX@Z @game/RadarScope
@@ -774,7 +788,7 @@ needs the assert, DamageableObject::EnableCollisionsWith 0x5946F0 the tests).
 // FUNCTION: STBC 0x78EC80 ?RemovePos@?$NiTList@V?$NiPointer@VNiSource@@@@@@QAE?AV?$NiPointer@VNiSource@@@@AAPAX@Z @netimmerse/NiSoundSystem
 // FUNCTION: STBC 0x42E560 ?RemovePos@?$NiTList@PAVCameraObjectClass@@@@QAEPAVCameraObjectClass@@AAPAX@Z @game/CameraObjectClass
 // FUNCTION: STBC 0x42E350 ?RemovePos@?$NiTList@PAVCameraMode@@@@QAEPAVCameraMode@@AAPAX@Z @game/CameraObjectClass
-// FUNCTION: STBC 0x5666E0 ?RemovePos@?$NiTList@PAVShipSubsystem@@@@QAEPAVShipSubsystem@@AAPAX@Z @game/ShipClass
+// FUNCTION: STBC 0x5666E0 ?RemovePos@?$NiTList@PAVShipSubsystem@@@@QAEPAVShipSubsystem@@AAPAX@Z @game/RepairSubsystem
 // FUNCTION: STBC 0x6D7100 ?RemovePos@?$NiTList@PAVTGEvent@@@@QAEPAVTGEvent@@AAPAX@Z @game/TGEvent
 // FUNCTION: STBC 0x7154D0 ?RemovePos@?$NiTList@J@@QAEJAAPAX@Z @game/TGMusic
 // FUNCTION: STBC 0x4E3B10 ?RemovePos@?$NiTList@PAVLensFlare@@@@QAEPAVLensFlare@@AAPAX@Z @game/LensFlare

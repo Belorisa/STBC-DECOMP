@@ -124,6 +124,7 @@ math_2(args, func)
 	}\
         static char docstring_name [] = docstring;
 
+// FUNCTION: STBC 0x0076eea0 _math_acos
 FUNC1(math_acos, acos, math_acos_doc,
       "acos(x)\n\nReturn the arc cosine of x.")
 // FUNCTION: STBC 0x0076efd0 _math_asin

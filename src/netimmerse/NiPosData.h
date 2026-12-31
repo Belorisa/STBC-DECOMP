@@ -23,9 +23,17 @@
 #include "NiPosKey.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007a6450 ??_GNiPosData@@UAEPAXI@Z @netimmerse/NiLightColorController
+// FUNCTION: STBC 0x007a6450 ??_GNiPosData@@UAEPAXI@Z @netimmerse/NiPosData
 class NiPosData : public NiObject {
 public:
+	// FUNCTION: STBC 0x7A6440 ?GetRTTI@NiPosData@@UBEPBVNiRTTI@@XZ @netimmerse/NiPosData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// cloning: the object itself, as NiObject's; the class keeps its own
+	// copy (AnimOnly.exe 0x4932E0)
+	NiDeclareClone( NiPosData );
+public:
+
 	/*
 	================
 	NiPosData::LinkRecord
@@ -35,15 +43,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007a5f40 ??_GLinkRecord@NiPosData@@UAEPAXI@Z @netimmerse/NiPosData
+	// FUNCTION: STBC 0x7A5F60 ??1LinkRecord@NiPosData@@UAE@XZ @netimmerse/NiPosData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7A6440 ?GetRTTI@NiPosData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning: the object itself, as NiObject's; the class keeps its own
-	// copy (AnimOnly.exe 0x4932E0)
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -60,12 +62,7 @@ public:
 	unsigned int			GetNumKeys() const { return numKeys; }
 
 	// the keys, their count and type (Gamebryo lineage name)
-	// FUNCTION: STBC 0x7AE860 ?GetAnim@NiPosData@@QBEPAPAVNiPosKey@@AAIAAW4KeyType@2@@Z @netimmerse/NiPathController
-	NiPosKey **			GetAnim( unsigned int &numKeys_, NiPosKey::KeyType &keyType_ ) const {
-								numKeys_ = numKeys;
-								keyType_ = keyType;
-								return keys;
-							}
+	NiPosKey **			GetAnim( unsigned int &numKeys_, NiPosKey::KeyType &keyType_ ) const;
 
 	// takes ownership of the keys, deleting the old ones; without keys the
 	// data is left empty and the old keys are kept allocated (Gamebryo
@@ -101,5 +98,17 @@ protected:
 };
 
 NiRegisterStream( NiPosData );
+
+/*
+================
+NiPosData::GetAnim
+================
+*/
+// FUNCTION: STBC 0x7AE860 ?GetAnim@NiPosData@@QBEPAPAVNiPosKey@@AAIAAW4KeyType@2@@Z @netimmerse/NiPathController
+inline NiPosKey **NiPosData::GetAnim( unsigned int &numKeys_, NiPosKey::KeyType &keyType_ ) const {
+	numKeys_ = numKeys;
+	keyType_ = keyType;
+	return keys;
+}
 
 #endif /* !__NIPOSDATA_H__ */

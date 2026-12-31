@@ -29,27 +29,33 @@ class TGPane;
 #define TGFRAMEWINDOW_TYPE		0x20D
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00725eb0 ??_GTGFrameWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x00725eb0 ??_GTGFrameWindow@@UAEPAXI@Z @game/TGUIModule
 class TGFrameWindow : public TGWindow {
 public:
-	// FUNCTION: STBC 0x00725de0 ??0TGFrameWindow@@QAE@J@Z
+	// FUNCTION: STBC 0x00725de0 ??0TGFrameWindow@@QAE@J@Z @game/TGUIModule
 					TGFrameWindow( long id = 0 ) : TGWindow( id ) {}
 					TGFrameWindow( float, float, char *, int, float, int, TGPane * );
 	virtual			~TGFrameWindow( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00725e00 ?GetObjType@TGFrameWindow@@UAEHXZ
+	// FUNCTION: STBC 0x00725e00 ?GetObjType@TGFrameWindow@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGFRAMEWINDOW_TYPE; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00725e70 ?GetClassName@TGFrameWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00725e10 ?IsTypeOf@TGFrameWindow@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGFRAMEWINDOW_TYPE ) {
+			return true;
+		}
+		return TGWindow::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00725e70 ?GetClassNameA@TGFrameWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGFrameWindow"; }
-	// FUNCTION: STBC 0x00725e80 ?GetSwigTypeName@TGFrameWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00725e80 ?GetSwigTypeName@TGFrameWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGFrameWindow"; }
-	// FUNCTION: STBC 0x00725e90 ?GetPythonClassName@TGFrameWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00725e90 ?GetPythonClassName@TGFrameWindow@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGFrameWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00725ea0 ?GetClassHandlers@TGFrameWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00725ea0 ?GetClassHandlers@TGFrameWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -68,18 +74,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGFrameWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00725e10
-inline bool TGFrameWindow::IsTypeOf( int type ) {
-	if ( type == TGFRAMEWINDOW_TYPE ) {
-		return true;
-	}
-	return TGWindow::IsTypeOf( type );
-}
 
 #endif /* !__TGFRAMEWINDOW_H__ */

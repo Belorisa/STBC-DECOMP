@@ -29,6 +29,17 @@ class NiObjectNET;
 // FUNCTION: STBC 0x007daa60 ??_GNiTimeController@@UAEPAXI@Z @netimmerse/NiTimeController
 class NiTimeController : public NiObject {
 public:
+	// registers the class's loader once; every unit that includes this
+	// header calls it from a static initializer (0x7D9A10)
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+
+	// FUNCTION: STBC 0x4E3530 ?GetRTTI@NiTimeController@@UBEPBVNiRTTI@@XZ @game/LensFlare
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTimeController );
+public:
+
 	/*
 	================
 	NiTimeController::LinkRecord
@@ -52,16 +63,6 @@ public:
 		NiTimeController *		nextLinkID;
 	};
 
-	// registers the class's loader once; every unit that includes this
-	// header calls it from a static initializer (0x7D9A10)
-	static int				RegisterLoader();
-	static void				CreateFromStream( NiStream &stream, NiObject *&object );
-
-	// FUNCTION: STBC 0x4E3530 ?GetRTTI@NiTimeController@@UBEPBVNiRTTI@@XZ @netimmerse/NiTimeController
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
 	virtual void			CleanupClone();
 
@@ -80,11 +81,9 @@ public:
 	virtual void			Update( float time ) = 0;
 	// names of slots 15 and 17: DamageTool.exe's NiTimeController vtable
 	// (0x43E380, 0x43E370)
-	// FUNCTION: STBC 0x455540 ?OnPreDisplay@NiTimeController@@UAEXXZ
-	virtual void			OnPreDisplay() {}
+	virtual void			OnPreDisplay();
 	virtual void			SetTarget( NiObjectNET *target_ );
-	// FUNCTION: STBC 0x455530 ?DisplayComplete@NiTimeController@@UAEXXZ
-	virtual void			DisplayComplete() { if ( next ) next->DisplayComplete(); }
+	virtual void			DisplayComplete();
 	virtual float			ComputeScaledTime( float time );
 	virtual bool			TargetIsRequiredType() const = 0;	// Gamebryo lineage name
 
@@ -142,7 +141,7 @@ public:
 	// lineage, NITIMECONTROLLER.INL)
 	float					GetStartTime() const;
 
-	// FUNCTION: STBC 0x4D4F60 ?SetBit@NiTimeController@@QAEX_NG@Z
+	// FUNCTION: STBC 0x4D4F60 ?SetBit@NiTimeController@@QAEX_NG@Z @game/WarpFlash
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }
 	bool					GetBit( unsigned short pos ) const { return ( flags >> pos ) & 1; }
 	// a field of several bits (Gamebryo lineage names)
@@ -164,9 +163,6 @@ public:
 
 	static const NiRTTI		rtti;
 
-protected:
-	void					CopyMembers( NiTimeController *dest );
-
 public:
 	unsigned short			flags;		// the flags above
 	float					frequency;
@@ -181,6 +177,30 @@ public:
 };
 
 NiRegisterStream( NiTimeController );
+
+/*
+================
+NiTimeController::DisplayComplete
+
+Its body and OnPreDisplay's stand behind the registration in this order, not in
+the vtable's: retail keeps the copies so (0x455530, 0x455540, behind the
+registration in TGDimmerController's unit), and so does DamageTool.exe (0x43E370,
+0x43E380).
+================
+*/
+// FUNCTION: STBC 0x455530 ?DisplayComplete@NiTimeController@@UAEXXZ @game/TGDimmerController
+inline void NiTimeController::DisplayComplete() {
+	if ( next ) next->DisplayComplete();
+}
+
+/*
+================
+NiTimeController::OnPreDisplay
+================
+*/
+// FUNCTION: STBC 0x455540 ?OnPreDisplay@NiTimeController@@UAEXXZ @game/TGDimmerController
+inline void NiTimeController::OnPreDisplay() {
+}
 
 /*
 ================

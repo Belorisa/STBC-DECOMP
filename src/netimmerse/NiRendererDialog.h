@@ -10,9 +10,7 @@
 	SDK samples' device selection dialog builds its own. The class and its
 	static members are DamageTool.exe's (NiD3DSelect, 0x425AA0 to 0x426500);
 	the strings name only the dialog ("Select Display Device", "Select New
-	DirectDraw Driver") and its controls. DamageTool's Select takes the
-	device and mode as const pointers; they stay non-const here, as the
-	lists of display modes they come from are.
+	DirectDraw Driver") and its controls.
 
 	Evidence: NiApplication::CreateRenderer (0x7B77B0) calls 0x7BA2E0 with
 	the application window, its render window, the flag it otherwise turns
@@ -35,7 +33,10 @@
 
 #include <windows.h>
 
-#include "renderer/DDDevice.h"
+// not DDDevice.h (Ni3DDeviceDesc.h); the pixel formats' static member is counted beside NiD3DSelect's
+// four in DamageTool.exe's NiD3DSelect and NiApplication objects
+#include "renderer/NiDDPixelDesc.h"
+#include "renderer/Ni3DDeviceDesc.h"
 
 class NiD3DRender;
 
@@ -81,13 +82,13 @@ protected:
 	static DLGTEMPLATE *		BuildDriverSelectTemplate();
 
 	// runs the dialog once and reports the choice
-	static ReturnVal			Select( HWND window, bool &fullscreen, bool &deepZBuffer,
-										Ni3DDeviceDesc *&device, Ni3DDeviceDesc::DisplayMode *&mode );
+	static ReturnVal			Select( HWND window, bool &fullscreen_, bool &deepZBuffer,
+										const Ni3DDeviceDesc *&device, const Ni3DDeviceDesc::DisplayMode *&mode_ );
 
-	static Ni3DDeviceDesc *		selectedDevice;
-	static Ni3DDeviceDesc::DisplayMode *	selectedMode;
-	static bool					fullscreenSelected;
-	static bool					deepZBufferSelected;
+	static const Ni3DDeviceDesc *		desc;			// DamageTool.exe's ms_pDesc, ms_pMode and ms_bFullscreen
+	static const Ni3DDeviceDesc::DisplayMode *	mode;
+	static bool					fullscreen;
+	static bool					deepZBufferSelected;	// the original's ms_b32BitZBuffer, no identifier without its prefix
 };
 
 #endif /* !__NIRENDERERDIALOG_H__ */

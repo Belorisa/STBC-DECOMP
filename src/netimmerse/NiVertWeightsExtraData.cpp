@@ -8,19 +8,19 @@
 #include "NiVertWeightsExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00810620 _$E74
+// FUNCTION: STBC 0x00810620 _$E77
 // FUNCTION: STBC 0x00810640 _$E17
 // FUNCTION: STBC 0x00810660 _$E15
 // FUNCTION: STBC 0x00810670 _$E23
 // FUNCTION: STBC 0x00810690 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008106a0 _$E53
-// FUNCTION: STBC 0x008106b0 _$E57
-// FUNCTION: STBC 0x008106f0 _$E61
+// FUNCTION: STBC 0x008106a0 _$E56
+// FUNCTION: STBC 0x008106b0 _$E60
+// FUNCTION: STBC 0x008106f0 _$E64
 
-// FUNCTION: STBC 0x0080ff60 _$E67
-// FUNCTION: STBC 0x0080ff80 _$E64
+// FUNCTION: STBC 0x0080ff60 _$E70
+// FUNCTION: STBC 0x0080ff80 _$E67
 // DATA: STBC 0x9A2780 ?rtti@NiVertWeightsExtraData@@2VNiRTTI@@B
 const NiRTTI NiVertWeightsExtraData::rtti( "NiVertWeightsExtraData", &NiExtraData::rtti );
 
@@ -194,14 +194,4 @@ NiVertWeightsExtraData::GetViewerStrings
 void NiVertWeightsExtraData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiExtraData::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiVertWeightsExtraData::~NiVertWeightsExtraData
-================
-*/
-// FUNCTION: STBC 0x810700
-NiVertWeightsExtraData::~NiVertWeightsExtraData() {
-	delete [] weights;
 }

@@ -34,6 +34,13 @@ public:
 								outTangent = outTangent_;
 							}
 
+	// (Gamebryo lineage names.) Retail has no caller; the SDK's STBCExporter.dlu
+	// scales both tangents of its keys through them (0x10017F9E to 0x10018020)
+	void					SetInTan( const NiPoint3 &inTangent_ );
+	void					SetOutTan( const NiPoint3 &outTangent_ );
+	const NiPoint3 &		GetInTan() const;
+	const NiPoint3 &		GetOutTan() const;
+
 	// fills in the BEZKEY entries of the tables, once; 1 on the first call
 	// (name invented)
 	static int				RegisterLoader();
@@ -59,5 +66,41 @@ public:
 };
 
 NiRegisterStream( NiBezPosKey );
+
+/*
+================
+NiBezPosKey::SetInTan
+================
+*/
+inline void NiBezPosKey::SetInTan( const NiPoint3 &inTangent_ ) {
+	inTangent = inTangent_;
+}
+
+/*
+================
+NiBezPosKey::SetOutTan
+================
+*/
+inline void NiBezPosKey::SetOutTan( const NiPoint3 &outTangent_ ) {
+	outTangent = outTangent_;
+}
+
+/*
+================
+NiBezPosKey::GetInTan
+================
+*/
+inline const NiPoint3 &NiBezPosKey::GetInTan() const {
+	return inTangent;
+}
+
+/*
+================
+NiBezPosKey::GetOutTan
+================
+*/
+inline const NiPoint3 &NiBezPosKey::GetOutTan() const {
+	return outTangent;
+}
 
 #endif /* !__NIBEZPOSKEY_H__ */

@@ -52,7 +52,7 @@ typedef bool ( TGObject::*GaugeFlagFunction )( void );
 #define STFILLGAUGE_NUM_FUNCTIONS	12
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00522350 ??_GSTFillGauge@@UAEPAXI@Z
+// FUNCTION: STBC 0x00522350 ??_GSTFillGauge@@UAEPAXI@Z @game/STFillGauge
 class STFillGauge : public TGPane {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -72,21 +72,27 @@ public:
 	virtual			~STFillGauge( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x005222a0 ?GetObjType@STFillGauge@@UAEHXZ
+	// FUNCTION: STBC 0x005222a0 ?GetObjType@STFillGauge@@UAEHXZ @game/STFillGauge
 	virtual int		GetObjType( void ) { return CT_ST_FILL_GAUGE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005222b0 ?IsTypeOf@STFillGauge@@UAE_NH@Z @game/STFillGauge
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_FILL_GAUGE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00522310 ?GetClassName@STFillGauge@@UAEPADXZ
+	// FUNCTION: STBC 0x00522310 ?GetClassNameA@STFillGauge@@UAEPADXZ @game/STFillGauge
 	virtual char *	GetClassName( void ) { return "STFillGauge"; }
-	// FUNCTION: STBC 0x00522320 ?GetSwigTypeName@STFillGauge@@UAEPADXZ
+	// FUNCTION: STBC 0x00522320 ?GetSwigTypeName@STFillGauge@@UAEPADXZ @game/STFillGauge
 	virtual char *	GetSwigTypeName( void ) { return "_p_STFillGauge"; }
-	// FUNCTION: STBC 0x00522330 ?GetPythonClassName@STFillGauge@@UAEPADXZ
+	// FUNCTION: STBC 0x00522330 ?GetPythonClassName@STFillGauge@@UAEPADXZ @game/STFillGauge
 	virtual char *	GetPythonClassName( void ) { return "STFillGaugePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00522340 ?GetClassHandlers@STFillGauge@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00522340 ?GetClassHandlers@STFillGauge@@UAEPAVTGEventHandlerTable@@XZ @game/STFillGauge
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -162,18 +168,5 @@ protected:
 public:
 	static TGObject *	GetObject( STFillGauge *gauge ) { return TGObject::GetTGObjectPtr( gauge->objectID ); }	// the SWIG wrapper STFillGauge_GetObject expands it
 };
-
-/*
-================
-STFillGauge::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005222b0
-inline bool STFillGauge::IsTypeOf( int type ) {
-	if ( type == CT_ST_FILL_GAUGE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STFILLGAUGE_H__ */

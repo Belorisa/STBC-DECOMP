@@ -4,71 +4,84 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "NiDirect3D.h"
+// the renderer's own headers stand where DamageTool.exe's initialiser numbers count their static members: NiDirect3D.h's
+// ahead of NiTextureModeProperty's registration, D3DTextureManager's ahead of NiMultiTextureProperty's, DDDeviceObject's
+// and NiDDPixelDescTable's behind the last one. NiCamera.h first: retail registers NiAVObject (0x7BFB20) ahead of
+// NiAccumulator (0x7BFB30), which NiDirect3D.h alone brings in before it
 #include "NiCamera.h"
-#include "NiColor.h"
-#include "NiDDImage.h"
-#include "NiRawImageData.h"
 #include "NiLight.h"
+// the data headers in alphabetical order: retail registers NiLinesData (0x7BFBD0) ahead of NiTriBasedGeomData
+// (0x7BFBE0), then NiParticlesData, NiTextureProperty and NiTrianglesData (0x7BFC10)
+#include "NiLinesData.h"
+#include "NiParticlesData.h"
+#include "NiTextureProperty.h"
 #include "NiTrianglesData.h"
 #include "NiTriShapeData.h"
 #include "NiTriStripData.h"
 #include "NiTriStripsData.h"
-#include "NiLinesData.h"
-#include "NiParticlesData.h"
-#include "NiTextureProperty.h"
+#include "NiDirect3D.h"
 #include "NiTextureModeProperty.h"
 #include "NiVertexColorProperty.h"
 #include "D3DTexturePipeline.h"
-#include "NiPropertyState.h"
 #include "NiTextureEffect.h"
+#include "D3DLightState.h"
+#include "D3DRenderState.h"
+#include "D3DVBManager.h"
+#include "NiD3DTextureManager.h"
+#include "DDDevice.h"
+#include "DDFramebuffer.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007bfad0 _$E53
-// FUNCTION: STBC 0x007bfae0 _$E81
-// FUNCTION: STBC 0x007bfaf0 _$E85
-// FUNCTION: STBC 0x007bfb00 _$E89
-// FUNCTION: STBC 0x007bfb10 _$E93
-// FUNCTION: STBC 0x007bfb20 _$E115
-// FUNCTION: STBC 0x007bfb30 _$E57
-// FUNCTION: STBC 0x007bfb40 _$E64
-// FUNCTION: STBC 0x007bfb50 _$E77
-// FUNCTION: STBC 0x007bfb60 _$E120
-// FUNCTION: STBC 0x007bfb70 _$E127
-// FUNCTION: STBC 0x007bfb80 _$E148
-// FUNCTION: STBC 0x007bfb90 _$E152
-// FUNCTION: STBC 0x007bfba0 _$E159
-// FUNCTION: STBC 0x007bfbb0 _$E167
-// FUNCTION: STBC 0x007bfbc0 _$E175
-// FUNCTION: STBC 0x007bfbd0 _$E199
-// FUNCTION: STBC 0x007bfbe0 _$E179
-// FUNCTION: STBC 0x007bfbf0 _$E203
-// FUNCTION: STBC 0x007bfc00 _$E208
-// FUNCTION: STBC 0x007bfc10 _$E183
-// FUNCTION: STBC 0x007bfc20 _$E187
-// FUNCTION: STBC 0x007bfc30 _$E191
-// FUNCTION: STBC 0x007bfc40 _$E195
-// FUNCTION: STBC 0x007bfc50 _$E213
-// FUNCTION: STBC 0x007bfc60 _$E218
-// FUNCTION: STBC 0x007bfc70 _$E223
-// FUNCTION: STBC 0x007bfc80 _$E228
-// FUNCTION: STBC 0x007bfc90 _$E233
-// FUNCTION: STBC 0x007bfca0 _$E237
+// FUNCTION: STBC 0x007bfad0 _$E72
+// FUNCTION: STBC 0x007bfae0 _$E76
+// FUNCTION: STBC 0x007bfaf0 _$E80
+// FUNCTION: STBC 0x007bfb00 _$E84
+// FUNCTION: STBC 0x007bfb10 _$E88
+// FUNCTION: STBC 0x007bfb20 _$E94
+// FUNCTION: STBC 0x007bfb30 _$E98
+// FUNCTION: STBC 0x007bfb40 _$E109
+// FUNCTION: STBC 0x007bfb50 _$E123
+// FUNCTION: STBC 0x007bfb60 _$E128
+// FUNCTION: STBC 0x007bfb70 _$E137
+// FUNCTION: STBC 0x007bfb80 _$E141
+// FUNCTION: STBC 0x007bfb90 _$E148
+// FUNCTION: STBC 0x007bfba0 _$E155
+// FUNCTION: STBC 0x007bfbb0 _$E159
+// FUNCTION: STBC 0x007bfbc0 _$E164
+// FUNCTION: STBC 0x007bfbd0 _$E168
+// FUNCTION: STBC 0x007bfbe0 _$E172
+// FUNCTION: STBC 0x007bfbf0 _$E176
+// FUNCTION: STBC 0x007bfc00 _$E181
+// FUNCTION: STBC 0x007bfc10 _$E185
+// FUNCTION: STBC 0x007bfc20 _$E189
+// FUNCTION: STBC 0x007bfc30 _$E193
+// FUNCTION: STBC 0x007bfc40 _$E197
+// FUNCTION: STBC 0x007bfc50 _$E207
+// FUNCTION: STBC 0x007bfc60 _$E212
+// FUNCTION: STBC 0x007bfc70 _$E217
+// FUNCTION: STBC 0x007bfc80 _$E222
+// FUNCTION: STBC 0x007bfc90 _$E231
+// FUNCTION: STBC 0x007bfca0 _$E235
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007c4ca0 _$E250
+// FUNCTION: STBC 0x007c4ca0 _$E257
 // FUNCTION: STBC 0x007bfa70 _$E17
 // FUNCTION: STBC 0x007bfa90 _$E15
 // FUNCTION: STBC 0x007bfaa0 _$E23
 // FUNCTION: STBC 0x007bfac0 _$E21
 
-// FUNCTION: STBC 0x007bfcb0 _$E243
-// FUNCTION: STBC 0x007bfcd0 _$E240
+// The library's copyright and version, which nothing reads. DamageTool.exe's symbol
+// table has both names in this file's object, and Gamebryo keeps the pair at the head
+// of its renderer's file (NiDX8Renderer.cpp).
+// DATA: STBC 0x9766D8 _NDLCopyRight
+static char NDLCopyRight[] = "Copyright 2000 Numerical Design, Ltd.";
+// DATA: STBC 0x976700 _NetImmerseVersion
+static char NetImmerseVersion[] = "NiDirect3D NetImmerse Version 3.1";
+
+// FUNCTION: STBC 0x007bfcb0 _$E248
+// FUNCTION: STBC 0x007bfcd0 _$E245
 // DATA: STBC 0x9A1160 ?rtti@NiD3DRender@@2VNiRTTI@@B
 const NiRTTI NiD3DRender::rtti( "NiD3DRender", &NiRender::rtti );
-
-// DATA: STBC 0x9A1740 ?errorString@NiD3DRender@@2PADA
-char NiD3DRender::errorString[256];
 
 /*
 ================
@@ -165,36 +178,47 @@ NiD3DRender::NiD3DRender() {
 
 /*
 ================
+NiD3DRender::NiUseDirect3D
+
+Has NiImage create NiDDImages. Both Create functions expand it; the SDK's
+debug NetImmerse 3.1 calls it there (AnimOnly.exe 0x50DB2A). Nobody reads
+the result.
+================
+*/
+// FUNCTION: STBC 0x7C0150
+int NiD3DRender::NiUseDirect3D() {
+	NiDDImage::SetImageCreator();
+	return 1;
+}
+
+/*
+================
 NiD3DRender::GetCompatibleDeviceDesc
 
 Copies the device of the given kind on the application's DirectDraw object
 into device, and checks that it can render in the mode and at the bit depth
-of the front surface. Returns 0 on success, otherwise the reason: 1 the bit
-depth, 5 no fullscreen, 6 no window, 7 and 8 no device of the kind (7 for
-kind 0, 8 for kinds 1 and 2), 9 kind 3, 10 a surface is missing.
-
-Kinds 0 and 1 take the software device, kind 2 the transform and lighting
-device or else the hardware one, kind 3 the transform and lighting device.
-Kind 3 fails with 9 even when it copied the device.
+of the front surface. Returns CREATE_OK, or the first test that failed.
+HW3D_TRANSFORM fails with CREATE_NO_TRANSFORM even when it copied the
+device.
 ================
 */
 // FUNCTION: STBC 0x7C0160
-int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
-								int kind, Ni3DDeviceDesc &device ) {
+NiD3DRender::CreationError NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, ModeType mode, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
+								HW3DClass kind, Ni3DDeviceDesc &device ) {
 	if ( !back || !front ) {
-		return 10;
+		return CREATE_NO_SURFACE;
 	}
 
-	NiTList<Ni3DDeviceDesc *> devices( 2 );
+	NiTList<const Ni3DDeviceDesc *> devices( 2 );
 	DDDeviceObject::CharacterizeDirectDrawObject( directDraw, 0, &devices );
 
 	// the software device, the hardware one, and the transform and lighting one
 	// for kind 2 and for kind 3 (name invented)
 	// One array: retail reserves 16 bytes for the four, and the debug NetImmerse 3.1 (AnimOnly 0x50DB40) stores them in a row.
-	Ni3DDeviceDesc *found[4] = { 0, 0, 0, 0 };
+	const Ni3DDeviceDesc *found[4] = { 0, 0, 0, 0 };
 	NiTListIterator pos = devices.GetHeadPos();
 	while ( pos ) {
-		Ni3DDeviceDesc *candidate = devices.GetNext( pos );
+		const Ni3DDeviceDesc *candidate = devices.GetNext( pos );
 		if ( candidate->GetDeviceGuid() == &IID_IDirect3DHALDevice ) {
 			found[1] = candidate;
 		} else if ( candidate->GetDeviceGuid() == &IID_IDirect3DTnLHalDevice ) {
@@ -205,52 +229,52 @@ int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, ID
 		}
 	}
 
-	int error = 0;
+	CreationError error = CREATE_OK;
 	switch ( kind ) {
-	case 0:
+	case HW3D_SOFTWARE:
 		if ( found[0] ) {
 			device = *found[0];
 		} else {
-			error = 7;
+			error = CREATE_NO_SOFTWARE;
 		}
 		break;
-	case 1:
+	case HW3D_RASTERIZE:
 		if ( found[0] ) {
 			device = *found[0];
 		} else {
-			error = 8;
+			error = CREATE_NO_HARDWARE;
 		}
 		break;
-	case 2:
+	case HW3D_ANY_HARDWARE:
 		if ( found[2] ) {
 			device = *found[2];
 		} else if ( found[1] ) {
 			device = *found[1];
 		} else {
-			error = 8;
+			error = CREATE_NO_HARDWARE;
 		}
 		break;
-	case 3:
+	case HW3D_TRANSFORM:
 		if ( found[3] ) {
 			device = *found[3];
 		}
-		error = 9;	// BUG: also set when the device was found and copied
+		error = CREATE_NO_TRANSFORM;	// BUG: also set when the device was found and copied
 		break;
 	}
 
 	while ( devices.GetSize() ) {
-		delete devices.RemoveHead();
+		delete (Ni3DDeviceDesc *)devices.RemoveHead();
 	}
-	if ( error ) {
+	if ( error != CREATE_OK ) {
 		return error;
 	}
 
 	if ( mode == RENDER_FULLSCREEN ) {
 		if ( !device.IsFullscreen() ) {
-			return 5;
+			return CREATE_NO_FULLSCREEN;
 		}
 	} else if ( !device.IsWindowed() ) {
-		return 6;
+		return CREATE_NO_WINDOWED;
 	}
 
 	DDSURFACEDESC2 desc;
@@ -259,23 +283,9 @@ int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, ID
 	front->GetSurfaceDesc( &desc );
 	unsigned int bitDepth = desc.ddpfPixelFormat.dwRGBBitCount;
 	if ( bitDepth == 16 || ( bitDepth == 32 && ( device.GetFlags() & DEVICE_DESC_RENDERS_32_BIT ) ) ) {
-		return 0;
+		return CREATE_OK;
 	}
-	return 1;
-}
-
-/*
-================
-InitImageCreator
-
-Has NiImage create NiDDImages. A function of this file in the SDK's debug
-NetImmerse 3.1 (AnimOnly.exe 0x50DB2A; name invented), whose callers don't
-read the result.
-================
-*/
-static int InitImageCreator() {
-	NiDDImage::SetImageCreator();
-	return 1;
+	return CREATE_BAD_BIT_DEPTH;
 }
 
 /*
@@ -287,18 +297,18 @@ device on the primary display, and either falls back to software. The
 focus window defaults to the rendering window.
 ================
 */
-// FUNCTION: STBC 0x7C09C0 ?Create@NiD3DRender@@SAPAV1@HIIIPAUHWND__@@0PAVNi3DDeviceDesc@@@Z
-NiD3DRender *NiD3DRender::Create( int mode, unsigned int width, unsigned int height, unsigned int flags,
-									HWND window, HWND focusWindow, Ni3DDeviceDesc *device ) {
+// FUNCTION: STBC 0x7C09C0 ?Create@NiD3DRender@@SAPAV1@W4ModeType@1@IIW4FlagType@1@PAUHWND__@@2PBVNi3DDeviceDesc@@@Z
+NiD3DRender *NiD3DRender::Create( ModeType mode, unsigned int width, unsigned int height, FlagType flags,
+									HWND window, HWND focusWindow, const Ni3DDeviceDesc *device ) {
 	Message( "(Creation): Attempting to create Direct3D renderer" );
-	InitImageCreator();
+	NiUseDirect3D();
 	if ( !focusWindow ) {
 		focusWindow = window;
 	}
 
-	int frameBufferMode = FRAMEBUFFER_WINDOWED;
+	DDFramebuffer::BufferType frameBufferMode = DDFramebuffer::FRAMEBUFFER_WINDOWED;
 	if ( mode == RENDER_FULLSCREEN ) {
-		frameBufferMode = FRAMEBUFFER_FLIPPING;
+		frameBufferMode = DDFramebuffer::FRAMEBUFFER_FLIPPING;
 		if ( !device ) {
 			device = GetDefaultFullscreenDeviceDesc();
 		}
@@ -351,12 +361,12 @@ As Create, on the application's own DirectDraw object, display device and
 front and back surfaces; the window is also the focus window.
 ================
 */
-// FUNCTION: STBC 0x7C0C90 ?Create@NiD3DRender@@SAPAV1@HIPAUHWND__@@PAUIDirectDraw7@@PAUIDirectDrawSurface7@@2PAVNi3DDeviceDesc@@@Z
-NiD3DRender *NiD3DRender::Create( int mode, unsigned int flags, HWND window, IDirectDraw7 *directDraw,
+// FUNCTION: STBC 0x7C0C90 ?Create@NiD3DRender@@SAPAV1@W4ModeType@1@W4FlagType@1@PAUHWND__@@PAUIDirectDraw7@@PAUIDirectDrawSurface7@@4PBVNi3DDeviceDesc@@@Z
+NiD3DRender *NiD3DRender::Create( ModeType mode, FlagType flags, HWND window, IDirectDraw7 *directDraw,
 											  IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
-											  Ni3DDeviceDesc *device ) {
+											  const Ni3DDeviceDesc *device ) {
 	Message( "(Creation): Attempting to create Direct3D renderer from app-supplied buffers" );
-	InitImageCreator();
+	NiUseDirect3D();
 	if ( !device || !back || !front ) {
 		return 0;
 	}
@@ -634,12 +644,12 @@ void NiD3DRender::SetStencilClear( unsigned int clear ) {
 ================
 NiD3DRender::GetBuffer
 
-The current frame buffer's back (1) or front (2) image; a frame buffer
+The current frame buffer's back or front image; a frame buffer
 without a front image shows its back image.
 ================
 */
 // FUNCTION: STBC 0x7C1630
-NiImage *NiD3DRender::GetBuffer( int which ) {
+NiImage *NiD3DRender::GetBuffer( BufferType which ) {
 	NiImage *image = 0;
 	if ( frameBuffer->GetImage( which, image ) ) {
 		return image;
@@ -1403,12 +1413,12 @@ the image's color key when keyed is set.
 // FUNCTION: STBC 0x7C2B70
 void NiD3DRender::ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed ) {
 	NiDDImage *ddImage = NiDynamicCast( NiDDImage, image );
-	NiDDBufferImage *backImage = (NiDDBufferImage *)GetBuffer( 1 );
+	NiDDBufferImage *backImage = (NiDDBufferImage *)GetBuffer( BACK_BUFFER );
 
 	IDirectDrawSurface7 *sourceSurface;
 	IDirectDrawSurface7 *destSurface;
 	if ( ddImage->GetDDSurface( frameBuffer->GetDirectDraw()->GetDirectDraw(), frameBuffer->GetPixelFormat(), false, sourceSurface ) &&
-		backImage->GetDDSourceSurface( &destSurface ) ) {
+		backImage->GetDDSourceSurface( destSurface ) ) {
 		DDBLTFX fx;
 		memset( &fx, 0, sizeof( fx ) );
 		fx.dwSize = sizeof( fx );
@@ -1590,7 +1600,7 @@ The display device the first frame buffer was created on.
 ================
 */
 // FUNCTION: STBC 0x7C2EE0
-Ni3DDeviceDesc *NiD3DRender::GetCurrentDeviceDesc() const {
+const Ni3DDeviceDesc *NiD3DRender::GetCurrentDeviceDesc() {
 	return frameBuffers.GetAt( 0 )->GetDirectDraw()->GetDisplayDevice();
 }
 
@@ -1602,7 +1612,7 @@ Every display device, enumerated on the first call.
 ================
 */
 // FUNCTION: STBC 0x7C2EF0
-NiTList<Ni3DDeviceDesc *> *NiD3DRender::GetDeviceDescriptions() {
+const NiTList<const Ni3DDeviceDesc *> *NiD3DRender::GetDeviceDescriptions() {
 	return DDDeviceObject::GetDeviceDescriptions();
 }
 
@@ -1614,7 +1624,7 @@ The device for a window.
 ================
 */
 // FUNCTION: STBC 0x7C2F00
-Ni3DDeviceDesc *NiD3DRender::GetDefaultWindowedDeviceDesc() {
+const Ni3DDeviceDesc *NiD3DRender::GetDefaultWindowedDeviceDesc() {
 	return DDDeviceObject::GetWindowedDevice();
 }
 
@@ -1626,7 +1636,7 @@ The device for the full screen.
 ================
 */
 // FUNCTION: STBC 0x7C2F20
-Ni3DDeviceDesc *NiD3DRender::GetDefaultFullscreenDeviceDesc() {
+const Ni3DDeviceDesc *NiD3DRender::GetDefaultFullscreenDeviceDesc() {
 	return DDDeviceObject::GetFullscreenDevice();
 }
 
@@ -1638,7 +1648,7 @@ The software device.
 ================
 */
 // FUNCTION: STBC 0x7C2F40
-Ni3DDeviceDesc *NiD3DRender::GetDefaultSoftwareDeviceDesc() {
+const Ni3DDeviceDesc *NiD3DRender::GetDefaultSoftwareDeviceDesc() {
 	return DDDeviceObject::GetSoftwareDevice();
 }
 
@@ -1656,7 +1666,7 @@ index, 0 on failure.
 // FUNCTION: STBC 0x7C2F60
 unsigned int NiD3DRender::CreateOffscreenFramebuffer( unsigned int width, unsigned int height ) {
 	DDDeviceObject *directDraw = frameBuffers.GetAt( 0 )->GetDirectDraw();
-	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, FRAMEBUFFER_OFFSCREEN, 0, width, height, 0, 0, device );
+	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, DDFramebuffer::FRAMEBUFFER_OFFSCREEN, USE_NOFLAGS, width, height, 0, 0, device );
 	if ( !buffer ) {
 		return 0;
 	}
@@ -1687,7 +1697,7 @@ CreateOffscreenFramebuffer. Returns its index, 0 on failure.
 // FUNCTION: STBC 0x7C30C0
 unsigned int NiD3DRender::CreateWindowedFramebuffer( HWND window ) {
 	DDDeviceObject *directDraw = frameBuffers.GetAt( 0 )->GetDirectDraw();
-	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, FRAMEBUFFER_WINDOWED, 0, 0, 0, window, 0, 0 );
+	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, DDFramebuffer::FRAMEBUFFER_WINDOWED, USE_NOFLAGS, 0, 0, window, 0, 0 );
 	if ( !buffer ) {
 		return 0;
 	}
@@ -1808,15 +1818,15 @@ z-buffer formats in the order the flags prefer until one takes.
 ================
 */
 // FUNCTION: STBC 0x7C3480
-bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
+bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, ModeType mode, FlagType flags, unsigned int width,
 								unsigned int height, HWND window, HWND focusWindow,
 								IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
 	// every failure after the frame buffer's creation goes to the one return
 	// false, where the debug copy (AnimOnly.exe 0x511517) jumps to it too
-	bool multitexture = ( flags & RENDER_NO_MULTITEXTURE ) ? false : true;
-	int frameBufferMode = FRAMEBUFFER_WINDOWED;
+	bool multitexture = ( flags & USE_NO_MULTITEXTURE ) ? false : true;
+	DDFramebuffer::BufferType frameBufferMode = DDFramebuffer::FRAMEBUFFER_WINDOWED;
 	if ( mode == RENDER_FULLSCREEN ) {
-		frameBufferMode = FRAMEBUFFER_FLIPPING;
+		frameBufferMode = DDFramebuffer::FRAMEBUFFER_FLIPPING;
 	}
 	if ( front || back ) {
 		frameBuffer = DDFramebuffer::Create( directDraw, frameBufferMode, window, front, back );
@@ -1837,10 +1847,10 @@ bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, 
 	GetZBufferFormats( deviceGuid );
 	DDPIXELFORMAT *zBufferFormats[3];
 
-	if ( flags & ( RENDER_Z_BUFFER | RENDER_Z_BUFFER_DEEP ) ) {
+	if ( flags & ( USE_ZBUFFER | USE_DEEP_ZBUFFER ) ) {
 		Message( "(Creation): Attempting to create z-buffer" );
-		if ( flags & RENDER_Z_BUFFER_STENCIL ) {
-			if ( flags & RENDER_Z_BUFFER_DEEP ) {
+		if ( flags & USE_STENCIL ) {
+			if ( flags & USE_DEEP_ZBUFFER ) {
 				zBufferFormats[0] = &zBufferFormatStencil;
 				zBufferFormats[1] = &zBufferFormatDeep;
 				zBufferFormats[2] = &zBufferFormat16;
@@ -1850,7 +1860,7 @@ bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, 
 				zBufferFormats[2] = &zBufferFormatDeep;
 			}
 		} else {
-			if ( flags & RENDER_Z_BUFFER_DEEP ) {
+			if ( flags & USE_DEEP_ZBUFFER ) {
 				zBufferFormats[0] = &zBufferFormatDeep;
 				zBufferFormats[1] = &zBufferFormatStencil;
 				zBufferFormats[2] = &zBufferFormat16;

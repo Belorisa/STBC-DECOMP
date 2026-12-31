@@ -60,10 +60,10 @@ class TGIconPoly;
 #define FRAME_ICON_BOTTOM_RIGHT		8
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00725d30 ??_GTGFrame@@UAEPAXI@Z
+// FUNCTION: STBC 0x00725d30 ??_GTGFrame@@UAEPAXI@Z @game/TGUIModule
 class TGFrame : public TGUIObject {
 public:
-	// FUNCTION: STBC 0x00725c00 ??0TGFrame@@QAE@J@Z
+	// FUNCTION: STBC 0x00725c00 ??0TGFrame@@QAE@J@Z @game/TGUIModule
 					TGFrame( long id = 0 ) : TGUIObject( id ) {}
 					TGFrame( char *iconGroupName, int firstIconNum, TGRect *bounds, float scale, int stretchType );
 	// The script-side constructor (the SWIG wrapper TGFrame_Create): an empty
@@ -73,20 +73,26 @@ public:
 	virtual			~TGFrame( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00725c90 ?GetObjType@TGFrame@@UAEHXZ
+	// FUNCTION: STBC 0x00725c90 ?GetObjType@TGFrame@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGFRAME_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00725ca0 ?IsTypeOf@TGFrame@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGFRAME_TYPE ) {
+			return true;
+		}
+		return TGUIObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00725cf0 ?GetClassName@TGFrame@@UAEPADXZ
+	// FUNCTION: STBC 0x00725cf0 ?GetClassNameA@TGFrame@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGFrame"; }
-	// FUNCTION: STBC 0x00725d00 ?GetSwigTypeName@TGFrame@@UAEPADXZ
+	// FUNCTION: STBC 0x00725d00 ?GetSwigTypeName@TGFrame@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGFrame"; }
-	// FUNCTION: STBC 0x00725d10 ?GetPythonClassName@TGFrame@@UAEPADXZ
+	// FUNCTION: STBC 0x00725d10 ?GetPythonClassName@TGFrame@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGFramePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00725d20 ?GetClassHandlers@TGFrame@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00725d20 ?GetClassHandlers@TGFrame@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -131,18 +137,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGFrame::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00725ca0
-inline bool TGFrame::IsTypeOf( int type ) {
-	if ( type == TGFRAME_TYPE ) {
-		return true;
-	}
-	return TGUIObject::IsTypeOf( type );
-}
 
 #endif /* !__TGFRAME_H__ */

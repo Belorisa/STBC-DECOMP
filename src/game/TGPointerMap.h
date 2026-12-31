@@ -9,7 +9,8 @@
 	addresses of the objects it points to back into pointers. The objects
 	module clears it once the load is over.
 
-	The class and its names are invented: no string names them.
+	No string names the class. Its name fits retail's .bss order as the
+	instance's, g_kTGPointerMap; the class's other names are invented.
 
 	Evidence: the one instance (0x99A418) is a NiTMap of 37 buckets
 	(vtable 0x896208, hooks 0x6EFCD0 to 0x6EFD20) held as the first and
@@ -30,9 +31,9 @@
 
 class TGPointerMap {
 public:
-	// FUNCTION: STBC 0x006ef3a0 ??0TGPointerMap@@QAE@XZ
+	// FUNCTION: STBC 0x006ef3a0 ??0TGPointerMap@@QAE@XZ @game/TGObjectModule
 					TGPointerMap( void ) { RemoveAll(); }
-	// FUNCTION: STBC 0x006ef480 ??1TGPointerMap@@QAE@XZ
+	// FUNCTION: STBC 0x006ef480 ??1TGPointerMap@@QAE@XZ @game/TGObjectModule
 					~TGPointerMap( void ) { RemoveAll(); }
 
 	// Files the object under its saved address.
@@ -53,6 +54,6 @@ inline void *TGPointerMap::Find( long savedAddress ) {
 }
 
 // The map of the load in progress.
-extern TGPointerMap pointerMap;
+extern TGPointerMap g_kTGPointerMap;
 
 #endif /* !__TGPOINTERMAP_H__ */

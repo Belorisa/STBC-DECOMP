@@ -61,7 +61,7 @@ The sample handles reserved on one provider: those free to hand out and
 those handed out. 0x30 bytes. The name of the type is invented.
 ================
 */
-// FUNCTION: STBC 0x007111b0 ??1TGSamplePool@@QAE@XZ
+// FUNCTION: STBC 0x007111b0 ??1TGSamplePool@@QAE@XZ @game/TGSoundManager
 struct TGSamplePool {
 					TGSamplePool( void ) : freeSamples( 2 ), usedSamples( 2 ) {}
 
@@ -74,19 +74,25 @@ struct TGSamplePool {
 class TGSoundManager : public TGEventHandlerObject {
 public:
 					TGSoundManager( void );
-	// FUNCTION: STBC 0x0070a450 ??0TGSoundManager@@QAE@J@Z
+	// FUNCTION: STBC 0x0070a450 ??0TGSoundManager@@QAE@J@Z @game/TGSoundModule
 					TGSoundManager( long id ) : TGEventHandlerObject( id ), reserves( 2 ), stoppedSounds( 2 ) {}
 	virtual			~TGSoundManager( void );
 
 	// TGObject
 	// FUNCTION: STBC 0x0070a960 ?GetObjType@TGSoundManager@@UAEHXZ @game/TGSoundModule
 	virtual int		GetObjType( void ) { return CT_SOUND_MANAGER; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0070a970 ?IsTypeOf@TGSoundManager@@UAE_NH@Z @game/TGSoundModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SOUND_MANAGER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0070a9b0 ?GetClassName@TGSoundManager@@UAEPADXZ @game/TGSoundModule
+	// FUNCTION: STBC 0x0070a9b0 ?GetClassNameA@TGSoundManager@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetClassName( void ) { return "TGSoundManager"; }
 	// FUNCTION: STBC 0x0070a9c0 ?GetSwigTypeName@TGSoundManager@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGSoundManager"; }
@@ -231,19 +237,6 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGSoundManager::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0070a970 ?IsTypeOf@TGSoundManager@@UAE_NH@Z @game/TGSoundModule
-inline bool TGSoundManager::IsTypeOf( int type ) {
-	if ( type == CT_SOUND_MANAGER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 // The sound manager (the SWIG variable g_kSoundManager).
 extern TGSoundManager	g_kSoundManager;

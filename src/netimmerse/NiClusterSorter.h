@@ -43,7 +43,7 @@
 class NiCamera;
 class NiDrawableItem;
 
-// FUNCTION: STBC 0x8225F0 ??_GNiClusterSorter@@UAEPAXI@Z
+// FUNCTION: STBC 0x8225F0 ??_GNiClusterSorter@@UAEPAXI@Z @netimmerse/NiClusterSorter
 class NiClusterSorter {
 public:
 							NiClusterSorter( NiCamera *camera_ );

@@ -35,8 +35,8 @@ class TGStream;
 
 // The type and name slots and the destructor are inline: retail keeps the
 // copies of the game's start-up unit (0x4426A0-0x442780).
-// FUNCTION: STBC 0x00442750 ??_GReticleManagerWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x00442780 ??1ReticleManagerWindow@@UAE@XZ
+// FUNCTION: STBC 0x00442750 ??_GReticleManagerWindow@@UAEPAXI@Z @game/UtopiaModule
+// FUNCTION: STBC 0x00442780 ??1ReticleManagerWindow@@UAE@XZ @game/UtopiaModule
 class ReticleManagerWindow : public TGPane {
 public:
 	// FUNCTION: STBC 0x00442670 ??0ReticleManagerWindow@@QAE@J@Z @game/UtopiaModule
@@ -44,20 +44,26 @@ public:
 					ReticleManagerWindow( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x004426a0 ?GetObjType@ReticleManagerWindow@@UAEHXZ
+	// FUNCTION: STBC 0x004426a0 ?GetObjType@ReticleManagerWindow@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_RETICLE_MANAGER_WINDOW; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004426b0 ?IsTypeOf@ReticleManagerWindow@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_RETICLE_MANAGER_WINDOW ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00442710 ?GetClassName@ReticleManagerWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00442710 ?GetClassNameA@ReticleManagerWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ReticleManagerWindow"; }
-	// FUNCTION: STBC 0x00442720 ?GetSwigTypeName@ReticleManagerWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00442720 ?GetSwigTypeName@ReticleManagerWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ReticleManagerWindow"; }
-	// FUNCTION: STBC 0x00442730 ?GetPythonClassName@ReticleManagerWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00442730 ?GetPythonClassName@ReticleManagerWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "ReticleManagerWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00442740 ?GetClassHandlers@ReticleManagerWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00442740 ?GetClassHandlers@ReticleManagerWindow@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
@@ -133,18 +139,5 @@ protected:
 	float			viewportWidth;			// 0x80 1.0 unless zoomed (invented name)
 	float			viewportHeight;			// 0x84
 };
-
-/*
-================
-ReticleManagerWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004426b0 ?IsTypeOf@ReticleManagerWindow@@UAE_NH@Z
-inline bool ReticleManagerWindow::IsTypeOf( int type ) {
-	if ( type == CT_RETICLE_MANAGER_WINDOW ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__RETICLEMANAGERWINDOW_H__ */

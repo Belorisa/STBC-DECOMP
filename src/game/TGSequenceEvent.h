@@ -35,16 +35,22 @@ public:
 					// FUNCTION: STBC 0x006ff430 ??0TGSequenceEvent@@QAE@XZ @game/TGAction
 					TGSequenceEvent( void ) { delay = 0.0f; }
 	// The load's: the delay is read after.
-	// FUNCTION: STBC 0x006fd0f0 ??0TGSequenceEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x006fd0f0 ??0TGSequenceEvent@@QAE@J@Z @game/TGActionModule
 					TGSequenceEvent( long id ) : TGObjPtrEvent( id ) {}
 
 	// TGObject
 	// FUNCTION: STBC 0x00672100 ?GetObjType@TGSequenceEvent@@UAEHXZ @game/CharacterAction
 	virtual int		GetObjType( void ) { return CT_TG_SEQUENCE_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00672110 ?IsTypeOf@TGSequenceEvent@@UAE_NH@Z @game/CharacterAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_SEQUENCE_EVENT ) {
+			return true;
+		}
+		return TGObjPtrEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00672150 ?GetClassName@TGSequenceEvent@@UAEPADXZ @game/CharacterAction
+	// FUNCTION: STBC 0x00672150 ?GetClassNameA@TGSequenceEvent@@UAEPADXZ @game/CharacterAction
 	virtual char *	GetClassName( void ) { return "TGSequenceEvent"; }
 	// FUNCTION: STBC 0x00672160 ?GetSwigTypeName@TGSequenceEvent@@UAEPADXZ @game/CharacterAction
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGSequenceEvent"; }
@@ -60,18 +66,5 @@ public:
 protected:
 	float			delay;					// 0x2C seconds
 };
-
-/*
-================
-TGSequenceEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00672110 ?IsTypeOf@TGSequenceEvent@@UAE_NH@Z @game/CharacterAction
-inline bool TGSequenceEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_SEQUENCE_EVENT ) {
-		return true;
-	}
-	return TGObjPtrEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGSEQUENCEEVENT_H__ */

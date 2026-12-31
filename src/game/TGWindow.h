@@ -41,27 +41,33 @@ class TGObject;
 #define TGWINDOW_SIMPLE_RESIZE	0x1000
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00559760 ??_GTGWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x00559760 ??_GTGWindow@@UAEPAXI@Z @game/InterfaceModule
 class TGWindow : public TGPane {
 public:
-	// FUNCTION: STBC 0x00725d90 ??0TGWindow@@QAE@J@Z
+	// FUNCTION: STBC 0x00725d90 ??0TGWindow@@QAE@J@Z @game/TGUIModule
 					TGWindow( long id = 0 ) : TGPane( id ) {}
 					TGWindow( float width, float height, float indentX, float indentY, TGPane *subPane );
 	virtual			~TGWindow( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x005596b0 ?GetObjType@TGWindow@@UAEHXZ
+	// FUNCTION: STBC 0x005596b0 ?GetObjType@TGWindow@@UAEHXZ @game/InterfaceModule
 	virtual int		GetObjType( void ) { return TGWINDOW_TYPE; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00559720 ?GetClassName@TGWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x005596c0 ?IsTypeOf@TGWindow@@UAE_NH@Z @game/InterfaceModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGWINDOW_TYPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00559720 ?GetClassNameA@TGWindow@@UAEPADXZ @game/InterfaceModule
 	virtual char *	GetClassName( void ) { return "TGWindow"; }
-	// FUNCTION: STBC 0x00559730 ?GetSwigTypeName@TGWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00559730 ?GetSwigTypeName@TGWindow@@UAEPADXZ @game/InterfaceModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGWindow"; }
-	// FUNCTION: STBC 0x00559740 ?GetPythonClassName@TGWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x00559740 ?GetPythonClassName@TGWindow@@UAEPADXZ @game/InterfaceModule
 	virtual char *	GetPythonClassName( void ) { return "TGWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00559750 ?GetClassHandlers@TGWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00559750 ?GetClassHandlers@TGWindow@@UAEPAVTGEventHandlerTable@@XZ @game/InterfaceModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -86,7 +92,7 @@ public:
 	virtual TGUIObject *	GetFocus( void );
 	virtual void	MoveFocus( int direction, bool wrap = false, bool layout = true );
 
-	// FUNCTION: STBC 0x00518af0 ?GetSubPane@TGWindow@@UAEPAVTGPane@@XZ
+	// FUNCTION: STBC 0x00518af0 ?GetSubPane@TGWindow@@UAEPAVTGPane@@XZ @game/SortedRegionMenu
 	virtual TGPane *	GetSubPane( void ) { return (TGPane *)TGPane::GetFirstChild(); }
 
 	static TGWindow *	Create( float width, float height, float indentX, float indentY, TGPane *subPane );
@@ -102,18 +108,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005596c0
-inline bool TGWindow::IsTypeOf( int type ) {
-	if ( type == TGWINDOW_TYPE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__TGWINDOW_H__ */

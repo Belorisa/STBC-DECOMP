@@ -64,18 +64,29 @@ public:
 	virtual			~ShipSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0056bad0 ?GetObjType@ShipSubsystem@@UAEHXZ @game/ShipSubsystem
+	virtual int		GetObjType( void ) { return CT_SHIP_SUBSYSTEM; }
+	// FUNCTION: STBC 0x0056bae0 ?IsTypeOf@ShipSubsystem@@UAE_NH@Z @game/ShipSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIP_SUBSYSTEM ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0056bb20 ?GetClassNameA@ShipSubsystem@@UAEPADXZ @game/ShipSubsystem
+	virtual char *	GetClassName( void ) { return "ShipSubsystem"; }
+	// FUNCTION: STBC 0x0056bb30 ?GetSwigTypeName@ShipSubsystem@@UAEPADXZ @game/ShipSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_ShipSubsystem"; }
+	// FUNCTION: STBC 0x0056bb40 ?GetPythonClassName@ShipSubsystem@@UAEPADXZ @game/ShipSubsystem
+	virtual char *	GetPythonClassName( void ) { return "ShipSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0056bb50 ?GetClassHandlers@ShipSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/ShipSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -214,25 +225,12 @@ public:
 
 /*
 ================
-ShipSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0056bae0
-inline bool ShipSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_SHIP_SUBSYSTEM ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
 ShipSubsystem::SetParentSubsystem
 
 Retail keeps the copy emitted beside PowerSubsystem's inline functions.
 ================
 */
-// FUNCTION: STBC 0x00440120
+// FUNCTION: STBC 0x00440120 @game/UtopiaModule
 inline void ShipSubsystem::SetParentSubsystem( ShipSubsystem *parent ) {
 	parentSubsystem = parent;
 }

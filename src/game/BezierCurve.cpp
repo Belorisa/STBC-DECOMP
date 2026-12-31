@@ -21,18 +21,18 @@
 #include "TGStream.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00461120 _$E53
-// FUNCTION: STBC 0x00461140 _$E52
+// FUNCTION: STBC 0x00461120 _$E83
+// FUNCTION: STBC 0x00461140 _$E82
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00461150 _$E32
-// FUNCTION: STBC 0x00461160 _$E29
-// FUNCTION: STBC 0x00461170 _$E31
-// FUNCTION: STBC 0x00461180 _$E30
-// FUNCTION: STBC 0x00461190 _$E38
-// FUNCTION: STBC 0x004611a0 _$E35
-// FUNCTION: STBC 0x004611b0 _$E37
-// FUNCTION: STBC 0x004611c0 _$E36
+// FUNCTION: STBC 0x00461150 _$E36
+// FUNCTION: STBC 0x00461160 _$E33
+// FUNCTION: STBC 0x00461170 _$E35
+// FUNCTION: STBC 0x00461180 _$E34
+// FUNCTION: STBC 0x00461190 _$E42
+// FUNCTION: STBC 0x004611a0 _$E39
+// FUNCTION: STBC 0x004611b0 _$E41
+// FUNCTION: STBC 0x004611c0 _$E40
 
 // The disc data's key repeats every 400 bytes.
 #define DISC_DATA_KEY_SIZE	400

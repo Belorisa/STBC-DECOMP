@@ -79,8 +79,15 @@ public:
 
 	// ArtificialIntelligence
 	virtual bool		Serialize( TGStream *stream );
-	virtual int			GetAIType( void );
-	virtual bool		IsAIType( int type );
+	// FUNCTION: STBC 0x0047f2e0 ?GetAIType@OptimizedAvoidObstacles@@UAEHXZ @game/OptimizedAvoidObstacles
+	virtual int			GetAIType( void ) { return AI_TYPE_AVOID_OBSTACLES; }
+	// FUNCTION: STBC 0x0047f2f0 ?IsAIType@OptimizedAvoidObstacles@@UAE_NH@Z @game/OptimizedAvoidObstacles
+	virtual bool		IsAIType( int type ) {
+		if ( type == AI_TYPE_AVOID_OBSTACLES ) {
+			return true;
+		}
+		return PreprocessingAI::IsAIType( type );
+	}
 
 	// PreprocessingAI
 	virtual int			CallPreprocessingMethod( double time );

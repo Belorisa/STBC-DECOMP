@@ -65,18 +65,29 @@ public:
 	virtual			~ShieldClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0056a0b0 ?GetObjType@ShieldClass@@UAEHXZ @game/ShieldClass
+	virtual int		GetObjType( void ) { return CT_SHIELD_SUBSYSTEM; }
+	// FUNCTION: STBC 0x0056a0c0 ?IsTypeOf@ShieldClass@@UAE_NH@Z @game/ShieldClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SHIELD_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0056a120 ?GetClassNameA@ShieldClass@@UAEPADXZ @game/ShieldClass
+	virtual char *	GetClassName( void ) { return "ShieldClass"; }
+	// FUNCTION: STBC 0x0056a130 ?GetSwigTypeName@ShieldClass@@UAEPADXZ @game/ShieldClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_ShieldClass"; }
+	// FUNCTION: STBC 0x0056a140 ?GetPythonClassName@ShieldClass@@UAEPADXZ @game/ShieldClass
+	virtual char *	GetPythonClassName( void ) { return "ShieldClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0056a150 ?GetClassHandlers@ShieldClass@@UAEPAVTGEventHandlerTable@@XZ @game/ShieldClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -137,18 +148,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-ShieldClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0056a0c0
-inline bool ShieldClass::IsTypeOf( int type ) {
-	if ( type == CT_SHIELD_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__SHIELDCLASS_H__ */

@@ -56,12 +56,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x00442e50 ?GetObjType@SubtitleAction@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_SUBTITLE_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00442e60 ?IsTypeOf@SubtitleAction@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SUBTITLE_ACTION ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00442ea0 ?GetClassName@SubtitleAction@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00442ea0 ?GetClassNameA@SubtitleAction@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "SubtitleAction"; }
 	// FUNCTION: STBC 0x00442eb0 ?GetSwigTypeName@SubtitleAction@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_SubtitleAction"; }
@@ -79,18 +85,5 @@ protected:
 	TGParagraph *	paragraph;				// 0x3C shown instead of the text; its ID between UnSerialize and PostFixUp once shown
 	float			durationScale;			// 0x40 Play multiplies a positive duration by it
 };
-
-/*
-================
-SubtitleAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00442e60 ?IsTypeOf@SubtitleAction@@UAE_NH@Z @game/UtopiaModule
-inline bool SubtitleAction::IsTypeOf( int type ) {
-	if ( type == CT_SUBTITLE_ACTION ) {
-		return true;
-	}
-	return TGTimedAction::IsTypeOf( type );
-}
 
 #endif /* !__SUBTITLEACTION_H__ */

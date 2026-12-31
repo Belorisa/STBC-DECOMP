@@ -31,13 +31,13 @@
 
 #include "BaseObjectClass.h"
 #include "NiBound.h"
-#include "OBBForest.h"
 
 class NiColorA;
 class NiDynamicEffect;
 class NiGeometry;
 class NiObject;
 class NiPick;
+class OBBForest;
 class PlacementObject;
 class SetClass;
 class TGEvent;
@@ -75,17 +75,28 @@ public:
 	virtual			~ObjectClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00434f60 ?GetObjType@ObjectClass@@UAEHXZ @game/ObjectClass
+	virtual int		GetObjType( void ) { return CT_OBJECT; }
+	// FUNCTION: STBC 0x00434f70 ?IsTypeOf@ObjectClass@@UAE_NH@Z @game/ObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OBJECT ) {
+			return true;
+		}
+		return BaseObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00434fc0 ?GetClassNameA@ObjectClass@@UAEPADXZ @game/ObjectClass
+	virtual char *	GetClassName( void ) { return "ObjectClass"; }
+	// FUNCTION: STBC 0x00434fd0 ?GetSwigTypeName@ObjectClass@@UAEPADXZ @game/ObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_ObjectClass"; }
+	// FUNCTION: STBC 0x00434fe0 ?GetPythonClassName@ObjectClass@@UAEPADXZ @game/ObjectClass
+	virtual char *	GetPythonClassName( void ) { return "ObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00434ff0 ?GetClassHandlers@ObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/ObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -94,18 +105,18 @@ public:
 	virtual void	AddToSet( SetClass *set );
 	virtual void	RemoveFromSet( SetClass *set );
 
-	// FUNCTION: STBC 0x00419920 ?IsTargetable@ObjectClass@@UAE_NXZ
+	// FUNCTION: STBC 0x00419920 ?IsTargetable@ObjectClass@@UAE_NXZ @game/AsteroidField
 	virtual bool	IsTargetable( void ) { return false; }
-	// FUNCTION: STBC 0x00419930 ?CanTargetObject@ObjectClass@@UAE_NPAV1@@Z
+	// FUNCTION: STBC 0x00419930 ?CanTargetObject@ObjectClass@@UAE_NPAV1@@Z @game/AsteroidField
 	virtual bool	CanTargetObject( ObjectClass *object ) { return false; }
-	// FUNCTION: STBC 0x00419940 ?IsHailable@ObjectClass@@UAE_NXZ
+	// FUNCTION: STBC 0x00419940 ?IsHailable@ObjectClass@@UAE_NXZ @game/AsteroidField
 	virtual bool	IsHailable( void ) { return hailable; }
-	// FUNCTION: STBC 0x00419950 ?IsScannable@ObjectClass@@UAE_NXZ
+	// FUNCTION: STBC 0x00419950 ?IsScannable@ObjectClass@@UAE_NXZ @game/AsteroidField
 	virtual bool	IsScannable( void ) { return scannable; }
 	virtual void	AddLight( NiDynamicEffect *light );			// invented name
 	virtual void	RemoveLight( NiDynamicEffect *light );		// invented name
 	virtual bool	IsLitBy( NiDynamicEffect *light );			// invented name
-	// FUNCTION: STBC 0x00419960 ?GetWorldBound@ObjectClass@@UAEAAVNiBound@@XZ
+	// FUNCTION: STBC 0x00419960 ?GetWorldBound@ObjectClass@@UAEAAVNiBound@@XZ @game/AsteroidField
 	virtual NiBound &	GetWorldBound( void ) { return niObject->GetWorldBound(); }	// invented name
 	// The corners of the box in the world around the object; Update keeps
 	// them in lastBoxMin and lastBoxMax (name invented).
@@ -128,7 +139,7 @@ public:
 	// After a load, the object puts itself together again (name invented:
 	// SetClass::Restore calls it for each object; the character's override
 	// logs "Reseting position")
-	// FUNCTION: STBC 0x00419970 ?Restore@ObjectClass@@UAEXXZ
+	// FUNCTION: STBC 0x00419970 ?Restore@ObjectClass@@UAEXXZ @game/AsteroidField
 	virtual void	Restore( void ) { UpdateNodeOnly(); }
 
 	static ObjectClass *	Cast( TGObject *object );
@@ -141,6 +152,7 @@ public:
 	void			SetCollisionFlags( unsigned char flags ) { collisionFlags = flags; }
 
 	void			PlaceObjectByName( char *placementName );
+	void			PlaceObjectByID( long placementID );	// (name invented)
 	// Moves the object to the world location of the placement object and turns it to its rotation (invented name).
 	void			PlaceObject( PlacementObject *placement );
 	void			RandomOrientation( void );
@@ -192,19 +204,6 @@ protected:
 	static int		maximumNumberOfLights;
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-ObjectClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00434f70
-inline bool ObjectClass::IsTypeOf( int type ) {
-	if ( type == CT_OBJECT ) {
-		return true;
-	}
-	return BaseObjectClass::IsTypeOf( type );
-}
 
 
 struct _object;

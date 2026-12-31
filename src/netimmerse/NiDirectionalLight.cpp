@@ -2,35 +2,35 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiDirectionalLight.h"
 #include "NiCloneExtraData.h"
+#include "NiDirectionalLight.h"
 #include "NiStream.h"
 #include "renderer/NiRender.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fa2d0 _$E153
+// FUNCTION: STBC 0x007fa2d0 _$E159
 // FUNCTION: STBC 0x007fa270 _$E17
 // FUNCTION: STBC 0x007fa290 _$E15
 // FUNCTION: STBC 0x007fa2a0 _$E23
 // FUNCTION: STBC 0x007fa2c0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fa2f0 _$E57
-// FUNCTION: STBC 0x007fa300 _$E61
-// FUNCTION: STBC 0x007fa310 _$E65
-// FUNCTION: STBC 0x007fa320 _$E69
-// FUNCTION: STBC 0x007fa330 _$E73
+// FUNCTION: STBC 0x007fa2f0 _$E56
+// FUNCTION: STBC 0x007fa300 _$E60
+// FUNCTION: STBC 0x007fa310 _$E81
+// FUNCTION: STBC 0x007fa320 _$E85
+// FUNCTION: STBC 0x007fa330 _$E89
 // FUNCTION: STBC 0x007fa340 _$E95
 // FUNCTION: STBC 0x007fa350 _$E100
-// FUNCTION: STBC 0x007fa360 _$E104
-// FUNCTION: STBC 0x007fa3a0 _$E108
-// FUNCTION: STBC 0x007fa3c0 _$E113
-// FUNCTION: STBC 0x007fa3d0 _$E120
-// FUNCTION: STBC 0x007fa3e0 _$E133
-// FUNCTION: STBC 0x007fa3f0 _$E140
+// FUNCTION: STBC 0x007fa360 _$E108
+// FUNCTION: STBC 0x007fa3a0 _$E112
+// FUNCTION: STBC 0x007fa3c0 _$E116
+// FUNCTION: STBC 0x007fa3d0 _$E123
+// FUNCTION: STBC 0x007fa3e0 _$E137
+// FUNCTION: STBC 0x007fa3f0 _$E146
 
-// FUNCTION: STBC 0x007f9be0 _$E146
-// FUNCTION: STBC 0x007f9c00 _$E143
+// FUNCTION: STBC 0x007f9be0 _$E152
+// FUNCTION: STBC 0x007f9c00 _$E149
 // DATA: STBC 0x9A1F18 ?rtti@NiDirectionalLight@@2VNiRTTI@@B
 const NiRTTI NiDirectionalLight::rtti( "NiDirectionalLight", &NiLight::rtti );
 

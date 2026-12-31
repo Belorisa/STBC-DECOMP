@@ -29,7 +29,7 @@
 // The frames the frame-time average is taken over (invented name).
 #define TSP_NUM_FRAME_TIMES		16
 
-// FUNCTION: STBC 0x0046f3c0 ??_GTimeSliceProcess@@UAEPAXI@Z
+// FUNCTION: STBC 0x0046f3c0 ??_GTimeSliceProcess@@UAEPAXI@Z @game/TimeSliceProcess
 class TimeSliceProcess {
 public:
 	// The priorities (the SWIG constants TimeSliceProcess_UNSTOPPABLE to

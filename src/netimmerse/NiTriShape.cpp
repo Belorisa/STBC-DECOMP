@@ -9,44 +9,44 @@
 #include "NiTriShape.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f3480 _$E53
-// FUNCTION: STBC 0x007f3490 _$E61
-// FUNCTION: STBC 0x007f34a0 _$E65
-// FUNCTION: STBC 0x007f34d0 _$E69
-// FUNCTION: STBC 0x007f34e0 _$E73
-// FUNCTION: STBC 0x007f34f0 _$E95
-// FUNCTION: STBC 0x007f3500 _$E57
-// FUNCTION: STBC 0x007f3510 _$E102
-// FUNCTION: STBC 0x007f3520 _$E115
-// FUNCTION: STBC 0x007f3530 _$E120
-// FUNCTION: STBC 0x007f3540 _$E127
-// FUNCTION: STBC 0x007f3550 _$E131
-// FUNCTION: STBC 0x007f3560 _$E135
-// FUNCTION: STBC 0x007f3570 _$E142
-// FUNCTION: STBC 0x007f3580 _$E146
-// FUNCTION: STBC 0x007f3590 _$E158
-// FUNCTION: STBC 0x007f35a0 _$E162
-// FUNCTION: STBC 0x007f35b0 _$E166
-// FUNCTION: STBC 0x007f35c0 _$E173
-// FUNCTION: STBC 0x007f35d0 _$E177
-// FUNCTION: STBC 0x007f3600 _$E183
+// FUNCTION: STBC 0x007f3480 _$E72
+// FUNCTION: STBC 0x007f3490 _$E76
+// FUNCTION: STBC 0x007f34a0 _$E80
+// FUNCTION: STBC 0x007f34d0 _$E84
+// FUNCTION: STBC 0x007f34e0 _$E88
+// FUNCTION: STBC 0x007f34f0 _$E94
+// FUNCTION: STBC 0x007f3500 _$E98
+// FUNCTION: STBC 0x007f3510 _$E109
+// FUNCTION: STBC 0x007f3520 _$E123
+// FUNCTION: STBC 0x007f3530 _$E128
+// FUNCTION: STBC 0x007f3540 _$E137
+// FUNCTION: STBC 0x007f3550 _$E141
+// FUNCTION: STBC 0x007f3560 _$E148
+// FUNCTION: STBC 0x007f3570 _$E155
+// FUNCTION: STBC 0x007f3580 _$E159
+// FUNCTION: STBC 0x007f3590 _$E164
+// FUNCTION: STBC 0x007f35a0 _$E173
+// FUNCTION: STBC 0x007f35b0 _$E177
+// FUNCTION: STBC 0x007f35c0 _$E184
+// FUNCTION: STBC 0x007f35d0 _$E188
+// FUNCTION: STBC 0x007f3600 _$E194
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f34b0 _$E201
+// FUNCTION: STBC 0x007f34b0 _$E214
 // FUNCTION: STBC 0x007f3420 _$E17
 // FUNCTION: STBC 0x007f3440 _$E15
 // FUNCTION: STBC 0x007f3450 _$E23
 // FUNCTION: STBC 0x007f3470 _$E21
 
-// FUNCTION: STBC 0x007f1eb0 _$E189
-// FUNCTION: STBC 0x007f1ed0 _$E186
+// FUNCTION: STBC 0x007f1eb0 _$E200
+// FUNCTION: STBC 0x007f1ed0 _$E197
 // DATA: STBC 0x9A1BB8 ?rtti@NiTriShape@@2VNiRTTI@@B
 const NiRTTI NiTriShape::rtti( "NiTriShape", &NiTriBasedGeom::rtti );
 
-// DATA: STBC 0x9A1BC8 ?textureTolerance@NiTriShape@@2MA
-float NiTriShape::textureTolerance;
-// DATA: STBC 0x9A1BCC ?textureToleranceSquared@NiTriShape@@2MA
-float NiTriShape::textureToleranceSquared;
+// DATA: STBC 0x9A1BC8 ?textureEpsilon@NiTriShape@@2MA
+float NiTriShape::textureEpsilon;
+// DATA: STBC 0x9A1BCC ?textureEpsilonSqr@NiTriShape@@2MA
+float NiTriShape::textureEpsilonSqr;
 
 /*
 ================
@@ -160,7 +160,7 @@ void NiTriShape::Display( NiCamera *camera ) {
 		if ( controllers ) {
 			controllers->DisplayComplete();
 		}
-		shapesDrawn++;
+		objectsDrawn++;
 		trianglesDrawn += GetActiveTriangleCount();
 		verticesDrawn += GetActiveVertexCount();
 	}
@@ -348,7 +348,7 @@ Gamebryo 1.2.2: NiOptimize::CollapseVertices.
 void NiTriShape::CollapseVertices( unsigned short **newToOld ) {
 	bool exactTextures = false;
 	unsigned char mask;
-	if ( textureTolerance == 0.0f ) {
+	if ( textureEpsilon == 0.0f ) {
 		exactTextures = true;
 		mask = ~0;
 	} else {
@@ -386,7 +386,7 @@ void NiTriShape::CollapseVertices( unsigned short **newToOld ) {
 						float du = textures[a].x - textures[b].x;
 						float dv = textures[a].y - textures[b].y;
 						float distanceSquared = du * du + dv * dv;
-						if ( distanceSquared > textureToleranceSquared ) {
+						if ( distanceSquared > textureEpsilonSqr ) {
 							merge = false;
 							break;
 						}

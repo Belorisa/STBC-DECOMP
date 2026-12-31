@@ -14,7 +14,7 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   main's build, listed declaration-sensitive),
   MapWindow::CreateStalkLines (0x500F50: slots 0x18/0x1C, EDI/EBP; a match once its loop was corrected, so the flip was a
   symptom), MultiplayerWindow::SelectServerHandler (0x506200:
-  slots 0x30/0x34 and 0x40/0x44, EDI/EBP), OptimizedSelectTarget's constructor (0x4888A0, listed declaration-sensitive: one `mov edx, [esp+0x1C]`
+  slots 0x30/0x34 and 0x40/0x44, EDI/EBP), OptimizedSelectTarget's constructor (0x4888A0, exact today, listed declaration-sensitive: one `mov edx, [esp+0x1C]`
   before or after the `add esp, 4` of an operator delete). A diff with other instructions, another frame size or
   another call set is not this wall, even if part of it is a slot swap: CreateStalkLines also called the NiPointer
   constructor out of line where retail doesn't, and that part was source. `tools/sibling.py flips --all` classes every
@@ -43,7 +43,7 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   UtopiaModule's constructors are identical in both builds, so it was not their member layout. The include sets are
   this tree's reconstruction, so the chain is a lead, not evidence of the original's includes.
 
-### The demo build as a second compile: what it predicts for open walls
+### The demo build as a second compile: what it predicted for open walls
 
 - **Large frame/register walls in that chain are the first context candidates:** when measured, about one open
   register wall in eight read as the same instructions with only frame slots and registers moved, and one in four as
@@ -83,11 +83,15 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   early on an empty list (0x87A380, 0x87A410, 0x87A4E0, 0x87A6D0, 0x87A7B0), which closed _wrap_TGNetGroup_Validate after 23 blind texts.
   Our `if ( items != NULL ) { ... }` under a caller's `!items` made two expressions, `!= 0` and `== 0`, of one test. Where retail's bytes
   disagree they win (its Insert searches by halves, retail's from the front).
-- **`X::Create` passes the file and line to operator new there** (0x8A27F0, 0x8A2630, 0xD618F0): 6 units more a call, charged where the plain
-  form is free. ShipClass::SetupProperty *(open)* gets every call verdict of retail's from it; it costs two other functions their bytes
-  through the overload's own declaration, so it isn't in the headers.
+- **`X::Create` passes the file and line to operator new there** (0x8A27F0, 0x8A2630, 0xD618F0), which is a debug build's form and not retail's:
+  retail's operator with them (0x718CD0) has no caller and no address taken, the plain one (0x718CB0) serves every creator. Refused by
+  the user for ShipClass::SetupProperty *(open)*, whose call verdicts it would give.
+- **Its asserts and error messages name members, classes and functions** (`m_kObjectInfoList.FindIndex(pObject) == -1`, "TGTimerManager::TGTimerManager: ERROR: ...
+  new TGTimerQueue."). Take a name only from the counterpart with our function's statements. A message printed by a shared failure helper may
+  name the helper and not its caller (LoadBuffers), and a label in a table is not proof of the constant's name (TGANIMATION).
 - **In a debug build a missing constructor call on a three-float local means a `float[3]`.** `&&` and nested ifs look alike there.
-- **What it lacks:** NetImmerse, UI frames, icons, batches, animation, network, stream vectors, config mapping, directories.
+- **What it lacks:** NetImmerse, UI frames, icons, batches, animation, network, stream vectors, config mapping, directories. Its sound, music,
+  paragraph, button, font and socket code is rewritten: no names there.
 - **Setters show in its constructors.** Where retail keeps stores through an embedded object ahead of stores through `this`, look for
   setters there and try all of them together: one alone changes nothing (ProximityManager's constructor, 0xADD4D0 and 0xADD520).
 - **It holds the original names of address-taken and aggregate locals:** a function built with stack checks passes a descriptor

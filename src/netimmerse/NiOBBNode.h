@@ -30,17 +30,15 @@
 
 class NiAVObject;
 class NiPick;
-struct NiCollisionIntersect;
 
-// FUNCTION: STBC 0x829720 ??_GNiOBBNode@@UAEPAXI@Z
+// FUNCTION: STBC 0x829720 ??_GNiOBBNode@@UAEPAXI@Z @netimmerse/NiOBBNode
 class NiOBBNode {
 public:
 							NiOBBNode( NiOBBRoot *root, unsigned short triangleCount, const unsigned short *triList,
 									   const NiPoint3 *vertices, const NiPoint3 *worldVertices, int binSize );
 	virtual					~NiOBBNode();
 
-	// FUNCTION: STBC 0x829760 ?IsLeaf@NiOBBNode@@UAE_NXZ @netimmerse/NiOBBNode
-	virtual bool			IsLeaf() { return false; }
+	virtual bool			IsLeaf();
 
 	// whether the trees overlap, descending at most depth levels of this
 	// tree and otherDepth levels of the other
@@ -101,7 +99,7 @@ protected:
 
 	// reports a collision to both objects' callbacks; nonzero when either
 	// asks to stop
-	int						CollisionCallback( NiCollisionIntersect &intersect );
+	int						CollisionCallback( NiCollisionGroup::Intersect &intersect );
 
 	// tests two leaves' boxes, moving or at rest, and reports a contact
 	int						BoxBoxCollision( NiOBBNode *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,
@@ -112,5 +110,15 @@ protected:
 	NiOBBNode *				right;			// owned
 	unsigned int			stamp;			// the root's change stamp the world box was last made for
 };
+
+/*
+================
+NiOBBNode::IsLeaf
+================
+*/
+// FUNCTION: STBC 0x829760 ?IsLeaf@NiOBBNode@@UAE_NXZ @netimmerse/NiOBBNode
+inline bool NiOBBNode::IsLeaf() {
+	return false;
+}
 
 #endif /* !__NIOBBNODE_H__ */

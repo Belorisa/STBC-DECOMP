@@ -7,48 +7,49 @@
 */
 
 #include <iostream>
-#include "TGOverlayController.h"
 #include "renderer/NiImage.h"
 #include "NiImageFile.h"
 #include "NiRawImageData.h"
 #include "NiTList.h"
 #include "NiTextureProperty.h"
+// last: retail keeps TGOverlayController::GetRTTI (0x458890) behind NiTextureProperty's registration (0x458880)
+#include "TGOverlayController.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>), and the
 // locale id's guard.
-// FUNCTION: STBC 0x004585d0 _$E32
-// FUNCTION: STBC 0x004585e0 _$E29
-// FUNCTION: STBC 0x004585f0 _$E31
-// FUNCTION: STBC 0x00458600 _$E30
-// FUNCTION: STBC 0x00458610 _$E38
-// FUNCTION: STBC 0x00458620 _$E35
-// FUNCTION: STBC 0x00458630 _$E37
-// FUNCTION: STBC 0x00458640 _$E36
-// FUNCTION: STBC 0x004586c0 _$E123
-// FUNCTION: STBC 0x004586e0 _$E122
+// FUNCTION: STBC 0x004585d0 _$E36
+// FUNCTION: STBC 0x004585e0 _$E33
+// FUNCTION: STBC 0x004585f0 _$E35
+// FUNCTION: STBC 0x00458600 _$E34
+// FUNCTION: STBC 0x00458610 _$E42
+// FUNCTION: STBC 0x00458620 _$E39
+// FUNCTION: STBC 0x00458630 _$E41
+// FUNCTION: STBC 0x00458640 _$E40
+// FUNCTION: STBC 0x004586c0 _$E131
+// FUNCTION: STBC 0x004586e0 _$E130
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00458790 _$E68
-// FUNCTION: STBC 0x004587a0 _$E67
-// FUNCTION: STBC 0x004587b0 _$E76
-// FUNCTION: STBC 0x004587c0 _$E75
-// FUNCTION: STBC 0x004587d0 _$E89
-// FUNCTION: STBC 0x004587e0 _$E88
-// FUNCTION: STBC 0x004587f0 _$E93
-// FUNCTION: STBC 0x00458800 _$E92
-// FUNCTION: STBC 0x00458810 _$E97
-// FUNCTION: STBC 0x00458820 _$E96
-// FUNCTION: STBC 0x00458830 _$E101
-// FUNCTION: STBC 0x00458840 _$E100
-// FUNCTION: STBC 0x00458850 _$E105
-// FUNCTION: STBC 0x00458860 _$E104
-// FUNCTION: STBC 0x00458870 _$E110
-// FUNCTION: STBC 0x00458880 _$E109
+// FUNCTION: STBC 0x00458790 _$E75
+// FUNCTION: STBC 0x004587a0 _$E74
+// FUNCTION: STBC 0x004587b0 _$E82
+// FUNCTION: STBC 0x004587c0 _$E81
+// FUNCTION: STBC 0x004587d0 _$E96
+// FUNCTION: STBC 0x004587e0 _$E95
+// FUNCTION: STBC 0x004587f0 _$E100
+// FUNCTION: STBC 0x00458800 _$E99
+// FUNCTION: STBC 0x00458810 _$E104
+// FUNCTION: STBC 0x00458820 _$E103
+// FUNCTION: STBC 0x00458830 _$E108
+// FUNCTION: STBC 0x00458840 _$E107
+// FUNCTION: STBC 0x00458850 _$E112
+// FUNCTION: STBC 0x00458860 _$E111
+// FUNCTION: STBC 0x00458870 _$E117
+// FUNCTION: STBC 0x00458880 _$E116
 
-// FUNCTION: STBC 0x00457540 _$E116
-// FUNCTION: STBC 0x00457550 _$E112
-// FUNCTION: STBC 0x00457570 _$E115
-// FUNCTION: STBC 0x00457580 _$E113
+// FUNCTION: STBC 0x00457540 _$E124
+// FUNCTION: STBC 0x00457550 _$E120
+// FUNCTION: STBC 0x00457570 _$E123
+// FUNCTION: STBC 0x00457580 _$E121
 // DATA: STBC 0x980B20 ?rtti@TGOverlayController@@2VNiRTTI@@B
 const NiRTTI TGOverlayController::rtti( "TGOverlayController", &NiObject::rtti );
 
@@ -203,7 +204,7 @@ NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file )
 			if ( newImage->GetURL() ) {
 				raw = new NiRawImageData;
 				if ( NiImageFilter::ReadImageFile( newImage->GetURL(), raw ) ) {
-					newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
+					newImage = NiImage::Create( raw, NiImage::NO, NiImage::TEX_DEFAULT, NiImage::FLAG_DEFAULT );
 				} else {
 					return NULL;
 				}
@@ -213,7 +214,7 @@ NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file )
 		} else {
 			raw = new NiRawImageData;
 			if ( NiImageFilter::ReadImageFile( file, raw ) ) {
-				newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
+				newImage = NiImage::Create( raw, NiImage::NO, NiImage::TEX_DEFAULT, NiImage::FLAG_DEFAULT );
 			} else {
 				return NULL;
 			}

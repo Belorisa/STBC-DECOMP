@@ -37,16 +37,27 @@ public:
 	virtual			~PhaserSystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00573cf0 ?GetObjType@PhaserSystem@@UAEHXZ @game/PhaserSystem
+	virtual int		GetObjType( void ) { return CT_PHASER_SYSTEM; }
+	// FUNCTION: STBC 0x00573d00 ?IsTypeOf@PhaserSystem@@UAE_NH@Z @game/PhaserSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PHASER_SYSTEM ) {
+			return true;
+		}
+		return WeaponSystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00573d60 ?GetClassNameA@PhaserSystem@@UAEPADXZ @game/PhaserSystem
+	virtual char *	GetClassName( void ) { return "PhaserSystem"; }
+	// FUNCTION: STBC 0x00573d70 ?GetSwigTypeName@PhaserSystem@@UAEPADXZ @game/PhaserSystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_PhaserSystem"; }
+	// FUNCTION: STBC 0x00573d80 ?GetPythonClassName@PhaserSystem@@UAEPADXZ @game/PhaserSystem
+	virtual char *	GetPythonClassName( void ) { return "PhaserSystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00573d90 ?GetClassHandlers@PhaserSystem@@UAEPAVTGEventHandlerTable@@XZ @game/PhaserSystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -78,18 +89,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PhaserSystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00573d00
-inline bool PhaserSystem::IsTypeOf( int type ) {
-	if ( type == CT_PHASER_SYSTEM ) {
-		return true;
-	}
-	return WeaponSystem::IsTypeOf( type );
-}
 
 #endif /* !__PHASERSYSTEM_H__ */

@@ -28,7 +28,7 @@ class TGObject;
 #define ET_DAMAGE_DISPLAY_REFRESH	0x8000B4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00540fd0 ??_GDamageDisplay@@UAEPAXI@Z
+// FUNCTION: STBC 0x00540fd0 ??_GDamageDisplay@@UAEPAXI@Z @game/DamageDisplay
 class DamageDisplay : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -39,20 +39,26 @@ public:
 
 	// TGObject
 	virtual			~DamageDisplay( void );
-	// FUNCTION: STBC 0x00540f20 ?GetObjType@DamageDisplay@@UAEHXZ
+	// FUNCTION: STBC 0x00540f20 ?GetObjType@DamageDisplay@@UAEHXZ @game/DamageDisplay
 	virtual int		GetObjType( void ) { return CT_DAMAGE_DISPLAY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00540f30 ?IsTypeOf@DamageDisplay@@UAE_NH@Z @game/DamageDisplay
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_DAMAGE_DISPLAY ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00540f90 ?GetClassName@DamageDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00540f90 ?GetClassNameA@DamageDisplay@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetClassName( void ) { return "DamageDisplay"; }
-	// FUNCTION: STBC 0x00540fa0 ?GetSwigTypeName@DamageDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00540fa0 ?GetSwigTypeName@DamageDisplay@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetSwigTypeName( void ) { return "_p_DamageDisplay"; }
-	// FUNCTION: STBC 0x00540fb0 ?GetPythonClassName@DamageDisplay@@UAEPADXZ
+	// FUNCTION: STBC 0x00540fb0 ?GetPythonClassName@DamageDisplay@@UAEPADXZ @game/DamageDisplay
 	virtual char *	GetPythonClassName( void ) { return "DamageDisplayPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00540fc0 ?GetClassHandlers@DamageDisplay@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00540fc0 ?GetClassHandlers@DamageDisplay@@UAEPAVTGEventHandlerTable@@XZ @game/DamageDisplay
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static DamageDisplay *	Cast( TGObject * );
@@ -85,18 +91,5 @@ public:
 					DamageDisplay( float width, float height );
 	static DamageDisplay *	Create( float width, float height ) { return new DamageDisplay( width, height ); }	// the SWIG wrapper DamageDisplay_Create expands it
 };
-
-/*
-================
-DamageDisplay::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00540f30 ?IsTypeOf@DamageDisplay@@UAE_NH@Z
-inline bool DamageDisplay::IsTypeOf( int type ) {
-	if ( type == CT_DAMAGE_DISPLAY ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__DAMAGEDISPLAY_H__ */

@@ -30,14 +30,16 @@
 #include "NiTimeController.h"
 #include "BoneState.h"
 
-// FUNCTION: STBC 0x65FD00 ??_GBoneStateController@@UAEPAXI@Z
+// FUNCTION: STBC 0x65FD00 ??_GBoneStateController@@UAEPAXI@Z @game/BoneStateController
 class BoneStateController : public NiTimeController {
 public:
-	// FUNCTION: STBC 0x65FCF0 ?GetRTTI@BoneStateController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x65FCF0 ?GetRTTI@BoneStateController@@UBEPBVNiRTTI@@XZ @game/BoneStateController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// The macro: retail keeps ??_G (0x65FD00) right behind GetRTTI (0x65FCF0), after the
+	// unit's code, where only a body in the class puts it (NiClone.h).
+	NiDeclareClone( BoneStateController );
+public:
 
 	virtual					~BoneStateController();
 
@@ -63,7 +65,6 @@ public:
 protected:
 	friend class RotateBonesController;
 
-	void					CopyMembers( BoneStateController *dest );
 	void					CopyFrom( BoneStateController *source );
 
 	BoneState *				state;			// 0x30 owned; RotateBonesController sets it

@@ -51,8 +51,14 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005c9550 ?GetObjType@TGIEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_I_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x005c9590 ?GetClassName@TGIEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005c9560 ?IsTypeOf@TGIEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_I_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x005c9590 ?GetClassNameA@TGIEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGIEvent"; }
 	// FUNCTION: STBC 0x005c95a0 ?GetSwigTypeName@TGIEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGIEvent"; }
@@ -62,18 +68,5 @@ public:
 	bool			EventHandled( void ) { return ( flags >> 8 ) & 1; }
 	void			SetHandled( void ) { flags |= TGIE_HANDLED; }
 };
-
-/*
-================
-TGIEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005c9560 ?IsTypeOf@TGIEvent@@UAE_NH@Z @game/AppWrap
-inline bool TGIEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_I_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGIEVENT_H__ */

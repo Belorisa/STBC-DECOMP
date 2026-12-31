@@ -43,6 +43,8 @@ class TGStream;
 class TGPane;
 class TGUIObject;
 
+// The destructor is the compiler's; the global module's atexit stub (0x555930) jumps to it.
+// FUNCTION: STBC 0x00555940 ??1InterfaceModule@@QAE@XZ @game/InterfaceModule
 class InterfaceModule : public TGModule {
 public:
 					InterfaceModule( void );

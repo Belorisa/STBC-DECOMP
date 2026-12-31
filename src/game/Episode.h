@@ -40,8 +40,8 @@ class TGStream;
 #define ET_FIRST_EPISODE_SCRIPT_EVENT	0x808001	// the first type the episode hands its script
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004041a0 ??_GEpisode@@UAEPAXI@Z
-// FUNCTION: STBC 0x004041d0 ??1Episode@@UAE@XZ
+// FUNCTION: STBC 0x004041a0 ??_GEpisode@@UAEPAXI@Z @game/Episode
+// FUNCTION: STBC 0x004041d0 ??1Episode@@UAE@XZ @game/Episode
 class Episode : public ScriptObject {
 public:
 					Episode( char *script );
@@ -49,18 +49,29 @@ public:
 					Episode( long id ) : ScriptObject( id ) {}	// the loader's: the stream fills the members
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00404100 ?GetObjType@Episode@@UAEHXZ @game/Episode
+	virtual int		GetObjType( void ) { return CT_EPISODE; }
+	// FUNCTION: STBC 0x00404110 ?IsTypeOf@Episode@@UAE_NH@Z @game/Episode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_EPISODE ) {
+			return true;
+		}
+		return ScriptObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00404160 ?GetClassNameA@Episode@@UAEPADXZ @game/Episode
+	virtual char *	GetClassName( void ) { return "Episode"; }
+	// FUNCTION: STBC 0x00404170 ?GetSwigTypeName@Episode@@UAEPADXZ @game/Episode
+	virtual char *	GetSwigTypeName( void ) { return "_p_Episode"; }
+	// FUNCTION: STBC 0x00404180 ?GetPythonClassName@Episode@@UAEPADXZ @game/Episode
+	virtual char *	GetPythonClassName( void ) { return "EpisodePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00404190 ?GetClassHandlers@Episode@@UAEPAVTGEventHandlerTable@@XZ @game/Episode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

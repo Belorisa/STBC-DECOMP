@@ -56,7 +56,7 @@ class TGObject;
 #define STNUMERICBAR_BAR_PANE			7		// TGPane holding the three bar icons
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0043ede0 ??_GSTNumericBar@@UAEPAXI@Z
+// FUNCTION: STBC 0x0043ede0 ??_GSTNumericBar@@UAEPAXI@Z @game/UtopiaModule
 class STNumericBar : public TGPane {
 public:
 	// FUNCTION: STBC 0x0043ecf0 ??0STNumericBar@@QAE@J@Z @game/UtopiaModule
@@ -65,22 +65,28 @@ public:
 	virtual			~STNumericBar( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0043ed30 ?GetObjType@STNumericBar@@UAEHXZ
+	// FUNCTION: STBC 0x0043ed30 ?GetObjType@STNumericBar@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_ST_NUMERIC_BAR; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043ed40 ?IsTypeOf@STNumericBar@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_NUMERIC_BAR ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0043eda0 ?GetClassName@STNumericBar@@UAEPADXZ
+	// FUNCTION: STBC 0x0043eda0 ?GetClassNameA@STNumericBar@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "STNumericBar"; }
-	// FUNCTION: STBC 0x0043edb0 ?GetSwigTypeName@STNumericBar@@UAEPADXZ
+	// FUNCTION: STBC 0x0043edb0 ?GetSwigTypeName@STNumericBar@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_STNumericBar"; }
-	// FUNCTION: STBC 0x0043edc0 ?GetPythonClassName@STNumericBar@@UAEPADXZ
+	// FUNCTION: STBC 0x0043edc0 ?GetPythonClassName@STNumericBar@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "STNumericBarPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0043edd0 ?GetClassHandlers@STNumericBar@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0043edd0 ?GetClassHandlers@STNumericBar@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -149,18 +155,5 @@ protected:
 public:
 	static STNumericBar *	Create( float width, float height ) { return new STNumericBar( width, height ); }	// the SWIG wrapper STNumericBar_Create expands it
 };
-
-/*
-================
-STNumericBar::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043ed40
-inline bool STNumericBar::IsTypeOf( int type ) {
-	if ( type == CT_ST_NUMERIC_BAR ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STNUMERICBAR_H__ */

@@ -5,20 +5,20 @@
 #include "NiParticlesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f4cc0 _$E93
+// FUNCTION: STBC 0x007f4cc0 _$E96
 // FUNCTION: STBC 0x007f4ce0 _$E17
 // FUNCTION: STBC 0x007f4d00 _$E15
 // FUNCTION: STBC 0x007f4d10 _$E23
 // FUNCTION: STBC 0x007f4d30 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f4d40 _$E64
-// FUNCTION: STBC 0x007f4d50 _$E72
-// FUNCTION: STBC 0x007f4d60 _$E76
-// FUNCTION: STBC 0x007f4da0 _$E80
+// FUNCTION: STBC 0x007f4d40 _$E67
+// FUNCTION: STBC 0x007f4d50 _$E75
+// FUNCTION: STBC 0x007f4d60 _$E79
+// FUNCTION: STBC 0x007f4da0 _$E83
 
-// FUNCTION: STBC 0x007f4560 _$E86
-// FUNCTION: STBC 0x007f4580 _$E83
+// FUNCTION: STBC 0x007f4560 _$E89
+// FUNCTION: STBC 0x007f4580 _$E86
 // DATA: STBC 0x9A1C80 ?rtti@NiParticlesData@@2VNiRTTI@@B
 const NiRTTI NiParticlesData::rtti( "NiParticlesData", &NiTriBasedGeomData::rtti );
 
@@ -236,15 +236,4 @@ void NiParticlesData::GetViewerStrings( NiTArray<char *> *strings ) {
 	strings->Add( NiGetViewerString( "m_fRadius", radius ) );
 	strings->Add( NiGetViewerString( "m_usActive", activeVertexCount ) );
 	strings->Add( NiGetViewerString( "m_pSizes", sizes ) );
-}
-
-/*
-================
-NiParticlesData::CalculateNormals
-
-Particles have no normals to build.
-================
-*/
-// FUNCTION: STBC 0x7F4DB0
-void NiParticlesData::CalculateNormals() {
 }

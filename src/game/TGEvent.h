@@ -65,15 +65,26 @@ public:
 	virtual			~TGEvent( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006d5ce0 ?GetObjType@TGEvent@@UAEHXZ @game/TGEvent
+	virtual int		GetObjType( void ) { return CT_TGEVENT; }
+	// Derived classes inline it into their own.
+	// FUNCTION: STBC 0x006d5cf0 ?IsTypeOf@TGEvent@@UAE_NH@Z @game/TGEvent
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TGEVENT ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006d5d10 ?GetClassNameA@TGEvent@@UAEPADXZ @game/TGEvent
+	virtual char *	GetClassName( void ) { return "TGEvent"; }
+	// FUNCTION: STBC 0x006d5d20 ?GetSwigTypeName@TGEvent@@UAEPADXZ @game/TGEvent
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGEvent"; }
+	// FUNCTION: STBC 0x006d5d30 ?GetPythonClassName@TGEvent@@UAEPADXZ @game/TGEvent
+	virtual char *	GetPythonClassName( void ) { return "TGEventPtr"; }
 
 	virtual bool	Copy( TGEvent *event );
 	virtual bool	WriteToNetStream( TGStream *stream );	// invented name
@@ -128,7 +139,7 @@ protected:
 	friend class	TGEventHandlerObject;
 	friend class	TGEventHandlerTable;
 	friend class	TGEventQueue;
-	friend class	TGBroadcastHandlerList;
+	friend class	TGBroadcastList;
 
 	static bool		AddTGEventPtr( TGEvent *event );							// SWON's name (Tesla_pt.exe 0xD30C09: files the event in the table by ID)
 	static bool		RemoveEvent( TGEvent *event );							// invented name
@@ -149,20 +160,5 @@ protected:
 	static NiTMap<long, TGEvent *> *	eventTable;
 	static bool		keepEventTable;			// cleared at shutdown: the table is deleted once empty
 };
-
-/*
-================
-TGEvent::IsTypeOf
-
-Derived classes inline it into their own.
-================
-*/
-// FUNCTION: STBC 0x006d5cf0
-inline bool TGEvent::IsTypeOf( int type ) {
-	if ( type == CT_TGEVENT ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGEVENT_H__ */

@@ -8,9 +8,6 @@
 
 #include <windows.h>
 
-// <windows.h>'s ANSI/wide macro would rename TGObject's method.
-#undef GetClassName
-
 #include "TGCondition.h"
 #include "TGConditionHandler.h"
 #include "TGStream.h"
@@ -18,16 +15,19 @@
 #include <iostream>
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x00700f70 _$E39
-// FUNCTION: STBC 0x00700f80 _$E36
-// FUNCTION: STBC 0x00700f90 _$E38
-// FUNCTION: STBC 0x00700fa0 _$E37
-// FUNCTION: STBC 0x00700fb0 _$E45
-// FUNCTION: STBC 0x00700fc0 _$E42
-// FUNCTION: STBC 0x00700fd0 _$E44
-// FUNCTION: STBC 0x00700fe0 _$E43
-// FUNCTION: STBC 0x007014d0 _$E52
-// FUNCTION: STBC 0x007014f0 _$E51
+// FUNCTION: STBC 0x00700f70 _$E36
+// FUNCTION: STBC 0x00700f80 _$E33
+// FUNCTION: STBC 0x00700f90 _$E35
+// FUNCTION: STBC 0x00700fa0 _$E34
+// FUNCTION: STBC 0x00700fb0 _$E42
+// FUNCTION: STBC 0x00700fc0 _$E39
+// FUNCTION: STBC 0x00700fd0 _$E41
+// FUNCTION: STBC 0x00700fe0 _$E40
+// FUNCTION: STBC 0x007014d0 _$E62
+// FUNCTION: STBC 0x007014f0 _$E61
+
+// DATA: STBC 0x00896778
+const int TGCondition::INITIAL_HANDLERS = 1;
 
 /*
 ================
@@ -52,48 +52,8 @@ TGCondition::TGCondition( long id ) : TGObject( id ) {
 	status = false;
 	active = true;
 	numHandlers = 0;
-	maxHandlers = 1;
+	maxHandlers = INITIAL_HANDLERS;
 	handlers = new TGConditionHandler *[maxHandlers];
-}
-
-/*
-================
-TGCondition::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00701090
-int TGCondition::GetObjType( void ) {
-	return CT_TG_CONDITION;
-}
-
-/*
-================
-TGCondition::GetClassName
-================
-*/
-// FUNCTION: STBC 0x007010c0
-char *TGCondition::GetClassName( void ) {
-	return "TGCondition";
-}
-
-/*
-================
-TGCondition::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x007010d0
-char *TGCondition::GetSwigTypeName( void ) {
-	return "_p_TGCondition";
-}
-
-/*
-================
-TGCondition::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x007010e0
-char *TGCondition::GetPythonClassName( void ) {
-	return "TGConditionPtr";
 }
 
 /*

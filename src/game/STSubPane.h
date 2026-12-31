@@ -20,8 +20,7 @@
 	top bit of the flags, and GetSubmenu, GetSubmenuW, GetButton,
 	GetButtonW, RemoveItem and RemoveItemW call slots 82 to 87. The
 	handler names are the strings "STSubPane::KeyboardHandler" and
-	"STSubPane::HandleSelectOption". The stream functions sit in a second
-	unit (STSubPaneStream.cpp) that includes <iostream>.
+	"STSubPane::HandleSelectOption".
 
 ===============================================================================
 */
@@ -53,7 +52,7 @@ class TGObject;
 #define ET_INPUT_SELECT_OPTION	0x800492
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00533170 ??_GSTSubPane@@UAEPAXI@Z
+// FUNCTION: STBC 0x00533170 ??_GSTSubPane@@UAEPAXI@Z @game/STSubPane
 class STSubPane : public TGPane {
 public:
 					STSubPane( float vertSpacing, bool expandToFillParent );
@@ -61,20 +60,26 @@ public:
 	virtual			~STSubPane( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00532f80 ?GetObjType@STSubPane@@UAEHXZ
+	// FUNCTION: STBC 0x00532f80 ?GetObjType@STSubPane@@UAEHXZ @game/STSubPane
 	virtual int		GetObjType( void ) { return CT_ST_SUB_PANE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00532f90 ?IsTypeOf@STSubPane@@UAE_NH@Z @game/STSubPane
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_SUB_PANE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00532ff0 ?GetClassName@STSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00532ff0 ?GetClassNameA@STSubPane@@UAEPADXZ @game/STSubPane
 	virtual char *	GetClassName( void ) { return "STSubPane"; }
-	// FUNCTION: STBC 0x00533000 ?GetSwigTypeName@STSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00533000 ?GetSwigTypeName@STSubPane@@UAEPADXZ @game/STSubPane
 	virtual char *	GetSwigTypeName( void ) { return "_p_STSubPane"; }
-	// FUNCTION: STBC 0x00533010 ?GetPythonClassName@STSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00533010 ?GetPythonClassName@STSubPane@@UAEPADXZ @game/STSubPane
 	virtual char *	GetPythonClassName( void ) { return "STSubPanePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00533020 ?GetClassHandlers@STSubPane@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00533020 ?GetClassHandlers@STSubPane@@UAEPAVTGEventHandlerTable@@XZ @game/STSubPane
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -91,17 +96,17 @@ public:
 
 	// The sub-menu, the button or toggle, and the item with the name;
 	// NULL, or nothing removed, when there is none.
-	// FUNCTION: STBC 0x00533030 ?GetSubmenu@STSubPane@@UAEPAVSTMenu@@PAD@Z
+	// FUNCTION: STBC 0x00533030 ?GetSubmenu@STSubPane@@UAEPAVSTMenu@@PAD@Z @game/STSubPane
 	virtual STMenu *	GetSubmenu( char *name ) {
 		return GetSubmenuW( &TGString( name ) );
 	}
 	virtual STMenu *	GetSubmenuW( TGString *name );
-	// FUNCTION: STBC 0x005330a0 ?GetButton@STSubPane@@UAEPAVSTButton@@PAD@Z
+	// FUNCTION: STBC 0x005330a0 ?GetButton@STSubPane@@UAEPAVSTButton@@PAD@Z @game/STSubPane
 	virtual STButton *	GetButton( char *name ) {
 		return GetButtonW( &TGString( name ) );
 	}
 	virtual STButton *	GetButtonW( TGString *name );
-	// FUNCTION: STBC 0x00533110 ?RemoveItem@STSubPane@@UAEXPAD@Z
+	// FUNCTION: STBC 0x00533110 ?RemoveItem@STSubPane@@UAEXPAD@Z @game/STSubPane
 	virtual void	RemoveItem( char *name ) {
 		RemoveItemW( &TGString( name ) );
 	}
@@ -166,18 +171,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STSubPane::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00532f90
-inline bool STSubPane::IsTypeOf( int type ) {
-	if ( type == CT_ST_SUB_PANE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__STSUBPANE_H__ */

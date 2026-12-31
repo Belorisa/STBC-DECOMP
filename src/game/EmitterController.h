@@ -33,10 +33,10 @@
 #include "NiAVObject.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004cbd40 ??_GEmitterController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004cbd40 ??_GEmitterController@@UAEPAXI@Z @game/EmitterController
 class EmitterController : public EffectController {
 public:
-	// FUNCTION: STBC 0x004cbd30 ?GetRTTI@EmitterController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004cbd30 ?GetRTTI@EmitterController@@UBEPBVNiRTTI@@XZ @game/EmitterController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

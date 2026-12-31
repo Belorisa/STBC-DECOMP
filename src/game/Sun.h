@@ -59,7 +59,7 @@ public:
 	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00440b90 ?GetClassName@Sun@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00440b90 ?GetClassNameA@Sun@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Sun"; }
 	// FUNCTION: STBC 0x00440ba0 ?GetSwigTypeName@Sun@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_Sun"; }

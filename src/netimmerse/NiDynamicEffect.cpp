@@ -3,35 +3,35 @@
 #include "NiRTLib.h"
 #include <stdio.h>
 
-#include "NiDynamicEffect.h"
 #include "NiCloneExtraData.h"
+#include "NiDynamicEffect.h"
 #include "NiNode.h"
 #include "NiStream.h"
 #include "renderer/NiRender.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e28f0 _$E145
+// FUNCTION: STBC 0x007e28f0 _$E156
 // FUNCTION: STBC 0x007e2890 _$E17
 // FUNCTION: STBC 0x007e28b0 _$E15
 // FUNCTION: STBC 0x007e28c0 _$E23
 // FUNCTION: STBC 0x007e28e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e2910 _$E53
-// FUNCTION: STBC 0x007e2920 _$E57
-// FUNCTION: STBC 0x007e2930 _$E61
-// FUNCTION: STBC 0x007e2940 _$E65
-// FUNCTION: STBC 0x007e2950 _$E69
-// FUNCTION: STBC 0x007e2960 _$E91
-// FUNCTION: STBC 0x007e29a0 _$E96
-// FUNCTION: STBC 0x007e29b0 _$E101
-// FUNCTION: STBC 0x007e29c0 _$E105
-// FUNCTION: STBC 0x007e29d0 _$E112
-// FUNCTION: STBC 0x007e29e0 _$E125
-// FUNCTION: STBC 0x007e29f0 _$E132
+// FUNCTION: STBC 0x007e2910 _$E56
+// FUNCTION: STBC 0x007e2920 _$E60
+// FUNCTION: STBC 0x007e2930 _$E81
+// FUNCTION: STBC 0x007e2940 _$E85
+// FUNCTION: STBC 0x007e2950 _$E89
+// FUNCTION: STBC 0x007e2960 _$E95
+// FUNCTION: STBC 0x007e29a0 _$E100
+// FUNCTION: STBC 0x007e29b0 _$E104
+// FUNCTION: STBC 0x007e29c0 _$E108
+// FUNCTION: STBC 0x007e29d0 _$E119
+// FUNCTION: STBC 0x007e29e0 _$E133
+// FUNCTION: STBC 0x007e29f0 _$E142
 
-// FUNCTION: STBC 0x007e2070 _$E138
-// FUNCTION: STBC 0x007e2090 _$E135
+// FUNCTION: STBC 0x007e2070 _$E148
+// FUNCTION: STBC 0x007e2090 _$E145
 // DATA: STBC 0x9A16C8 ?rtti@NiDynamicEffect@@2VNiRTTI@@B
 const NiRTTI NiDynamicEffect::rtti( "NiDynamicEffect", &NiAVObject::rtti );
 

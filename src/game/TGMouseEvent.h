@@ -62,10 +62,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005c97f0 ?GetObjType@TGMouseEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_MOUSE_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005c9800 ?IsTypeOf@TGMouseEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_MOUSE_EVENT ) {
+			return true;
+		}
+		return TGIEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005c9840 ?GetClassName@TGMouseEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005c9840 ?GetClassNameA@TGMouseEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGMouseEvent"; }
 	// FUNCTION: STBC 0x005c9850 ?GetSwigTypeName@TGMouseEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMouseEvent"; }
@@ -92,18 +98,5 @@ public:
 	// constructor from a point assigns whole (retail's struct copy there).
 	NiPoint2		position;
 };
-
-/*
-================
-TGMouseEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005c9800 ?IsTypeOf@TGMouseEvent@@UAE_NH@Z @game/AppWrap
-inline bool TGMouseEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_MOUSE_EVENT ) {
-		return true;
-	}
-	return TGIEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGMOUSEEVENT_H__ */

@@ -58,7 +58,7 @@ class TGString;
 #define ET_SORT_SERVER_LIST			0x8000FB
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00504530 ??_GMultiplayerWindow@@UAEPAXI@Z
+// FUNCTION: STBC 0x00504530 ??_GMultiplayerWindow@@UAEPAXI@Z @game/MultiplayerWindow
 class MultiplayerWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -71,18 +71,29 @@ public:
 	virtual			~MultiplayerWindow( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00504480 ?GetObjType@MultiplayerWindow@@UAEHXZ @game/MultiplayerWindow
+	virtual int		GetObjType( void ) { return CT_MULTIPLAYER_WINDOW; }
+	// FUNCTION: STBC 0x00504490 ?IsTypeOf@MultiplayerWindow@@UAE_NH@Z @game/MultiplayerWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MULTIPLAYER_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005044f0 ?GetClassNameA@MultiplayerWindow@@UAEPADXZ @game/MultiplayerWindow
+	virtual char *	GetClassName( void ) { return "MultiplayerWindow"; }
+	// FUNCTION: STBC 0x00504500 ?GetSwigTypeName@MultiplayerWindow@@UAEPADXZ @game/MultiplayerWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_MultiplayerWindow"; }
+	// FUNCTION: STBC 0x00504510 ?GetPythonClassName@MultiplayerWindow@@UAEPADXZ @game/MultiplayerWindow
+	virtual char *	GetPythonClassName( void ) { return "MultiplayerWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00504520 ?GetClassHandlers@MultiplayerWindow@@UAEPAVTGEventHandlerTable@@XZ @game/MultiplayerWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotFocus( bool layout = true );

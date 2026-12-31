@@ -7,18 +7,26 @@
 #include "NiStream.h"
 
 // Two dynamic initialisers of the unit's statics.
-// FUNCTION: STBC 0x007d84c0 _$E59
-// FUNCTION: STBC 0x007d84e0 _$E56
+// FUNCTION: STBC 0x007d84c0 _$E62
+// FUNCTION: STBC 0x007d84e0 _$E59
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d8d10 _$E66
+// FUNCTION: STBC 0x007d8d10 _$E69
 // FUNCTION: STBC 0x007d8cb0 _$E17
 // FUNCTION: STBC 0x007d8cd0 _$E15
 // FUNCTION: STBC 0x007d8ce0 _$E23
 // FUNCTION: STBC 0x007d8d00 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d84b0 _$E53
+// FUNCTION: STBC 0x007d84b0 _$E56
+
+// The library's copyright and version, which nothing reads. DamageTool.exe's symbol
+// table has both names in this file's object, and Gamebryo keeps the pair at the head
+// of NiObject.cpp.
+// DATA: STBC 0x978090 _NDLCopyRight
+static char NDLCopyRight[] = "Copyright 2000 Numerical Design, Ltd.";
+// DATA: STBC 0x9780B8 _NetImmerseVersion
+static char NetImmerseVersion[] = "NiMain NetImmerse Version 3.1";
 
 // DATA: STBC 0x9A1468 ?rtti@NiObject@@2VNiRTTI@@B
 const NiRTTI NiObject::rtti( "NiObject", 0 );
@@ -27,8 +35,8 @@ const NiRTTI NiObject::rtti( "NiObject", 0 );
 unsigned int NiObject::objects;
 // DATA: STBC 0x9A147C ?defaultCopyType@NiObject@@1W4CopyType@1@A
 NiObject::CopyType NiObject::defaultCopyType;
-// DATA: STBC 0x9780D6 ?defaultAppendCharacter@NiObject@@1DA
-char NiObject::defaultAppendCharacter = '$';
+// DATA: STBC 0x9780D6 ?appendCharacter@NiObject@@1DA
+char NiObject::appendCharacter = '$';
 
 /*
 ================
@@ -56,8 +64,8 @@ NiObject::SetAppendCharacter
 ================
 */
 // FUNCTION: STBC 0x7D8520
-void NiObject::SetAppendCharacter( char appendCharacter ) {
-	defaultAppendCharacter = appendCharacter;
+void NiObject::SetAppendCharacter( char appendCharacter_ ) {
+	appendCharacter = appendCharacter_;
 }
 
 /*
@@ -67,7 +75,7 @@ NiObject::GetAppendCharacter
 */
 // FUNCTION: STBC 0x7D8530
 char NiObject::GetAppendCharacter() {
-	return defaultAppendCharacter;
+	return appendCharacter;
 }
 
 /*

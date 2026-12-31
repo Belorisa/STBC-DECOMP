@@ -20,9 +20,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004126d0 ??_GNiDitherProperty@@UAEPAXI@Z @netimmerse/NiDitherProperty
+// FUNCTION: STBC 0x004126d0 ??_GNiDitherProperty@@UAEPAXI@Z @game/SetClass
+// FUNCTION: STBC 0x4126F0 ??1NiDitherProperty@@UAE@XZ @game/SetClass
 class NiDitherProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x4126C0 ?GetRTTI@NiDitherProperty@@UBEPBVNiRTTI@@XZ @game/SetClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiDitherProperty );
+public:
+
 	/*
 	================
 	NiDitherProperty::LinkRecord
@@ -32,14 +39,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007fa800 ??_GLinkRecord@NiDitherProperty@@UAEPAXI@Z @netimmerse/NiDitherProperty
+	// FUNCTION: STBC 0x7FA820 ??1LinkRecord@NiDitherProperty@@UAE@XZ @netimmerse/NiDitherProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x4126C0 ?GetRTTI@NiDitherProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -49,18 +51,16 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x412720 ?Type@NiDitherProperty@@UAEHXZ
-	virtual int				Type() { return DITHER; }
-	static int				GetType() { return DITHER; }
+	virtual int				Type();
+	static int				GetType();
 
-							NiDitherProperty() { SetDithering( false ); }
+							NiDitherProperty();
 
-	void					SetDithering( bool dither ) { SetBit( dither, DITHER_POS ); }
-	bool					GetDithering() const { return GetBit( DITHER_POS ); }
+	void					SetDithering( bool dither );
+	bool					GetDithering() const;
 
 	// the dither property of objects without one
-	// FUNCTION: STBC 0x820D40 ?GetDefault@NiDitherProperty@@SA?AV?$NiPointer@VNiDitherProperty@@@@XZ
-	static NiPointer<NiDitherProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiDitherProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -69,11 +69,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiDitherProperty>	defaultProperty;	// name invented
+	static NiPointer<NiDitherProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiDitherProperty *dest );
-
 	// the fields of the flags
 	enum {
 		DITHER_POS			= 0
@@ -81,5 +79,61 @@ protected:
 };
 
 NiRegisterStream( NiDitherProperty );
+
+/*
+================
+NiDitherProperty::GetType
+================
+*/
+inline int NiDitherProperty::GetType() {
+	return DITHER;
+}
+
+/*
+================
+NiDitherProperty::NiDitherProperty
+================
+*/
+inline NiDitherProperty::NiDitherProperty() {
+	SetDithering( false );
+}
+
+/*
+================
+NiDitherProperty::SetDithering
+================
+*/
+inline void NiDitherProperty::SetDithering( bool dither ) {
+	SetBit( dither, DITHER_POS );
+}
+
+/*
+================
+NiDitherProperty::GetDithering
+================
+*/
+inline bool NiDitherProperty::GetDithering() const {
+	return GetBit( DITHER_POS );
+}
+
+/*
+================
+NiDitherProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820D40 ?GetDefault@NiDitherProperty@@SA?AV?$NiPointer@VNiDitherProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiDitherProperty> NiDitherProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiDitherProperty::Type
+================
+*/
+// FUNCTION: STBC 0x412720 ?Type@NiDitherProperty@@UAEHXZ @game/SetClass
+inline int NiDitherProperty::Type() {
+	return DITHER;
+}
 
 #endif /* !__NIDITHERPROPERTY_H__ */

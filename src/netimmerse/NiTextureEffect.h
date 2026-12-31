@@ -42,6 +42,12 @@
 
 class NiTextureEffect : public NiDynamicEffect {
 public:
+	// FUNCTION: STBC 0x809C90 ?GetRTTI@NiTextureEffect@@UBEPBVNiRTTI@@XZ @netimmerse/NiTextureEffect
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTextureEffect );
+public:
+
 	/*
 	================
 	NiTextureEffect::LinkRecord
@@ -58,12 +64,6 @@ public:
 		NiImage *				imageLinkID;
 	};
 
-	// FUNCTION: STBC 0x809C90 ?GetRTTI@NiTextureEffect@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
-
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
 	virtual void			LinkObject( NiStream &stream );
@@ -78,8 +78,7 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x809CD0 ?GetEffectType@NiTextureEffect@@UBE?AW4EffectType@NiDynamicEffect@@XZ
-	virtual EffectType		GetEffectType() const { return TEXTURE_EFFECT; }
+	virtual EffectType		GetEffectType() const;
 
 							NiTextureEffect();
 
@@ -110,6 +109,17 @@ public:
 	const NiPoint3 &		GetWorldProjectionTranslation() const { return worldProjectionTranslate; }
 	const NiPlane &			GetWorldClippingPlane() const { return worldPlane; }
 
+	// the setters (Gamebryo lineage names). Retail has no caller; the SDK's
+	// STBCExporter.dlu expands each of them (0x10027506 to 0x100275BC,
+	// 0x1002C6E6 to 0x1002C73D)
+	void					SetModelProjectionMatrix( const NiMatrix3 &projection );
+	void					SetModelProjectionTranslation( const NiPoint3 &translate );
+	void					SetEffectTexture( NiImage *image_ );
+	void					SetTextureFilter( NiTextureModeProperty::FilterMode mode );
+	void					SetTextureClamp( NiTextureModeProperty::ClampMode mode );
+	void					SetTextureType( TextureType type );
+	void					SetTextureCoordGen( CoordGenType mode );
+
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
@@ -121,8 +131,6 @@ public:
 	static char *			GetViewerString( const char *prefix, CoordGenType mode );
 
 protected:
-	void					CopyMembers( NiTextureEffect *dest );
-
 	// the world projection and plane from the model ones and the world
 	// transform (Gamebryo lineage name)
 	void					UpdateProjection();
@@ -148,6 +156,82 @@ protected:
 };
 
 NiRegisterStream( NiTextureEffect );
+
+/*
+================
+NiTextureEffect::GetEffectType
+================
+*/
+// FUNCTION: STBC 0x809CD0 ?GetEffectType@NiTextureEffect@@UBE?AW4EffectType@NiDynamicEffect@@XZ @netimmerse/NiTextureEffect
+inline NiDynamicEffect::EffectType NiTextureEffect::GetEffectType() const {
+	return TEXTURE_EFFECT;
+}
+
+/*
+================
+NiTextureEffect::SetModelProjectionMatrix
+================
+*/
+inline void NiTextureEffect::SetModelProjectionMatrix( const NiMatrix3 &projection ) {
+	modelProjection = projection;
+}
+
+/*
+================
+NiTextureEffect::SetModelProjectionTranslation
+================
+*/
+inline void NiTextureEffect::SetModelProjectionTranslation( const NiPoint3 &translate ) {
+	modelProjectionTranslate = translate;
+}
+
+/*
+================
+NiTextureEffect::SetEffectTexture
+================
+*/
+inline void NiTextureEffect::SetEffectTexture( NiImage *image_ ) {
+	image = image_;
+}
+
+/*
+================
+NiTextureEffect::SetTextureFilter
+================
+*/
+inline void NiTextureEffect::SetTextureFilter( NiTextureModeProperty::FilterMode mode ) {
+	filter = mode;
+}
+
+/*
+================
+NiTextureEffect::SetTextureClamp
+================
+*/
+inline void NiTextureEffect::SetTextureClamp( NiTextureModeProperty::ClampMode mode ) {
+	clamp = mode;
+}
+
+/*
+================
+NiTextureEffect::SetTextureType
+================
+*/
+inline void NiTextureEffect::SetTextureType( TextureType type ) {
+	textureType = type;
+}
+
+/*
+================
+NiTextureEffect::SetTextureCoordGen
+
+The mode decides how the world projection is built.
+================
+*/
+inline void NiTextureEffect::SetTextureCoordGen( CoordGenType mode ) {
+	coordMode = mode;
+	UpdateProjection();
+}
 
 /*
 ================

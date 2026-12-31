@@ -59,7 +59,7 @@ enum warpSequencePiece_t {
 // 0x50-0x5C; GetDestinationSet asks the destination module for its set.
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ShipClass;
-// FUNCTION: STBC 0x004419c0 ??_GWarpSequence@@UAEPAXI@Z
+// FUNCTION: STBC 0x004419c0 ??_GWarpSequence@@UAEPAXI@Z @game/UtopiaModule
 class WarpSequence : public TGSequence {
 public:
 					WarpSequence( ShipClass *ship, char *destination_, float timeToWarp_, char *placementName_ );	// parameter names invented
@@ -68,18 +68,24 @@ public:
 	virtual			~WarpSequence( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00441940 ?GetObjType@WarpSequence@@UAEHXZ
+	// FUNCTION: STBC 0x00441940 ?GetObjType@WarpSequence@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_WARP_SEQUENCE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00441950 ?IsTypeOf@WarpSequence@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WARP_SEQUENCE ) {
+			return true;
+		}
+		return TGSequence::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00441990 ?GetClassName@WarpSequence@@UAEPADXZ
+	// FUNCTION: STBC 0x00441990 ?GetClassNameA@WarpSequence@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "WarpSequence"; }
-	// FUNCTION: STBC 0x004419a0 ?GetSwigTypeName@WarpSequence@@UAEPADXZ
+	// FUNCTION: STBC 0x004419a0 ?GetSwigTypeName@WarpSequence@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_WarpSequence"; }
-	// FUNCTION: STBC 0x004419b0 ?GetPythonClassName@WarpSequence@@UAEPADXZ
+	// FUNCTION: STBC 0x004419b0 ?GetPythonClassName@WarpSequence@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "WarpSequencePtr"; }
 
 	// TGAction
@@ -144,18 +150,5 @@ public:
 	static WarpSequence *	Create( ShipClass *, char *, float, char * );	// retail 0x4D6350: the SWIG wrapper WarpSequence_Create calls it
 	static ShipClass *	GetShip( WarpSequence *sequence ) { return ShipClass::GetObjectByID( NULL, sequence->shipID ); }	// the SWIG wrapper WarpSequence_GetShip expands it
 };
-
-/*
-================
-WarpSequence::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441950
-inline bool WarpSequence::IsTypeOf( int type ) {
-	if ( type == CT_WARP_SEQUENCE ) {
-		return true;
-	}
-	return TGSequence::IsTypeOf( type );
-}
 
 #endif /* !__WARPSEQUENCE_H__ */

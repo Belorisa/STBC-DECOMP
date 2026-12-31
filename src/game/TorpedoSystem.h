@@ -49,18 +49,29 @@ public:
 	virtual			~TorpedoSystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0057b090 ?GetObjType@TorpedoSystem@@UAEHXZ @game/TorpedoSystem
+	virtual int		GetObjType( void ) { return CT_TORPEDO_SYSTEM; }
+	// FUNCTION: STBC 0x0057b0a0 ?IsTypeOf@TorpedoSystem@@UAE_NH@Z @game/TorpedoSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORPEDO_SYSTEM ) {
+			return true;
+		}
+		return WeaponSystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0057b100 ?GetClassNameA@TorpedoSystem@@UAEPADXZ @game/TorpedoSystem
+	virtual char *	GetClassName( void ) { return "TorpedoSystem"; }
+	// FUNCTION: STBC 0x0057b110 ?GetSwigTypeName@TorpedoSystem@@UAEPADXZ @game/TorpedoSystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_TorpedoSystem"; }
+	// FUNCTION: STBC 0x0057b120 ?GetPythonClassName@TorpedoSystem@@UAEPADXZ @game/TorpedoSystem
+	virtual char *	GetPythonClassName( void ) { return "TorpedoSystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0057b130 ?GetClassHandlers@TorpedoSystem@@UAEPAVTGEventHandlerTable@@XZ @game/TorpedoSystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -111,18 +122,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TorpedoSystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0057b0a0
-inline bool TorpedoSystem::IsTypeOf( int type ) {
-	if ( type == CT_TORPEDO_SYSTEM ) {
-		return true;
-	}
-	return WeaponSystem::IsTypeOf( type );
-}
 
 #endif /* !__TORPEDOSYSTEM_H__ */

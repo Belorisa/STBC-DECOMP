@@ -22,15 +22,14 @@
 
 #include "PoweredSubsystemProperty.h"
 #include "TGString.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type WeaponSystemProperty::Cast (0x69AF60) checks.
 #define CT_WEAPON_SYSTEM_PROPERTY		0x812F
 
-// FUNCTION: STBC 0x0069b1e0 ??_GWeaponSystemProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x0069b1e0 ??_GWeaponSystemProperty@@UAEPAXI@Z @game/WeaponSystemProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class WeaponSystemProperty : public PoweredSubsystemProperty {
 public:
@@ -38,20 +37,47 @@ public:
 	virtual			~WeaponSystemProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0069b060 ?GetObjType@WeaponSystemProperty@@UAEHXZ
+	// FUNCTION: STBC 0x0069b060 ?GetObjType@WeaponSystemProperty@@UAEHXZ @game/WeaponSystemProperty
 	virtual int		GetObjType( void ) { return CT_WEAPON_SYSTEM_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0069b070 ?IsTypeOf@WeaponSystemProperty@@UAE_NH@Z @game/WeaponSystemProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WEAPON_SYSTEM_PROPERTY ) {
+			return true;
+		}
+		return PoweredSubsystemProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0069b0b0 ?GetClassName@WeaponSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069b0b0 ?GetClassNameA@WeaponSystemProperty@@UAEPADXZ @game/WeaponSystemProperty
 	virtual char *	GetClassName( void ) { return "WeaponSystemProperty"; }
-	// FUNCTION: STBC 0x0069b0c0 ?GetSwigTypeName@WeaponSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069b0c0 ?GetSwigTypeName@WeaponSystemProperty@@UAEPADXZ @game/WeaponSystemProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_WeaponSystemProperty"; }
-	// FUNCTION: STBC 0x0069b0d0 ?GetPythonClassName@WeaponSystemProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0069b0d0 ?GetPythonClassName@WeaponSystemProperty@@UAEPADXZ @game/WeaponSystemProperty
 	virtual char *	GetPythonClassName( void ) { return "WeaponSystemPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.WeaponSystemProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x0069b0e0 ?WriteScript@WeaponSystemProperty@@UAEXPAVTGStream@@@Z @game/WeaponSystemProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.WeaponSystemProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -90,22 +116,9 @@ protected:
 WeaponSystemProperty::GetFiringChainString
 ================
 */
-// FUNCTION: STBC 0x005b4ec0
+// FUNCTION: STBC 0x005b4ec0 @game/ShipClassSetup
 inline TGString WeaponSystemProperty::GetFiringChainString( void ) {
 	return firingChainString;
-}
-
-/*
-================
-WeaponSystemProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0069b070
-inline bool WeaponSystemProperty::IsTypeOf( int type ) {
-	if ( type == CT_WEAPON_SYSTEM_PROPERTY ) {
-		return true;
-	}
-	return PoweredSubsystemProperty::IsTypeOf( type );
 }
 
 #endif /* !__WEAPONSYSTEMPROPERTY_H__ */

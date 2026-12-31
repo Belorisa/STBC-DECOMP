@@ -34,10 +34,10 @@ The record CreateFromStream hands the stream (vtable 0x88C5B0): the link ID of
 the voxel data, which LinkObject resolves. The class name is invented.
 ================
 */
-// FUNCTION: STBC 0x004ac550 ??_GNiBinaryVoxelExtraDataLoadRecord@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ac550 ??_GNiBinaryVoxelExtraDataLoadRecord@@UAEPAXI@Z @game/NiBinaryVoxelData
 class NiBinaryVoxelExtraDataLoadRecord : public NiExtraData::LinkRecord {
 public:
-	// FUNCTION: STBC 0x004ac570 ??1NiBinaryVoxelExtraDataLoadRecord@@UAE@XZ
+	// FUNCTION: STBC 0x004ac570 ??1NiBinaryVoxelExtraDataLoadRecord@@UAE@XZ @game/NiBinaryVoxelData
 	virtual				~NiBinaryVoxelExtraDataLoadRecord() { voxelDataLinkID = 0; }
 
 	unsigned int		voxelDataLinkID;
@@ -47,7 +47,7 @@ public:
 // FUNCTION: STBC 0x004512c0 ??1NiBinaryVoxelExtraData@@UAE@XZ @game/LODModel
 class NiBinaryVoxelExtraData : public NiExtraData {
 public:
-	// FUNCTION: STBC 0x451290 ?GetRTTI@NiBinaryVoxelExtraData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x451290 ?GetRTTI@NiBinaryVoxelExtraData@@UBEPBVNiRTTI@@XZ @game/LODModel
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
@@ -64,7 +64,7 @@ public:
 
 	NiBinaryVoxelData *		GetVoxelData() const { return voxelData; }
 	// the voxel data's corners (name and both levels invented, from
-	// MetaVolumePolygonizer::SetVoxelData: the block is read once for the two
+	// MetaVolumePolygonizer::SetClippingVolume: the block is read once for the two
 	// corners, 0x4BF495, and only a copy two levels down leaves both corners'
 	// operator= out of line)
 	void					GetBounds( NiPoint3 &min, NiPoint3 &max ) const { voxelData->GetBounds( min, max ); }

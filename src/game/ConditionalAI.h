@@ -36,12 +36,14 @@
 #include "TGConditionHandler.h"
 #include "NiTList.h"
 #include "NiTStringMap.h"
+#include "PyEmbed.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00478b40 ??_GConditionalAI@@UAEPAXI@Z
-// FUNCTION: STBC 0x0047acf0 ?Serialize@ConditionalAI@@WCI@AE_NPAVTGStream@@@Z
-// FUNCTION: STBC 0x0047ad00 ?FixUpPointers@ConditionalAI@@WCI@AE_NXZ
-// FUNCTION: STBC 0x0047ad10 ?PostFixUp@ConditionalAI@@WCI@AEXXZ
+// FUNCTION: STBC 0x00478b40 ??_GConditionalAI@@UAEPAXI@Z @game/ConditionalAI
+// FUNCTION: STBC 0x0047acf0 ?Serialize@ConditionalAI@@WCI@AE_NPAVTGStream@@@Z @game/ConditionalAI
+// FUNCTION: STBC 0x0047ad00 ?FixUpPointers@ConditionalAI@@WCI@AE_NXZ @game/ConditionalAI
+// FUNCTION: STBC 0x0047ad10 ?PostFixUp@ConditionalAI@@WCI@AEXXZ @game/ConditionalAI
+// FUNCTION: STBC 0x0047ad20 ??_EConditionalAI@@WCI@AEPAXI@Z @game/ConditionalAI
 class ConditionalAI : public ArtificialIntelligence, public TGConditionHandler {
 public:
 					ConditionalAI( PhysicsObjectClass *object, char *name_ );
@@ -66,12 +68,15 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	CreatePythonInstance( void );
+	// FUNCTION: STBC 0x00478b10 ?CreatePythonInstance@ConditionalAI@@UAEPAU_object@@XZ @game/ConditionalAI
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "ConditionalAI" ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x00478b20 ?GetAIType@ConditionalAI@@UAEHXZ @game/ConditionalAI
+	virtual int		GetAIType( void ) { return AI_TYPE_CONDITIONAL; }
+	// FUNCTION: STBC 0x00478b30 ?IsAIType@ConditionalAI@@UAE_NH@Z @game/ConditionalAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_CONDITIONAL ? true : false; }
 
 	// TGConditionHandler
 	virtual void	ConditionChanged( TGCondition *condition );
@@ -90,7 +95,7 @@ public:
 	// The create function of the type, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper ConditionalAI_Create calls it).
-	// FUNCTION: STBC 0x00605640 ?Create@ConditionalAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z
+	// FUNCTION: STBC 0x00605640 ?Create@ConditionalAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z @game/AppWrap
 	static ConditionalAI *	Create( PhysicsObjectClass *object, char *name ) { return new ConditionalAI( object, name ); }
 
 protected:

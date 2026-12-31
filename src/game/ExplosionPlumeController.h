@@ -29,7 +29,7 @@
 class NiPick;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004cf250 ??_GExplosionPlumeController@@UAEPAXI@Z
+// FUNCTION: STBC 0x004cf250 ??_GExplosionPlumeController@@UAEPAXI@Z @game/ExplosionPlumeController
 class ExplosionPlumeController : public AnimTSParticleController {
 public:
 	virtual					~ExplosionPlumeController();

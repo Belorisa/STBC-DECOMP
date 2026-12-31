@@ -15,7 +15,8 @@
                                                             # similarity, and whose side each sibling takes where
                                                             # retail's and ours' call sets disagree
     python tools/sibling.py syms [ADDR ...] [--all]         # DamageTool's decorated names of retail's functions
-                                                            # against ours: name, parameter, const, return type
+                                                            # against ours: name, parameter, const, return type;
+                                                            # overload sets compared whole
     python tools/sibling.py objects [--unit RE] [--min N] [--json F]  # DamageTool's original objects (COFF @comp.id runs)
                                                             # against our units, `_$E` numbers, file-local statics
 
@@ -639,12 +640,7 @@ class Pairing:
                 self.renames[theirs] = cls
 
     def renamed(self, q):
-        """A sibling's qualified name with its classes renamed as ours (the longest renamed scope wins)."""
-        for k in range(len(q) - 1, 0, -1):
-            cls = self.renames.get("::".join(q[:k]))
-            if cls is not None:
-                return tuple(cls.split("::")) + q[k:]
-        return q
+        return renamed(q, self.renames)
 
     def by_names(self):
         """Pair the unpaired functions both builds give one qualified name (`Class::Method`, the sibling's classes
@@ -909,28 +905,40 @@ def imports_by_name(img):
     return {v: k for k, v in img.imports().items()}
 
 
-def coff_symbols(img):
-    """{address: [decorated names]} from an image's COFF symbol table (DamageTool's linker kept one): its functions
-    and its `??_7` vtables. The linker folded identical bodies, so an address can carry several names. The values
-    in this table are relative to the image base."""
+def coff_records(img):
+    """The records of an image's COFF symbol table (DamageTool's linker kept one), in table order: (name, address,
+    section, type, storage class, the section length its auxiliary record gives). The values in this table are
+    relative to the image base, not to their section."""
     p = struct.unpack_from("<I", img.data, 0x3C)[0]
     psym, nsym = struct.unpack_from("<II", img.data, p + 12)
-    out = defaultdict(list)
-    if not psym:
-        return out
     strtab = psym + 18 * nsym
     i = 0
-    while i < nsym:
-        raw, val, sec, typ, _, naux = struct.unpack_from("<8sIhHBB", img.data, psym + 18 * i)
+    while psym and i < nsym:
+        raw, val, sec, typ, sc, naux = struct.unpack_from("<8sIhHBB", img.data, psym + 18 * i)
         if raw[:4] == b"\0\0\0\0":
             off = strtab + struct.unpack_from("<I", raw, 4)[0]
             name = img.data[off:img.data.index(b"\0", off)].decode("latin-1")
         else:
             name = raw.rstrip(b"\0").decode("latin-1")
-        if sec > 0 and (typ == 0x20 or name.startswith("??_7")):
-            out[img.base + val].append(name)
+        length = struct.unpack_from("<I", img.data, psym + 18 * (i + 1))[0] if naux else 0
+        yield name, img.base + val, sec, typ, sc, length
         i += 1 + naux
+
+
+def coff_symbols(img):
+    """{address: [decorated names]} of an image's functions and `??_7` vtables. The linker folded identical bodies,
+    so an address can carry several names."""
+    out = defaultdict(list)
+    for name, addr, sec, typ, _, _ in coff_records(img):
+        if sec > 0 and (typ == 0x20 or name.startswith("??_7")):
+            out[addr].append(name)
     return out
+
+
+def coff_data(img):
+    """{decorated name: address} of an image's C++ data: static members, globals, function-local statics."""
+    return {name: addr for name, addr, sec, typ, _, _ in coff_records(img)
+            if sec > 0 and typ == 0 and re.match(r"\?(?!\?)", name)}
 
 
 # DamageTool's classes that retail's code (and so our source) knows under another name: {DamageTool's qualified
@@ -942,6 +950,17 @@ CLASS_RENAMES = {
     "BinaryVoxel::Dim3": "NiBinaryVoxelData::Dim3",
     "BinaryVoxel::Inside": "NiBinaryVoxelData::Inside",
 }
+
+
+def renamed(q, renames):
+    """A sibling's qualified name with its classes renamed as ours (the longest renamed scope wins)."""
+    for k in range(len(q) - 1, 0, -1):
+        cls = renames.get("::".join(q[:k]))
+        if cls is not None:
+            return tuple(cls.split("::")) + q[k:]
+    return q
+
+
 PLACEHOLDER_MEMBER = re.compile(r"^(?:Unknown[0-9A-F]{6}|VirtualSlot\d+)$")
 SPECIAL_NAMES = {"0": "{ctor}", "1": "{dtor}", "_G": "{scalar deleting}", "_E": "{vector deleting}"}
 
@@ -1174,6 +1193,7 @@ class View:
         self.imports = {int(d, 16): int(a, 16) for d, a in data["imports"].items()}
         self.ratios = {int(a, 16): r for a, r in data.get("ratios", {}).items()}
         self.symbols = {int(a, 16): n for a, n in data.get("symbols", {}).items()}
+        self.renames = dict(data.get("renames", {}), **CLASS_RENAMES)
         if rows is None:
             rep = decomp.load_report()
             rows = rep["functions"]
@@ -1753,9 +1773,15 @@ def split_params(text):
     return [] if out == ["void"] else out
 
 
-def signature(decorated):
-    """{access, kind, ret, cc, name, params, const} of a decorated function name, or None."""
+def signature(decorated, renames=None):
+    """{access, kind, ret, cc, name, params, const} of a decorated function name, or None; `renames` spells the
+    sibling's renamed classes as ours."""
     text = undecorate(decorated)
+    for theirs in sorted(renames or (), key=len, reverse=True) if text else ():
+        ours = renames[theirs]
+        text = re.sub(r"(?<![\w:])%s(?!\w)" % re.escape(theirs), ours, text)
+        text = re.sub(r"\b%s::%s\(" % (re.escape(ours), re.escape(theirs.split("::")[-1])),
+                      "%s::%s(" % (ours, ours.split("::")[-1]), text)   # the constructor's own name
     m = SIGNATURE.match(text) if text else None
     if m is None:
         return None
@@ -1766,12 +1792,12 @@ def signature(decorated):
     return g
 
 
-def compare_signatures(ours, theirs):
+def compare_signatures(ours, theirs, renames=None):
     """[what differs] between our decorated name and the sibling's: name, return, parameter N, const, virtual or
     static, access, calling convention."""
     if ours == theirs:
         return []
-    a, b = signature(ours), signature(theirs)
+    a, b = signature(ours), signature(theirs, renames)
     if a is None or b is None:
         return ["name"]
     out = []
@@ -1814,34 +1840,112 @@ def best_name(ours, names):
     return names[0]
 
 
+# DamageTool's signatures that retail contradicts, each with its reason
+CONTRADICTED = decomp.ROOT / "config" / "damagetool_signatures.txt"
 PLACEHOLDER = re.compile(r"::(?:Unknown[0-9A-F]{6}|VirtualSlot\d+)(?!\w)|^Unknown[0-9A-F]{6}$")
 
 
-def syms_rows(v, sel, explicit):
-    """[(retail address, row, ours, the sibling's name, [what differs])] over the selected functions."""
-    by_name = defaultdict(list)
-    for d, names in v.symbols.items():
+def match_overloads(ours, theirs, paired, renames=None):
+    """One overload set (`Class::Method`) compared whole: {our name: (its counterpart or None, [what differs])}.
+
+    The names both sets hold are settled first. What is left pairs by likeness: the counterpart the pairing by
+    address gives (`paired`: our name -> the names at its counterpart's address), then the fewest differences. None:
+    every form of the sibling's belongs to another of ours, so this one is an overload it lacks."""
+    out = {n: (n, []) for n in ours if n in theirs}
+    left = [n for n in ours if n not in out]
+    free = [n for n in theirs if n not in out]
+    scored = []
+    for o in left:
+        for t in free:
+            what = compare_signatures(o, t, renames)
+            count = [len((signature(n) or {}).get("params", ())) for n in (o, t)]
+            scored.append((bool(what), t not in paired.get(o, ()), abs(count[0] - count[1]), len(what), o, t, what))
+    taken = set()
+    for *_, o, t, what in sorted(scored):
+        if o not in out and t not in taken:
+            out[o] = (t, what)
+            taken.add(t)
+    for o in left:
+        out.setdefault(o, (None, []))
+    return out
+
+
+def overload_sets(v):
+    """{our name: (its counterpart or None, [what differs])} of every annotated function whose qualified name
+    (`Class::Method`) the sibling has too, its classes renamed as ours: see match_overloads."""
+    ours, theirs, paired = defaultdict(set), defaultdict(set), defaultdict(set)
+    for a, r in v.rows.items():
+        q = None if r.get("static") else qualified(r.get("symbol"))
+        if q is not None:
+            ours[q].add(r["symbol"])
+            if a in v.pairs:
+                paired[r["symbol"]].update(v.symbols.get(v.pairs[a][0], ()))
+    for names in v.symbols.values():
         for n in names:
-            by_name[n].append(d)
+            q = qualified(n)
+            if q is not None:
+                theirs[renamed(q, v.renames)].add(n)
+    out = {}
+    for q in set(ours) & set(theirs):
+        out.update(match_overloads(sorted(ours[q]), sorted(theirs[q]), paired, v.renames))
+    return out
+
+
+def syms_rows(v, sel, explicit):
+    """[(retail address, row, ours, the sibling's name, [what differs])] over the selected functions. A function is
+    compared with its own overload set (overload_sets); one whose name the sibling lacks, with the names at the
+    address it pairs with."""
+    everywhere = {n for names in v.symbols.values() for n in names}
+    sets = overload_sets(v)
     rows = []
     for a in sel:
         r = v.rows.get(a, {})
         ours = r.get("symbol")
         pair = v.pairs.get(a)
-        names = v.symbols.get(pair[0]) if pair else None
-        if not names:
-            if ours and ours in by_name:
-                rows.append((a, r, ours, None, ["named only: %s defines it at 0x%X, unpaired" % (
-                    v.build, by_name[ours][0])]))
-            elif explicit:
-                rows.append((a, r, ours, None, ["no named %s counterpart" % v.build]))
-            continue
-        theirs = best_name(ours, names)
-        what = compare_signatures(ours, theirs) if ours else ["no symbol of ours"]
-        if what and what[0] == "name" and PLACEHOLDER.search(r.get("name", "")):
-            what[0] = "placeholder name"
-        rows.append((a, r, ours, theirs, what))
+        names = [n for n in (v.symbols.get(pair[0], ()) if pair else ()) if not n.startswith("_$E")]
+        if ours in everywhere and (not names or ours in names):
+            rows.append((a, r, ours, ours, []))
+        elif ours in sets and ours not in everywhere:
+            theirs, what = sets[ours]
+            rows.append((a, r, ours, theirs, what))
+        elif names:
+            theirs = best_name(ours, names)
+            what = compare_signatures(ours, theirs, v.renames) if ours else ["no symbol of ours"]
+            if what and what[0] == "name" and PLACEHOLDER.search(r.get("name", "")):
+                what[0] = "placeholder name"
+            rows.append((a, r, ours, theirs, what))
+        elif explicit:
+            rows.append((a, r, ours, None, ["no named %s counterpart" % v.build]))
     return rows
+
+
+def read_contradicted(text):
+    """{retail address: (our decorated name, the retail address that shows it, reason)} of
+    config/damagetool_signatures.txt."""
+    out = {}
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            addr, ours, shown, reason = line.split(None, 3)
+            out[int(addr, 16)] = (ours, int(shown, 16), reason)
+    return out
+
+
+def split_contradicted(rows, listed):
+    """The rows that differ as (open, contradicted by retail, [notes on lines that no longer hold]). A line holds for
+    the signature it was written for: with another of ours the difference is open again."""
+    left, settled, notes = [], [], []
+    for x in rows:
+        a, r, ours, _, what = x
+        line = listed.get(a)
+        if line and line[0] == ours and what:
+            settled.append(x)
+            continue
+        if line:
+            notes.append("0x%X %s: %s" % (a, r.get("name"), "ours is DamageTool's now, take its line out" if not what
+                         else "our signature is not the one its line was written for"))
+        if what:
+            left.append(x)
+    return left, settled, notes
 
 
 def difference_kind(what):
@@ -1855,17 +1959,16 @@ def difference_kind(what):
         return "parameter count"
     if what.startswith("placeholder name"):
         return "placeholder name"
-    if what.startswith("named only"):
-        return "named but unpaired"
     if what.startswith("no "):
         return "no name"
     return first
 
 
-def report_syms(v, addrs=None, show_all=False, top=200, out=sys.stdout):
-    """Retail functions paired with a named function of the sibling (DamageTool): its decorated name against ours,
-    and what differs (ours / the sibling's). Default: the open ones; --all: every annotated one; the ones that
-    differ are printed, all of them for the addresses given."""
+def report_syms(v, addrs=None, show_all=False, top=200, out=sys.stdout, listed=None):
+    """Retail functions against the sibling's (DamageTool's) decorated names: ours and what differs (ours / the
+    sibling's). Default: the open functions; --all: every annotated one; the ones that differ are printed, all of
+    them for the addresses given. The differences retail contradicts (`listed`, else
+    config/damagetool_signatures.txt) come last, a line each with the reason; every other one is open."""
     if not v.symbols:
         print("%s has no symbol table" % v.build, file=out)
         return 1
@@ -1873,9 +1976,12 @@ def report_syms(v, addrs=None, show_all=False, top=200, out=sys.stdout):
         sel = [int(x, 16) for x in addrs]
     else:
         sel = sorted(a for a in v.rows if not v.rows[a].get("static") and (show_all or v.is_open(a)))
+    if listed is None:
+        listed = read_contradicted(CONTRADICTED.read_text(encoding="utf-8")) if CONTRADICTED.exists() else {}
     rows = syms_rows(v, sel, bool(addrs))
-    kinds = Counter(difference_kind(w) for *_, what in rows for w in what)
-    shown = [x for x in rows if x[4] or addrs]
+    left, settled, notes = split_contradicted(rows, listed)
+    kinds = Counter(difference_kind(w) for *_, what in left for w in what)
+    shown = rows if addrs else left
     for a, r, ours, theirs, what in shown[:top]:
         print("0x%X %s  %s %.1f (%s)" % (a, r.get("name"), v.status(a) or "", r.get("score", 0), r.get("unit")),
               file=out)
@@ -1884,13 +1990,22 @@ def report_syms(v, addrs=None, show_all=False, top=200, out=sys.stdout):
         if theirs:
             print("    %-11s %s%s" % (v.build + ":", undecorate(theirs) or theirs,
                                       "" if theirs == ours else "  [%s]" % theirs), file=out)
-        print("    %s" % ("; ".join(what) if what else "same name"), file=out)
+        print("    %s" % ("; ".join(what) if what else "same signature" if theirs else
+                          "an overload %s lacks" % v.build), file=out)
     if len(shown) > top:
         print("  ... %d more (--top N)" % (len(shown) - top), file=out)
-    print("%d %s functions with a named %s counterpart, %d the same, %d differ: %s" % (
-        len(rows), "selected" if addrs else "annotated" if show_all else "open", v.build,
-        sum(1 for x in rows if not x[4]), sum(1 for x in rows if x[4]),
-        ", ".join("%s %d" % kv for kv in kinds.most_common()) or "none"), file=out)
+    if settled:
+        print("contradicted by retail (%s):" % CONTRADICTED.name, file=out)
+    for a, r, *_ in settled:
+        print("    0x%X %s  0x%X %s" % (a, r.get("name"), listed[a][1], listed[a][2]), file=out)
+    for note in notes:
+        print("%s: %s" % (CONTRADICTED.name, note), file=out)
+    extra = sum(1 for x in rows if x[3] is None and not x[4])
+    print("%d %s functions with a named %s counterpart, %d the same, %d overloads it lacks, %d contradicted by retail, "
+          "%d open: %s" % (
+              len(rows), "selected" if addrs else "annotated" if show_all else "open", v.build,
+              sum(1 for x in rows if x[3] is not None and not x[4]), extra, len(settled), len(left),
+              ", ".join("%s %d" % kv for kv in kinds.most_common()) or "none"), file=out)
     return 0
 
 
@@ -1900,33 +2015,19 @@ def coff_objects(img):
     object's `.text` records (storage class 3) are its code sections, one per COMDAT function or one for the
     object's whole code; `static` are its file-local functions (storage class 3, type 0x20), `E` its `_$E` static
     initialisers. Addresses are image addresses."""
-    p = struct.unpack_from("<I", img.data, 0x3C)[0]
-    psym, nsym = struct.unpack_from("<II", img.data, p + 12)
     objs = []
-    if not psym:
-        return objs
-    strtab = psym + 18 * nsym
     cur = None
-    i = 0
-    while i < nsym:
-        raw, val, sec, typ, sc, naux = struct.unpack_from("<8sIhHBB", img.data, psym + 18 * i)
-        if raw[:4] == b"\0\0\0\0":
-            off = strtab + struct.unpack_from("<I", raw, 4)[0]
-            name = img.data[off:img.data.index(b"\0", off)].decode("latin-1")
-        else:
-            name = raw.rstrip(b"\0").decode("latin-1")
+    for name, addr, sec, typ, sc, length in coff_records(img):
         if name == "@comp.id":
             cur = {"text": [], "E": [], "static": []}
             objs.append(cur)
         elif cur is not None and sc == 3 and sec > 0:
             if name == ".text":
-                length = struct.unpack_from("<I", img.data, psym + 18 * (i + 1))[0] if naux else 0
-                cur["text"].append((img.base + val, length))
+                cur["text"].append((addr, length))
             elif name.startswith("_$E"):
                 cur["E"].append(name)
             elif typ == 0x20:
-                cur["static"].append((name, img.base + val))
-        i += 1 + naux
+                cur["static"].append((name, addr))
     return objs
 
 

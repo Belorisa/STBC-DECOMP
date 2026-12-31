@@ -90,7 +90,7 @@ protected:
 // FUNCTION: STBC 0x4579C0 ??_GTGOverlayController@@UAEPAXI@Z @game/TGOverlayController
 class TGOverlayController : public NiObject {
 public:
-	// FUNCTION: STBC 0x458890 ?GetRTTI@TGOverlayController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x458890 ?GetRTTI@TGOverlayController@@UBEPBVNiRTTI@@XZ @game/TGOverlayController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 							TGOverlayController();

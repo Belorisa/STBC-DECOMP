@@ -9,7 +9,8 @@
 	method TGString.GetCString; after a load it clears the map of the
 	loaded objects' saved addresses; at the end it releases the table of
 	the objects by ID. The class name is SWON's (Tesla_pt.exe 0xD49FC0,
-	"TGObjectModule::Initialize() done."); the instance's name is invented.
+	"TGObjectModule::Initialize() done."); the instance's, g_k and the
+	class's name, fits retail's .bss order.
 
 	Evidence: the one instance at 0x99A4E8 is built by 0x6EF5C0 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x89621C) and
@@ -28,11 +29,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006ef5b0 ??1TGObjectModule@@QAE@XZ
+// FUNCTION: STBC 0x006ef5b0 ??1TGObjectModule@@QAE@XZ @game/TGObjectModule
 class TGObjectModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006ef5c0 ??0TGObjectModule@@QAE@XZ
-					TGObjectModule( void ) : TGModule( 0x80000000 ) {}
+					TGObjectModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

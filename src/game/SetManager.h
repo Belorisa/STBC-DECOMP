@@ -27,7 +27,7 @@
 
 class TGStream;
 
-// FUNCTION: STBC 0x00417e50 ??_GSetManager@@UAEPAXI@Z
+// FUNCTION: STBC 0x00417e50 ??_GSetManager@@UAEPAXI@Z @game/SetManager
 class SetManager {
 public:
 					SetManager( void );

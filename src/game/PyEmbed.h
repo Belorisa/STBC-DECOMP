@@ -58,7 +58,7 @@ public:
 PyEmbedLock::~PyEmbedLock
 ================
 */
-// FUNCTION: STBC 0x006f7c50
+// FUNCTION: STBC 0x006f7c50 @game/PyEmbed
 inline PyEmbedLock::~PyEmbedLock( void ) {
 	Py_AdjustSecureLevel( 0 );
 }

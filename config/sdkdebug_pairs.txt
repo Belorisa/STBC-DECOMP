@@ -156,8 +156,8 @@
 0x86EE60 0x555F20  # NiMemStream::Read: search 100% masked, 100% with frame slots, next 55%, in our unit's file
 0x86EF40 0x556084  # NiMemStream::Str: search 100% masked, 100% with frame slots, next 84%, in our unit's file
 0x86EF50 0x55609C  # NiMemStream::Freeze: search 100% masked, 100% with frame slots, next 88%, in our unit's file
-0x79C060 0x486043  # NiMorphKey::~NiMorphKey: search 100% masked, 100% with frame slots, next 76%
-0x79C100 0x48613F  # NiMorphKey::SetValues: search 100% masked, 100% with frame slots, next 88%
+0x79C060 0x486043  # NiBaryMorphKey::~NiBaryMorphKey: search 100% masked, 100% with frame slots, next 76%
+0x79C100 0x48613F  # NiBaryMorphKey::SetValues: search 100% masked, 100% with frame slots, next 88%
 0x802810 0x445A48  # NiMultiTextureProperty::Map::LoadBinary: search 100% masked, 93% with frame slots, next 82%, in our unit's file
 0x7E37C0 0x41C6AE  # NiNode::NiNode: search 100% masked, 100% with frame slots, next 87%, in our unit's file
 0x7E3880 0x41C72A  # NiNode::~NiNode: search 100% masked, 100% with frame slots, next 76%, in our unit's file
@@ -383,7 +383,7 @@
 0x83A650 0x4DA180  # Unknown83A650: cmp at /Od, body identical, fill aside
 0x7BF510 0x4C5B0C  # NiBox::operator==: cmp at /Od, one float comparison sense (!= against !==)
 0x86EB00 0x5552E9  # NiFilename::GetFullPath: cmp at /Od, one call cleanup differs, same callees
-0x79E0A0 0x48888D  # NiKeyType6FloatKey::Copy: cmp at /Od, one named local more in the debug copy
+0x79E0A0 0x48888D  # NiCubicMorphKey::Copy: cmp at /Od, one named local more in the debug copy
 0x803280 0x4462FE  # NiMultiTextureProperty::Map::IsEqual: cmp at /Od, one branch sense
 0x828500 0x469BF7  # NiOBBNode::ComputeOBB: cmp at /Od, statements alike, ours calls accessors the debug copy writes in place
 0x823760 0x45DD13  # NiOBBRoot::Transform: cmp at /Od, one branch sense
@@ -525,7 +525,7 @@
 0x79BB20 0x48595E  # NiTCBFloatKey::FillDerivedValues: cmp at /Od 100.0%
 0x79BA80 0x48586A  # NiTCBFloatKey::CalculateDVals: cmp at /Od 100.0%
 0x791230 0x47B2CD  # NiRotKey::FillDerivedValues: cmp at /Od 100.0%
-0x79C090 0x486097  # NiMorphKey::Equal: cmp at /Od 100.0%
+0x79C090 0x486097  # NiBaryMorphKey::Equal: cmp at /Od 100.0%
 0x816740 0x556E93  # NiQuaternion::Exp: cmp at /Od 100.0%
 0x816650 0x556D50  # NiQuaternion::NiQuaternion: cmp at /Od 100%, called by Slerp's copy 0x5564BB to return its first quaternion
 0x7AA1B0 0x498482  # NiMorphData::SetAndAdjustRelativeTargets: cmp at /Od 100.0%
@@ -720,8 +720,8 @@
 0x86ED70 0x555DD0  # NiMemStream::NiMemStream: /Od body byte-identical (od.json), one copy
 0x7A84F0 0x495BAC  # NiMorphController::NiMorphController: /Od body byte-identical (od.json), one copy
 0x7A8530 0x495C59  # NiMorphController::~NiMorphController: /Od body byte-identical (od.json), one copy
-0x79C020 0x485FFC  # NiMorphKey::NiMorphKey: /Od body byte-identical (od.json), one copy
-0x79C470 0x4867BB  # NiMorphKey::Create: /Od body byte-identical (od.json), one copy
+0x79C020 0x485FFC  # NiBaryMorphKey::NiBaryMorphKey: /Od body byte-identical (od.json), one copy
+0x79C470 0x4867BB  # NiBaryMorphKey::Create: /Od body byte-identical (od.json), one copy
 0x7AAE60 0x49923C  # NiMorpherController::NiMorpherController: /Od body byte-identical (od.json), one copy
 0x7AAF70 0x499328  # NiMorpherController::ReplaceTargets: /Od body byte-identical (od.json), one copy
 0x7AB030 0x4993E2  # NiMorpherController::ResetTimeExtrema: /Od body byte-identical (od.json), one copy
@@ -1010,12 +1010,12 @@
 0x79B980 0x4856CC  # NiTCBFloatKey::Equal: read with cmp, /Od 84% alike, 100% with registers masked; its place among its neighbours
 0x7AF9C0 0x49EC07  # NiParticleSystemController::AddParticle: read with cmp, /Od 100% alike; NiPSysController.cpp
 0x812D80 0x457E5D  # NiFastATan2: read with cmp, /Od 100% alike; its place among its neighbours
-0x79C4F0 0x4868A9  # NiMorphKey::Save: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp
-0x79C4B0 0x486838  # NiMorphKey::LoadBinary: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
-0x79C120 0x48616C  # NiMorphKey::Copy: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
-0x79C220 0x486318  # NiMorphKey::FillDerivedValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
-0x79C400 0x486714  # NiMorphKey::InterpolateValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
-0x79E0F0 0x48894C  # NiKeyType6FloatKey::InterpolateValues: read with cmp, /Od 64% alike, 90% with registers masked; NiCubicMorphKey.cpp, its asserts
+0x79C4F0 0x4868A9  # NiBaryMorphKey::Save: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp
+0x79C4B0 0x486838  # NiBaryMorphKey::LoadBinary: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C120 0x48616C  # NiBaryMorphKey::Copy: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C220 0x486318  # NiBaryMorphKey::FillDerivedValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C400 0x486714  # NiBaryMorphKey::InterpolateValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79E0F0 0x48894C  # NiCubicMorphKey::InterpolateValues: read with cmp, /Od 64% alike, 90% with registers masked; NiCubicMorphKey.cpp, its asserts
 0x818B00 0x41B6F2  # NiStream::SetImagePalette: read with cmp, /Od 100% alike; NiStream.cpp
 0x818CB0 0x41B8AE  # NiStream::DebugLoadSuccessful: read with cmp, /Od 100% alike; NiStream.cpp
 0x7A3510 0x48F7A7  # NiKeyframeManager::Remove: read with cmp, /Od 100% alike; NiKeyframeManager.cpp
@@ -1081,10 +1081,10 @@
 0x78D250 0x4709F5  # NiListener::CreateFromStream: read with cmp, /Od 100% alike; NiA3dListener.cpp, its asserts
 0x7904C0 0x4769A2  # NiSource::CreateFromStream: read with cmp, /Od 97% alike; NiA3dSource.cpp
 0x7D7B70 0x5317D0  # D3DTextureManager::NextFrame: read with cmp, /Od 85% alike, 100% with registers masked; D3DTextureManager.cpp
-0x79BE00 0x485DEC  # NiKeyType4FloatKey::FillDerivedValues: assert( false ), NiMorphKey.cpp line 22, in the class's order
-0x79BE50 0x485E39  # NiKeyType4FloatKey::Interpolate: assert( false ), NiMorphKey.cpp line 41, in the class's order
-0x79BE60 0x485E5E  # NiKeyType4FloatKey::Create: assert( false ), NiMorphKey.cpp line 52, in the class's order
-0x79C3F0 0x4866EC  # NiMorphKey::Interpolate: assert( false ), before InterpolateValues 0x486714 as in retail
+0x79BE00 0x485DEC  # NiMorphKey::FillDerivedValues: assert( false ), NiMorphKey.cpp line 22, in the class's order
+0x79BE50 0x485E39  # NiMorphKey::Interpolate: assert( false ), NiMorphKey.cpp line 41, in the class's order
+0x79BE60 0x485E5E  # NiMorphKey::Create: assert( false ), NiMorphKey.cpp line 52, in the class's order
+0x79C3F0 0x4866EC  # NiBaryMorphKey::Interpolate: assert( false ), before InterpolateValues 0x486714 as in retail
 0x79D680 0x487D18  # NiColorKey::Create: assert( false ), after Equal 0x487CD1 as in retail
 0x7911C0 0x47B251  # NiRotKey::Interpolate: assert( false ), then the unit quaternion
 0x78D0F0 0x470884  # NiListener::GetListenerPosition: read with cmp; three component addresses, ZERO without a listener

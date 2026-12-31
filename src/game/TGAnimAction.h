@@ -45,12 +45,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd320 ?GetObjType@TGAnimAction@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_ANIM_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd330 ?IsTypeOf@TGAnimAction@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_ANIM_ACTION ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd370 ?GetClassName@TGAnimAction@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd370 ?GetClassNameA@TGAnimAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGAnimAction"; }
 	// FUNCTION: STBC 0x006fd380 ?GetSwigTypeName@TGAnimAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGAnimAction"; }
@@ -87,18 +93,5 @@ protected:
 public:
 	static TGAnimAction *	Create( TGAnimNode *node, char *animation, int exclusive, int looping, int useDefault, int blend ) { return new TGAnimAction( node, animation, exclusive, looping, useDefault, blend ); }	// the SWIG wrapper TGAnimAction_Create expands it
 };
-
-/*
-================
-TGAnimAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd330 ?IsTypeOf@TGAnimAction@@UAE_NH@Z @game/TGActionModule
-inline bool TGAnimAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_ANIM_ACTION ) {
-		return true;
-	}
-	return TGTimedAction::IsTypeOf( type );
-}
 
 #endif /* !__TGANIMACTION_H__ */

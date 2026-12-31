@@ -6,25 +6,25 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f9380 _$E124
+// FUNCTION: STBC 0x007f9380 _$E128
 // FUNCTION: STBC 0x007f9320 _$E17
 // FUNCTION: STBC 0x007f9340 _$E15
 // FUNCTION: STBC 0x007f9350 _$E23
 // FUNCTION: STBC 0x007f9370 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f93a0 _$E53
-// FUNCTION: STBC 0x007f93b0 _$E57
-// FUNCTION: STBC 0x007f93c0 _$E61
-// FUNCTION: STBC 0x007f93d0 _$E65
-// FUNCTION: STBC 0x007f93e0 _$E69
-// FUNCTION: STBC 0x007f93f0 _$E91
-// FUNCTION: STBC 0x007f9410 _$E100
-// FUNCTION: STBC 0x007f9460 _$E104
-// FUNCTION: STBC 0x007f9400 _$E96
+// FUNCTION: STBC 0x007f93a0 _$E72
+// FUNCTION: STBC 0x007f93b0 _$E76
+// FUNCTION: STBC 0x007f93c0 _$E80
+// FUNCTION: STBC 0x007f93d0 _$E84
+// FUNCTION: STBC 0x007f93e0 _$E88
+// FUNCTION: STBC 0x007f93f0 _$E94
+// FUNCTION: STBC 0x007f9410 _$E103
+// FUNCTION: STBC 0x007f9460 _$E107
+// FUNCTION: STBC 0x007f9400 _$E99
 
-// FUNCTION: STBC 0x007f8cc0 _$E117
-// FUNCTION: STBC 0x007f8ce0 _$E114
+// FUNCTION: STBC 0x007f8cc0 _$E120
+// FUNCTION: STBC 0x007f8ce0 _$E117
 // DATA: STBC 0x9A1E98 ?rtti@NiCollisionSwitch@@2VNiRTTI@@B
 const NiRTTI NiCollisionSwitch::rtti( "NiCollisionSwitch", &NiNode::rtti );
 
@@ -44,7 +44,7 @@ NiNode's test while propagating, else no collision.
 ================
 */
 // FUNCTION: STBC 0x7F8E50
-bool NiCollisionSwitch::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiCollisionSwitch::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	if ( GetPropagate() ) {
 		return NiNode::TestCollision( deltaTime, record0, record1 );
 	}
@@ -59,7 +59,7 @@ NiNode's test while propagating, else none.
 ================
 */
 // FUNCTION: STBC 0x7F8E80
-int NiCollisionSwitch::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+int NiCollisionSwitch::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
 	if ( GetPropagate() ) {
 		return NiNode::FindCollisions( deltaTime, record0, record1 );
 	}

@@ -82,11 +82,11 @@ inline TriShapeParticlesData::~TriShapeParticlesData() {
 	delete [] particleNormals;
 }
 
-// FUNCTION: STBC 0x004fb510 ??_GTriShapeParticles@@UAEPAXI@Z
-// FUNCTION: STBC 0x004fb530 ??1TriShapeParticles@@UAE@XZ
+// FUNCTION: STBC 0x004fb510 ??_GTriShapeParticles@@UAEPAXI@Z @game/TriShapeParticles
+// FUNCTION: STBC 0x004fb530 ??1TriShapeParticles@@UAE@XZ @game/TriShapeParticles
 class TriShapeParticles : public NiTriShape {
 public:
-	// FUNCTION: STBC 0x004fb500 ?GetRTTI@TriShapeParticles@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004fb500 ?GetRTTI@TriShapeParticles@@UBEPBVNiRTTI@@XZ @game/TriShapeParticles
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning

@@ -25,24 +25,35 @@ class ViewScreenObject;
 #define CT_BRIDGE_SET		0x80D2
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00665da0 ??_GBridgeSet@@UAEPAXI@Z
+// FUNCTION: STBC 0x00665da0 ??_GBridgeSet@@UAEPAXI@Z @game/BridgeSet
 class BridgeSet : public SetClass {
 public:
 	virtual			~BridgeSet( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00665d00 ?GetObjType@BridgeSet@@UAEHXZ @game/BridgeSet
+	virtual int		GetObjType( void ) { return CT_BRIDGE_SET; }
+	// FUNCTION: STBC 0x00665d10 ?IsTypeOf@BridgeSet@@UAE_NH@Z @game/BridgeSet
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BRIDGE_SET ) {
+			return true;
+		}
+		return SetClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00665d60 ?GetClassNameA@BridgeSet@@UAEPADXZ @game/BridgeSet
+	virtual char *	GetClassName( void ) { return "BridgeSet"; }
+	// FUNCTION: STBC 0x00665d70 ?GetSwigTypeName@BridgeSet@@UAEPADXZ @game/BridgeSet
+	virtual char *	GetSwigTypeName( void ) { return "_p_BridgeSet"; }
+	// FUNCTION: STBC 0x00665d80 ?GetPythonClassName@BridgeSet@@UAEPADXZ @game/BridgeSet
+	virtual char *	GetPythonClassName( void ) { return "BridgeSetPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00665d90 ?GetClassHandlers@BridgeSet@@UAEPAVTGEventHandlerTable@@XZ @game/BridgeSet
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// SetClass
 	virtual void	RenderActiveCamera( void );		// renders the set through its active camera, the view screen's way

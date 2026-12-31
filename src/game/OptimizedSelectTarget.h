@@ -36,7 +36,10 @@
 #define __OPTIMIZEDSELECTTARGET_H__
 
 #include "PreprocessingAI.h"
+#include "PyEmbed.h"
 #include "TGEventHandlerObject.h"
+#include "TGEventHandlerTable.h"
+#include "TGEventManager.h"
 #include "TGModule.h"
 #include "NiTArray.h"
 #include "NiTList.h"
@@ -45,7 +48,7 @@
 class ArtificialIntelligence;
 class ObjectClass;
 class ObjectGroup;
-class OptimizedSelectTarget;
+class OSTEventHandler;
 class TGEvent;
 class WeaponHitEvent;
 
@@ -54,90 +57,6 @@ class WeaponHitEvent;
 
 // GetObjType's value for an OSTEventHandler (the SWIG constant).
 #define CT_OST_EVENT_HANDLER		0x803A
-
-/*
-================
-OSTEventHandler
-
-Hands the events of an OptimizedSelectTarget to it.
-================
-*/
-// FUNCTION: STBC 0x00488760 ??_GOSTEventHandler@@UAEPAXI@Z @game/OptimizedSelectTarget
-// FUNCTION: STBC 0x00488790 ??1OSTEventHandler@@UAE@XZ @game/OptimizedSelectTarget
-class OSTEventHandler : public TGEventHandlerObject {
-public:
-					// FUNCTION: STBC 0x00488650 ??0OSTEventHandler@@QAE@J@Z @game/OptimizedSelectTarget
-					OSTEventHandler( long id = 0 ) : TGEventHandlerObject( id ) {}
-					OSTEventHandler( OptimizedSelectTarget *ai_ ) { ai = ai_; }
-
-	// TGObject
-	// FUNCTION: STBC 0x00488670 ?GetObjType@OSTEventHandler@@UAEHXZ @game/OptimizedSelectTarget
-	virtual int		GetObjType( void ) { return CT_OST_EVENT_HANDLER; }
-	virtual bool	IsTypeOf( int type );
-	virtual bool	Serialize( TGStream *stream );
-	virtual bool	UnSerialize( TGStream *stream );
-	virtual bool	FixUpPointers( void );
-	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x004886c0 ?GetClassName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
-	virtual char *	GetClassName( void ) { return "OSTEventHandler"; }
-	// FUNCTION: STBC 0x004886d0 ?GetSwigTypeName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
-	virtual char *	GetSwigTypeName( void ) { return "_p_OSTEventHandler"; }
-	// FUNCTION: STBC 0x004886e0 ?GetPythonClassName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
-	virtual char *	GetPythonClassName( void ) { return "OSTEventHandlerPtr"; }
-
-	// TGEventHandlerObject
-	// FUNCTION: STBC 0x004886f0 ?GetClassHandlers@OSTEventHandler@@UAEPAVTGEventHandlerTable@@XZ @game/OptimizedSelectTarget
-	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
-
-	// The handler methods.
-	void			TargetListChanged( TGEvent *event );
-	void			TargetEnteredSet( TGEvent *event );
-	void			OurShipEnteredSet( TGEvent *event );
-	void			TargetGone( TGEvent *event );
-	void			ObjectDecloaked( TGEvent *event );
-	void			DamageEvent( TGEvent *event );
-
-	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
-
-protected:
-	// The AI it works for; its ID between a load and the fix-up.
-	OptimizedSelectTarget *		ai;			// 0x14
-
-	static TGEventHandlerTable	classHandlers;		// invented name
-};
-
-/*
-================
-OSTEventHandler::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00488680 ?IsTypeOf@OSTEventHandler@@UAE_NH@Z @game/OptimizedSelectTarget
-inline bool OSTEventHandler::IsTypeOf( int type ) {
-	if ( type == CT_OST_EVENT_HANDLER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
-OSTEventHandlerModule
-
-Files OSTEventHandler at startup. The name is invented.
-================
-*/
-// FUNCTION: STBC 0x004887d0 ??1OSTEventHandlerModule@@QAE@XZ @game/OptimizedSelectTarget
-class OSTEventHandlerModule : public TGModule {
-public:
-					// FUNCTION: STBC 0x00488450 ??0OSTEventHandlerModule@@QAE@XZ @game/OptimizedSelectTarget
-					OSTEventHandlerModule( void ) : TGModule( 0x20000000 ) {}
-
-	// TGModule
-	virtual void	Initialize( void );		// the startup
-	virtual void	Terminate( void );
-
-	static TGObject *	CreateOSTEventHandler( long id );
-};
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class OptimizedSelectTarget : public PreprocessingAI {
@@ -148,15 +67,27 @@ public:
 	virtual					~OptimizedSelectTarget( void );
 
 	// ArtificialIntelligence
-	virtual PyObject *		CreatePythonInstance( void );
+	// PreprocessingAI's, declared here as retail's copy stands. The optimized
+	// version has no script instance: it hands out a new shadow instance of
+	// itself.
+	// FUNCTION: STBC 0x00488d30 ?GetPreprocessingInstance@OptimizedSelectTarget@@UAEPAU_object@@XZ @game/OptimizedSelectTarget
+	virtual PyObject *		GetPreprocessingInstance( void ) { return CreatePythonInstance(); }
+	// FUNCTION: STBC 0x00488d40 ?CreatePythonInstance@OptimizedSelectTarget@@UAEPAU_object@@XZ @game/OptimizedSelectTarget
+	virtual PyObject *		CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "OptimizedSelectTarget" ); }
 	virtual bool			Serialize( TGStream *stream );
 	virtual bool			FixUpPointers( void );
 	virtual void			PostFixUp( void );
-	virtual int				GetAIType( void );
-	virtual bool			IsAIType( int type );
+	// FUNCTION: STBC 0x00488d50 ?GetAIType@OptimizedSelectTarget@@UAEHXZ @game/OptimizedSelectTarget
+	virtual int				GetAIType( void ) { return AI_TYPE_OPTIMIZED_SELECT_TARGET; }
+	// FUNCTION: STBC 0x00488d60 ?IsAIType@OptimizedSelectTarget@@UAE_NH@Z @game/OptimizedSelectTarget
+	virtual bool			IsAIType( int type ) {
+		if ( type == AI_TYPE_OPTIMIZED_SELECT_TARGET ) {
+			return true;
+		}
+		return PreprocessingAI::IsAIType( type );
+	}
 
 	// PreprocessingAI
-	virtual PyObject *		GetPreprocessingInstance( void );
 	virtual int				CallPreprocessingMethod( double time );
 
 	// Adds an AI tree whose SetTarget functions are called too.
@@ -216,6 +147,105 @@ protected:
 	char *					replacementSetTargetFunction;	// 0xC8 a new[] copy, or NULL
 	NiTMap<long, float>		damageReceived;				// 0xCC the script's dDamageReceived: by attacker ID, the hull fraction it took
 	OSTEventHandler *		eventHandler;				// 0xDC owned
+};
+
+/*
+================
+OSTEventHandler
+
+Hands the events of an OptimizedSelectTarget to it.
+================
+*/
+// FUNCTION: STBC 0x00488760 ??_GOSTEventHandler@@UAEPAXI@Z @game/OptimizedSelectTarget
+// FUNCTION: STBC 0x00488790 ??1OSTEventHandler@@UAE@XZ @game/OptimizedSelectTarget
+class OSTEventHandler : public TGEventHandlerObject {
+public:
+	// The class owns its creator, not the module (name invented): retail keeps the copy
+	// ahead of the constructor, and no form with a creator of the module gives that order.
+	// FUNCTION: STBC 0x00488620 ?CreateOSTEventHandler@OSTEventHandler@@SAPAVTGObject@@J@Z @game/OptimizedSelectTarget
+	static TGObject *	CreateOSTEventHandler( long id ) { return new OSTEventHandler( id ); }
+
+					// FUNCTION: STBC 0x00488650 ??0OSTEventHandler@@QAE@J@Z @game/OptimizedSelectTarget
+					OSTEventHandler( long id = 0 ) : TGEventHandlerObject( id ) {}
+					OSTEventHandler( OptimizedSelectTarget *ai_ ) { ai = ai_; }
+
+	// TGObject
+	// FUNCTION: STBC 0x00488670 ?GetObjType@OSTEventHandler@@UAEHXZ @game/OptimizedSelectTarget
+	virtual int		GetObjType( void ) { return CT_OST_EVENT_HANDLER; }
+	// FUNCTION: STBC 0x00488680 ?IsTypeOf@OSTEventHandler@@UAE_NH@Z @game/OptimizedSelectTarget
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OST_EVENT_HANDLER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	virtual bool	FixUpPointers( void );
+	virtual void	PostFixUp( void );
+	// FUNCTION: STBC 0x004886c0 ?GetClassNameA@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
+	virtual char *	GetClassName( void ) { return "OSTEventHandler"; }
+	// FUNCTION: STBC 0x004886d0 ?GetSwigTypeName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
+	virtual char *	GetSwigTypeName( void ) { return "_p_OSTEventHandler"; }
+	// FUNCTION: STBC 0x004886e0 ?GetPythonClassName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
+	virtual char *	GetPythonClassName( void ) { return "OSTEventHandlerPtr"; }
+
+	// TGEventHandlerObject
+	// FUNCTION: STBC 0x004886f0 ?GetClassHandlers@OSTEventHandler@@UAEPAVTGEventHandlerTable@@XZ @game/OptimizedSelectTarget
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
+
+	// The handler methods.
+	// FUNCTION: STBC 0x00488700 ?TargetListChanged@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			TargetListChanged( TGEvent *event ) { ai->ForceTargetUpdate(); }
+	// FUNCTION: STBC 0x00488710 ?TargetEnteredSet@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			TargetEnteredSet( TGEvent *event ) { ai->ForceTargetUpdate(); }
+	// FUNCTION: STBC 0x00488720 ?OurShipEnteredSet@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			OurShipEnteredSet( TGEvent *event ) { ai->ForceTargetUpdate(); }
+	// FUNCTION: STBC 0x00488730 ?TargetGone@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			TargetGone( TGEvent *event ) { ai->ForceTargetUpdate(); }
+	// FUNCTION: STBC 0x00488740 ?ObjectDecloaked@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			ObjectDecloaked( TGEvent *event ) { ai->ObjectDecloaked( event ); }
+	// FUNCTION: STBC 0x00488750 ?DamageEvent@OSTEventHandler@@QAEXPAVTGEvent@@@Z @game/OptimizedSelectTarget
+	void			DamageEvent( TGEvent *event ) { ai->DamageEvent( (WeaponHitEvent *)event ); }
+
+	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
+
+protected:
+	// The AI it works for; its ID between a load and the fix-up.
+	OptimizedSelectTarget *		ai;			// 0x14
+
+	static TGEventHandlerTable	classHandlers;		// invented name
+};
+
+/*
+================
+OSTEventHandlerModule
+
+Files OSTEventHandler at startup. The name is invented.
+================
+*/
+// FUNCTION: STBC 0x004887d0 ??1OSTEventHandlerModule@@QAE@XZ @game/OptimizedSelectTarget
+class OSTEventHandlerModule : public TGModule {
+public:
+					// FUNCTION: STBC 0x00488450 ??0OSTEventHandlerModule@@QAE@XZ @game/OptimizedSelectTarget
+					OSTEventHandlerModule( void ) : TGModule( 0x20000000 ) {}
+
+	// TGModule
+	// FUNCTION: STBC 0x00488470 ?Initialize@OSTEventHandlerModule@@UAEXXZ @game/OptimizedSelectTarget
+	virtual void	Initialize( void ) {
+		TGObject::RegisterCreator( CT_OST_EVENT_HANDLER, OSTEventHandler::CreateOSTEventHandler );
+		OSTEventHandler::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
+		TGEventHandlerObject::classTables.Add( OSTEventHandler::GetClassTable() );
+
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetListChanged, "OSTEventHandler::TargetListChanged" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetEnteredSet, "OSTEventHandler::TargetEnteredSet" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::ObjectDecloaked, "OSTEventHandler::ObjectDecloaked" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::OurShipEnteredSet, "OSTEventHandler::OurShipEnteredSet" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::DamageEvent, "OSTEventHandler::DamageEvent" );
+		g_kEventManager.RegisterHandlerMethod( (TGHandlerMethod)&OSTEventHandler::TargetGone, "OSTEventHandler::TargetGone" );
+	}
+	// FUNCTION: STBC 0x004887a0 ?Terminate@OSTEventHandlerModule@@UAEXXZ @game/OptimizedSelectTarget
+	virtual void	Terminate( void ) {}
 };
 
 #endif /* !__OPTIMIZEDSELECTTARGET_H__ */

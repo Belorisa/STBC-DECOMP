@@ -53,12 +53,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd510 ?GetObjType@TGSoundAction@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_SOUND_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd520 ?IsTypeOf@TGSoundAction@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_SOUND_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd550 ?GetClassName@TGSoundAction@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd550 ?GetClassNameA@TGSoundAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGSoundAction"; }
 	// FUNCTION: STBC 0x006fd560 ?GetSwigTypeName@TGSoundAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGSoundAction"; }
@@ -74,6 +80,8 @@ public:
 
 	void			SetPriority( float priority_ ) { usePriority = true; priority = priority_; }
 	void			SetNode( NiNode *node_ ) { node = node_; }
+	// Sets or clears TGSAF_VOICE (name invented, after the flag).
+	void			SetVoice( bool voice );
 
 protected:
 	char *			sound;					// 0x20 a copy of the sound's name
@@ -90,18 +98,5 @@ protected:
 public:
 	static TGSoundAction *	Create( char *sound, int flags, char *region, float volume ) { return new TGSoundAction( sound, flags, region, volume ); }	// the SWIG wrapper TGSoundAction_Create expands it
 };
-
-/*
-================
-TGSoundAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd520 @game/TGActionModule
-inline bool TGSoundAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_SOUND_ACTION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 #endif /* !__TGSOUNDACTION_H__ */

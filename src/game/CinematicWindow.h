@@ -39,8 +39,8 @@ class TGStream;
 #define CINEMATICWINDOW_INTERACTIVE	0x80000000
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x004fd800 ??_GCinematicWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x004fd830 ??1CinematicWindow@@UAE@XZ
+// FUNCTION: STBC 0x004fd800 ??_GCinematicWindow@@UAEPAXI@Z @game/CinematicWindow
+// FUNCTION: STBC 0x004fd830 ??1CinematicWindow@@UAE@XZ @game/CinematicWindow
 class CinematicWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -56,16 +56,27 @@ public:
 	static CinematicWindow *	Cast( TGObject *object ) { return (CinematicWindow *)object; }
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004fd750 ?GetObjType@CinematicWindow@@UAEHXZ @game/CinematicWindow
+	virtual int		GetObjType( void ) { return CT_CINEMATIC_WINDOW; }
+	// FUNCTION: STBC 0x004fd760 ?IsTypeOf@CinematicWindow@@UAE_NH@Z @game/CinematicWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CINEMATIC_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004fd7c0 ?GetClassNameA@CinematicWindow@@UAEPADXZ @game/CinematicWindow
+	virtual char *	GetClassName( void ) { return "CinematicWindow"; }
+	// FUNCTION: STBC 0x004fd7d0 ?GetSwigTypeName@CinematicWindow@@UAEPADXZ @game/CinematicWindow
+	virtual char *	GetSwigTypeName( void ) { return "_p_CinematicWindow"; }
+	// FUNCTION: STBC 0x004fd7e0 ?GetPythonClassName@CinematicWindow@@UAEPADXZ @game/CinematicWindow
+	virtual char *	GetPythonClassName( void ) { return "CinematicWindowPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004fd7f0 ?GetClassHandlers@CinematicWindow@@UAEPAVTGEventHandlerTable@@XZ @game/CinematicWindow
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	GotFocus( bool layout = true );

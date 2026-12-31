@@ -36,6 +36,7 @@
 #include "Python.h"
 #include "NiTList.h"
 #include "NiTStringMap.h"
+#include "PyEmbed.h"
 
 class PhysicsObjectClass;
 class ShipClass;
@@ -84,34 +85,50 @@ public:
 	// failure.
 					ArtificialIntelligence( TGStream *stream, bool *ok );
 	virtual			~ArtificialIntelligence( void );
-	virtual bool	IsInterruptable( void );	// returns the flag at 0x23
-	virtual void	Reset( void );
+	// FUNCTION: STBC 0x004706c0 ?IsInterruptable@ArtificialIntelligence@@UAE_NXZ @game/ArtificialIntelligence
+	virtual bool	IsInterruptable( void ) { return interruptable; }
+	// The defaults of the virtuals a derived AI overrides.
+	// FUNCTION: STBC 0x004706d0 ?Reset@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	Reset( void ) {}
 	// Adds the AIs of the tree under this one (this one included), and of
 	// them the ones that have the focus.
-	virtual void	GetAllAIsInTree( NiTList<ArtificialIntelligence *> &ais );
-	virtual void	GetFocusAIs( NiTList<ArtificialIntelligence *> &ais );
+	// FUNCTION: STBC 0x004706e0 ?GetAllAIsInTree@ArtificialIntelligence@@UAEXAAV?$NiTList@PAVArtificialIntelligence@@@@@Z @game/ArtificialIntelligence
+	virtual void	GetAllAIsInTree( NiTList<ArtificialIntelligence *> &ais ) {}
+	// FUNCTION: STBC 0x004706f0 ?GetFocusAIs@ArtificialIntelligence@@UAEXAAV?$NiTList@PAVArtificialIntelligence@@@@@Z @game/ArtificialIntelligence
+	virtual void	GetFocusAIs( NiTList<ArtificialIntelligence *> &ais ) {}
 	// The script functions the AI's Python side calls by name; the AI holds
 	// a reference to each.
 	virtual void	RegisterExternalFunction( char *functionName, PyObject *function );
 	virtual void	UnregisterExternalFunction( char *functionName, PyObject *function );
 	virtual bool	CallExternalFunction( char *functionName, PyObject *arguments );
-	virtual void	SetActive( void );			// sets the flag at 0x20
-	virtual void	SetInactive( void );		// clears the flag at 0x20
-	virtual void	GotFocus( void );			// sets the flag at 0x21
-	virtual void	LostFocus( void );			// clears the flag at 0x21
-	virtual int		Update( double time );		// an updateStatus_t; the time is passed on to the script (invented name)
-	virtual ArtificialIntelligence *	GetOptimizedVersion( void );	// the AI the manager files (this one, here; PreprocessingAI's optimized version; name invented)
-	virtual bool	IsDormant( void );
-	virtual PyObject *	CreatePythonInstance( void );	// a new Python shadow instance of the AI (invented name)
+	// FUNCTION: STBC 0x00470700 ?SetActive@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	SetActive( void ) { active = true; }
+	// FUNCTION: STBC 0x00470710 ?SetInactive@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	SetInactive( void ) { active = false; }
+	// FUNCTION: STBC 0x00470720 ?GotFocus@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	GotFocus( void ) { focus = true; }
+	// FUNCTION: STBC 0x00470730 ?LostFocus@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	LostFocus( void ) { focus = false; }
+	// FUNCTION: STBC 0x00470740 ?Update@ArtificialIntelligence@@UAEHN@Z @game/ArtificialIntelligence
+	virtual int		Update( double time ) { return US_INVALID; }		// an updateStatus_t; the time is passed on to the script (invented name)
+	// FUNCTION: STBC 0x00470750 ?GetOptimizedVersion@ArtificialIntelligence@@UAEPAV1@XZ @game/ArtificialIntelligence
+	virtual ArtificialIntelligence *	GetOptimizedVersion( void ) { return this; }		// the AI the manager files (this one, here; PreprocessingAI's optimized version; name invented)
+	// FUNCTION: STBC 0x00470760 ?IsDormant@ArtificialIntelligence@@UAE_NXZ @game/ArtificialIntelligence
+	virtual bool	IsDormant( void ) { return false; }
+	// FUNCTION: STBC 0x00470770 ?CreatePythonInstance@ArtificialIntelligence@@UAEPAU_object@@XZ @game/ArtificialIntelligence
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "ArtificialIntelligence" ); }		// a new Python shadow instance of the AI (invented name)
 	// Writes the AI's state; the type comes first (GetAIType).
 	virtual bool	Serialize( TGStream *stream );		// invented name
 	// After a load (TGObject's names: ConditionalAI's overrides fill these
 	// slots and TGConditionHandler's alike, through the thunks 0x47AD00 and
 	// 0x47AD10).
-	virtual bool	FixUpPointers( void );
-	virtual void	PostFixUp( void );
+	// FUNCTION: STBC 0x00470780 ?FixUpPointers@ArtificialIntelligence@@UAE_NXZ @game/ArtificialIntelligence
+	virtual bool	FixUpPointers( void ) { return true; }
+	// FUNCTION: STBC 0x00470790 ?PostFixUp@ArtificialIntelligence@@UAEXXZ @game/ArtificialIntelligence
+	virtual void	PostFixUp( void ) {}
 	virtual int		GetAIType( void ) = 0;		// an aiType_t (invented name)
-	virtual bool	IsAIType( int );	// whether the AI is of the aiType_t, as each override tests its own and passes the rest on (invented name)
+	// FUNCTION: STBC 0x004707a0 ?IsAIType@ArtificialIntelligence@@UAE_NH@Z @game/ArtificialIntelligence
+	virtual bool	IsAIType( int ) { return false; }		// whether the AI is of the aiType_t, as each override tests its own and passes the rest on (invented name)
 
 	PhysicsObjectClass *	GetObject( void );
 	ShipClass *	GetShip( void );

@@ -38,6 +38,7 @@
 #define __OPTIMIZEDFIRESCRIPT_H__
 
 #include "PreprocessingAI.h"
+#include "PyEmbed.h"
 #include "NiTList.h"
 #include "NiTMap.h"
 #include "TGModule.h"
@@ -78,6 +79,9 @@ struct FireTorpRating {
 	float				rating;					// 0x18 the damage less the power cost
 };
 
+// The Python method of the shadow class.
+PyObject *	OptimizedFireScript_GetWeapons( PyObject *self, PyObject *args );
+
 /*
 ================
 OptimizedFireScriptModule
@@ -92,8 +96,10 @@ public:
 					OptimizedFireScriptModule( void ) : TGModule( 0x20000000 ) {}
 
 	// TGModule
-	virtual void	Initialize( void );		// the startup
-	virtual void	Terminate( void );
+	// FUNCTION: STBC 0x00481c60 ?Initialize@OptimizedFireScriptModule@@UAEXXZ @game/OptimizedFireScript
+	virtual void	Initialize( void ) { PyEmbed::AddClassMethod( OptimizedFireScript_GetWeapons, "OptimizedFireScript", "GetWeapons" ); }		// the startup
+	// FUNCTION: STBC 0x00481c80 ?Terminate@OptimizedFireScriptModule@@UAEXXZ @game/OptimizedFireScript
+	virtual void	Terminate( void ) {}
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -108,15 +114,27 @@ public:
 	// "SetTarget" with a name or None is handled here.
 	virtual bool			CallExternalFunction( char *functionName, PyObject *arguments );
 	virtual void			LostFocus( void );
-	virtual PyObject *		CreatePythonInstance( void );
+	// PreprocessingAI's, declared here as retail's copy stands. The optimized
+	// version has no script instance: it hands out a new shadow instance of
+	// itself.
+	// FUNCTION: STBC 0x00482210 ?GetPreprocessingInstance@OptimizedFireScript@@UAEPAU_object@@XZ @game/OptimizedFireScript
+	virtual PyObject *		GetPreprocessingInstance( void ) { return CreatePythonInstance(); }
+	// FUNCTION: STBC 0x00482220 ?CreatePythonInstance@OptimizedFireScript@@UAEPAU_object@@XZ @game/OptimizedFireScript
+	virtual PyObject *		CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "OptimizedFireScript" ); }
 	virtual bool			Serialize( TGStream *stream );
 	virtual bool			FixUpPointers( void );
 	virtual void			PostFixUp( void );
-	virtual int				GetAIType( void );
-	virtual bool			IsAIType( int type );
+	// FUNCTION: STBC 0x00482230 ?GetAIType@OptimizedFireScript@@UAEHXZ @game/OptimizedFireScript
+	virtual int				GetAIType( void ) { return AI_TYPE_FIRE_SCRIPT; }
+	// FUNCTION: STBC 0x00482240 ?IsAIType@OptimizedFireScript@@UAE_NH@Z @game/OptimizedFireScript
+	virtual bool			IsAIType( int type ) {
+		if ( type == AI_TYPE_FIRE_SCRIPT ) {
+			return true;
+		}
+		return PreprocessingAI::IsAIType( type );
+	}
 
 	// PreprocessingAI
-	virtual PyObject *		GetPreprocessingInstance( void );
 	virtual int				CallPreprocessingMethod( double time );
 
 	void					AddWeaponSystem( WeaponSystem * );
@@ -200,8 +218,5 @@ protected:
 	int						targetSubsystemUpdateNum;	// 0xC0 iTargetSubsystemUpdateNum: the round of ratings
 	bool					targetVisible;				// 0xC4
 };
-
-// The Python method of the shadow class.
-PyObject *	OptimizedFireScript_GetWeapons( PyObject *self, PyObject *args );
 
 #endif /* !__OPTIMIZEDFIRESCRIPT_H__ */

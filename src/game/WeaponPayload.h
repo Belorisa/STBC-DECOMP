@@ -61,7 +61,7 @@ protected:
 WeaponPayload::~WeaponPayload
 ================
 */
-// FUNCTION: STBC 0x005731c0 ??_GWeaponPayload@@UAEPAXI@Z
+// FUNCTION: STBC 0x005731c0 ??_GWeaponPayload@@UAEPAXI@Z @game/PhaserBank
 // FUNCTION: STBC 0x005731b0 ??1WeaponPayload@@UAE@XZ @game/PhaserBank
 inline WeaponPayload::~WeaponPayload( void ) {
 }

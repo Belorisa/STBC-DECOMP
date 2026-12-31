@@ -154,7 +154,7 @@ struct PhonemeList {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006673f0 ??_GCharacterClass@@UAEPAXI@Z
+// FUNCTION: STBC 0x006673f0 ??_GCharacterClass@@UAEPAXI@Z @game/CharacterClass
 class CharacterClass : public ObjectClass {
 public:
 	// The state flags (IsStateSet, SetFlags, ClearFlags).
@@ -238,18 +238,29 @@ public:
 	virtual			~CharacterClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00667340 ?GetObjType@CharacterClass@@UAEHXZ @game/CharacterClass
+	virtual int		GetObjType( void ) { return CT_CHARACTER; }
+	// FUNCTION: STBC 0x00667350 ?IsTypeOf@CharacterClass@@UAE_NH@Z @game/CharacterClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CHARACTER ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006673b0 ?GetClassNameA@CharacterClass@@UAEPADXZ @game/CharacterClass
+	virtual char *	GetClassName( void ) { return "CharacterClass"; }
+	// FUNCTION: STBC 0x006673c0 ?GetSwigTypeName@CharacterClass@@UAEPADXZ @game/CharacterClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_CharacterClass"; }
+	// FUNCTION: STBC 0x006673d0 ?GetPythonClassName@CharacterClass@@UAEPADXZ @game/CharacterClass
+	virtual char *	GetPythonClassName( void ) { return "CharacterClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x006673e0 ?GetClassHandlers@CharacterClass@@UAEPAVTGEventHandlerTable@@XZ @game/CharacterClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -420,6 +431,8 @@ protected:
 	animationConflict_t	ResolveConflictWithCurrent( CharacterAnimation *added );
 	// The action a "module.function" script name makes (invented name).
 	TGAction *		CreateScriptAction( char *function );
+	// The action of the current animation; NULL without one (name invented).
+	TGAction *		GetCurrentAnimationAction( void );
 	// The sequence that speaks a line, with the turns around it (invented name).
 	TGSequence *	CreateLineSequence( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int priority,
 										int subPriority, int turnFirst );

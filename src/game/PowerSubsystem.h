@@ -38,6 +38,7 @@ class TGObject;
 #define CT_POWER_SUBSYSTEM		0x8022
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
+// FUNCTION: STBC 0x004401d0 ??_GPowerSubsystem@@UAEPAXI@Z @game/UtopiaModule
 class PowerSubsystem : public ShipSubsystem {
 public:
 					PowerSubsystem( void );
@@ -46,18 +47,29 @@ public:
 	virtual			~PowerSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00440130 ?GetObjType@PowerSubsystem@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_POWER_SUBSYSTEM; }
+	// FUNCTION: STBC 0x00440140 ?IsTypeOf@PowerSubsystem@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_POWER_SUBSYSTEM ) {
+			return true;
+		}
+		return ShipSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00440190 ?GetClassNameA@PowerSubsystem@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "PowerSubsystem"; }
+	// FUNCTION: STBC 0x004401a0 ?GetSwigTypeName@PowerSubsystem@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_PowerSubsystem"; }
+	// FUNCTION: STBC 0x004401b0 ?GetPythonClassName@PowerSubsystem@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "PowerSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004401c0 ?GetClassHandlers@PowerSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
 	virtual void	SetParentShip( ShipClass *ship );
@@ -126,68 +138,5 @@ protected:
 	static const float	POWER_UPDATE_INTERVAL;	// seconds of game time between turns of the power plant (invented name)
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PowerSubsystem::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00440130
-inline int PowerSubsystem::GetObjType( void ) {
-	return CT_POWER_SUBSYSTEM;
-}
-
-/*
-================
-PowerSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00440140
-inline bool PowerSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_POWER_SUBSYSTEM ) {
-		return true;
-	}
-	return ShipSubsystem::IsTypeOf( type );
-}
-
-/*
-================
-PowerSubsystem::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00440190
-inline char *PowerSubsystem::GetClassName( void ) {
-	return "PowerSubsystem";
-}
-
-/*
-================
-PowerSubsystem::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x004401a0
-inline char *PowerSubsystem::GetSwigTypeName( void ) {
-	return "_p_PowerSubsystem";
-}
-
-/*
-================
-PowerSubsystem::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x004401b0
-inline char *PowerSubsystem::GetPythonClassName( void ) {
-	return "PowerSubsystemPtr";
-}
-
-/*
-================
-PowerSubsystem::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x004401c0
-inline TGEventHandlerTable *PowerSubsystem::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__POWERSUBSYSTEM_H__ */

@@ -26,28 +26,24 @@ entries are written.
   inlines of headers inside an automatic precompiled header (`/YX`, the compile that creates the `.pch`, which is
   what our build does) are compiled later instead, once the unit's own code has passed the inline's offset in the
   precompiled block (measured 2026-12-24; with a long block that is the end of the unit), so the callers before that
-  point keep their states; headers after the boundary behave as without a PCH. So retail's states at a site say which mode compiled its unit: a later caller
+  point keep their states; headers after the boundary behave as without a PCH.
+  Code in the headers behind `#pragma hdrstop` counts as the unit's own: it cancels code ahead of the inline in the
+  block, body for body, in bytes of code IL, line markers included; many thousand declarations ahead
+  of the inline add weight too. So retail's states at a site say which mode compiled its unit: a later caller
   that keeps a state for an inline an earlier function of the unit calls out of line (Nebula::CreateOverlay then
   MetaNebula::CreateExterior, both through SetBit and SetField) needs the deferred copies; one that drops it
   (MapWindow::ApplyMapProperties: SetBit non-throwing after CreateOrientationRings calls it, SetField still
   throwing) needs them compiled in place. No source arrangement without a PCH reaches the first kind: the first
   out-of-line caller always places the copy, every later caller sees it, and moving functions out of retail's order
   is a fakematch; a different unit boundary is a fact about retail (one unit when code, initialisers and `.bss` are
-  contiguous), not a lever. Measured with `/YX` on the unit alone: exact with it, and nothing else of the unit lost,
-  are MetaNebula::CreateExterior (Nebula), PhaserProperty's UpdateAxisLines, CreateSectionLines and UpdateSectionLines,
-  PositionOrientationProperty::UpdateAxisLines, ViewScreenNode::SetOffTexture, MetaVolumePolygonizer::CreateGridLinesNode
-  (DamagePolygonizer), PhaserGlow::PhaserGlow (PhaserGraphic) and TractorBeamGlow::TractorBeamGlow
-  (TractorBeamGraphic: both constructors differ without it only in the EH state numbers of their inlined property
-  constructors); closer with it, not exact, are AtmosphereShockWave's and AtmosphereStreaks' constructors
-  (ShieldPatchParticles) and MotionBlurPass::CreateShape (0x4EF310, SpecularPass); lost with it are
-  MapWindow::ApplyMapProperties (CreateStalkLines drops too), GameSpy::ServerListCallBack and PhaserBank::GetArcPosition. In
-  these units `comdat.py order` counts the same with and without `/YX`, because the property and NiPoint3 copies
-  retail kept come from other units, so section order can't place the boundary there; the EH states are the
-  evidence. Game units build without a PCH, and a unit takes `/YX` alone only on the proofs of docs/rulings.md
-  ("Build flags and precompiled headers": its matches and section order both improve, or its own EH states show the
-  deferred copies and it gains with nothing lost); the seven units of `auto_pch_units` were admitted that way, and
-  the rest stay PARKED with the build named as the wall. Not this wall: SpecularPass::Display (0x4EDDE0),
-  PatchInstance::BuildGeometry (0x4EA690) and the Nebula and MetaNebula drafts, which `/YX` doesn't move.
+  contiguous), not a lever. With the shared list
+  (`GameHeaders.h`) the callers of both kinds are exact: the property units' UpdateAxisLines, CreateSectionLines and
+  UpdateSectionLines, ViewScreenNode::SetOffTexture, TractorBeamGlow's constructor and TorpCameraMode::GetIdealDirection, which need
+  the deferred copies, and MapWindow::ApplyMapProperties, GameSpy::ServerListCallBack, PhaserBank::GetArcPosition and
+  PhaserGraphic::UpdateChargeUp, which need them compiled earlier and which `/YX` over the unit's whole include list had lost. PhaserGlow's constructor (0x4E60C0) came back with
+  `<windows.h>` in NiSystem.h. Left: MetaNebula::CreateExterior (0x59A2C0), whose file brings more header code of its own than retail's did *(open)*.
+  Measure such a function before trying spellings: how much code its file parses ahead of it against how much stands ahead of the
+  inline in the shared part.
 
 ### Walls that are bounded: inline budget
 
@@ -71,9 +67,9 @@ entries are written.
   header that gains an inline (NiMath.h's NiSymmetricRandom, even with an empty body) can move a neighbour's budget
   with its source unchanged (MapWindow::CreateStalkLines).
 - **Large property-building graphics constructors call every nested inline out of line** (TorpedoGraphic's from
-  midway *(open)*): read it as a missing inline level first (inline.md, "A site retail calls out of line where a
+  midway): read it as a missing inline level first (inline.md, "A site retail calls out of line where a
   top-level share would expand it"), and the unit's build second: PhaserGlow's and TractorBeamGlow's constructors,
-  the same shape, closed with `/YX` on their units (the EH-state entry above).
+  the same shape, were the build's (the EH-state entry above).
 - **`object->IsKindOf( &T::rtti )` stays out of line (0x450530) in functions with many inline NiPointer and property
   sites,** where small functions expand it (UnshareTriShapeData, AddGlowPasses).
 - **NiPoint3 operators and constructors called out of line late in large functions while later sites still expand**
@@ -152,9 +148,9 @@ entries are written.
   ours branches on the `and`'s flags, is a NULL test of the argument the source has and the original didn't
   (NiDynamicCast tests it already; MetaSurfacePolygonizer::AddPieces matched without it).
 - **How VC6 SP5 orders frame slots** (docs/c2-backend.md, "Frame layout", read from C2.DLL; `c2trace --frame` prints
-  it): the packer places locals one at a time in the order the back end created them, each joining an earlier slot
+  it): the packer places locals one at a time, smaller sizes first, then more references, ties in the order they reached their count, each joining an earlier slot
   that doesn't interfere when it can, and re-sorts a frame over 0x80 bytes by references per byte (an unstable sort:
-  equal keys can swap). Scratch compiles (/O2 /GX) show that order is the order the locals are first referenced in
+  equal keys can swap). Among equals, scratch compiles (/O2 /GX) with short lives show the order the locals are referenced in
   code (arguments are evaluated right to left, so the last argument's local comes first; a read-modify-write counts
   2 references), not the order they are declared in. Read a swapped pair as one more or one fewer reference, or
   another first use (WeaponsDisplay::UpdateWeaponTargeting: `localTarget` had 5 references in ours, 4 in retail's;
@@ -235,16 +231,17 @@ entries are written.
   The losses don't add up: of five proven header corrections (NiPropertyState.h's declarations, NiStream's statics, three helpers) every one alone
   lost two to four functions, four together lost three, all five two, and the next lanes' headers brought back Nebula::CreateOverlay, SaveBMPFile
   and OptimizedSelectTarget's constructor while AtmosphereShockWave's went. So write every correction on its evidence first, measure
-  the whole set, and take the count as it falls.
+  the whole set, and take the count as it falls. Two lanes' sets are measured together too: the second lane's losses on its own branch aren't
+  the ones on the merged tree.
 - **A shift that suits several count-decided functions is a coincidence until the exact ones agree.** MapWindow::CreateStalkLines,
-  PyEmbed::SaveModuleState and AIManager::UpdateAI are each exact with 14 to 20 more declarations at the top of their file, which looks
+  PyEmbed::SaveModuleState and AIManager::UpdateAI were each exact with 14 to 20 more declarations at the top of their file, which looks
   like one header short of the original's. It isn't: every header the three share is also read by ObjectGroup, Nebula and
   MultiplayerWindow, whose exact functions no such shift keeps. Scan the exact count-decided functions of the units that read the
   same headers (`ctxscan.py --top`) before looking for a missing header.
 - **The declaration count is not what holds the register walls:** `ctxscan` over every open register-wall function
   (392, k = 0..63, above the definition and at the top of the file) found more than one byte state in only 7, and an
-  exact state in only three, all listed in `config/declaration_sensitive.txt` (PyEmbed::SaveModuleState and
-  NiMultiTextureProperty::CreateClone, exact since a wrong include left its header, WeaponSystem_GetTargetList exact). Don't scan a register wall for a count again
+  exact state in only three (PyEmbed::SaveModuleState and WeaponSystem_GetTargetList, listed in `config/declaration_sensitive.txt`, and
+  NiMultiTextureProperty::CreateClone, which comes and goes with the engine's headers). Don't scan a register wall for a count again
   unless a header change is seen to flip it; start from `tools/c2order.py` and `c2trace --regs` instead.
 - **A unit's registrations and unrelated includes seldom move its functions:** making DamageVoxelGrid's,
   TorpedoGraphic's and TGModelManager's `_$E` registrations equal retail's run in count and order (NiPropertyState.h
@@ -253,7 +250,7 @@ entries are written.
   constructor still inlines NiProperty::SetField and SetBit where retail calls them). Don't chase a frame, register
   or inline wall through include sets unless the included declarations change something the function uses (an
   inline body, a member, a signature); the only context effect seen is the declaration count above
-  (NiMultiTextureProperty::CreateClone's reloads: exact without the include whose registration retail lacks).
+  (NiMultiTextureProperty::CreateClone's reloads, which moved with an include whose registration retail lacks).
 - **NiTListBlock's inlined constructor operand order (`items[...]` base/index) is compiler state, not source:** retail
   shows both orders for the same template, even within one loop (LensFlare, CameraMode::UnSerialize,
   OptimizedFireScript's constructor), and it flips per caller. The lineage pointer walk (Gamebryo 1.1.2 CreateFreeMem's
@@ -324,7 +321,7 @@ entries are written.
   (STToggle::GetDesiredSize; STTopLevelMenu::PlaceTitleRow closed with the member read into a named local
   `top`, a copy retail shows as its own instruction: x87.md). An x-only flip in a commutative `a + b` (retail
   `fld right; fadd left`) survives every operand-order spelling tried (PlaceByDirectionMode::GetLookAtPosition's
-  `position += fraction * movement` *(open)*) but moves with the numbering before it (x87.md, "A flip on the x
+  `position += fraction * movement`) but moves with the numbering before it (x87.md, "A flip on the x
   component alone of a vector sum is the symbol numbers modulo 8": PlacementWatchMode::Update closed that way), and
   ViewScreenNode::ProjectPoint's closed with its viewport accessor read at each use: try the operands' real spellings
   first; only the x term's order differs in
@@ -375,7 +372,7 @@ entries are written.
   it with the note, never with a dummy declaration or a path. DisableGlossMaps is exact or 99.9 by the checkout's
   path and the tree's header names, and is listed in `config/declaration_sensitive.txt` for that.
 - **NiTArray RemoveAt's out-of-line copy** keeps `setne; test` where this build folds it into the branch
-  (NiKeyframeManager::Sequence destructor) *(open)*. {asm: setne; test}
+  (NiKeyframeManager::Sequence's destructor, exact by its own text). {asm: setne; test}
 
 ### Walls that are bounded: dead code
 

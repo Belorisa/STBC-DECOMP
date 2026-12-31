@@ -28,10 +28,10 @@
 class TGColorA : public NiColorA {
 public:
 				TGColorA( void ) {}
-	// FUNCTION: STBC 0x005af390 ??0TGColorA@@QAE@VNiColorA@@@Z
-				TGColorA( NiColorA color ) { r = color.r; g = color.g; b = color.b; a = color.a; }
 	// FUNCTION: STBC 0x005af380 ??1TGColorA@@QAE@XZ @game/ShipClass
 				~TGColorA( void ) {}
+	// FUNCTION: STBC 0x005af390 ??0TGColorA@@QAE@VNiColorA@@@Z @game/ShipClass
+				TGColorA( NiColorA color ) { r = color.r; g = color.g; b = color.b; a = color.a; }
 
 	float		GetR( void ) const { return r; }
 	float		GetG( void ) const { return g; }
@@ -43,7 +43,7 @@ public:
 	void	SetB( float b_ ) { b = b_; }
 	void	SetG( float g_ ) { g = g_; }
 	void		ScaleRGB( float scale ) { r *= scale; g *= scale; b *= scale; }
-	// FUNCTION: STBC 0x005eed10 ?Copy@TGColorA@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x005eed10 ?Copy@TGColorA@@QAEXVNiColorA@@@Z @game/AppWrap
 	void		Copy( NiColorA color ) { r = color.r; g = color.g; b = color.b; a = color.a; }
 };
 

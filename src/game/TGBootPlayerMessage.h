@@ -23,7 +23,7 @@
 #define TGBOOTPLAYERMESSAGE_TYPE	4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006bace0 ??_GTGBootPlayerMessage@@UAEPAXI@Z
+// FUNCTION: STBC 0x006bace0 ??_GTGBootPlayerMessage@@UAEPAXI@Z @game/TGBootPlayerMessage
 class TGBootPlayerMessage : public TGMessage {
 public:
 					TGBootPlayerMessage( void );

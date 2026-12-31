@@ -58,7 +58,7 @@ public:
 	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00440900 ?GetClassName@MetaNebula@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00440900 ?GetClassNameA@MetaNebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "MetaNebula"; }
 	// FUNCTION: STBC 0x00440910 ?GetSwigTypeName@MetaNebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_MetaNebula"; }
@@ -72,8 +72,8 @@ public:
 	// whether the way between the points runs through less nebula than one
 	// can see through
 	virtual bool	CanSee( NiPoint3 *end, NiPoint3 *start );
-	virtual float	GetDistanceToPoint( NiPoint3 *point );
-	virtual float	GetDistanceToBound( NiBound *bound );
+	virtual float	GetDistance( NiBound *bound );
+	virtual float	GetDistance( NiPoint3 *point );
 	virtual bool	GetEntryPoint( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry );
 	virtual void	AttachToSet( void );
 	virtual bool	IsObjectInside( ObjectClass *object );

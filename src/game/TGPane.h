@@ -37,7 +37,7 @@ class TGEvent;
 #define FIRST_TG_CONTROL_MODULE_EVENT_TYPE	0x40001
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0072ddd0 ??_GTGPane@@UAEPAXI@Z
+// FUNCTION: STBC 0x0072ddd0 ??_GTGPane@@UAEPAXI@Z @game/TGPane
 class TGPane : public TGUIObject {
 public:
 					TGPane( long id = 0 );
@@ -45,17 +45,29 @@ public:
 	virtual			~TGPane( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0072dd40 ?GetObjType@TGPane@@UAEHXZ @game/TGPane
+	virtual int		GetObjType( void ) { return TGPANE_TYPE; }
+	// FUNCTION: STBC 0x0072dd50 ?IsTypeOf@TGPane@@UAE_NH@Z @game/TGPane
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGPANE_TYPE ) {
+			return true;
+		}
+		return TGUIObject::IsTypeOf( type );
+	}
 	virtual void	Print( int indent = 0, int depth = -1 );
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0072dda0 ?GetClassNameA@TGPane@@UAEPADXZ @game/TGPane
+	virtual char *	GetClassName( void ) { return "TGPane"; }
+	// FUNCTION: STBC 0x0072ddb0 ?GetSwigTypeName@TGPane@@UAEPADXZ @game/TGPane
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGPane"; }
+	// FUNCTION: STBC 0x0072ddc0 ?GetPythonClassName@TGPane@@UAEPADXZ @game/TGPane
+	virtual char *	GetPythonClassName( void ) { return "TGPanePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// The linker kept a copy of this inline emitted outside the pane's unit.
+	// FUNCTION: STBC 0x0051cfd0 ?GetClassHandlers@TGPane@@UAEPAVTGEventHandlerTable@@XZ @game/STCheckbox
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual TGUIObject *	GetFocusLeaf( void );
@@ -124,30 +136,5 @@ protected:
 public:
 	static TGPane *	Create( float width, float height ) { return new TGPane( width, height ); }	// the SWIG wrapper TGPane_Create expands it
 };
-
-/*
-================
-TGPane::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0072dd50 @game/TGPane
-inline bool TGPane::IsTypeOf( int type ) {
-	if ( type == TGPANE_TYPE ) {
-		return true;
-	}
-	return TGUIObject::IsTypeOf( type );
-}
-
-/*
-================
-TGPane::GetClassHandlers
-
-The linker kept a copy of this inline emitted outside the pane's unit.
-================
-*/
-// FUNCTION: STBC 0x0051cfd0
-inline TGEventHandlerTable *TGPane::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__TGPANE_H__ */

@@ -7,6 +7,7 @@
 	functions that save and restore a Python shadow of a database by its file
 	name, and at the end it drops every database the manager holds. The
 	class and its names are invented.
+	The class name is invented, and g_k before it doesn't fit retail's .bss order.
 
 	Evidence: the one instance at 0x997DD0 is built by 0x6CEDD0 (TGModule's
 	constructor with the priority -1, then the vtable 0x895C38). The
@@ -24,11 +25,10 @@
 
 #include "TGModule.h"
 
-// FUNCTION: STBC 0x006cedc0 ??1TGLocalizationModule@@QAE@XZ
+// FUNCTION: STBC 0x006cedc0 ??1TGLocalizationModule@@QAE@XZ @game/TGLocalizationModule
 class TGLocalizationModule : public TGModule {		// invented name
 public:
-	// FUNCTION: STBC 0x006cedd0 ??0TGLocalizationModule@@QAE@XZ
-					TGLocalizationModule( void ) : TGModule( (unsigned int)-1 ) {}
+					TGLocalizationModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

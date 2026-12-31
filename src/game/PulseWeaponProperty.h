@@ -16,13 +16,14 @@
 
 #include "EnergyWeaponProperty.h"
 #include "TGPoint3.h"
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type PulseWeaponProperty::Cast (0x68C0F0) checks.
 #define CT_PULSE_WEAPON_PROPERTY		0x8135
 
-// FUNCTION: STBC 0x0068c460 ??_GPulseWeaponProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x0068c460 ??_GPulseWeaponProperty@@UAEPAXI@Z @game/PulseWeaponProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PulseWeaponProperty : public EnergyWeaponProperty {
 public:
@@ -30,22 +31,49 @@ public:
 	virtual			~PulseWeaponProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0068c2d0 ?GetObjType@PulseWeaponProperty@@UAEHXZ
+	// FUNCTION: STBC 0x0068c2d0 ?GetObjType@PulseWeaponProperty@@UAEHXZ @game/PulseWeaponProperty
 	virtual int		GetObjType( void ) { return CT_PULSE_WEAPON_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0068c2e0 ?IsTypeOf@PulseWeaponProperty@@UAE_NH@Z @game/PulseWeaponProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PULSE_WEAPON_PROPERTY ) {
+			return true;
+		}
+		return EnergyWeaponProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0068c330 ?GetClassName@PulseWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068c330 ?GetClassNameA@PulseWeaponProperty@@UAEPADXZ @game/PulseWeaponProperty
 	virtual char *	GetClassName( void ) { return "PulseWeaponProperty"; }
-	// FUNCTION: STBC 0x0068c340 ?GetSwigTypeName@PulseWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068c340 ?GetSwigTypeName@PulseWeaponProperty@@UAEPADXZ @game/PulseWeaponProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_PulseWeaponProperty"; }
-	// FUNCTION: STBC 0x0068c350 ?GetPythonClassName@PulseWeaponProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068c350 ?GetPythonClassName@PulseWeaponProperty@@UAEPADXZ @game/PulseWeaponProperty
 	virtual char *	GetPythonClassName( void ) { return "PulseWeaponPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.PulseWeaponProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x0068c360 ?WriteScript@PulseWeaponProperty@@UAEXPAVTGStream@@@Z @game/PulseWeaponProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.PulseWeaponProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -98,7 +126,7 @@ protected:
 PulseWeaponProperty::GetOrientationForward
 ================
 */
-// FUNCTION: STBC 0x00484a20 @game/AppWrap
+// FUNCTION: STBC 0x00484a20 @game/OptimizedFireScript
 inline TGPoint3 PulseWeaponProperty::GetOrientationForward( void ) {
 	return orientationForward;
 }
@@ -108,7 +136,7 @@ inline TGPoint3 PulseWeaponProperty::GetOrientationForward( void ) {
 PulseWeaponProperty::GetOrientationUp
 ================
 */
-// FUNCTION: STBC 0x00575d50 @game/AppWrap
+// FUNCTION: STBC 0x00575d50 @game/PulseWeapon
 inline TGPoint3 PulseWeaponProperty::GetOrientationUp( void ) {
 	return orientationUp;
 }
@@ -118,22 +146,9 @@ inline TGPoint3 PulseWeaponProperty::GetOrientationUp( void ) {
 PulseWeaponProperty::GetOrientationRight
 ================
 */
-// FUNCTION: STBC 0x00575d80 @game/AppWrap
+// FUNCTION: STBC 0x00575d80 @game/PulseWeapon
 inline TGPoint3 PulseWeaponProperty::GetOrientationRight( void ) {
 	return orientationRight;
-}
-
-/*
-================
-PulseWeaponProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0068c2e0
-inline bool PulseWeaponProperty::IsTypeOf( int type ) {
-	if ( type == CT_PULSE_WEAPON_PROPERTY ) {
-		return true;
-	}
-	return EnergyWeaponProperty::IsTypeOf( type );
 }
 
 #endif /* !__PULSEWEAPONPROPERTY_H__ */

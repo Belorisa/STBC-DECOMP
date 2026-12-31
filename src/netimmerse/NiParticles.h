@@ -25,9 +25,16 @@
 #include "NiParticlesData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F5700 ??_GNiParticles@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F5700 ??_GNiParticles@@UAEPAXI@Z @netimmerse/NiParticles
+// FUNCTION: STBC 0x7F5720 ??1NiParticles@@UAE@XZ @netimmerse/NiParticles
 class NiParticles : public NiTriBasedGeom {
 public:
+	// FUNCTION: STBC 0x7F56F0 ?GetRTTI@NiParticles@@UBEPBVNiRTTI@@XZ @netimmerse/NiParticles
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiParticles );
+public:
+
 	/*
 	================
 	NiParticles::LinkRecord
@@ -39,16 +46,10 @@ public:
 	model data's link ID at 0x28.
 	================
 	*/
-	// FUNCTION: STBC 0x7F53B0 ??_GLinkRecord@NiParticles@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F53D0 ??1LinkRecord@NiParticles@@UAE@XZ
+	// FUNCTION: STBC 0x7F53B0 ??_GLinkRecord@NiParticles@@UAEPAXI@Z @netimmerse/NiParticles
+	// FUNCTION: STBC 0x7F53D0 ??1LinkRecord@NiParticles@@UAE@XZ @netimmerse/NiParticles
 	class LinkRecord : public NiTriBasedGeom::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7F56F0 ?GetRTTI@NiParticles@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -101,10 +102,6 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiParticles *dest );
-
 };
 
 NiRegisterStream( NiParticles );

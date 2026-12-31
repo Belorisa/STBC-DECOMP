@@ -20,7 +20,9 @@
 	to the destructor, and the map's out-of-line destructor (0x6D8450) is
 	called only by the unwind of the table's destructor.
 
-	The class name is invented: no string names it.
+	The name is the later Totally Games build's (Tesla_pt.exe 0xD3AFDE,
+	TGEventHandlerTable.cpp): "TGEventHandlerTable::AddHandler: ERROR:
+	Error allocating memory for a new TGHandler."
 
 ===============================================================================
 */
@@ -35,7 +37,7 @@ class TGEvent;
 class TGStream;
 class TGEventHandlerObject;
 
-class TGEventHandlerTable {		// invented name
+class TGEventHandlerTable {
 public:
 					TGEventHandlerTable( void );
 					~TGEventHandlerTable( void );
@@ -43,7 +45,7 @@ public:
 	bool			Serialize( TGStream *stream );
 	bool			UnSerialize( TGStream *stream );
 
-	bool			AddHandler( int eventType, char *name, bool registered, bool method );	// invented name
+	bool			AddHandler( int eventType, char *name, bool registered, bool method );
 	bool			RemoveHandler( int eventType, char *name );								// invented name
 	TGHandler *		GetHandlers( int eventType );											// invented name
 	TGHandler *		FindHandlers( int eventType, TGEventHandlerTable **owner );				// invented name

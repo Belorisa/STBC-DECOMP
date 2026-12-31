@@ -45,13 +45,23 @@ public:
 
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043fab0 ?GetObjType@WarpEvent@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_WARP_EVENT; }
+	// FUNCTION: STBC 0x0043fac0 ?IsTypeOf@WarpEvent@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WARP_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0043faf0 ?GetClassNameA@WarpEvent@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "WarpEvent"; }
+	// FUNCTION: STBC 0x0043fb00 ?GetSwigTypeName@WarpEvent@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_WarpEvent"; }
+	// FUNCTION: STBC 0x0043fb10 ?GetPythonClassName@WarpEvent@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "WarpEventPtr"; }
 
 	// TGEvent
 	virtual bool	WriteToNetStream( TGStream *stream );
@@ -94,59 +104,6 @@ protected:
 	NiPoint3		exitPoint;			// 0x30 (GetExitPoint)
 	float			duration;			// 0x3C
 };
-
-/*
-================
-WarpEvent::GetObjType
-================
-*/
-// FUNCTION: STBC 0x0043fab0 ?GetObjType@WarpEvent@@UAEHXZ @game/UtopiaModule
-inline int WarpEvent::GetObjType( void ) {
-	return CT_WARP_EVENT;
-}
-
-/*
-================
-WarpEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043fac0 ?IsTypeOf@WarpEvent@@UAE_NH@Z @game/UtopiaModule
-inline bool WarpEvent::IsTypeOf( int type ) {
-	if ( type == CT_WARP_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
-
-/*
-================
-WarpEvent::GetClassName
-================
-*/
-// FUNCTION: STBC 0x0043faf0 ?GetClassName@WarpEvent@@UAEPADXZ @game/UtopiaModule
-inline char *WarpEvent::GetClassName( void ) {
-	return "WarpEvent";
-}
-
-/*
-================
-WarpEvent::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x0043fb00 ?GetSwigTypeName@WarpEvent@@UAEPADXZ @game/UtopiaModule
-inline char *WarpEvent::GetSwigTypeName( void ) {
-	return "_p_WarpEvent";
-}
-
-/*
-================
-WarpEvent::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x0043fb10 ?GetPythonClassName@WarpEvent@@UAEPADXZ @game/UtopiaModule
-inline char *WarpEvent::GetPythonClassName( void ) {
-	return "WarpEventPtr";
-}
 
 /*
 ================

@@ -10,48 +10,45 @@
 #include <windows.h>
 #include <string.h>
 
-// <windows.h>'s ANSI/wide macro would rename TGObject's method.
-#undef GetClassName
-
 #include "TGAnimPosition.h"
 #include "TGAnimationManagerClass.h"
 #include "TGPointerMap.h"
 #include "TGStream.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x007045b0 _$E32
-// FUNCTION: STBC 0x007045c0 _$E29
-// FUNCTION: STBC 0x007045d0 _$E31
-// FUNCTION: STBC 0x007045e0 _$E30
-// FUNCTION: STBC 0x007045f0 _$E38
-// FUNCTION: STBC 0x00704600 _$E35
-// FUNCTION: STBC 0x00704610 _$E37
-// FUNCTION: STBC 0x00704620 _$E36
+// FUNCTION: STBC 0x007045b0 _$E36
+// FUNCTION: STBC 0x007045c0 _$E33
+// FUNCTION: STBC 0x007045d0 _$E35
+// FUNCTION: STBC 0x007045e0 _$E34
+// FUNCTION: STBC 0x007045f0 _$E42
+// FUNCTION: STBC 0x00704600 _$E39
+// FUNCTION: STBC 0x00704610 _$E41
+// FUNCTION: STBC 0x00704620 _$E40
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 
-// FUNCTION: STBC 0x00704a20 _$E130
-// FUNCTION: STBC 0x00704a40 _$E129
+// FUNCTION: STBC 0x00704a20 _$E138
+// FUNCTION: STBC 0x00704a40 _$E137
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00704630 _$E75
-// FUNCTION: STBC 0x00704640 _$E74
-// FUNCTION: STBC 0x00704650 _$E79
-// FUNCTION: STBC 0x00704660 _$E78
-// FUNCTION: STBC 0x00704670 _$E83
-// FUNCTION: STBC 0x00704680 _$E82
-// FUNCTION: STBC 0x00704690 _$E87
-// FUNCTION: STBC 0x007046a0 _$E86
-// FUNCTION: STBC 0x007046b0 _$E91
-// FUNCTION: STBC 0x007046c0 _$E90
-// FUNCTION: STBC 0x007046d0 _$E113
-// FUNCTION: STBC 0x007046e0 _$E112
-// FUNCTION: STBC 0x00704710 _$E122
-// FUNCTION: STBC 0x00704720 _$E121
+// FUNCTION: STBC 0x00704630 _$E98
+// FUNCTION: STBC 0x00704640 _$E97
+// FUNCTION: STBC 0x00704650 _$E102
+// FUNCTION: STBC 0x00704660 _$E101
+// FUNCTION: STBC 0x00704670 _$E106
+// FUNCTION: STBC 0x00704680 _$E105
+// FUNCTION: STBC 0x00704690 _$E110
+// FUNCTION: STBC 0x007046a0 _$E109
+// FUNCTION: STBC 0x007046b0 _$E114
+// FUNCTION: STBC 0x007046c0 _$E113
+// FUNCTION: STBC 0x007046d0 _$E120
+// FUNCTION: STBC 0x007046e0 _$E119
+// FUNCTION: STBC 0x00704710 _$E129
+// FUNCTION: STBC 0x00704720 _$E128
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007046f0 _$E118
-// FUNCTION: STBC 0x00704700 _$E117
+// FUNCTION: STBC 0x007046f0 _$E125
+// FUNCTION: STBC 0x00704700 _$E124
 
 /*
 ================
@@ -137,7 +134,7 @@ bool TGAnimPosition::FixUpPointers( void ) {
 	if ( !TGAction::FixUpPointers() ) {
 		return false;
 	}
-	if ( savedNode != 0 && pointerMap.Find( savedNode ) == NULL ) {
+	if ( savedNode != 0 && g_kTGPointerMap.Find( savedNode ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -151,7 +148,7 @@ TGAnimPosition::PostFixUp
 // FUNCTION: STBC 0x00704990
 void TGAnimPosition::PostFixUp( void ) {
 	TGAction::PostFixUp();
-	node = (TGAnimNode *)pointerMap.Find( savedNode );
+	node = (TGAnimNode *)g_kTGPointerMap.Find( savedNode );
 }
 
 /*

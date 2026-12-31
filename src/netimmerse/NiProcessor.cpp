@@ -17,13 +17,13 @@
 
 // The locale-id guard, compiled without optimization like the code
 // before the end of the unit: the guard and its registration apart.
-// FUNCTION: STBC 0x00823540 _$E45
-// FUNCTION: STBC 0x00823570 _$E44
+// FUNCTION: STBC 0x00823540 _$E71
+// FUNCTION: STBC 0x00823570 _$E70
 
-// DATA: STBC 0x9797C0 ?transformPoints@NiProcessorSpecificCode@@2P6AXGPBMPAMPAVNiMatrix3@@M0@ZA
-NiProcessorSpecificCode::PointTransformFunc NiProcessorSpecificCode::transformPoints = NiProcessorSpecificCode::TransformPointsBasic;
-// DATA: STBC 0x9797BC ?transformVectors@NiProcessorSpecificCode@@2P6AXGPBMPAMPAVNiMatrix3@@@ZA
-NiProcessorSpecificCode::VectorTransformFunc NiProcessorSpecificCode::transformVectors = NiProcessorSpecificCode::TransformVectorsBasic;
+// DATA: STBC 0x9797BC ?vectorsTransform@NiProcessorSpecificCode@@2P6AXGPBMPAMPAVNiMatrix3@@@ZA
+NiProcessorSpecificCode::VectorTransformFunc NiProcessorSpecificCode::vectorsTransform = NiProcessorSpecificCode::TransformVectorsBasic;
+// DATA: STBC 0x9797C0 ?pointsTransform@NiProcessorSpecificCode@@2P6AXGPBMPAMPAVNiMatrix3@@M0@ZA
+NiProcessorSpecificCode::PointTransformFunc NiProcessorSpecificCode::pointsTransform = NiProcessorSpecificCode::TransformPointsBasic;
 
 // The processor kind and its names (Gamebryo 1.1.2: ms_eProcessorID,
 // ms_bIDSet and ms_ppIDStrings).
@@ -68,7 +68,7 @@ public:
 	NiProcessorInitializer() { NiProcessorSpecificCode::OptimizeMainEngineForProcessor(); }
 };
 
-// FUNCTION: STBC 0x822F30 _$E38
+// FUNCTION: STBC 0x822F30 _$E64
 static NiProcessorInitializer processorInitializer;
 
 /*
@@ -330,20 +330,20 @@ case is a block of its own), the plain ones otherwise.
 void NiProcessorSpecificCode::OptimizeMainEngineForProcessor() {
 	switch ( GetID() ) {
 	case NI_UNSUPPORTED:
-		transformPoints = TransformPointsBasic;
-		transformVectors = TransformVectorsBasic;
+		pointsTransform = TransformPointsBasic;
+		vectorsTransform = TransformVectorsBasic;
 		break;
 	case NI_PENTIUM:
 	case NI_PENTIUM_MMX:
 	case NI_PENTIUM_PRO:
 	case NI_PENTIUM_II:
 	case NI_3DNOW:
-		transformPoints = NiTransformPointsPentium;
-		transformVectors = NiTransformVectorsPentium;
+		pointsTransform = NiTransformPointsPentium;
+		vectorsTransform = NiTransformVectorsPentium;
 		break;
 	case NI_PENTIUM_III:
-		transformPoints = NiTransformPointsPentium;
-		transformVectors = NiTransformVectorsPentium;
+		pointsTransform = NiTransformPointsPentium;
+		vectorsTransform = NiTransformVectorsPentium;
 		break;
 	}
 }

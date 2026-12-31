@@ -8,13 +8,13 @@
 #include "NiStream.h"
 
 // The four colour constants' dynamic initialisers.
-// FUNCTION: STBC 0x008115a0 _$E53
-// FUNCTION: STBC 0x008115c0 _$E56
-// FUNCTION: STBC 0x008115e0 _$E59
-// FUNCTION: STBC 0x00811610 _$E62
+// FUNCTION: STBC 0x008115a0 _$E56
+// FUNCTION: STBC 0x008115c0 _$E59
+// FUNCTION: STBC 0x008115e0 _$E62
+// FUNCTION: STBC 0x00811610 _$E65
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00811960 _$E69
+// FUNCTION: STBC 0x00811960 _$E72
 // FUNCTION: STBC 0x00811980 _$E17
 // FUNCTION: STBC 0x008119a0 _$E15
 // FUNCTION: STBC 0x008119b0 _$E23

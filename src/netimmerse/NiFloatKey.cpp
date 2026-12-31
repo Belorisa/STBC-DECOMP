@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00791d30 _$E62
-// FUNCTION: STBC 0x00791d50 _$E61
+// FUNCTION: STBC 0x00791d30 _$E65
+// FUNCTION: STBC 0x00791d50 _$E64
 // FUNCTION: STBC 0x00791d60 _$E17
 // FUNCTION: STBC 0x00791d70 _$E14
 // FUNCTION: STBC 0x00791d80 _$E16
@@ -19,6 +19,15 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00791b00 _$E32
 // FUNCTION: STBC 0x00791b10 _$E31
+
+// The library's copyright and version, which nothing reads. The names are the ones
+// DamageTool.exe's symbol table gives NiMain's, NiSystem's and NiDirect3D's pairs.
+// Only the build order shows that NiAnimation's stands in this file: retail has it
+// behind NiPosKey's data, and AnimOnly.exe right before this file's assert strings.
+// DATA: STBC 0x975ED4 _NDLCopyRight
+static char NDLCopyRight[] = "Copyright 2000 Numerical Design, Ltd.";
+// DATA: STBC 0x975EFC _NetImmerseVersion
+static char NetImmerseVersion[] = "NiAnimation NetImmerse Version 3.1";
 
 // DATA: STBC 0x99FF68 ?interpFunctions@NiFloatKey@@2PAP6AMMPAV1@0@ZA
 NiFloatKey::InterpFunction NiFloatKey::interpFunctions[NUMKEYTYPES];

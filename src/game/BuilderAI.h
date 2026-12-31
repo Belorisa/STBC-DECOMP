@@ -26,6 +26,7 @@
 #define __BUILDERAI_H__
 
 #include "PreprocessingAI.h"
+#include "PyEmbed.h"
 #include "NiTList.h"
 #include "NiTStringMap.h"
 
@@ -33,7 +34,7 @@
 struct BuilderAIBlock;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00476140 ??_GBuilderAI@@UAEPAXI@Z
+// FUNCTION: STBC 0x00476140 ??_GBuilderAI@@UAEPAXI@Z @game/BuilderAI
 class BuilderAI : public PreprocessingAI {
 public:
 					BuilderAI( PhysicsObjectClass *object, char *name_, char *moduleName_ );
@@ -41,12 +42,20 @@ public:
 	virtual			~BuilderAI( void );
 
 	// ArtificialIntelligence
-	virtual PyObject *	CreatePythonInstance( void );
+	// FUNCTION: STBC 0x00476100 ?CreatePythonInstance@BuilderAI@@UAEPAU_object@@XZ @game/BuilderAI
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "BuilderAI" ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x00476110 ?GetAIType@BuilderAI@@UAEHXZ @game/BuilderAI
+	virtual int		GetAIType( void ) { return AI_TYPE_BUILDER; }
+	// FUNCTION: STBC 0x00476120 ?IsAIType@BuilderAI@@UAE_NH@Z @game/BuilderAI
+	virtual bool	IsAIType( int type ) {
+		if ( type == AI_TYPE_BUILDER ) {
+			return true;
+		}
+		return PreprocessingAI::IsAIType( type );
+	}
 
 	// PreprocessingAI
 	virtual int		CallPreprocessingMethod( double time );
@@ -61,7 +70,7 @@ public:
 	// The stream constructor, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper BuilderAI_Create calls it).
-	// FUNCTION: STBC 0x00606a10 ?Create@BuilderAI@@SAPAV1@PAVPhysicsObjectClass@@PAD1@Z
+	// FUNCTION: STBC 0x00606a10 ?Create@BuilderAI@@SAPAV1@PAVPhysicsObjectClass@@PAD1@Z @game/AppWrap
 	static BuilderAI *	Create( PhysicsObjectClass *object, char *name, char *moduleName ) { return new BuilderAI( object, name, moduleName ); }
 
 	// Whether blocks remain to be built (invented name).

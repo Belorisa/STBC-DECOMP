@@ -26,8 +26,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x00801090 ??_GNiMaterialProperty@@UAEPAXI@Z @netimmerse/NiMaterialProperty
+// FUNCTION: STBC 0x8010B0 ??1NiMaterialProperty@@UAE@XZ @netimmerse/NiMaterialProperty
 class NiMaterialProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x801080 ?GetRTTI@NiMaterialProperty@@UBEPBVNiRTTI@@XZ @netimmerse/NiMaterialProperty
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiMaterialProperty );
+public:
+
 	/*
 	================
 	NiMaterialProperty::LinkRecord
@@ -37,14 +44,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x00800b70 ??_GLinkRecord@NiMaterialProperty@@UAEPAXI@Z @netimmerse/NiMaterialProperty
+	// FUNCTION: STBC 0x800B90 ??1LinkRecord@NiMaterialProperty@@UAE@XZ @netimmerse/NiMaterialProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x801080 ?GetRTTI@NiMaterialProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -54,38 +56,36 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x8010D0 ?Type@NiMaterialProperty@@UAEHXZ
-	virtual int				Type() { return MATERIAL; }
-	static int				GetType() { return MATERIAL; }
+	virtual int				Type();
+	static int				GetType();
 
 							NiMaterialProperty();
 
 	// accessors (Gamebryo lineage names)
-	int						GetIndex() const { return index; }
-	const NiColor &			GetAmbientColor() const { return ambient; }
-	const NiColor &			GetDiffuseColor() const { return diffuse; }
-	const NiColor &			GetSpecularColor() const { return specular; }
-	const NiColor &			GetEmittance() const { return emissive; }
-	float					GetShineness() const { return shininess; }
-	float					GetAlpha() const { return alpha; }
-	unsigned int			GetRevisionID() const { return revID; }
-	void					SetRevisionID( unsigned int revision_ ) { revID = revision_; }	// AnimOnly.exe 0x459E60
+	int						GetIndex() const;
+	const NiColor &			GetAmbientColor() const;
+	const NiColor &			GetDiffuseColor() const;
+	const NiColor &			GetSpecularColor() const;
+	const NiColor &			GetEmittance() const;
+	float					GetShineness() const;
+	float					GetAlpha() const;
+	unsigned int			GetRevisionID() const;
+	void					SetRevisionID( unsigned int revision_ );	// AnimOnly.exe 0x459E60
 	// set by every setter; NiPropertyState::GetMaterial turns it into a new revision
-	bool					GetChanged() const { return GetBit( CHANGED_POS ); }
-	void					SetChanged( bool changed ) { SetBit( changed, CHANGED_POS ); }
-	void					SetAlpha( float alpha_ ) { alpha = alpha_; SetChanged( true ); }	// NiAlphaController::Update (0x7959D0)
+	bool					GetChanged() const;
+	void					SetChanged( bool changed );
+	// retail has no caller; the SDK's STBCExporter.dlu expands it (0x1002A560,
+	// 0x1002C084, 0x1002D2CD)
+	void					SetShineness( float shine );
+	void					SetAlpha( float alpha_ );	// NiAlphaController::Update (0x7959D0)
 	// the colour setters of NiMaterialColorController::Update (0x7AC3B0)
-	// FUNCTION: STBC 0x004a3dd0 ?SetAmbientColor@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/PlacementObject
-	void					SetAmbientColor( const NiColor &color ) { ambient = color; SetChanged( true ); }
-	// FUNCTION: STBC 0x004a3df0 ?SetDiffuseColor@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/PlacementObject
-	void					SetDiffuseColor( const NiColor &color ) { diffuse = color; SetChanged( true ); }
-	void					SetSpecularColor( const NiColor &color ) { specular = color; SetChanged( true ); }
-	// FUNCTION: STBC 0x46C6D0 ?SetEmittance@NiMaterialProperty@@QAEXABVNiColor@@@Z
-	void					SetEmittance( const NiColor &color ) { emissive = color; SetChanged( true ); }
+	void					SetAmbientColor( const NiColor &color );
+	void					SetDiffuseColor( const NiColor &color );
+	void					SetSpecularColor( const NiColor &color );
+	void					SetEmittance( const NiColor &color );
 
 	// the material of objects without one
-	// FUNCTION: STBC 0x7D8490 ?GetDefault@NiMaterialProperty@@SA?AV?$NiPointer@VNiMaterialProperty@@@@XZ
-	static NiPointer<NiMaterialProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiMaterialProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -94,10 +94,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiMaterialProperty>	defaultProperty;	// name invented
+	static NiPointer<NiMaterialProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiMaterialProperty *dest );
 	int						index;			// the renderer's material cache key (Gamebryo 1.1.2: m_iIndex)
 	NiColor					ambient;
 	NiColor					diffuse;
@@ -116,5 +115,199 @@ protected:
 };
 
 NiRegisterStream( NiMaterialProperty );
+
+/*
+================
+NiMaterialProperty::GetType
+================
+*/
+inline int NiMaterialProperty::GetType() {
+	return MATERIAL;
+}
+
+/*
+================
+NiMaterialProperty::GetIndex
+================
+*/
+inline int NiMaterialProperty::GetIndex() const {
+	return index;
+}
+
+/*
+================
+NiMaterialProperty::GetAmbientColor
+================
+*/
+inline const NiColor &NiMaterialProperty::GetAmbientColor() const {
+	return ambient;
+}
+
+/*
+================
+NiMaterialProperty::GetDiffuseColor
+================
+*/
+inline const NiColor &NiMaterialProperty::GetDiffuseColor() const {
+	return diffuse;
+}
+
+/*
+================
+NiMaterialProperty::GetSpecularColor
+================
+*/
+inline const NiColor &NiMaterialProperty::GetSpecularColor() const {
+	return specular;
+}
+
+/*
+================
+NiMaterialProperty::GetEmittance
+================
+*/
+inline const NiColor &NiMaterialProperty::GetEmittance() const {
+	return emissive;
+}
+
+/*
+================
+NiMaterialProperty::GetShineness
+================
+*/
+inline float NiMaterialProperty::GetShineness() const {
+	return shininess;
+}
+
+/*
+================
+NiMaterialProperty::GetAlpha
+================
+*/
+inline float NiMaterialProperty::GetAlpha() const {
+	return alpha;
+}
+
+/*
+================
+NiMaterialProperty::GetRevisionID
+================
+*/
+inline unsigned int NiMaterialProperty::GetRevisionID() const {
+	return revID;
+}
+
+/*
+================
+NiMaterialProperty::SetRevisionID
+================
+*/
+inline void NiMaterialProperty::SetRevisionID( unsigned int revision_ ) {
+	revID = revision_;
+}
+
+/*
+================
+NiMaterialProperty::GetChanged
+================
+*/
+inline bool NiMaterialProperty::GetChanged() const {
+	return GetBit( CHANGED_POS );
+}
+
+// The setters stand in Gamebryo's order, SetChanged behind them, as the copies in Dark
+// Age of Camelot's game.dll do (NetImmerse 3.1, 0x4358A2's callees).
+
+/*
+================
+NiMaterialProperty::SetAmbientColor
+================
+*/
+// FUNCTION: STBC 0x004a3dd0 ?SetAmbientColor@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/PlacementObject
+inline void NiMaterialProperty::SetAmbientColor( const NiColor &color ) {
+	ambient = color;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetDiffuseColor
+================
+*/
+// FUNCTION: STBC 0x004a3df0 ?SetDiffuseColor@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/PlacementObject
+inline void NiMaterialProperty::SetDiffuseColor( const NiColor &color ) {
+	diffuse = color;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetSpecularColor
+================
+*/
+inline void NiMaterialProperty::SetSpecularColor( const NiColor &color ) {
+	specular = color;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetEmittance
+================
+*/
+// FUNCTION: STBC 0x46C6D0 ?SetEmittance@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/OBBRoot
+inline void NiMaterialProperty::SetEmittance( const NiColor &color ) {
+	emissive = color;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetShineness
+================
+*/
+inline void NiMaterialProperty::SetShineness( float shine ) {
+	shininess = shine;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetAlpha
+================
+*/
+inline void NiMaterialProperty::SetAlpha( float alpha_ ) {
+	alpha = alpha_;
+	SetChanged( true );
+}
+
+/*
+================
+NiMaterialProperty::SetChanged
+================
+*/
+inline void NiMaterialProperty::SetChanged( bool changed ) {
+	SetBit( changed, CHANGED_POS );
+}
+
+/*
+================
+NiMaterialProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x7D8490 ?GetDefault@NiMaterialProperty@@SA?AV?$NiPointer@VNiMaterialProperty@@@@XZ @netimmerse/renderer/D3DMaterialState
+inline NiPointer<NiMaterialProperty> NiMaterialProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiMaterialProperty::Type
+================
+*/
+// FUNCTION: STBC 0x8010D0 ?Type@NiMaterialProperty@@UAEHXZ @netimmerse/NiMaterialProperty
+inline int NiMaterialProperty::Type() {
+	return MATERIAL;
+}
 
 #endif /* !__NIMATERIALPROPERTY_H__ */

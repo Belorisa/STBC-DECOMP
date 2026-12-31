@@ -29,13 +29,13 @@
 #ifndef __D3DRENDERSTATE_H__
 #define __D3DRENDERSTATE_H__
 
+#include "NiPropertyState.h"
 #include "NiD3D7.h"
 #include "D3DMaterialState.h"
 
 class NiColor;
 class NiMatrix3;
 class NiPoint3;
-class NiPropertyState;
 class NiAlphaProperty;
 class NiFogProperty;
 class NiStencilProperty;
@@ -48,7 +48,7 @@ class NiWireframeProperty;
 class NiTransparentProperty;
 class NiZBufferProperty;
 
-// FUNCTION: STBC 0x7C1300 ??_GD3DRenderState@@IAEPAXI@Z
+// FUNCTION: STBC 0x7C1300 ??_GD3DRenderState@@IAEPAXI@Z @netimmerse/renderer/NiDirect3D
 class D3DRenderState {
 protected:
 							D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_ );

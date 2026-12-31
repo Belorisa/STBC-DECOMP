@@ -35,6 +35,12 @@ class NiMatrix3;
 // FUNCTION: STBC 0x007ae8d0 ??_GNiPathController@@UAEPAXI@Z @netimmerse/NiPathController
 class NiPathController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x7AE8C0 ?GetRTTI@NiPathController@@UBEPBVNiRTTI@@XZ @netimmerse/NiPathController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiPathController );
+public:
+
 	/*
 	================
 	NiPathController::LinkRecord
@@ -45,6 +51,7 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007ae8f0 ??_GLinkRecord@NiPathController@@UAEPAXI@Z @netimmerse/NiPathController
+	// FUNCTION: STBC 0x7AE910 ??1LinkRecord@NiPathController@@UAE@XZ @netimmerse/NiPathController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { pathDataLinkID = 0; pctDataLinkID = 0; }
@@ -52,12 +59,6 @@ public:
 		NiPosData *				pathDataLinkID;
 		NiFloatData *			pctDataLinkID;
 	};
-
-	// FUNCTION: STBC 0x7AE8C0 ?GetRTTI@NiPathController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -144,8 +145,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiPathController *dest );
-
 	// measures the total path length when it is stale (Gamebryo lineage name)
 	void					SetConstantVelocityData();
 	void					SetCVDataNeedsUpdate( bool update ) { SetBit( update, CVDATAUPDATE_POS ); }
@@ -207,5 +206,17 @@ protected:
 };
 
 NiRegisterStream( NiPathController );
+
+/*
+================
+NiPathController::TargetIsRequiredType
+
+The target must be an NiAVObject.
+================
+*/
+// FUNCTION: STBC 0x7AE940 ?TargetIsRequiredType@NiPathController@@UBE_NXZ @netimmerse/NiPathController
+inline bool NiPathController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIPATHCONTROLLER_H__ */

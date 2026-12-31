@@ -1,10 +1,13 @@
-"""Renumber `_$E` static-initialiser annotations after their compiled names shift, and place the NetImmerse
-registration initialisers in their units.
+"""Renumber `_$E` static-initialiser annotations after their compiled names shift, place the NetImmerse registration
+initialisers in their units, and compare each unit's initialiser order with retail's.
 
     python tools/statics.py renumber [<checkout>]      # rewrite shifted _$E annotations; prints what changed
     python tools/statics.py place-all [--write] [--evict] [--units <unit>... | --changed [<base>]]
                                                        # every unit's registrations, placed by their owner
     python tools/statics.py place <unit> <lo> <hi> [--write]   # annotate the unit's NetImmerse registrations there
+    python tools/statics.py order [<unit>...] [--json]         # the units whose initialisers stand out of retail's
+    python tools/statics.py order --check                      # ... fails only on one config/include_order.txt lacks
+    python tools/statics.py order --lines                      # ... as that file's lines
 
 VC6 numbers a unit's compiler-generated static initialisers (`_$E447`, `_$E448`, ...) in the order it meets them,
 and every inline, annotation or class-scope static added to a header the unit includes shifts the numbers. A matched
@@ -36,6 +39,17 @@ registration annotations move only when the evidence places them elsewhere and t
 the evidence can't re-home keeps its place (`--evict` drops it, for a `regress --accept`). Build first: it reads
 build/report.json and the objects. `place` annotates one unit's stubs in [lo, hi) when the caller has the evidence.
 `--write` rewrites each changed unit's registration block (created after its last `#include`).
+
+`order` reads each unit's own `.CRT$XCU` entries (the initialisers its object runs, in the order its headers and its
+own statics come) and the place of each one's annotated address in retail's table (0x8BB000 to 0x8D84D0). The places
+must rise; the entries off the longest rising run are out of place, each printed with the class or static it registers
+and the entries retail puts it between. Where two entries are merely swapped either could be called the misplaced one:
+read both. The cause is `own static` when the entries out of place initialise data the unit itself defines, `header`
+when they come from a header (its place in the include list), or both. (`comdat.py order` compares something else: the
+addresses of the unit's code sections in `.text`.) It judges the annotations as they stand, so run it after a build and
+`renumber`; a unit whose `_$E` annotations don't all match, or that has no object, is named as not judged. `--check` exits 1 on a unit
+config/include_order.txt lacks, 2 when a unit couldn't be judged, and only mentions a listed unit that is in order now or whose entries
+out of place are others.
 """
 
 import re
@@ -906,6 +920,198 @@ def place_all(write, evict=False, scope=None):
     return placed
 
 
+INCLUDE_ORDER = decomp.ROOT / "config" / "include_order.txt"
+OWN, HEADER = "own static", "header"
+
+
+def xcu_places(img):
+    """{initialiser address: its index in retail's `.CRT$XCU` table}."""
+    from sourcelink import RETAIL_XCU
+    start, end = RETAIL_XCU
+    return {img.dword(va): (va - start) // 4 for va in range(end - 4, start - 4, -4)}
+
+
+def xcu_entries(obj):
+    """The `_$E` symbols of the object's own `.CRT$XCU` entries, in the order they run."""
+    return [obj.symbols[symidx] for sec in obj.sections if sec.name.startswith(".CRT$XCU")
+            for _, symidx, _ in sec.relocs]
+
+
+def references(obj, sym, depth=4):
+    """The symbols an initialiser reaches outside the `_$E` functions it enters, in code order."""
+    out = []
+    sec = obj.section(sym.section)
+    start, end = obj.function_extent(sym)
+    for off, symidx, _ in sec.relocs:
+        if start <= off < end:
+            t = obj.symbols[symidx]
+            if not STATIC.match(t.name):
+                out.append(t)
+            elif depth and t.defined:
+                out += references(obj, t, depth - 1)
+    return out
+
+
+def defines_static(source, name):
+    """True when the unit's own source text defines a file-scope object of that name."""
+    return re.search(r"^(?!\s|#|//|extern\b|return\b)[^\n;(){}=]*[\s*&>]%s\s*[;=(\[]" % re.escape(name), source,
+                     re.M) is not None
+
+
+def registers(obj, sym, source=""):
+    """(what an initialiser registers, OWN or HEADER): the streamable class of a NiStreamMacros.h registration, else
+    the datum it initialises. A datum is the unit's own when the object defines it for the whole program outside a
+    COMDAT (a class static, a global), or when it is file-static and the unit's own source defines it."""
+    refs = references(obj, sym)
+    for t in refs:
+        m = re.match(r"\?RegisterLoader@(\w+)@@", t.name)
+        if m:
+            return m.group(1), HEADER
+    for t in refs:
+        if t.name in IOSTREAM_OBJECTS or "?id@?$ctype@" in t.name:
+            return "<iostream>", HEADER
+    for t in refs:
+        if t.is_function or not t.defined or t.name.startswith(("_$S", "??_")):
+            continue
+        sec = obj.section(t.section)
+        if sec.is_code:
+            continue
+        if t.storage == coff.SC_EXTERNAL:
+            if not sec.flags & coff.SCN_LNK_COMDAT:
+                return comdat.show(t.name), OWN
+        else:
+            name = t.name[1:] if t.name.startswith("_") else t.name
+            return name, OWN if defines_static(source, name) else HEADER
+    named = next((t for t in refs if not t.name.startswith(("_$S", "??_"))), None)
+    return (comdat.show(named.name) if named else "(nothing named)"), HEADER
+
+
+def order_report(entries, places):
+    """One unit's `order` data. entries: [(name, retail address or None, what it registers, OWN or HEADER)] in the
+    object's order; places: xcu_places."""
+    index = [places.get(e[1]) for e in entries]
+    run = comdat.rising_run(index)
+    rows = comdat.order_rows([(e[3], None, None, e[2], i) for e, i in zip(entries, index)], run)
+    out = [{"entry": e[0], "address": "0x%X" % e[1], "registers": e[2], "cause": e[3], "place": row[5]}
+           for e, row in zip(entries, rows) if row[0] == "!"]
+    causes = [c for c in (OWN, HEADER) if any(o["cause"] == c for o in out)]
+    held = {i for i in index if i is not None}
+    span = range(min(held), max(held)) if held else ()
+    return {"entries": len(entries), "out": out, "cause": " and ".join(causes),
+            "unplaced": ["%s (%s)" % (e[0], e[2]) for e, i in zip(entries, index) if i is None],
+            "lacking": sum(1 for i in span if i not in held)}
+
+
+def include_order(units=None):
+    """{unit: order_report} for the units with `.CRT$XCU` entries (all, or the named ones), and the units it couldn't
+    judge: {unit: why}."""
+    places = xcu_places(decomp.pe.Image(decomp.target_image()))
+    report = decomp.BUILD / "report.json"
+    rows = decomp.load_json(report).get("functions", []) if report.exists() else []
+    unsettled = set(failing_static_units(rows))
+    out, skipped = {}, {}
+    for unit, path in decomp.source_files().items():
+        if units is not None and unit not in units:
+            continue
+        text = path.read_bytes().decode("latin-1")
+        number = {n: a for a, n in registration_lines(text).items()}
+        objp = decomp.BUILD / "obj" / (unit + ".obj")
+        if not objp.exists():
+            if number or units is not None:
+                skipped[unit] = "no object: build it"
+            continue
+        data = objp.read_bytes()
+        if b".CRT$XCU" not in data:
+            continue
+        if unit in unsettled:
+            skipped[unit] = "its _$E annotations don't all match: run `statics.py renumber`"
+            continue
+        obj = coff.Coff(data)
+        out[unit] = order_report([(s.name, number.get(int(STATIC.match(s.name).group(1))))
+                                  + registers(obj, s, text) for s in xcu_entries(obj)], places)
+    for unit in sorted(set(units or ()) - set(out) - set(skipped)):
+        skipped[unit] = "no such unit, or it runs no initialiser"
+    return out, skipped
+
+
+def order_line(unit, rep):
+    """The unit's line of config/include_order.txt."""
+    return "%s: %s  # %s" % (unit, ", ".join(o["registers"] for o in rep["out"]), rep["cause"])
+
+
+def read_order_list(text):
+    """{unit: its line} of config/include_order.txt."""
+    lines = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
+    return {l.split(":")[0]: l for l in lines}
+
+
+def order_check(report, listed, skipped=()):
+    """(units out of order the list lacks, [notes on listed units that changed]): only the first are failures."""
+    out = {u: order_line(u, r) for u, r in report.items() if r["out"]}
+    notes = []
+    for unit, line in sorted(listed.items()):
+        if unit in skipped:
+            continue
+        if unit not in out:
+            notes.append("in order now, take its line out: %s" % unit)
+        elif out[unit] != line:
+            notes.append("other entries out of place than listed: %s" % out[unit])
+    return sorted(set(out) - set(listed)), notes
+
+
+def print_order(unit, rep, detail):
+    print("%s: %d of %d entries out of place (%s)" % (unit, len(rep["out"]), rep["entries"], rep["cause"] or "none"))
+    for o in rep["out"]:
+        print("    %-8s %s  %-40s %-10s %s" % (o["entry"], o["address"], o["registers"], o["cause"], o["place"]))
+    if detail:
+        if rep["unplaced"]:
+            print("    without a place in the table: %s" % ", ".join(rep["unplaced"]))
+        if rep["lacking"]:
+            print("    entries of retail's within the unit's span that it lacks: %d" % rep["lacking"])
+
+
+def cmd_order(argv):
+    import argparse
+    import json
+    ap = argparse.ArgumentParser(prog="statics.py order")
+    ap.add_argument("units", nargs="*", help="default: every unit; only the ones out of order are printed")
+    ap.add_argument("--json", action="store_true", help="print the data of the units shown")
+    ap.add_argument("--check", action="store_true", help="exit 1 on a unit out of order that the list lacks")
+    ap.add_argument("--lines", action="store_true", help="print the units out of order as config/include_order.txt's "
+                                                         "lines")
+    a = ap.parse_args(argv)
+    if a.check and a.units:
+        ap.error("--check reads every unit")
+    named = {unit_name(u) for u in a.units} or None
+    report, skipped = include_order(named)
+    shown = {u: r for u, r in sorted(report.items()) if named or r["out"]}
+    if a.json:
+        print(json.dumps({"units": shown, "not_judged": skipped}, indent=1))
+        return 0
+    for unit, why in sorted(skipped.items()):
+        print("not judged: %s (%s)" % (unit, why))
+    if a.lines:
+        for unit, rep in shown.items():
+            if rep["out"]:
+                print(order_line(unit, rep))
+        return 0
+    if a.check:
+        listed = read_order_list(INCLUDE_ORDER.read_text(encoding="utf-8"))
+        new, notes = order_check(report, listed, skipped)
+        for note in notes:
+            print(note)
+        for unit in new:
+            print("NEW ", end="")
+            print_order(unit, report[unit], False)
+        print("include order: %d units read, %d listed out of retail's order, %d new, %d not judged" % (
+            len(report), len(listed), len(new), len(skipped)))
+        return 1 if new else 2 if skipped else 0
+    for unit, rep in shown.items():
+        print_order(unit, rep, bool(named))
+    print("%d units read, %d out of retail's order" % (len(report), sum(1 for r in report.values() if r["out"])))
+    return 2 if skipped else 0
+
+
 def unit_name(arg):
     return re.sub(r"\.(c|cpp)$", "", re.sub(r"^src/", "", arg.replace("\\", "/")))
 
@@ -961,6 +1167,8 @@ def place_all_args(argv):
 
 
 def main(argv):
+    if argv and argv[0] == "order":
+        return cmd_order(argv[1:])
     if argv and argv[0] == "place-all":
         write, evict, scope = place_all_args(argv)
         if scope is not None:

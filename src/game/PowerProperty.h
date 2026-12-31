@@ -15,15 +15,14 @@
 #define __POWERPROPERTY_H__
 
 #include "SubsystemProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type PowerProperty::Cast (0x68B290) checks.
 #define CT_POWER_PROPERTY		0x813E
 
-// FUNCTION: STBC 0x0068b4d0 ??_GPowerProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x0068b4d0 ??_GPowerProperty@@UAEPAXI@Z @game/PowerProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PowerProperty : public SubsystemProperty {
 public:
@@ -31,20 +30,47 @@ public:
 	virtual			~PowerProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0068b350 ?GetObjType@PowerProperty@@UAEHXZ
+	// FUNCTION: STBC 0x0068b350 ?GetObjType@PowerProperty@@UAEHXZ @game/PowerProperty
 	virtual int		GetObjType( void ) { return CT_POWER_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0068b360 ?IsTypeOf@PowerProperty@@UAE_NH@Z @game/PowerProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_POWER_PROPERTY ) {
+			return true;
+		}
+		return SubsystemProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0068b3a0 ?GetClassName@PowerProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068b3a0 ?GetClassNameA@PowerProperty@@UAEPADXZ @game/PowerProperty
 	virtual char *	GetClassName( void ) { return "PowerProperty"; }
-	// FUNCTION: STBC 0x0068b3b0 ?GetSwigTypeName@PowerProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068b3b0 ?GetSwigTypeName@PowerProperty@@UAEPADXZ @game/PowerProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_PowerProperty"; }
-	// FUNCTION: STBC 0x0068b3c0 ?GetPythonClassName@PowerProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x0068b3c0 ?GetPythonClassName@PowerProperty@@UAEPADXZ @game/PowerProperty
 	virtual char *	GetPythonClassName( void ) { return "PowerPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.PowerProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x0068b3d0 ?WriteScript@PowerProperty@@UAEXPAVTGStream@@@Z @game/PowerProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.PowerProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -70,18 +96,5 @@ protected:
 	float			backupConduitCapacity;	// 0x54
 	float			powerOutput;			// 0x58
 };
-
-/*
-================
-PowerProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0068b360
-inline bool PowerProperty::IsTypeOf( int type ) {
-	if ( type == CT_POWER_PROPERTY ) {
-		return true;
-	}
-	return SubsystemProperty::IsTypeOf( type );
-}
 
 #endif /* !__POWERPROPERTY_H__ */

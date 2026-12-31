@@ -31,6 +31,11 @@
 class NiEulerRotKey : public NiRotKey {
 public:
 							NiEulerRotKey();
+	// takes each axis's keys, their count and type (Gamebryo 1.1.2's text).
+	// Retail has no caller; the SDK's STBCExporter.dlu expands it (0x1001A3B3)
+							NiEulerRotKey( NiFloatKey **keysX, unsigned int numKeysX, NiFloatKey::KeyType keyTypeX,
+								NiFloatKey **keysY, unsigned int numKeysY, NiFloatKey::KeyType keyTypeY,
+								NiFloatKey **keysZ, unsigned int numKeysZ, NiFloatKey::KeyType keyTypeZ );
 
 	// the orders in which the three axis rotations compose, the first
 	// applied first (Gamebryo lineage names)
@@ -102,6 +107,29 @@ inline NiEulerRotKey::NiEulerRotKey() {
 	keyTypes[0] = NiFloatKey::NOINTERP;
 	keyTypes[1] = NiFloatKey::NOINTERP;
 	keyTypes[2] = NiFloatKey::NOINTERP;
+	lastIndex[0] = 0;
+	lastIndex[1] = 0;
+	lastIndex[2] = 0;
+}
+
+/*
+================
+NiEulerRotKey::NiEulerRotKey
+================
+*/
+inline NiEulerRotKey::NiEulerRotKey( NiFloatKey **keysX, unsigned int numKeysX, NiFloatKey::KeyType keyTypeX,
+									 NiFloatKey **keysY, unsigned int numKeysY, NiFloatKey::KeyType keyTypeY,
+									 NiFloatKey **keysZ, unsigned int numKeysZ, NiFloatKey::KeyType keyTypeZ ) {
+	numKeys[0] = numKeysX;
+	keys[0] = keysX;
+	keyTypes[0] = keyTypeX;
+	numKeys[1] = numKeysY;
+	keys[1] = keysY;
+	keyTypes[1] = keyTypeY;
+	numKeys[2] = numKeysZ;
+	keys[2] = keysZ;
+	keyTypes[2] = keyTypeZ;
+	axisOrder = XYZ;
 	lastIndex[0] = 0;
 	lastIndex[1] = 0;
 	lastIndex[2] = 0;

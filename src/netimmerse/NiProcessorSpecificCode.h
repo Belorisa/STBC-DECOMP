@@ -63,15 +63,17 @@ public:
 	typedef void			( *PointTransformFunc )( unsigned short count, const float *model, float *world, NiMatrix3 *matrix, float scale, const float *translate );
 	typedef void			( *VectorTransformFunc )( unsigned short count, const float *model, float *world, NiMatrix3 *matrix );
 
-	static void				TransformPoints( unsigned short count, const float *model, float *world, NiMatrix3 *matrix, float scale, const float *translate ) { transformPoints( count, model, world, matrix, scale, translate ); }
-	static void				TransformVectors( unsigned short count, const float *model, float *world, NiMatrix3 *matrix ) { transformVectors( count, model, world, matrix ); }
+	static void				TransformPoints( unsigned short count, const float *model, float *world, NiMatrix3 *matrix, float scale, const float *translate ) { pointsTransform( count, model, world, matrix, scale, translate ); }
+	static void				TransformVectors( unsigned short count, const float *model, float *world, NiMatrix3 *matrix ) { vectorsTransform( count, model, world, matrix ); }
 
 	// the plain versions, where the pointers start (Gamebryo 1.1.2: NiProcessorSpecificCode::Transform*Basic)
 	static void				TransformPointsBasic( unsigned short count, const float *model, float *world, NiMatrix3 *matrix, float scale, const float *translate );
 	static void				TransformVectorsBasic( unsigned short count, const float *model, float *world, NiMatrix3 *matrix );
 
-	static PointTransformFunc	transformPoints;
-	static VectorTransformFunc	transformVectors;
+	// the versions in use (DamageTool.exe's ms_pPointsTransform and
+	// ms_pVectorsTransform)
+	static PointTransformFunc	pointsTransform;
+	static VectorTransformFunc	vectorsTransform;
 
 protected:
 	static ProcessorID		processorID;	// set by IdentifyProcessor

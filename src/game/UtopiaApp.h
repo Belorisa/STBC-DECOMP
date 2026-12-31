@@ -35,8 +35,8 @@
 
 // The destructor is the implicit one: its copy (0x438280) only jumps to
 // TGApplication's.
-// FUNCTION: STBC 0x00438260 ??_GUtopiaApp@@UAEPAXI@Z
-// FUNCTION: STBC 0x00438280 ??1UtopiaApp@@UAE@XZ
+// FUNCTION: STBC 0x00438260 ??_GUtopiaApp@@UAEPAXI@Z @game/UtopiaApp
+// FUNCTION: STBC 0x00438280 ??1UtopiaApp@@UAE@XZ @game/UtopiaApp
 class UtopiaApp : public TGApplication {
 public:
 							UtopiaApp( void );

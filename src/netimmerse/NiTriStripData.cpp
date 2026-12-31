@@ -4,20 +4,20 @@
 #include "NiTriStripData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080d7f0 _$E93
+// FUNCTION: STBC 0x0080d7f0 _$E96
 // FUNCTION: STBC 0x0080d810 _$E17
 // FUNCTION: STBC 0x0080d830 _$E15
 // FUNCTION: STBC 0x0080d840 _$E23
 // FUNCTION: STBC 0x0080d860 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080d900 _$E64
-// FUNCTION: STBC 0x0080d910 _$E72
-// FUNCTION: STBC 0x0080d920 _$E76
-// FUNCTION: STBC 0x0080d970 _$E80
+// FUNCTION: STBC 0x0080d900 _$E67
+// FUNCTION: STBC 0x0080d910 _$E75
+// FUNCTION: STBC 0x0080d920 _$E79
+// FUNCTION: STBC 0x0080d970 _$E83
 
-// FUNCTION: STBC 0x0080cfc0 _$E86
-// FUNCTION: STBC 0x0080cfe0 _$E83
+// FUNCTION: STBC 0x0080cfc0 _$E89
+// FUNCTION: STBC 0x0080cfe0 _$E86
 // DATA: STBC 0x9A2638 ?rtti@NiTriStripData@@2VNiRTTI@@B
 const NiRTTI NiTriStripData::rtti( "NiTriStripData", &NiTriBasedGeomData::rtti );
 
@@ -211,51 +211,4 @@ NiTriStripData::GetViewerStrings
 void NiTriStripData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiTriBasedGeomData::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiTriStripData::SetActiveVertexCount
-
-A strip of fewer than three vertices has no triangles.
-================
-*/
-// FUNCTION: STBC 0x80D980
-void NiTriStripData::SetActiveVertexCount( unsigned short count ) {
-	if ( count > 2 ) {
-		if ( count < vertexCount ) {
-			activeTriangleCount = count - 2;
-		} else {
-			activeTriangleCount = triangleCount;
-		}
-	} else {
-		activeTriangleCount = 0;
-	}
-}
-
-/*
-================
-NiTriStripData::GetActiveVertexCount
-================
-*/
-// FUNCTION: STBC 0x80D9B0
-unsigned short NiTriStripData::GetActiveVertexCount() const {
-	if ( activeTriangleCount > 0 ) {
-		return activeTriangleCount + 2;
-	}
-	return 0;
-}
-
-/*
-================
-NiTriStripData::SetActiveTriangleCount
-================
-*/
-// FUNCTION: STBC 0x80D9D0
-void NiTriStripData::SetActiveTriangleCount( unsigned short count ) {
-	if ( count < triangleCount ) {
-		activeTriangleCount = count;
-	} else {
-		activeTriangleCount = triangleCount;
-	}
 }

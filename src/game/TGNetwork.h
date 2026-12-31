@@ -94,6 +94,7 @@ typedef TGLinkedList<TGNetwork>	TGNetworkListType;		// the SWIG type of GetTGNet
 	22. The bases are the ones the SWIG interface declares (the shadow
 	classes in App.pyc).
 */
+// FUNCTION: STBC 0x006b3590 ??_GTGNetwork@@UAEPAXI@Z @game/TGNetworkModule
 class TGNetwork : public TGEventHandlerObject {
 public:
 	TGPOOL_ALLOCATION
@@ -118,35 +119,35 @@ public:
 	virtual			~TGNetwork( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x006b34d0 ?GetObjType@TGNetwork@@UAEHXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b34d0 ?GetObjType@TGNetwork@@UAEHXZ @game/TGNetworkModule
 	virtual int		GetObjType( void ) { return CT_NETWORK; }
-	// FUNCTION: STBC 0x006b34e0 ?IsTypeOf@TGNetwork@@UAE_NH@Z @game/TGNetwork
+	// FUNCTION: STBC 0x006b34e0 ?IsTypeOf@TGNetwork@@UAE_NH@Z @game/TGNetworkModule
 	virtual bool	IsTypeOf( int type ) {
 						if ( type == CT_NETWORK ) {
 							return true;
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
 					}
-	// FUNCTION: STBC 0x006b3520 ?GetClassName@TGNetwork@@UAEPADXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3520 ?GetClassNameA@TGNetwork@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGNetwork"; }
-	// FUNCTION: STBC 0x006b3530 ?GetSwigTypeName@TGNetwork@@UAEPADXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3530 ?GetSwigTypeName@TGNetwork@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGNetwork"; }
-	// FUNCTION: STBC 0x006b3540 ?GetPythonClassName@TGNetwork@@UAEPADXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3540 ?GetPythonClassName@TGNetwork@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetPythonClassName( void ) { return "TGNetworkPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x006b3550 ?GetClassHandlers@TGNetwork@@UAEPAVTGEventHandlerTable@@XZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3550 ?GetClassHandlers@TGNetwork@@UAEPAVTGEventHandlerTable@@XZ @game/TGNetworkModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
-	// FUNCTION: STBC 0x006b3560 ?GetLocalIPAddress@TGNetwork@@UAEPADXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3560 ?GetLocalIPAddress@TGNetwork@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetLocalIPAddress( void ) { return NULL; }
-	// FUNCTION: STBC 0x006b3570 ?GetIPPacketHeaderSize@TGNetwork@@UAEHXZ @game/TGNetwork
+	// FUNCTION: STBC 0x006b3570 ?GetIPPacketHeaderSize@TGNetwork@@UAEHXZ @game/TGNetworkModule
 	virtual int		GetIPPacketHeaderSize( void ) { return 0; }
 	// The transport (names invented from TGWinsockNetwork's overrides and
 	// the calls here): whether an address is on the ban list, opening and
 	// closing the connection, whether a packet can go to an address now,
 	// receiving and sending one packet, and deleting a player.
-	// FUNCTION: STBC 0x006b3580 ?IsBanned@TGNetwork@@UAE_NH@Z @game/TGNetwork
+	// FUNCTION: STBC 0x006b3580 ?IsBanned@TGNetwork@@UAE_NH@Z @game/TGNetworkModule
 	virtual bool	IsBanned( int ) { return false; }
 	virtual int		OpenConnection( char *address, bool isHost, TGString *password );		// Connect opens the connection through it
 	virtual int		CloseConnection( void );

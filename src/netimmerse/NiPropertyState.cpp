@@ -19,38 +19,38 @@
 #include "NiStencilProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00820ae0 _$E177
+// FUNCTION: STBC 0x00820ae0 _$E181
 // FUNCTION: STBC 0x00820a80 _$E17
 // FUNCTION: STBC 0x00820aa0 _$E15
 // FUNCTION: STBC 0x00820ab0 _$E23
 // FUNCTION: STBC 0x00820ad0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00820b00 _$E53
-// FUNCTION: STBC 0x00820b10 _$E57
-// FUNCTION: STBC 0x00820b20 _$E61
-// FUNCTION: STBC 0x00820b30 _$E65
-// FUNCTION: STBC 0x00820b40 _$E69
-// FUNCTION: STBC 0x00820b50 _$E75
-// FUNCTION: STBC 0x00820b80 _$E80
-// FUNCTION: STBC 0x00820bb0 _$E89
-// FUNCTION: STBC 0x00820be0 _$E95
-// FUNCTION: STBC 0x00820bf0 _$E100
-// FUNCTION: STBC 0x00820c20 _$E105
-// FUNCTION: STBC 0x00820c50 _$E112
-// FUNCTION: STBC 0x00820c60 _$E125
-// FUNCTION: STBC 0x00820c70 _$E130
-// FUNCTION: STBC 0x00820ca0 _$E135
-// FUNCTION: STBC 0x00820cd0 _$E140
-// FUNCTION: STBC 0x00820d00 _$E145
-// FUNCTION: STBC 0x00820d30 _$E150
-// FUNCTION: STBC 0x00820d60 _$E155
-// FUNCTION: STBC 0x00820d90 _$E160
-// FUNCTION: STBC 0x00820dc0 _$E165
-// FUNCTION: STBC 0x00820dd0 _$E170
+// FUNCTION: STBC 0x00820b00 _$E56
+// FUNCTION: STBC 0x00820b10 _$E60
+// FUNCTION: STBC 0x00820b20 _$E64
+// FUNCTION: STBC 0x00820b30 _$E68
+// FUNCTION: STBC 0x00820b40 _$E72
+// FUNCTION: STBC 0x00820b50 _$E78
+// FUNCTION: STBC 0x00820b80 _$E83
+// FUNCTION: STBC 0x00820bb0 _$E92
+// FUNCTION: STBC 0x00820be0 _$E98
+// FUNCTION: STBC 0x00820bf0 _$E103
+// FUNCTION: STBC 0x00820c20 _$E108
+// FUNCTION: STBC 0x00820c50 _$E115
+// FUNCTION: STBC 0x00820c60 _$E129
+// FUNCTION: STBC 0x00820c70 _$E134
+// FUNCTION: STBC 0x00820ca0 _$E139
+// FUNCTION: STBC 0x00820cd0 _$E144
+// FUNCTION: STBC 0x00820d00 _$E149
+// FUNCTION: STBC 0x00820d30 _$E154
+// FUNCTION: STBC 0x00820d60 _$E159
+// FUNCTION: STBC 0x00820d90 _$E164
+// FUNCTION: STBC 0x00820dc0 _$E169
+// FUNCTION: STBC 0x00820dd0 _$E174
 
-// DATA: STBC 0x9A2C70 ?states@NiPropertyState@@1IA
-unsigned int NiPropertyState::states;
+// DATA: STBC 0x9A2C70 ?objects@NiPropertyState@@1IA
+unsigned int NiPropertyState::objects;
 
 /*
 ================
@@ -63,7 +63,7 @@ Starts with every property class's default.
 NiPropertyState::NiPropertyState() {
 	Reset();
 	refCount = 0;
-	states++;
+	objects++;
 }
 
 /*
@@ -80,7 +80,7 @@ NiPropertyState::NiPropertyState( const NiPropertyState &state ) {
 		properties[i] = state.properties[i];
 	}
 	refCount = 0;
-	states++;
+	objects++;
 }
 
 /*
@@ -90,7 +90,7 @@ NiPropertyState::~NiPropertyState
 */
 // FUNCTION: STBC 0x820590 ??1NiPropertyState@@QAE@XZ
 NiPropertyState::~NiPropertyState() {
-	states--;
+	objects--;
 }
 
 /*

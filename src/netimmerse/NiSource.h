@@ -38,9 +38,15 @@
 
 class NiProvider_Info;
 
-// FUNCTION: STBC 0x790C50 ??_GNiSource@@UAEPAXI@Z
+// FUNCTION: STBC 0x790C50 ??_GNiSource@@UAEPAXI@Z @netimmerse/NiSource
 class NiSource : public NiAVObject {
 public:
+	// FUNCTION: STBC 0x790C40 ?GetRTTI@NiSource@@UBEPBVNiRTTI@@XZ @netimmerse/NiSource
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSource );
+public:
+
 	/*
 	================
 	NiSource::LinkRecord
@@ -49,16 +55,10 @@ public:
 	its own (0x898134). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x7905A0 ??_GLinkRecord@NiSource@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7905C0 ??1LinkRecord@NiSource@@UAE@XZ
+	// FUNCTION: STBC 0x7905A0 ??_GLinkRecord@NiSource@@UAEPAXI@Z @netimmerse/NiSource
+	// FUNCTION: STBC 0x7905C0 ??1LinkRecord@NiSource@@UAE@XZ @netimmerse/NiSource
 	class LinkRecord : public NiAVObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x790C40 ?GetRTTI@NiSource@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -69,8 +69,7 @@ public:
 
 	virtual					~NiSource();
 
-	// FUNCTION: STBC 0x790C90 ?IsVisualObject@NiSource@@UAE_NXZ
-	virtual bool			IsVisualObject() { return false; }
+	virtual bool			IsVisualObject();
 
 							NiSource();
 
@@ -184,8 +183,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiSource *dest );
-
 	// flags beyond NiAVObject's
 	enum {
 		CONE_POS			= 3,	// SetConeData was called: Update orients the sample
@@ -210,5 +207,15 @@ protected:
 };
 
 NiRegisterStream( NiSource );
+
+/*
+================
+NiSource::IsVisualObject
+================
+*/
+// FUNCTION: STBC 0x790C90 ?IsVisualObject@NiSource@@UAE_NXZ @netimmerse/NiSource
+inline bool NiSource::IsVisualObject() {
+	return false;
+}
 
 #endif /* !__NISOURCE_H__ */

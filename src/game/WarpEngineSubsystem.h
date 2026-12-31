@@ -58,18 +58,29 @@ public:
 	virtual			~WarpEngineSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0056def0 ?GetObjType@WarpEngineSubsystem@@UAEHXZ @game/WarpEngineSubsystem
+	virtual int		GetObjType( void ) { return CT_WARP_ENGINE_SUBSYSTEM; }
+	// FUNCTION: STBC 0x0056df00 ?IsTypeOf@WarpEngineSubsystem@@UAE_NH@Z @game/WarpEngineSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WARP_ENGINE_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0056df60 ?GetClassNameA@WarpEngineSubsystem@@UAEPADXZ @game/WarpEngineSubsystem
+	virtual char *	GetClassName( void ) { return "WarpEngineSubsystem"; }
+	// FUNCTION: STBC 0x0056df70 ?GetSwigTypeName@WarpEngineSubsystem@@UAEPADXZ @game/WarpEngineSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_WarpEngineSubsystem"; }
+	// FUNCTION: STBC 0x0056df80 ?GetPythonClassName@WarpEngineSubsystem@@UAEPADXZ @game/WarpEngineSubsystem
+	virtual char *	GetPythonClassName( void ) { return "WarpEngineSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0056df90 ?GetClassHandlers@WarpEngineSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/WarpEngineSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -126,18 +137,5 @@ protected:
 	static float	warpSpeed;
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-WarpEngineSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0056df00
-inline bool WarpEngineSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_WARP_ENGINE_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__WARPENGINESUBSYSTEM_H__ */

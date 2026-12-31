@@ -40,16 +40,27 @@ public:
 	virtual			~PoweredSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00562290 ?GetObjType@PoweredSubsystem@@UAEHXZ @game/PoweredSubsystem
+	virtual int		GetObjType( void ) { return CT_POWERED_SUBSYSTEM; }
+	// FUNCTION: STBC 0x005622a0 ?IsTypeOf@PoweredSubsystem@@UAE_NH@Z @game/PoweredSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_POWERED_SUBSYSTEM ) {
+			return true;
+		}
+		return ShipSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x005622f0 ?GetClassNameA@PoweredSubsystem@@UAEPADXZ @game/PoweredSubsystem
+	virtual char *	GetClassName( void ) { return "PoweredSubsystem"; }
+	// FUNCTION: STBC 0x00562300 ?GetSwigTypeName@PoweredSubsystem@@UAEPADXZ @game/PoweredSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_PoweredSubsystem"; }
+	// FUNCTION: STBC 0x00562310 ?GetPythonClassName@PoweredSubsystem@@UAEPADXZ @game/PoweredSubsystem
+	virtual char *	GetPythonClassName( void ) { return "PoweredSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00562320 ?GetClassHandlers@PoweredSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/PoweredSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -114,18 +125,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-PoweredSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005622a0
-inline bool PoweredSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_POWERED_SUBSYSTEM ) {
-		return true;
-	}
-	return ShipSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__POWEREDSUBSYSTEM_H__ */

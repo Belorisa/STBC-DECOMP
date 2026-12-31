@@ -41,6 +41,7 @@
 // FUNCTION: STBC 0x006fdb30 ?UnSerialize@TGConditionAction@@WCA@AE_NPAVTGStream@@@Z @game/TGActionModule
 // FUNCTION: STBC 0x006fdb40 ?FixUpPointers@TGConditionAction@@WCA@AE_NXZ @game/TGActionModule
 // FUNCTION: STBC 0x006fdb50 ?PostFixUp@TGConditionAction@@WCA@AEXXZ @game/TGActionModule
+// FUNCTION: STBC 0x006fdb60 ??_ETGConditionAction@@WCA@AEPAXI@Z @game/TGActionModule
 class TGConditionAction : public TGAction, public TGConditionHandler {
 public:
 	// What the evaluation function answers for a combination of statuses
@@ -59,12 +60,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd1a0 ?GetObjType@TGConditionAction@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_CONDITION_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd1b0 ?IsTypeOf@TGConditionAction@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_CONDITION_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd1e0 ?GetClassName@TGConditionAction@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd1e0 ?GetClassNameA@TGConditionAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGConditionAction"; }
 	// FUNCTION: STBC 0x006fd1f0 ?GetSwigTypeName@TGConditionAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGConditionAction"; }
@@ -95,19 +102,6 @@ protected:
 public:
 	static TGConditionAction *	Create( void ) { return new TGConditionAction; }	// the SWIG wrapper TGConditionAction_Create expands it
 };
-
-/*
-================
-TGConditionAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd1b0 @game/TGActionModule
-inline bool TGConditionAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_CONDITION_ACTION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 // The Python method SetEvaluationFunction( action, function ) of the
 // shadow class.

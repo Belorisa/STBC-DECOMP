@@ -27,6 +27,12 @@
 
 class NiTriStripsData : public NiTriBasedGeomData {
 public:
+	// FUNCTION: STBC 0x80EBB0 ?GetRTTI@NiTriStripsData@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriStripsData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriStripsData );
+public:
+
 	/*
 	================
 	NiTriStripsData::LinkRecord
@@ -35,15 +41,10 @@ public:
 	vtable of its own (0x89A620). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x0080E750 ??_GLinkRecord@NiTriStripsData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x0080E750 ??_GLinkRecord@NiTriStripsData@@UAEPAXI@Z @netimmerse/NiTriStripsData
+	// FUNCTION: STBC 0x80E770 ??1LinkRecord@NiTriStripsData@@UAE@XZ @netimmerse/NiTriStripsData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80EBB0 ?GetRTTI@NiTriStripsData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -75,8 +76,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriStripsData *dest );
-
 	unsigned short			stripCount;
 	unsigned short *		stripLengths;	// stripCount lengths, in vertices
 	unsigned short *		stripLists;		// the strips' vertex indices, one after another

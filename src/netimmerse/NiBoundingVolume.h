@@ -89,7 +89,9 @@ public:
 
 	// the tables the shapes fill in: the pair tests by type0 * MAX_TYPES
 	// + type1, the triangle tests by type, and the two creation functions
-	// (names invented; nothing in stbc.exe fills them)
+	// (nothing in stbc.exe fills them). The four tables are DamageTool.exe's
+	// ms_pTestFuncTable, ms_pFindFuncTable, ms_pTriTestFuncTable and
+	// ms_pTriFindFuncTable; the other names are invented
 	typedef bool				( *TestFunction )( float deltaTime, const NiBoundingVolume &volume0, const NiPoint3 &velocity0,
 									const NiBoundingVolume &volume1, const NiPoint3 &velocity1 );
 	typedef bool				( *FindFunction )( float deltaTime, const NiBoundingVolume &volume0, const NiPoint3 &velocity0,
@@ -103,10 +105,10 @@ public:
 	typedef NiBoundingVolume *	( *SphereFunction )( float radius, const NiPoint3 &center );
 	typedef NiBoundingVolume *	( *DataFunction )( unsigned short count, const NiPoint3 *points );
 
-	static TestFunction *		testFunctions;
-	static FindFunction *		findFunctions;
-	static TestTriFunction *	testTriFunctions;
-	static FindTriFunction *	findTriFunctions;
+	static TestFunction *		testFuncTable;
+	static FindFunction *		findFuncTable;
+	static TestTriFunction *	triTestFuncTable;
+	static FindTriFunction *	triFindFuncTable;
 	static SphereFunction		sphereFunction;
 	static DataFunction			dataFunction;
 };

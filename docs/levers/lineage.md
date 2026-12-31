@@ -12,7 +12,7 @@ how entries are written.
 - **Gamebryo 1.2.2's DX8 renderer (`CoreLibs/NiDX8Renderer/`) is lineage for BC's NiD3D renderer:**
   NiDX8LightManager's local flags (`bAttenuation`, `bChanged`) produce retail's shared blocks, the compiler threading
   the constant flag into a jump to the shared SetLight or attenuation code, and its constants settle referents
-  (`GetDimmer() < 0.01f`: D3DLightState::LightObj::Update, now MATCH, and D3DLightState::UpdateLights, with
+  (`GetDimmer() < 0.01f`: D3DLightState::LightObj::Update and D3DLightState::UpdateLights, with
   its `NiColorA` ambient accumulator (alpha never read: retail's 4 extra frame bytes) and the LightEntry
   `GetIndex()`/`GetD3DLight()` accessors). NiDX8VBManager::GenerateVertexParameters' single stride accumulator moved
   D3DVBManager::PackUntransformedVB. Coverage ends there: 1.1.2 ships no DX7 renderer (DX8/DX9 headers only),
@@ -142,7 +142,7 @@ how entries are written.
   NiObject::DecRefCount keeps a copy of the count (it returns it) where stock's is `dec; mov; jne`, which is what
   NiRender::NiRender shows; D3DLRUTextureManager has one more 4-byte member from 0xA0 on
   (FindTextureToEvict); retail calls NiPoint3's constructor and `operator=` out of line where stock expands
-  them (NiTriStripData::CalculateNormals, NiSphericalCollider::Apply, both ExceedsFlatnessTolerance *(open)*). Where
+  them (NiTriStripData::CalculateNormals, NiSphericalCollider::Apply, both ExceedsFlatnessTolerance). Where
   tms and retail agree against ours (a two-register address order, a loop's shape), the statements are confirmed
   and the wall is the compile context. A function identical in tms is the stock compile and gives no second view.
 
@@ -154,10 +154,9 @@ how entries are written.
 - **Processor Pack units** (NiListener, NiSoundSystem, NiSource, NiProvider_Info): retail reuses one set of float
   locals across groups ( `RULE-EXCEPTION` R30); a Miles out-parameter is filled straight into an NiPoint3; bool
   results are `if ( !x ) return false; return true;`; a named float result in one branch blocks tail merging.
-- **Precompiled headers:** game units build without one, NetImmerse units with VC6's automatic `/YX` (user's ruling); a
-  game unit takes `/YX` alone (`"auto_pch_units"`) only when both its matches and its section order improve with it,
-  or when its own EH states show deferred inline copies and it gains with nothing lost (docs/rulings.md, "Build flags
-  and precompiled headers"; walls.md, the EH-state entry).
+- **Precompiled headers:** NetImmerse units and most game units build with VC6's automatic `/YX`, the game's behind one shared list
+  (`src/game/GameHeaders.h`, `#pragma hdrstop`); which unit has it and what admits another: docs/rulings.md, "Build flags and
+  precompiled headers". What it changes in a function: walls.md, the EH-state entry.
 - **SP4 is a dead end:** SP4, SP5 and RTM generate identical code for the game units.
 - **The GameSpy SDK C module is `/O2 /G6`:** without `/G6` darray matched 5 of 19 functions, with it 19 of 19
   (trivial functions whose only residue was schedule). A third-party C library can carry its own CPU-tuning flag.
@@ -232,5 +231,5 @@ how entries are written.
   helper's /Od statements are evidence for its text, not a lever on its callers' scores. Didn't help in:
   NiTSimpleList::AddHead (the debug shape loses the NiPointer copy 0x416DE0, a dip).
 - **Slot differences alone don't reach /O2.** When our /Od slots map one to one onto the copy's (same census), only
-  local names and declaration order differ, and the release build sees neither (D3DLightState::LightObj::Update, now MATCH on
+  local names and declaration order differ, and the release build sees neither (D3DLightState::LightObj::Update, closed by
   other levers); for the names the /Od order narrows, class-model.md, "Under `/Od` a local's frame slot order".

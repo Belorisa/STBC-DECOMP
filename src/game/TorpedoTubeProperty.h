@@ -16,13 +16,14 @@
 
 #include "WeaponProperty.h"
 #include "TGPoint3.h"
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type TorpedoTubeProperty::Cast (0x694FE0) checks.
 #define CT_TORPEDO_TUBE_PROPERTY		0x8134
 
-// FUNCTION: STBC 0x00695290 ??_GTorpedoTubeProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00695290 ??_GTorpedoTubeProperty@@UAEPAXI@Z @game/TorpedoTubeProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TorpedoTubeProperty : public WeaponProperty {
 public:
@@ -30,20 +31,47 @@ public:
 	virtual			~TorpedoTubeProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00695110 ?GetObjType@TorpedoTubeProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00695110 ?GetObjType@TorpedoTubeProperty@@UAEHXZ @game/TorpedoTubeProperty
 	virtual int		GetObjType( void ) { return CT_TORPEDO_TUBE_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00695120 ?IsTypeOf@TorpedoTubeProperty@@UAE_NH@Z @game/TorpedoTubeProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORPEDO_TUBE_PROPERTY ) {
+			return true;
+		}
+		return WeaponProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00695160 ?GetClassName@TorpedoTubeProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00695160 ?GetClassNameA@TorpedoTubeProperty@@UAEPADXZ @game/TorpedoTubeProperty
 	virtual char *	GetClassName( void ) { return "TorpedoTubeProperty"; }
-	// FUNCTION: STBC 0x00695170 ?GetSwigTypeName@TorpedoTubeProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00695170 ?GetSwigTypeName@TorpedoTubeProperty@@UAEPADXZ @game/TorpedoTubeProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_TorpedoTubeProperty"; }
-	// FUNCTION: STBC 0x00695180 ?GetPythonClassName@TorpedoTubeProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00695180 ?GetPythonClassName@TorpedoTubeProperty@@UAEPADXZ @game/TorpedoTubeProperty
 	virtual char *	GetPythonClassName( void ) { return "TorpedoTubePropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.TorpedoTubeProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00695190 ?WriteScript@TorpedoTubeProperty@@UAEXPAVTGStream@@@Z @game/TorpedoTubeProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.TorpedoTubeProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -52,10 +80,10 @@ public:
 	static TorpedoTubeProperty *	Create( char * );
 
 	// The out-of-line copies are TorpedoTube's.
-	// FUNCTION: STBC 0x0057c370 ?GetDirection@TorpedoTubeProperty@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x0057c370 ?GetDirection@TorpedoTubeProperty@@QAE?AVTGPoint3@@XZ @game/TorpedoTube
 	TGPoint3		GetDirection( void ) { return direction; }
 	void			SetDirection( TGPoint3 *direction_ ) { direction = *direction_; }
-	// FUNCTION: STBC 0x0057c3d0 ?GetRight@TorpedoTubeProperty@@QAE?AVTGPoint3@@XZ
+	// FUNCTION: STBC 0x0057c3d0 ?GetRight@TorpedoTubeProperty@@QAE?AVTGPoint3@@XZ @game/TorpedoTube
 	TGPoint3		GetRight( void ) { return right; }
 	void			SetRight( TGPoint3 *right_ ) { right = *right_; }
 	float			GetImmediateDelay( void ) { return immediateDelay; }
@@ -76,18 +104,5 @@ protected:
 	float			reloadDelay;			// 0x88
 	int				maxReady;				// 0x8C
 };
-
-/*
-================
-TorpedoTubeProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00695120
-inline bool TorpedoTubeProperty::IsTypeOf( int type ) {
-	if ( type == CT_TORPEDO_TUBE_PROPERTY ) {
-		return true;
-	}
-	return WeaponProperty::IsTypeOf( type );
-}
 
 #endif /* !__TORPEDOTUBEPROPERTY_H__ */

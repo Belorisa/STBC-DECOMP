@@ -67,12 +67,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x00441af0 ?GetObjType@CharacterSpeakingQueue@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_CHARACTER_SPEAKING_QUEUE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00441b00 ?IsTypeOf@CharacterSpeakingQueue@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CHARACTER_SPEAKING_QUEUE ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00441b40 ?GetClassName@CharacterSpeakingQueue@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x00441b40 ?GetClassNameA@CharacterSpeakingQueue@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "CharacterSpeakingQueue"; }
 	// FUNCTION: STBC 0x00441b50 ?GetSwigTypeName@CharacterSpeakingQueue@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_CharacterSpeakingQueue"; }
@@ -95,6 +101,8 @@ public:
 	void			ClearQueue( void );
 	// Plays the next queued line when none is being spoken (invented name).
 	bool			SpeakNextLine( void );
+	// Skips the line being spoken, then plays the next one (invented name).
+	void			SkipCurrentLine( void );
 
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name
@@ -121,18 +129,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-CharacterSpeakingQueue::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00441b00 ?IsTypeOf@CharacterSpeakingQueue@@UAE_NH@Z @game/UtopiaModule
-inline bool CharacterSpeakingQueue::IsTypeOf( int type ) {
-	if ( type == CT_CHARACTER_SPEAKING_QUEUE ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 #endif /* !__CHARACTERSPEAKINGQUEUE_H__ */

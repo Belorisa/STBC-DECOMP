@@ -21,8 +21,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x0066ef60 ??_GNiSpecularProperty@@UAEPAXI@Z @game/CharacterClass
+// FUNCTION: STBC 0x66EF80 ??1NiSpecularProperty@@UAE@XZ @game/CharacterClass
 class NiSpecularProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x66EF50 ?GetRTTI@NiSpecularProperty@@UBEPBVNiRTTI@@XZ @game/CharacterClass
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSpecularProperty );
+public:
+
 	/*
 	================
 	NiSpecularProperty::LinkRecord
@@ -32,14 +39,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x008067c0 ??_GLinkRecord@NiSpecularProperty@@UAEPAXI@Z @netimmerse/NiSpecularProperty
+	// FUNCTION: STBC 0x8067E0 ??1LinkRecord@NiSpecularProperty@@UAE@XZ @netimmerse/NiSpecularProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x66EF50 ?GetRTTI@NiSpecularProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -49,18 +51,16 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x66EFB0 ?Type@NiSpecularProperty@@UAEHXZ
-	virtual int				Type() { return SPECULAR; }
-	static int				GetType() { return SPECULAR; }
+	virtual int				Type();
+	static int				GetType();
 
-							NiSpecularProperty() { SetSpecular( false ); }
+							NiSpecularProperty();
 
-	void					SetSpecular( bool specular ) { SetBit( specular, SPECULAR_POS ); }
-	bool					GetSpecular() const { return GetBit( SPECULAR_POS ); }
+	void					SetSpecular( bool specular );
+	bool					GetSpecular() const;
 
 	// the specular property of objects without one
-	// FUNCTION: STBC 0x820DA0 ?GetDefault@NiSpecularProperty@@SA?AV?$NiPointer@VNiSpecularProperty@@@@XZ
-	static NiPointer<NiSpecularProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiSpecularProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -69,11 +69,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiSpecularProperty>	defaultProperty;	// name invented
+	static NiPointer<NiSpecularProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiSpecularProperty *dest );
-
 	// the fields of the flags
 	enum {
 		SPECULAR_POS		= 0
@@ -81,5 +79,61 @@ protected:
 };
 
 NiRegisterStream( NiSpecularProperty );
+
+/*
+================
+NiSpecularProperty::GetType
+================
+*/
+inline int NiSpecularProperty::GetType() {
+	return SPECULAR;
+}
+
+/*
+================
+NiSpecularProperty::NiSpecularProperty
+================
+*/
+inline NiSpecularProperty::NiSpecularProperty() {
+	SetSpecular( false );
+}
+
+/*
+================
+NiSpecularProperty::SetSpecular
+================
+*/
+inline void NiSpecularProperty::SetSpecular( bool specular ) {
+	SetBit( specular, SPECULAR_POS );
+}
+
+/*
+================
+NiSpecularProperty::GetSpecular
+================
+*/
+inline bool NiSpecularProperty::GetSpecular() const {
+	return GetBit( SPECULAR_POS );
+}
+
+/*
+================
+NiSpecularProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820DA0 ?GetDefault@NiSpecularProperty@@SA?AV?$NiPointer@VNiSpecularProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiSpecularProperty> NiSpecularProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiSpecularProperty::Type
+================
+*/
+// FUNCTION: STBC 0x66EFB0 ?Type@NiSpecularProperty@@UAEHXZ @game/CharacterClass
+inline int NiSpecularProperty::Type() {
+	return SPECULAR;
+}
 
 #endif /* !__NISPECULARPROPERTY_H__ */

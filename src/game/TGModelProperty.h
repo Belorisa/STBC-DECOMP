@@ -47,9 +47,15 @@ public:
 	virtual			~TGModelProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x006ed220 ?GetObjType@TGModelProperty@@UAEHXZ
+	// FUNCTION: STBC 0x006ed220 ?GetObjType@TGModelProperty@@UAEHXZ @game/TGModelProperty
 	virtual int		GetObjType( void ) { return TGMODELPROPERTY_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006ed230 ?IsTypeOf@TGModelProperty@@UAE_NH@Z @game/TGModelProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGMODELPROPERTY_TYPE ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	// The copies kept from BlinkingLightProperty's unit, the first property
@@ -58,11 +64,11 @@ public:
 	virtual bool	FixUpPointers( void ) { return true; }
 	// FUNCTION: STBC 0x0067c570 ?PostFixUp@TGModelProperty@@UAEXXZ @game/BlinkingLightProperty
 	virtual void	PostFixUp( void ) {}
-	// FUNCTION: STBC 0x006ed250 ?GetClassName@TGModelProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006ed250 ?GetClassNameA@TGModelProperty@@UAEPADXZ @game/TGModelProperty
 	virtual char *	GetClassName( void ) { return "TGModelProperty"; }
-	// FUNCTION: STBC 0x006ed260 ?GetSwigTypeName@TGModelProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006ed260 ?GetSwigTypeName@TGModelProperty@@UAEPADXZ @game/TGModelProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGModelProperty"; }
-	// FUNCTION: STBC 0x006ed270 ?GetPythonClassName@TGModelProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006ed270 ?GetPythonClassName@TGModelProperty@@UAEPADXZ @game/TGModelProperty
 	virtual char *	GetPythonClassName( void ) { return "TGModelPropertyPtr"; }
 
 	// Writes the script line that creates the property, then WriteInit's
@@ -107,18 +113,5 @@ protected:
 	int				refCount;		// 0x08 the property is deleted when it drops to 0
 	TGString		name;			// 0x0C (invented name)
 };
-
-/*
-================
-TGModelProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006ed230
-inline bool TGModelProperty::IsTypeOf( int type ) {
-	if ( type == TGMODELPROPERTY_TYPE ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGMODELPROPERTY_H__ */

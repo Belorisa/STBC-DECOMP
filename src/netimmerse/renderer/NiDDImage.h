@@ -24,7 +24,6 @@
 #include "NiImage.h"
 #include "NiTList.h"
 #include "NiD3D7.h"
-#include "D3DTextureManager.h"
 
 class NiPixelDesc;
 class NiDDPixelDesc;
@@ -44,7 +43,7 @@ public:
 // invented)
 class NiDDImageBlock {
 public:
-	D3DTextureManager::_DPSetupTexture *		entry;
+	void *					entry;			// the renderer's data: a D3DTextureManager::_DPSetupTexture
 	unsigned int			entryId;		// the id of the manager table that holds entry
 	NiDDImageBlock *		next;
 };
@@ -61,7 +60,7 @@ public:
 
 class NiDDImage : public NiImage {
 public:
-	// FUNCTION: STBC 0x7C75C0 ?GetRTTI@NiDDImage@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7C75C0 ?GetRTTI@NiDDImage@@UBEPBVNiRTTI@@XZ @netimmerse/renderer/NiDDImage
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 protected:
@@ -76,11 +75,13 @@ protected:
 public:
 
 	// the image's texture entry in the manager table of an id; NULL when
-	// it has none (name invented)
-	D3DTextureManager::_DPSetupTexture *		GetEntry( unsigned int id ) const;
+	// it has none (name invented). As plain data, as SetRendererData takes it: this header
+	// doesn't see D3DTextureManager, whose four static members DamageTool.exe's NiDDImage and
+	// D3DRenderState objects don't count
+	void *					GetEntry( unsigned int id ) const;
 
 	// sets the image's texture entry in the manager table of an id (DamageTool.exe's name)
-	void					SetRendererData( unsigned int id, D3DTextureManager::_DPSetupTexture *entry_ );
+	void					SetRendererData( unsigned int id, void *entry_ );
 
 	// drops the texture entries of a manager table from every image (DamageTool.exe's name)
 	static void				ClearAllRenderData( unsigned int id );
@@ -132,7 +133,7 @@ public:
 	// NiImage's creation function (0x7C6490)
 	static NiImage *		CreateDDImage();
 	// has NiImage create images of this class (name invented; AnimOnly.exe
-	// 0x5130B0, which NiD3DRender's InitImageCreator calls)
+	// 0x5130B0, which NiD3DRender::NiUseDirect3D calls)
 	static void				SetImageCreator() { imageCreator = CreateDDImage; }
 	// an image read from a file of raw pixels (DamageTool.exe's name)
 	static NiDDImage *		CreateFromFormattedData( const char *filename );
@@ -155,7 +156,7 @@ protected:
 
 class NiDDBufferImage : public NiDDImage {
 public:
-	// FUNCTION: STBC 0x7C75D0 ?GetRTTI@NiDDBufferImage@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7C75D0 ?GetRTTI@NiDDBufferImage@@UBEPBVNiRTTI@@XZ @netimmerse/renderer/NiDDImage
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 protected:
@@ -166,7 +167,7 @@ public:
 
 							NiDDBufferImage() { bufferSurface = NULL; }
 
-	bool					GetDDSourceSurface( IDirectDrawSurface7 **surface );
+	bool					GetDDSourceSurface( IDirectDrawSurface7 *&surface );
 
 	// reads the frame buffer surface's pixels into raw pixels; false when
 	// there is no surface or it cannot be read
@@ -188,7 +189,7 @@ NiDDImage::GetEntry
 As the debug copy has it (AnimOnly.exe 0x531AF0).
 ================
 */
-inline D3DTextureManager::_DPSetupTexture *NiDDImage::GetEntry( unsigned int id ) const {
+inline void *NiDDImage::GetEntry( unsigned int id ) const {
 	if ( id == entries.entryId ) {
 		return entries.entry;
 	}
@@ -211,8 +212,8 @@ NiDDImage::SetRendererData
 The walk is a while, as in the SDK's debug copy (AnimOnly.exe 0x531A20).
 ================
 */
-// FUNCTION: STBC 0x7D7B00
-inline void NiDDImage::SetRendererData( unsigned int id, D3DTextureManager::_DPSetupTexture *entry_ ) {
+// FUNCTION: STBC 0x7D7B00 @netimmerse/renderer/D3DTextureManager
+inline void NiDDImage::SetRendererData( unsigned int id, void *entry_ ) {
 	if ( id == entries.entryId ) {
 		entries.entry = entry_;
 		return;

@@ -38,6 +38,9 @@ enum {
 	CREATE_TORP_NO_TARGET	= 0x04
 };
 
+// GetObjType's value for a TorpedoTube.
+#define CT_TORPEDO_TUBE		0x802F
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TorpedoTube : public Weapon {
 public:
@@ -45,16 +48,27 @@ public:
 	virtual			~TorpedoTube( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0057c4f0 ?GetObjType@TorpedoTube@@UAEHXZ @game/TorpedoTube
+	virtual int		GetObjType( void ) { return CT_TORPEDO_TUBE; }
+	// FUNCTION: STBC 0x0057c500 ?IsTypeOf@TorpedoTube@@UAE_NH@Z @game/TorpedoTube
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORPEDO_TUBE ) {
+			return true;
+		}
+		return Weapon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0057c560 ?GetClassNameA@TorpedoTube@@UAEPADXZ @game/TorpedoTube
+	virtual char *	GetClassName( void ) { return "TorpedoTube"; }
+	// FUNCTION: STBC 0x0057c570 ?GetSwigTypeName@TorpedoTube@@UAEPADXZ @game/TorpedoTube
+	virtual char *	GetSwigTypeName( void ) { return "_p_TorpedoTube"; }
+	// FUNCTION: STBC 0x0057c580 ?GetPythonClassName@TorpedoTube@@UAEPADXZ @game/TorpedoTube
+	virtual char *	GetPythonClassName( void ) { return "TorpedoTubePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0057c590 ?GetClassHandlers@TorpedoTube@@UAEPAVTGEventHandlerTable@@XZ @game/TorpedoTube
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -68,7 +82,9 @@ public:
 	virtual bool	FireDumb( float, bool );
 	virtual bool	CanFire( void );
 	virtual TGPoint3	CalculateRoughDirection( void );
-	virtual float	CalculateWeaponAppeal( void );
+	// Full appeal while the tube can fire, none otherwise.
+	// FUNCTION: STBC 0x0057c5a0 ?CalculateWeaponAppeal@TorpedoTube@@UAEMXZ @game/TorpedoTube
+	virtual float	CalculateWeaponAppeal( void ) { return CanFire(); }
 
 	static TorpedoTube *	Create( void ) { return new TorpedoTube; }
 	static TorpedoTube *	Cast( TGObject * );
@@ -136,21 +152,5 @@ public:
 
 // A tube launched a torpedo (the SWIG constant ET_TORPEDO_FIRED).
 #define ET_TORPEDO_FIRED		0x800066
-
-// GetObjType's value for a TorpedoTube.
-#define CT_TORPEDO_TUBE		0x802F
-
-/*
-================
-TorpedoTube::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0057c500
-inline bool TorpedoTube::IsTypeOf( int type ) {
-	if ( type == CT_TORPEDO_TUBE ) {
-		return true;
-	}
-	return Weapon::IsTypeOf( type );
-}
 
 #endif /* !__TORPEDOTUBE_H__ */

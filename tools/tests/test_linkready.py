@@ -58,7 +58,7 @@ class Kinds(unittest.TestCase):
         self.assertEqual(L.unresolved_kind("??_EFoo@@UAEPAXI@Z"), "deleting destructor")
         self.assertEqual(L.unresolved_kind("??_7Foo@@6B@"), "vtable")
         self.assertEqual(L.unresolved_kind("?SetAt@?$NiTMap@HH@@QAEXHH@Z"), "template instance")
-        self.assertEqual(L.unresolved_kind("?cubeEdgeFlags@@3QBIB"), "function or data")
+        self.assertEqual(L.unresolved_kind("?edgesNeeds@@3QBIB"), "function or data")
 
 
 if __name__ == "__main__":

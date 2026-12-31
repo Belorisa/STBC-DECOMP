@@ -34,10 +34,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005c7050 ?GetObjType@TGShortEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_SHORT_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005c7060 ?IsTypeOf@TGShortEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_SHORT_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005c7090 ?GetClassName@TGShortEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005c7090 ?GetClassNameA@TGShortEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGShortEvent"; }
 	// FUNCTION: STBC 0x005c70a0 ?GetSwigTypeName@TGShortEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGShortEvent"; }
@@ -58,18 +64,5 @@ public:
 protected:
 	short		value;					// 0x28
 };
-
-/*
-================
-TGShortEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005c7060 ?IsTypeOf@TGShortEvent@@UAE_NH@Z @game/AppWrap
-inline bool TGShortEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_SHORT_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGSHORTEVENT_H__ */

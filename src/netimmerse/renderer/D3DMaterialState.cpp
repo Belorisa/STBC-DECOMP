@@ -5,19 +5,33 @@
 #include "NiMaterialProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d83b0 _$E86
+// FUNCTION: STBC 0x007d83b0 _$E89
 // FUNCTION: STBC 0x007d83d0 _$E17
 // FUNCTION: STBC 0x007d83f0 _$E15
 // FUNCTION: STBC 0x007d8400 _$E23
 // FUNCTION: STBC 0x007d8420 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d8430 _$E57
-// FUNCTION: STBC 0x007d8440 _$E61
-// FUNCTION: STBC 0x007d8450 _$E65
-// FUNCTION: STBC 0x007d8460 _$E69
-// FUNCTION: STBC 0x007d8470 _$E73
-// FUNCTION: STBC 0x007d8480 _$E79
+// FUNCTION: STBC 0x007d8430 _$E60
+// FUNCTION: STBC 0x007d8440 _$E64
+// FUNCTION: STBC 0x007d8450 _$E68
+// FUNCTION: STBC 0x007d8460 _$E72
+// FUNCTION: STBC 0x007d8470 _$E76
+// FUNCTION: STBC 0x007d8480 _$E82
+
+/*
+================
+D3DMaterialState::MaterialObj::MaterialObj
+
+DamageTool.exe keeps it at the same place, 0x4AE640; SetCurrentMaterial
+expands it.
+================
+*/
+// FUNCTION: STBC 0x7D7D20
+D3DMaterialState::MaterialObj::MaterialObj( const NiMaterialProperty &property ) {
+	revision = 0;
+	Update( property );
+}
 
 /*
 ================
@@ -72,6 +86,7 @@ Starts with the default material property's entry current.
 ================
 */
 // FUNCTION: STBC 0x7D7DC0
+// PARKED: two frame slots exchanged: moved by <windows.h> in NiSystem.h, which the engine's containers read; source unchanged since it was exact
 D3DMaterialState::D3DMaterialState() {
 	current = 0;
 	SetCurrentMaterial( *NiMaterialProperty::GetDefault() );
@@ -95,6 +110,18 @@ D3DMaterialState::~D3DMaterialState() {
 		entries.RemoveAt( key );
 		delete entry;
 	}
+}
+
+/*
+================
+D3DMaterialState::GetCurrentMaterial
+
+Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x7D8120
+D3DMATERIAL7 *D3DMaterialState::GetCurrentMaterial() {
+	return current->GetMaterial();
 }
 
 /*

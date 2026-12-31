@@ -6,25 +6,14 @@
 ===============================================================================
 */
 
-#include <iostream>
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include <stdio.h>
 #include <string.h>
 
 #include "GameSpy.h"
-#include "TGEventHandlerTable.h"
-#include "TGEventManager.h"
-#include "TGLocalizationManager.h"
-#include "TGNetwork.h"
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
-#include "TGWinsockNetwork.h"
-#include "TGLocalizationDatabase.h"
-#include "TGEvent.h"
-#include "TGStringEvent.h"
-#include "TGNetPlayer.h"
-#include "TGPlayerList.h"
+#include "ServerListEvent.h"
 #include "TopWindow.h"
 #include "MainWindow.h"
 #include "MultiplayerWindow.h"
@@ -33,171 +22,170 @@
 #include "UtopiaModule.h"
 #include "VarManagerClass.h"
 #include "PyEmbed.h"
-// Last: the SDK's header brings in <windows.h>, whose ANSI/wide macros would
-// rename the game's methods the headers above declare.
+// Last: the SDK's own header.
 #include "gqueryreporting.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0069b580 _$E32
-// FUNCTION: STBC 0x0069b590 _$E29
-// FUNCTION: STBC 0x0069b5a0 _$E31
-// FUNCTION: STBC 0x0069b5b0 _$E30
-// FUNCTION: STBC 0x0069b5c0 _$E38
-// FUNCTION: STBC 0x0069b5d0 _$E35
-// FUNCTION: STBC 0x0069b5e0 _$E37
-// FUNCTION: STBC 0x0069b5f0 _$E36
+// FUNCTION: STBC 0x0069ceb0 _$E36
+// FUNCTION: STBC 0x0069cec0 _$E33
+// FUNCTION: STBC 0x0069ced0 _$E35
+// FUNCTION: STBC 0x0069cee0 _$E34
+// FUNCTION: STBC 0x0069cef0 _$E42
+// FUNCTION: STBC 0x0069cf00 _$E39
+// FUNCTION: STBC 0x0069cf10 _$E41
+// FUNCTION: STBC 0x0069cf20 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0069b600 _$E84
-// FUNCTION: STBC 0x0069b610 _$E83
-// FUNCTION: STBC 0x0069b620 _$E88
-// FUNCTION: STBC 0x0069b630 _$E87
-// FUNCTION: STBC 0x0069b640 _$E92
-// FUNCTION: STBC 0x0069b650 _$E91
-// FUNCTION: STBC 0x0069b660 _$E96
-// FUNCTION: STBC 0x0069b670 _$E95
-// FUNCTION: STBC 0x0069b680 _$E100
-// FUNCTION: STBC 0x0069b690 _$E99
-// FUNCTION: STBC 0x0069b6a0 _$E104
-// FUNCTION: STBC 0x0069b6b0 _$E103
-// FUNCTION: STBC 0x0069b6c0 _$E126
-// FUNCTION: STBC 0x0069b6d0 _$E125
-// FUNCTION: STBC 0x0069b6e0 _$E133
-// FUNCTION: STBC 0x0069b6f0 _$E132
-// FUNCTION: STBC 0x0069b700 _$E146
-// FUNCTION: STBC 0x0069b710 _$E145
-// FUNCTION: STBC 0x0069b720 _$E151
-// FUNCTION: STBC 0x0069b730 _$E150
-// FUNCTION: STBC 0x0069b740 _$E158
-// FUNCTION: STBC 0x0069b750 _$E157
-// FUNCTION: STBC 0x0069b760 _$E162
-// FUNCTION: STBC 0x0069b770 _$E161
-// FUNCTION: STBC 0x0069b780 _$E166
-// FUNCTION: STBC 0x0069b790 _$E165
-// FUNCTION: STBC 0x0069b7a0 _$E173
-// FUNCTION: STBC 0x0069b7b0 _$E172
-// FUNCTION: STBC 0x0069b7c0 _$E183
-// FUNCTION: STBC 0x0069b7d0 _$E182
-// FUNCTION: STBC 0x0069b7e0 _$E187
-// FUNCTION: STBC 0x0069b7f0 _$E186
-// FUNCTION: STBC 0x0069b800 _$E192
-// FUNCTION: STBC 0x0069b810 _$E191
-// FUNCTION: STBC 0x0069b820 _$E204
-// FUNCTION: STBC 0x0069b830 _$E203
-// FUNCTION: STBC 0x0069b840 _$E208
-// FUNCTION: STBC 0x0069b850 _$E207
-// FUNCTION: STBC 0x0069b860 _$E212
-// FUNCTION: STBC 0x0069b870 _$E211
-// FUNCTION: STBC 0x0069b880 _$E219
-// FUNCTION: STBC 0x0069b890 _$E218
-// FUNCTION: STBC 0x0069b8a0 _$E223
-// FUNCTION: STBC 0x0069b8b0 _$E222
-// FUNCTION: STBC 0x0069b8c0 _$E229
-// FUNCTION: STBC 0x0069b8d0 _$E228
-// FUNCTION: STBC 0x0069b8e0 _$E233
-// FUNCTION: STBC 0x0069b8f0 _$E232
-// FUNCTION: STBC 0x0069b900 _$E237
-// FUNCTION: STBC 0x0069b910 _$E236
-// FUNCTION: STBC 0x0069b920 _$E241
-// FUNCTION: STBC 0x0069b930 _$E240
-// FUNCTION: STBC 0x0069b940 _$E245
-// FUNCTION: STBC 0x0069b950 _$E244
-// FUNCTION: STBC 0x0069b960 _$E249
-// FUNCTION: STBC 0x0069b970 _$E248
-// FUNCTION: STBC 0x0069b980 _$E253
-// FUNCTION: STBC 0x0069b990 _$E252
-// FUNCTION: STBC 0x0069b9a0 _$E257
-// FUNCTION: STBC 0x0069b9b0 _$E256
-// FUNCTION: STBC 0x0069b9c0 _$E261
-// FUNCTION: STBC 0x0069b9d0 _$E260
-// FUNCTION: STBC 0x0069b9e0 _$E265
-// FUNCTION: STBC 0x0069b9f0 _$E264
-// FUNCTION: STBC 0x0069ba30 _$E269
-// FUNCTION: STBC 0x0069ba40 _$E268
-// FUNCTION: STBC 0x0069ba50 _$E274
-// FUNCTION: STBC 0x0069ba60 _$E273
-// FUNCTION: STBC 0x0069ba70 _$E278
-// FUNCTION: STBC 0x0069ba80 _$E277
-// FUNCTION: STBC 0x0069ba90 _$E283
-// FUNCTION: STBC 0x0069baa0 _$E282
-// FUNCTION: STBC 0x0069bab0 _$E287
-// FUNCTION: STBC 0x0069bac0 _$E286
-// FUNCTION: STBC 0x0069bad0 _$E291
-// FUNCTION: STBC 0x0069bae0 _$E290
-// FUNCTION: STBC 0x0069baf0 _$E295
-// FUNCTION: STBC 0x0069bb00 _$E294
-// FUNCTION: STBC 0x0069bb10 _$E299
-// FUNCTION: STBC 0x0069bb20 _$E298
-// FUNCTION: STBC 0x0069bb30 _$E304
-// FUNCTION: STBC 0x0069bb40 _$E303
-// FUNCTION: STBC 0x0069bb50 _$E308
-// FUNCTION: STBC 0x0069bb60 _$E307
-// FUNCTION: STBC 0x0069bb70 _$E312
-// FUNCTION: STBC 0x0069bb80 _$E311
-// FUNCTION: STBC 0x0069bb90 _$E316
-// FUNCTION: STBC 0x0069bba0 _$E315
-// FUNCTION: STBC 0x0069bbb0 _$E322
-// FUNCTION: STBC 0x0069bbc0 _$E321
-// FUNCTION: STBC 0x0069bbd0 _$E327
-// FUNCTION: STBC 0x0069bbe0 _$E326
-// FUNCTION: STBC 0x0069bbf0 _$E332
-// FUNCTION: STBC 0x0069bc00 _$E331
-// FUNCTION: STBC 0x0069bc10 _$E336
-// FUNCTION: STBC 0x0069bc20 _$E335
-// FUNCTION: STBC 0x0069bc30 _$E341
-// FUNCTION: STBC 0x0069bc40 _$E340
-// FUNCTION: STBC 0x0069bc50 _$E345
-// FUNCTION: STBC 0x0069bc60 _$E344
-// FUNCTION: STBC 0x0069bc70 _$E349
-// FUNCTION: STBC 0x0069bc80 _$E348
-// FUNCTION: STBC 0x0069bc90 _$E354
-// FUNCTION: STBC 0x0069bca0 _$E353
-// FUNCTION: STBC 0x0069bcb0 _$E358
-// FUNCTION: STBC 0x0069bcc0 _$E357
-// FUNCTION: STBC 0x0069bcd0 _$E363
-// FUNCTION: STBC 0x0069bce0 _$E362
-// FUNCTION: STBC 0x0069bcf0 _$E367
-// FUNCTION: STBC 0x0069bd00 _$E366
-// FUNCTION: STBC 0x0069bd10 _$E371
-// FUNCTION: STBC 0x0069bd20 _$E370
-// FUNCTION: STBC 0x0069bd30 _$E376
-// FUNCTION: STBC 0x0069bd40 _$E375
-// FUNCTION: STBC 0x0069bd50 _$E381
-// FUNCTION: STBC 0x0069bd60 _$E380
-// FUNCTION: STBC 0x0069bd70 _$E385
-// FUNCTION: STBC 0x0069bd80 _$E384
-// FUNCTION: STBC 0x0069bd90 _$E389
-// FUNCTION: STBC 0x0069bda0 _$E388
-// FUNCTION: STBC 0x0069bdb0 _$E393
-// FUNCTION: STBC 0x0069bdc0 _$E392
-// FUNCTION: STBC 0x0069bdd0 _$E397
-// FUNCTION: STBC 0x0069bde0 _$E396
-// FUNCTION: STBC 0x0069bdf0 _$E401
-// FUNCTION: STBC 0x0069be00 _$E400
-// FUNCTION: STBC 0x0069be10 _$E405
-// FUNCTION: STBC 0x0069be20 _$E404
-// FUNCTION: STBC 0x0069be30 _$E409
-// FUNCTION: STBC 0x0069be40 _$E408
-// FUNCTION: STBC 0x0069be50 _$E413
-// FUNCTION: STBC 0x0069be60 _$E412
-// FUNCTION: STBC 0x0069be70 _$E418
-// FUNCTION: STBC 0x0069be80 _$E417
-// FUNCTION: STBC 0x0069be90 _$E422
-// FUNCTION: STBC 0x0069bea0 _$E421
-// FUNCTION: STBC 0x0069beb0 _$E427
-// FUNCTION: STBC 0x0069bec0 _$E426
-// FUNCTION: STBC 0x0069bed0 _$E432
-// FUNCTION: STBC 0x0069bee0 _$E431
-// FUNCTION: STBC 0x0069bef0 _$E436
-// FUNCTION: STBC 0x0069bf00 _$E435
-// FUNCTION: STBC 0x0069bf10 _$E441
-// FUNCTION: STBC 0x0069bf20 _$E440
-// FUNCTION: STBC 0x0069bf30 _$E445
-// FUNCTION: STBC 0x0069bf40 _$E444
+// FUNCTION: STBC 0x0069d760 _$E87
+// FUNCTION: STBC 0x0069d770 _$E86
+// FUNCTION: STBC 0x0069d780 _$E91
+// FUNCTION: STBC 0x0069d790 _$E90
+// FUNCTION: STBC 0x0069d7a0 _$E111
+// FUNCTION: STBC 0x0069d7b0 _$E110
+// FUNCTION: STBC 0x0069d7c0 _$E115
+// FUNCTION: STBC 0x0069d7d0 _$E114
+// FUNCTION: STBC 0x0069d7e0 _$E119
+// FUNCTION: STBC 0x0069d7f0 _$E118
+// FUNCTION: STBC 0x0069d800 _$E123
+// FUNCTION: STBC 0x0069d810 _$E122
+// FUNCTION: STBC 0x0069d820 _$E129
+// FUNCTION: STBC 0x0069d830 _$E128
+// FUNCTION: STBC 0x0069d840 _$E140
+// FUNCTION: STBC 0x0069d850 _$E139
+// FUNCTION: STBC 0x0069d860 _$E154
+// FUNCTION: STBC 0x0069d870 _$E153
+// FUNCTION: STBC 0x0069d880 _$E159
+// FUNCTION: STBC 0x0069d890 _$E158
+// FUNCTION: STBC 0x0069d8a0 _$E168
+// FUNCTION: STBC 0x0069d8b0 _$E167
+// FUNCTION: STBC 0x0069d8c0 _$E172
+// FUNCTION: STBC 0x0069d8d0 _$E171
+// FUNCTION: STBC 0x0069d8e0 _$E179
+// FUNCTION: STBC 0x0069d8f0 _$E178
+// FUNCTION: STBC 0x0069d900 _$E186
+// FUNCTION: STBC 0x0069d910 _$E185
+// FUNCTION: STBC 0x0069d920 _$E196
+// FUNCTION: STBC 0x0069d930 _$E195
+// FUNCTION: STBC 0x0069d940 _$E200
+// FUNCTION: STBC 0x0069d950 _$E199
+// FUNCTION: STBC 0x0069d960 _$E205
+// FUNCTION: STBC 0x0069d970 _$E204
+// FUNCTION: STBC 0x0069d980 _$E210
+// FUNCTION: STBC 0x0069d990 _$E209
+// FUNCTION: STBC 0x0069d9a0 _$E219
+// FUNCTION: STBC 0x0069d9b0 _$E218
+// FUNCTION: STBC 0x0069d9c0 _$E223
+// FUNCTION: STBC 0x0069d9d0 _$E222
+// FUNCTION: STBC 0x0069d9e0 _$E230
+// FUNCTION: STBC 0x0069d9f0 _$E229
+// FUNCTION: STBC 0x0069da00 _$E234
+// FUNCTION: STBC 0x0069da10 _$E233
+// FUNCTION: STBC 0x0069da20 _$E240
+// FUNCTION: STBC 0x0069da30 _$E239
+// FUNCTION: STBC 0x0069da40 _$E244
+// FUNCTION: STBC 0x0069da50 _$E243
+// FUNCTION: STBC 0x0069da60 _$E248
+// FUNCTION: STBC 0x0069da70 _$E247
+// FUNCTION: STBC 0x0069da80 _$E252
+// FUNCTION: STBC 0x0069da90 _$E251
+// FUNCTION: STBC 0x0069daa0 _$E256
+// FUNCTION: STBC 0x0069dab0 _$E255
+// FUNCTION: STBC 0x0069dac0 _$E260
+// FUNCTION: STBC 0x0069dad0 _$E259
+// FUNCTION: STBC 0x0069dae0 _$E264
+// FUNCTION: STBC 0x0069daf0 _$E263
+// FUNCTION: STBC 0x0069db00 _$E268
+// FUNCTION: STBC 0x0069db10 _$E267
+// FUNCTION: STBC 0x0069db20 _$E272
+// FUNCTION: STBC 0x0069db30 _$E271
+// FUNCTION: STBC 0x0069db40 _$E276
+// FUNCTION: STBC 0x0069db50 _$E275
+// FUNCTION: STBC 0x0069db60 _$E281
+// FUNCTION: STBC 0x0069db70 _$E280
+// FUNCTION: STBC 0x0069db80 _$E286
+// FUNCTION: STBC 0x0069db90 _$E285
+// FUNCTION: STBC 0x0069dba0 _$E290
+// FUNCTION: STBC 0x0069dbb0 _$E289
+// FUNCTION: STBC 0x0069dbc0 _$E295
+// FUNCTION: STBC 0x0069dbd0 _$E294
+// FUNCTION: STBC 0x0069dbe0 _$E299
+// FUNCTION: STBC 0x0069dbf0 _$E298
+// FUNCTION: STBC 0x0069dc00 _$E303
+// FUNCTION: STBC 0x0069dc10 _$E302
+// FUNCTION: STBC 0x0069dc20 _$E307
+// FUNCTION: STBC 0x0069dc30 _$E306
+// FUNCTION: STBC 0x0069dc40 _$E311
+// FUNCTION: STBC 0x0069dc50 _$E310
+// FUNCTION: STBC 0x0069dc60 _$E316
+// FUNCTION: STBC 0x0069dc70 _$E315
+// FUNCTION: STBC 0x0069dc80 _$E320
+// FUNCTION: STBC 0x0069dc90 _$E319
+// FUNCTION: STBC 0x0069dca0 _$E324
+// FUNCTION: STBC 0x0069dcb0 _$E323
+// FUNCTION: STBC 0x0069dcc0 _$E328
+// FUNCTION: STBC 0x0069dcd0 _$E327
+// FUNCTION: STBC 0x0069dce0 _$E334
+// FUNCTION: STBC 0x0069dcf0 _$E333
+// FUNCTION: STBC 0x0069dd00 _$E339
+// FUNCTION: STBC 0x0069dd10 _$E338
+// FUNCTION: STBC 0x0069dd20 _$E344
+// FUNCTION: STBC 0x0069dd30 _$E343
+// FUNCTION: STBC 0x0069dd40 _$E348
+// FUNCTION: STBC 0x0069dd50 _$E347
+// FUNCTION: STBC 0x0069dd60 _$E353
+// FUNCTION: STBC 0x0069dd70 _$E352
+// FUNCTION: STBC 0x0069dd80 _$E357
+// FUNCTION: STBC 0x0069dd90 _$E356
+// FUNCTION: STBC 0x0069dda0 _$E361
+// FUNCTION: STBC 0x0069ddb0 _$E360
+// FUNCTION: STBC 0x0069ddf0 _$E366
+// FUNCTION: STBC 0x0069de00 _$E365
+// FUNCTION: STBC 0x0069de10 _$E370
+// FUNCTION: STBC 0x0069de20 _$E369
+// FUNCTION: STBC 0x0069de30 _$E375
+// FUNCTION: STBC 0x0069de40 _$E374
+// FUNCTION: STBC 0x0069de50 _$E379
+// FUNCTION: STBC 0x0069de60 _$E378
+// FUNCTION: STBC 0x0069de70 _$E383
+// FUNCTION: STBC 0x0069de80 _$E382
+// FUNCTION: STBC 0x0069de90 _$E388
+// FUNCTION: STBC 0x0069dea0 _$E387
+// FUNCTION: STBC 0x0069deb0 _$E393
+// FUNCTION: STBC 0x0069dec0 _$E392
+// FUNCTION: STBC 0x0069ded0 _$E397
+// FUNCTION: STBC 0x0069dee0 _$E396
+// FUNCTION: STBC 0x0069def0 _$E401
+// FUNCTION: STBC 0x0069df00 _$E400
+// FUNCTION: STBC 0x0069df10 _$E406
+// FUNCTION: STBC 0x0069df20 _$E405
+// FUNCTION: STBC 0x0069df30 _$E410
+// FUNCTION: STBC 0x0069df40 _$E409
+// FUNCTION: STBC 0x0069df50 _$E414
+// FUNCTION: STBC 0x0069df60 _$E413
+// FUNCTION: STBC 0x0069df70 _$E418
+// FUNCTION: STBC 0x0069df80 _$E417
+// FUNCTION: STBC 0x0069df90 _$E422
+// FUNCTION: STBC 0x0069dfa0 _$E421
+// FUNCTION: STBC 0x0069dfb0 _$E431
+// FUNCTION: STBC 0x0069dfc0 _$E430
+// FUNCTION: STBC 0x0069dfd0 _$E436
+// FUNCTION: STBC 0x0069dfe0 _$E435
+// FUNCTION: STBC 0x0069dff0 _$E440
+// FUNCTION: STBC 0x0069e000 _$E439
+// FUNCTION: STBC 0x0069e010 _$E445
+// FUNCTION: STBC 0x0069e020 _$E444
+// FUNCTION: STBC 0x0069e030 _$E450
+// FUNCTION: STBC 0x0069e040 _$E449
+// FUNCTION: STBC 0x0069e050 _$E520
+// FUNCTION: STBC 0x0069e060 _$E519
+// FUNCTION: STBC 0x0069e070 _$E525
+// FUNCTION: STBC 0x0069e080 _$E524
+// FUNCTION: STBC 0x0069e090 _$E529
+// FUNCTION: STBC 0x0069e0a0 _$E528
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0069ba00 _$E524
-// FUNCTION: STBC 0x0069ba20 _$E523
+// FUNCTION: STBC 0x0069ddc0 _$E595
+// FUNCTION: STBC 0x0069dde0 _$E594
 
 /*
 ================
@@ -223,10 +211,10 @@ GameSpy::GameSpy( long id ) : TGEventHandlerObject( id ) {
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x0069bf50 _$E516
-// FUNCTION: STBC 0x0069bf60 _$E512
-// FUNCTION: STBC 0x0069bf70 _$E515
-// FUNCTION: STBC 0x0069bf80 _$E513
+// FUNCTION: STBC 0x0069bf50 _$E584
+// FUNCTION: STBC 0x0069bf60 _$E580
+// FUNCTION: STBC 0x0069bf70 _$E583
+// FUNCTION: STBC 0x0069bf80 _$E581
 // DATA: STBC 0x00994688
 TGEventHandlerTable GameSpy::classHandlers;
 
@@ -406,6 +394,26 @@ GameSpy::RegisterHandlers
 // FUNCTION: STBC 0x0069c510
 void GameSpy::RegisterHandlers( void ) {
 	AddMethodHandlerForClass( &classHandlers, ET_SET_GAME_MODE, "GameSpy :: SetGameModeHandler" );
+}
+
+/*
+================
+GameSpy::Serialize
+================
+*/
+// FUNCTION: STBC 0x0069c530
+bool GameSpy::Serialize( TGStream *stream ) {
+	return true;
+}
+
+/*
+================
+GameSpy::UnSerialize
+================
+*/
+// FUNCTION: STBC 0x0069c540
+bool GameSpy::UnSerialize( TGStream *stream ) {
+	return true;
 }
 
 /*
@@ -683,5 +691,241 @@ void GameSpy::RefreshServerList( bool lan ) {
 		ServerListHalt( serverList );
 	} else {
 		listIdle = false;
+	}
+}
+
+/*
+================
+GameSpy::ServerListCallBack
+
+A server answered (LIST_PROGRESS: the server and the percentage done go to
+the multiplayer window with the list's state), or the list's state changed.
+================
+*/
+// FUNCTION: STBC 0x0069cf30
+void GameSpy::ServerListCallBack( GServerList serverList, int msg, void *param1, void *param2 ) {
+	MainWindow *window = TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER );
+	if ( window == NULL ) {
+		return;
+	}
+
+	TGString *text;
+	if ( msg == LIST_PROGRESS ) {
+		ServerListEvent *entry = new ServerListEvent;
+		entry->SetEventType( ET_SERVER_ENTRY_EVENT );
+		entry->SetDestination( window );
+		entry->SetServer( (GServer)param1 );
+		g_kEventManager.AddEvent( entry );
+
+		switch ( ServerListState( serverList ) ) {
+			case sl_idle:
+				text = database->GetString( "Done Updating List" );
+				break;
+			case sl_listxfer:
+				text = database->GetString( "Getting List" );
+				break;
+			case sl_lanlist:
+				text = database->GetString( "Searching LAN" );
+				break;
+			case sl_querying:
+				text = database->GetString( "Querying Servers" );
+				break;
+			default:
+				return;
+		}
+		if ( text == NULL ) {
+			return;
+		}
+
+		TGIntEvent *percentage = new TGIntEvent;
+		percentage->SetEventType( ET_SERVER_LIST_PERCENTAGE );
+		percentage->SetDestination( window );
+		percentage->SetInt( (int)param2 );
+		g_kEventManager.AddEvent( percentage );
+
+		TGStringEvent *state = new TGStringEvent;
+		state->SetEventType( ET_SERVER_LIST_STATE );
+		state->SetDestination( window );
+		state->SetString( text->GetCString() );	// BUG: the narrowed copy is never freed
+		g_kEventManager.AddEvent( state );
+		return;
+	}
+
+	switch ( ServerListState( serverList ) ) {
+		case sl_idle: {
+			text = database->GetString( "Done Updating List" );
+			listIdle = true;
+
+			TGEvent *done = new TGEvent;
+			done->SetEventType( ET_REFRESH_SERVER_LIST_DONE );
+			done->SetDestination( window );
+			g_kEventManager.AddEvent( done );
+
+			TGIntEvent *percentage = new TGIntEvent;
+			percentage->SetEventType( ET_SERVER_LIST_PERCENTAGE );
+			percentage->SetDestination( window );
+			percentage->SetInt( 100 );
+			g_kEventManager.AddEvent( percentage );
+			break;
+		}
+		case sl_listxfer:
+			text = database->GetString( "Getting List" );
+			break;
+		case sl_lanlist:
+			text = database->GetString( "Searching LAN" );
+			break;
+		case sl_querying:
+			text = database->GetString( "Querying Servers" );
+			break;
+		default:
+			return;
+	}
+	if ( text != NULL ) {
+		TGStringEvent *state = new TGStringEvent;
+		state->SetEventType( ET_SERVER_LIST_STATE );
+		state->SetDestination( window );
+		TGString message = *text;
+		state->SetString( message );
+		g_kEventManager.AddEvent( state );
+	}
+}
+
+/*
+================
+GameSpy::SendServerPlayers
+
+Sends the multiplayer window the names of a server's players.
+================
+*/
+// FUNCTION: STBC 0x0069d2e0
+void GameSpy::SendServerPlayers( GServer server ) {
+	if ( serverList == NULL || server == NULL ) {
+		return;
+	}
+	MainWindow *window = TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER );
+	if ( window == NULL ) {
+		return;
+	}
+
+	int numPlayers = ServerGetIntValue( server, "numplayers", 0 );
+	for ( int i = 0; i < numPlayers + 1; i++ ) {
+		char *name = ServerGetPlayerStringValue( server, i, "player", UNKNOWN_SERVER_VALUE );
+		if ( strcmp( name, UNKNOWN_SERVER_VALUE ) != 0 ) {
+			TGStringEvent *event = new TGStringEvent;
+			event->SetEventType( ET_SERVER_PLAYER_EVENT );
+			event->SetDestination( window );
+			event->SetString( name );
+			g_kEventManager.AddEvent( event );
+		}
+	}
+}
+
+/*
+================
+GameSpy::GetServerInfo
+
+A server's time and frag limits (-1 when it doesn't say), its system and
+its mission script ("Unknown").
+================
+*/
+// FUNCTION: STBC 0x0069d3f0
+bool GameSpy::GetServerInfo( GServer server, int *timeLimit, int *fragLimit, char *system, int systemLength, char *mission, int missionLength ) {
+	*timeLimit = ServerGetIntValue( server, "timelimit", -1 );
+	*fragLimit = ServerGetIntValue( server, "fraglimit", -1 );
+	char *value = ServerGetStringValue( server, "system", "Unknown" );
+	strncpy( system, value, systemLength );
+	system[systemLength] = '\0';
+	value = ServerGetStringValue( server, "missionscript", "Unknown" );
+	strncpy( mission, value, missionLength );
+	mission[missionLength] = '\0';
+	return true;
+}
+
+/*
+================
+GameSpy::StopServerList
+
+Halts and frees the server list, and tells the multiplayer window.
+================
+*/
+// FUNCTION: STBC 0x0069d470
+void GameSpy::StopServerList( void ) {
+	if ( serverList != NULL ) {
+		ServerListHalt( serverList );
+		ServerListFree( serverList );
+		serverList = NULL;
+		started = false;
+	}
+
+	MainWindow *window = TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER );
+	if ( window == NULL ) {
+		return;
+	}
+	TGString *text = database->GetString( "Done Updating List" );
+
+	TGEvent *done = new TGEvent;
+	done->SetEventType( ET_REFRESH_SERVER_LIST_DONE );
+	done->SetDestination( window );
+	g_kEventManager.AddEvent( done );
+
+	if ( text != NULL ) {
+		TGStringEvent *state = new TGStringEvent;
+		state->SetEventType( ET_SERVER_LIST_STATE );
+		state->SetDestination( window );
+		TGString message = *text;
+		state->SetString( message );
+		g_kEventManager.AddEvent( state );
+	}
+}
+
+/*
+================
+GameSpy::SortServerList
+
+Sorts the list by key, the other way from last time, and sends the
+multiplayer window the servers again.
+================
+*/
+// FUNCTION: STBC 0x0069d600
+void GameSpy::SortServerList( char *key, bool isString ) {
+	if ( serverList == NULL ) {
+		return;
+	}
+	MainWindow *window = TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER );
+	if ( window == NULL ) {
+		return;
+	}
+
+	sortAscending = !sortAscending;
+	if ( isString ) {
+		ServerListSort( serverList, sortAscending, key, cm_stricase );
+	} else {
+		ServerListSort( serverList, sortAscending, key, cm_int );
+	}
+	for ( int i = 0; i < ServerListCount( serverList ); i++ ) {
+		GServer server = ServerListGetServer( serverList, i );
+		if ( ServerGetStringValue( server, "hostname", NULL ) != NULL ) {
+			ServerListEvent *entry = new ServerListEvent;
+			entry->SetEventType( ET_SERVER_ENTRY_EVENT );
+			entry->SetDestination( window );
+			entry->SetServer( ServerListGetServer( serverList, i ) );
+			g_kEventManager.AddEvent( entry );
+		}
+	}
+}
+
+/*
+================
+GameSpy::ProcessQueryHandler
+
+The network's GameSpy messages: a query to the hosted game, answered by
+the query reporting.
+================
+*/
+// FUNCTION: STBC 0x0069d720
+void GameSpy::ProcessQueryHandler( TGEvent *event ) {
+	if ( event->IsTypeOf( CT_GAMESPY_EVENT ) && queryReporting != NULL ) {
+		TGGameSpyEvent *query = (TGGameSpyEvent *)event;
+		qr_parse_query( queryReporting, query->GetText(), (struct sockaddr *)query->GetAddress() );
 	}
 }

@@ -39,9 +39,26 @@ class NiCamera;
 class NiColorA;
 class NiPoint2;
 
-// FUNCTION: STBC 0x8320A0 ??_GNiBezierMesh@@UAEPAXI@Z
+// FUNCTION: STBC 0x8320A0 ??_GNiBezierMesh@@UAEPAXI@Z @netimmerse/NiBezierMesh
 class NiBezierMesh : public NiNode {
 public:
+	// flags, past NiAVObject's (names invented: the patches the mesh adds
+	// take them as their computeNormals and their ADAPTIVE flag)
+	enum {
+		COMPUTE_NORMALS_POS		= 5,
+		COMPUTE_NORMALS_MASK	= 0x0020,	// the first constructor's last argument
+		ADAPTIVE_POS			= 6,
+		ADAPTIVE_BITS			= 0x0001,	// SetField's width mask
+		ADAPTIVE_MASK			= 0x0040	// cleared by the constructors after visiting the patches
+	};
+
+	// FUNCTION: STBC 0x832090 ?GetRTTI@NiBezierMesh@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierMesh
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// the clone gets copies of the arrays and the edges
+	NiDeclareClone( NiBezierMesh );
+public:
+
 	/*
 	================
 	NiBezierMesh::LinkRecord
@@ -53,26 +70,11 @@ public:
 	record and stores the vptr 0x89A894 last.
 	================
 	*/
-	// FUNCTION: STBC 0x8316D0 ??_GLinkRecord@NiBezierMesh@@UAEPAXI@Z
-	// FUNCTION: STBC 0x8316F0 ??1LinkRecord@NiBezierMesh@@UAE@XZ
+	// FUNCTION: STBC 0x8316D0 ??_GLinkRecord@NiBezierMesh@@UAEPAXI@Z @netimmerse/NiBezierMesh
+	// FUNCTION: STBC 0x8316F0 ??1LinkRecord@NiBezierMesh@@UAE@XZ @netimmerse/NiBezierMesh
 	class LinkRecord : public NiNode::LinkRecord {
 	};
 
-	// flags, past NiAVObject's (names invented: the patches the mesh adds
-	// take them as their computeNormals and their ADAPTIVE flag)
-	enum {
-		COMPUTE_NORMALS_POS		= 5,
-		COMPUTE_NORMALS_MASK	= 0x0020,	// the first constructor's last argument
-		ADAPTIVE_POS			= 6,
-		ADAPTIVE_BITS			= 0x0001,	// SetField's width mask
-		ADAPTIVE_MASK			= 0x0040	// cleared by the constructors after visiting the patches
-	};
-
-	// FUNCTION: STBC 0x832090 ?GetRTTI@NiBezierMesh@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
 
 	// streaming
@@ -104,6 +106,11 @@ public:
 	unsigned char			GetLevel() const { return level; }
 	unsigned short			GetVertexCount() const { return vertexCount; }
 	NiPoint3 *				GetVertices() const { return ctrlPoint; }
+	// (names invented, after NiGeometry's.) Retail has no caller; the SDK's
+	// STBCExporter.dlu copies the mesh's arrays through them (0x10036DF7,
+	// 0x10036E4B)
+	NiPoint2 *				GetTextures() const;
+	NiColorA *				GetColors() const;
 
 	// set from the first constructor's argument, which the patches the mesh
 	// adds take as their computeNormals (name invented)
@@ -154,9 +161,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	// the clone gets copies of the arrays and the edges
-	void					CopyMembers( NiBezierMesh *dest );
-
 	unsigned short			vertexCount;
 	unsigned short			textureSets;	// 1 with texture coordinates, else 0
 	// names: AnimOnly.exe 0x4D865F (NiBezierMesh.cpp, CopyMembers) asserts
@@ -171,5 +175,23 @@ protected:
 };
 
 NiRegisterStream( NiBezierMesh );
+
+/*
+================
+NiBezierMesh::GetTextures
+================
+*/
+inline NiPoint2 *NiBezierMesh::GetTextures() const {
+	return ctrlTexture;
+}
+
+/*
+================
+NiBezierMesh::GetColors
+================
+*/
+inline NiColorA *NiBezierMesh::GetColors() const {
+	return ctrlColor;
+}
 
 #endif /* !__NIBEZIERMESH_H__ */

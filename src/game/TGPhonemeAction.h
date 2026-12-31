@@ -50,12 +50,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd660 ?GetObjType@TGPhonemeAction@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_PHONEME_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd670 ?IsTypeOf@TGPhonemeAction@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_PHONEME_ACTION ) {
+			return true;
+		}
+		return TGTimedAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd6b0 ?GetClassName@TGPhonemeAction@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd6b0 ?GetClassNameA@TGPhonemeAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGPhonemeAction"; }
 	// FUNCTION: STBC 0x006fd6c0 ?GetSwigTypeName@TGPhonemeAction@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGPhonemeAction"; }
@@ -71,18 +77,5 @@ protected:
 	long			savedManager;			// 0x2C the manager's address when saved, until PostFixUp (invented name)
 	TGPhoneme *		phoneme;				// 0x30 owned copy
 };
-
-/*
-================
-TGPhonemeAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd670 @game/TGActionModule
-inline bool TGPhonemeAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_PHONEME_ACTION ) {
-		return true;
-	}
-	return TGTimedAction::IsTypeOf( type );
-}
 
 #endif /* !__TGPHONEMEACTION_H__ */

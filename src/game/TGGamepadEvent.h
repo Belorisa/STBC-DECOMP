@@ -52,10 +52,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005ca3d0 ?GetObjType@TGGamepadEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_GAMEPAD_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005ca3e0 ?IsTypeOf@TGGamepadEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_GAMEPAD_EVENT ) {
+			return true;
+		}
+		return TGIEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005ca420 ?GetClassName@TGGamepadEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005ca420 ?GetClassNameA@TGGamepadEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGGamepadEvent"; }
 	// FUNCTION: STBC 0x005ca430 ?GetSwigTypeName@TGGamepadEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGGamepadEvent"; }
@@ -76,18 +82,5 @@ public:
 	int				control;			// 0x30
 	long			state;				// 0x34
 };
-
-/*
-================
-TGGamepadEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005ca3e0 ?IsTypeOf@TGGamepadEvent@@UAE_NH@Z @game/AppWrap
-inline bool TGGamepadEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_GAMEPAD_EVENT ) {
-		return true;
-	}
-	return TGIEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGGAMEPADEVENT_H__ */

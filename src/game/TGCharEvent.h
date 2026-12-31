@@ -24,24 +24,30 @@
 #define CT_TG_CHAR_EVENT		0x105
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00574cb0 ??_GTGCharEvent@@UAEPAXI@Z @game/TorpedoSystem
-// FUNCTION: STBC 0x00574ce0 ??1TGCharEvent@@UAE@XZ @game/TorpedoSystem
+// FUNCTION: STBC 0x00574cb0 ??_GTGCharEvent@@UAEPAXI@Z @game/PhaserSystem
+// FUNCTION: STBC 0x00574ce0 ??1TGCharEvent@@UAE@XZ @game/PhaserSystem
 class TGCharEvent : public TGEvent {
 public:
-					// FUNCTION: STBC 0x00574c20 ??0TGCharEvent@@QAE@J@Z @game/TorpedoSystem
+					// FUNCTION: STBC 0x00574c20 ??0TGCharEvent@@QAE@J@Z @game/PhaserSystem
 					TGCharEvent( long id = 0 ) : TGEvent( id ) { value = 0; }
 
 	// TGObject
-	// FUNCTION: STBC 0x00574c40 ?GetObjType@TGCharEvent@@UAEHXZ
+	// FUNCTION: STBC 0x00574c40 ?GetObjType@TGCharEvent@@UAEHXZ @game/PhaserSystem
 	virtual int		GetObjType( void ) { return CT_TG_CHAR_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00574c50 ?IsTypeOf@TGCharEvent@@UAE_NH@Z @game/PhaserSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_CHAR_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00574c80 ?GetClassName@TGCharEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00574c80 ?GetClassNameA@TGCharEvent@@UAEPADXZ @game/PhaserSystem
 	virtual char *	GetClassName( void ) { return "TGCharEvent"; }
-	// FUNCTION: STBC 0x00574c90 ?GetSwigTypeName@TGCharEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00574c90 ?GetSwigTypeName@TGCharEvent@@UAEPADXZ @game/PhaserSystem
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGCharEvent"; }
-	// FUNCTION: STBC 0x00574ca0 ?GetPythonClassName@TGCharEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x00574ca0 ?GetPythonClassName@TGCharEvent@@UAEPADXZ @game/PhaserSystem
 	virtual char *	GetPythonClassName( void ) { return "TGCharEventPtr"; }
 
 	// TGEvent
@@ -58,18 +64,5 @@ public:
 protected:
 	char		value;					// 0x28
 };
-
-/*
-================
-TGCharEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00574c50
-inline bool TGCharEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_CHAR_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGCHAREVENT_H__ */

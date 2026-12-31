@@ -46,18 +46,29 @@ public:
 	virtual			~TractorBeamSystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005820c0 ?GetObjType@TractorBeamSystem@@UAEHXZ @game/TractorBeamSystem
+	virtual int		GetObjType( void ) { return CT_TRACTOR_BEAM_SYSTEM; }
+	// FUNCTION: STBC 0x005820d0 ?IsTypeOf@TractorBeamSystem@@UAE_NH@Z @game/TractorBeamSystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TRACTOR_BEAM_SYSTEM ) {
+			return true;
+		}
+		return WeaponSystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00582130 ?GetClassNameA@TractorBeamSystem@@UAEPADXZ @game/TractorBeamSystem
+	virtual char *	GetClassName( void ) { return "TractorBeamSystem"; }
+	// FUNCTION: STBC 0x00582140 ?GetSwigTypeName@TractorBeamSystem@@UAEPADXZ @game/TractorBeamSystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_TractorBeamSystem"; }
+	// FUNCTION: STBC 0x00582150 ?GetPythonClassName@TractorBeamSystem@@UAEPADXZ @game/TractorBeamSystem
+	virtual char *	GetPythonClassName( void ) { return "TractorBeamSystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00582160 ?GetClassHandlers@TractorBeamSystem@@UAEPAVTGEventHandlerTable@@XZ @game/TractorBeamSystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -108,18 +119,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TractorBeamSystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005820d0
-inline bool TractorBeamSystem::IsTypeOf( int type ) {
-	if ( type == CT_TRACTOR_BEAM_SYSTEM ) {
-		return true;
-	}
-	return WeaponSystem::IsTypeOf( type );
-}
 
 #endif /* !__TRACTORBEAMSYSTEM_H__ */

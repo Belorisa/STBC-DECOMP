@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007919b0 _$E75
-// FUNCTION: STBC 0x007919d0 _$E74
+// FUNCTION: STBC 0x007919b0 _$E78
+// FUNCTION: STBC 0x007919d0 _$E77
 // FUNCTION: STBC 0x007919e0 _$E17
 // FUNCTION: STBC 0x007919f0 _$E14
 // FUNCTION: STBC 0x00791a00 _$E16
@@ -17,12 +17,12 @@
 // FUNCTION: STBC 0x00791a50 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00791a60 _$E42
-// FUNCTION: STBC 0x00791a70 _$E41
+// FUNCTION: STBC 0x00791a60 _$E68
+// FUNCTION: STBC 0x00791a70 _$E67
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007914a0 _$E68
-// FUNCTION: STBC 0x007914b0 _$E67
+// FUNCTION: STBC 0x007914a0 _$E71
+// FUNCTION: STBC 0x007914b0 _$E70
 
 // DATA: STBC 0x99FEC8 ?curvatureFunctions@NiPosKey@@2PAP6AMPAPAV1@I@ZA
 NiPosKey::CurvatureFunction NiPosKey::curvatureFunctions[NUMKEYTYPES];

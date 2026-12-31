@@ -25,6 +25,7 @@
 #define __SEQUENCEAI_H__
 
 #include "ArtificialIntelligence.h"
+#include "PyEmbed.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class SequenceAI : public ArtificialIntelligence {
@@ -48,12 +49,15 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	CreatePythonInstance( void );
+	// FUNCTION: STBC 0x00492820 ?CreatePythonInstance@SequenceAI@@UAEPAU_object@@XZ @game/SequenceAI
+	virtual PyObject *	CreatePythonInstance( void ) { return PyEmbed::NewShadowInstance( this, "SequenceAI" ); }
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x00492830 ?GetAIType@SequenceAI@@UAEHXZ @game/SequenceAI
+	virtual int		GetAIType( void ) { return AI_TYPE_SEQUENCE; }
+	// FUNCTION: STBC 0x00492840 ?IsAIType@SequenceAI@@UAE_NH@Z @game/SequenceAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_SEQUENCE ? true : false; }
 
 	// Appends the AI; the sequence owns it.
 	void			AddAI( ArtificialIntelligence *ai );
@@ -72,7 +76,7 @@ public:
 	// The stream constructor, for CreateFromStream.
 	static ArtificialIntelligence *	Create( TGStream *stream );
 	// The script-side constructor (the SWIG wrapper SequenceAI_Create calls it).
-	// FUNCTION: STBC 0x00604920 ?Create@SequenceAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z
+	// FUNCTION: STBC 0x00604920 ?Create@SequenceAI@@SAPAV1@PAVPhysicsObjectClass@@PAD@Z @game/AppWrap
 	static SequenceAI *	Create( PhysicsObjectClass *object, char *name ) { return new SequenceAI( object, name ); }
 
 protected:

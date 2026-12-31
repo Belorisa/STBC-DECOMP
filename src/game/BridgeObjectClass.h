@@ -73,14 +73,14 @@ image the renderer shows, whose pixels are rebuilt from the copy (0x662820
 and 0x662A40 allocate the 8 bytes and fill them). The name is invented.
 ================
 */
-// FUNCTION: STBC 0x00661d60 ??1BridgeTexture@@QAE@XZ
+// FUNCTION: STBC 0x00661d60 ??1BridgeTexture@@QAE@XZ @game/BridgeObjectClass
 struct BridgeTexture {
 	NiPointer<NiRawImageData>	original;	// 0x00 the pixels as loaded
 	NiPointer<NiImage>			image;		// 0x04 the image shown
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006617b0 ??_GBridgeObjectClass@@UAEPAXI@Z
+// FUNCTION: STBC 0x006617b0 ??_GBridgeObjectClass@@UAEPAXI@Z @game/BridgeObjectClass
 class BridgeObjectClass : public ObjectClass {
 public:
 					BridgeObjectClass( NiAVObject *model );
@@ -88,16 +88,27 @@ public:
 	virtual			~BridgeObjectClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006616c0 ?GetObjType@BridgeObjectClass@@UAEHXZ @game/BridgeObjectClass
+	virtual int		GetObjType( void ) { return CT_BRIDGE_OBJECT; }
+	// FUNCTION: STBC 0x006616d0 ?IsTypeOf@BridgeObjectClass@@UAE_NH@Z @game/BridgeObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_BRIDGE_OBJECT ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00661730 ?GetClassNameA@BridgeObjectClass@@UAEPADXZ @game/BridgeObjectClass
+	virtual char *	GetClassName( void ) { return "BridgeObjectClass"; }
+	// FUNCTION: STBC 0x00661740 ?GetSwigTypeName@BridgeObjectClass@@UAEPADXZ @game/BridgeObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_BridgeObjectClass"; }
+	// FUNCTION: STBC 0x00661750 ?GetPythonClassName@BridgeObjectClass@@UAEPADXZ @game/BridgeObjectClass
+	virtual char *	GetPythonClassName( void ) { return "BridgeObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00661760 ?GetClassHandlers@BridgeObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/BridgeObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

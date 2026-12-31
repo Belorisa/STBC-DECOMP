@@ -20,8 +20,8 @@ class NiAVObject;
 void	DisableGlowAlphaMaps( NiAVObject *object );
 
 // Counts a change on every texture image in the tree: the texture's and
-// the first five multi-texture maps' (invented name; the model manager
-// passes it to its walks).
+// the first five multi-texture maps' (invented name; its only caller is
+// TGModelManager::TouchAllTextureImages, which nothing calls).
 void	TouchTextureImages( NiAVObject *object );
 
 // Drops the gloss map of every multi-texture property in the tree (invented

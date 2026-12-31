@@ -13,15 +13,14 @@
 #define __HULLPROPERTY_H__
 
 #include "SubsystemProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type HullProperty::Cast (0x682F30) checks.
 #define CT_HULL_PROPERTY		0x8138
 
-// FUNCTION: STBC 0x00683150 ??_GHullProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00683150 ??_GHullProperty@@UAEPAXI@Z @game/HullProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class HullProperty : public SubsystemProperty {
 public:
@@ -29,18 +28,45 @@ public:
 	virtual			~HullProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00682fd0 ?GetObjType@HullProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00682fd0 ?GetObjType@HullProperty@@UAEHXZ @game/HullProperty
 	virtual int		GetObjType( void ) { return CT_HULL_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00683020 ?GetClassName@HullProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00682fe0 ?IsTypeOf@HullProperty@@UAE_NH@Z @game/HullProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_HULL_PROPERTY ) {
+			return true;
+		}
+		return SubsystemProperty::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00683020 ?GetClassNameA@HullProperty@@UAEPADXZ @game/HullProperty
 	virtual char *	GetClassName( void ) { return "HullProperty"; }
-	// FUNCTION: STBC 0x00683030 ?GetSwigTypeName@HullProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00683030 ?GetSwigTypeName@HullProperty@@UAEPADXZ @game/HullProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_HullProperty"; }
-	// FUNCTION: STBC 0x00683040 ?GetPythonClassName@HullProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00683040 ?GetPythonClassName@HullProperty@@UAEPADXZ @game/HullProperty
 	virtual char *	GetPythonClassName( void ) { return "HullPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.HullProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00683050 ?WriteScript@HullProperty@@UAEXPAVTGStream@@@Z @game/HullProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.HullProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -48,18 +74,5 @@ public:
 	static HullProperty *	Cast( TGModelProperty * );
 	static HullProperty *	Create( char * );
 };
-
-/*
-================
-HullProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00682fe0
-inline bool HullProperty::IsTypeOf( int type ) {
-	if ( type == CT_HULL_PROPERTY ) {
-		return true;
-	}
-	return SubsystemProperty::IsTypeOf( type );
-}
 
 #endif /* !__HULLPROPERTY_H__ */

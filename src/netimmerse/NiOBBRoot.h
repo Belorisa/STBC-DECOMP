@@ -31,13 +31,14 @@
 #define __NIOBBROOT_H__
 
 #include "NiMatrix3.h"
+// as in Gamebryo 1.1.2: DamageTool.exe's initialiser numbers count NiPick.h's colours ahead of
+// NiObject's registration in the NiOBBox and NiOBBRoot objects
+#include "NiPick.h"
 #include "NiPoint3.h"
 
-class NiAVObject;
 class NiOBBNode;
-class NiPick;
 
-// FUNCTION: STBC 0x823710 ??_GNiOBBRoot@@UAEPAXI@Z
+// FUNCTION: STBC 0x823710 ??_GNiOBBRoot@@UAEPAXI@Z @netimmerse/NiOBBRoot
 class NiOBBRoot {
 public:
 							NiOBBRoot( unsigned short triangleCount, const unsigned short *triList, const NiPoint3 *vertices,

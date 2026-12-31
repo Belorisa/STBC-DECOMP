@@ -24,23 +24,23 @@
 
 #include "OBBNode.h"
 
-// FUNCTION: STBC 0x00468740 ??_GOBBLeaf@@UAEPAXI@Z
-// FUNCTION: STBC 0x00468760 ??1OBBLeaf@@UAE@XZ
+// FUNCTION: STBC 0x00468740 ??_GOBBLeaf@@UAEPAXI@Z @game/OBBRoot
+// FUNCTION: STBC 0x00468760 ??1OBBLeaf@@UAE@XZ @game/OBBRoot
 class OBBLeaf : public OBBNode {
 public:
 						OBBLeaf( const unsigned short *triList, const NiPoint3 *vertices, const float *areas,
 								 const NiPoint3 *centroids, int i0, int i1, const unsigned short *order,
 								 unsigned short *indices_, NiPlane *planes_ );
 	virtual bool		FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece );
 	virtual bool		FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece );
 	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<TriCollection *> &lists );
 	// appends the leaf's triangles to the list (name invented, as OBBNode's)
 	virtual void		AddTriangles( TriCollection *list );
-	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
+	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, IntersectionModifier *callback, IntersectionModifier *otherCallback );
 	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
-								Damage *callback, TriShapeInfo *&piece );
+								IntersectionModifier *callback, MetaSurfacePolygonizer::TriShapeInfo *&piece );
 
 protected:
 	// The helpers are protected, as DamageTool.exe's symbols have them

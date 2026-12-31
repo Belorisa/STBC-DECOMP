@@ -28,9 +28,9 @@
 // hands the CRT. The field names are the TGL
 // exporter's (tgl.dot, TGLString's StringHash, StringData and MediaFileName;
 // the third block of the file is its "media file name block").
-// FUNCTION: STBC 0x006d1b90 ??0TGLString@@QAE@XZ
-// FUNCTION: STBC 0x006d13b0 ??1TGLString@@QAE@XZ
-// FUNCTION: STBC 0x006d1350 ??_ETGLString@@QAEPAXI@Z
+// FUNCTION: STBC 0x006d1b90 ??0TGLString@@QAE@XZ @game/TGLocalizationDatabase
+// FUNCTION: STBC 0x006d13b0 ??1TGLString@@QAE@XZ @game/TGLocalizationDatabase
+// FUNCTION: STBC 0x006d1350 ??_ETGLString@@QAEPAXI@Z @game/TGLocalizationDatabase
 struct TGLString {
 	// The loader's setters: the later TG build (SWON's Tesla_pt.exe) has the
 	// three out of line, 0xD19F50, 0xD19FA0 and 0xD1A050, called by its loader
@@ -74,15 +74,19 @@ protected:
 	int		FindString( char *key );
 
 	// The loader (invented names): Load opens the file and runs the steps;
-	// ReadHeader checks the header and keeps the file name; ReadBlocks reads
+	// ReadHeader checks the header and keeps the file name; LoadBuffers reads
 	// the entry table and the key, text and file-name blocks; BuildEntries
 	// fills the entries sorted by key hash, placing each with
 	// FindInsertIndex; FailLoad frees the blocks and closes the file.
+	// LoadBuffers is not invented: the later TG build's reader of the blocks (Tesla_pt.exe
+	// 0xD17728) reports each failure as "TGLocalizationDatabase::LoadBuffers(): Error
+	// loading file %s" (0xD17E21), and its loader holds the blocks in pOffsetArray,
+	// pcIDBlock and pwStringBlock (0xD16C4A).
 	bool	Load( char *fileName );
 	bool	ReadHeader( FILE *file, char *fileName );
-	bool	ReadBlocks( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts );
-	bool	FailLoad( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts );
-	bool	BuildEntries( FILE *file, char *fileName, TGLStringOffsets *table, char *keys, unsigned short *texts );
+	bool	LoadBuffers( FILE *file, char *fileName, TGLStringOffsets **offsetArray, char **idBlock, unsigned short **stringBlock );
+	bool	FailLoad( FILE *file, char *fileName, TGLStringOffsets **offsetArray, char **idBlock, unsigned short **stringBlock );
+	bool	BuildEntries( FILE *file, char *fileName, TGLStringOffsets *offsetArray, char *idBlock, unsigned short *stringBlock );
 	unsigned int	FindInsertIndex( unsigned int keyHash, unsigned int count );
 
 	bool				registered;		// 0x00 set by the manager's RegisterDatabase (invented name)

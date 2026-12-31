@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00800fb0 _$E103
+// FUNCTION: STBC 0x00800fb0 _$E106
 // FUNCTION: STBC 0x00800fd0 _$E17
 // FUNCTION: STBC 0x00800ff0 _$E15
 // FUNCTION: STBC 0x00801000 _$E23
 // FUNCTION: STBC 0x00801020 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00801030 _$E57
-// FUNCTION: STBC 0x00801040 _$E61
-// FUNCTION: STBC 0x00801050 _$E65
-// FUNCTION: STBC 0x00801060 _$E69
-// FUNCTION: STBC 0x00801070 _$E73
-// FUNCTION: STBC 0x008010c0 _$E79
+// FUNCTION: STBC 0x00801030 _$E60
+// FUNCTION: STBC 0x00801040 _$E64
+// FUNCTION: STBC 0x00801050 _$E68
+// FUNCTION: STBC 0x00801060 _$E72
+// FUNCTION: STBC 0x00801070 _$E76
+// FUNCTION: STBC 0x008010c0 _$E82
 
-// FUNCTION: STBC 0x00800640 _$E85
-// FUNCTION: STBC 0x00800660 _$E82
+// FUNCTION: STBC 0x00800640 _$E88
+// FUNCTION: STBC 0x00800660 _$E85
 // DATA: STBC 0x9A21E0 ?rtti@NiMaterialProperty@@2VNiRTTI@@B
 const NiRTTI NiMaterialProperty::rtti( "NiMaterialProperty", &NiProperty::rtti );
 
@@ -35,15 +35,15 @@ NiMaterialProperty::RegisterLoader
 // FUNCTION: STBC 0x800680 ?RegisterLoader@NiMaterialProperty@@SAHXZ
 NiImplementRegister( NiMaterialProperty )
 
-// FUNCTION: STBC 0x008007d0 _$E91
-// FUNCTION: STBC 0x008007f0 _$E88
+// FUNCTION: STBC 0x008007d0 _$E94
+// FUNCTION: STBC 0x008007f0 _$E91
 // DATA: STBC 0x9A21F8
 NiPointer<NiMaterialProperty> NiMaterialProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiMaterialPropertyInit (DamageTool.exe's name)
+	_NiMaterialPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -57,9 +57,9 @@ public:
 	~_NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00800830 _$E96
-// FUNCTION: STBC 0x008008e0 _$E94
-static _NiMaterialPropertyInit init;
+// FUNCTION: STBC 0x00800830 _$E99
+// FUNCTION: STBC 0x008008e0 _$E97
+static _NiMaterialPropertyInit _NiMaterialPropertyInitObject;
 
 /*
 ================

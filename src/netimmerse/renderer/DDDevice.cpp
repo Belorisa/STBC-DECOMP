@@ -12,38 +12,38 @@
 #include "NiDDImage.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007c9500 _$E162
+// FUNCTION: STBC 0x007c9500 _$E166
 // FUNCTION: STBC 0x007c92d0 _$E17
 // FUNCTION: STBC 0x007c92f0 _$E15
 // FUNCTION: STBC 0x007c9300 _$E23
 // FUNCTION: STBC 0x007c9320 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007c9520 _$E53
-// FUNCTION: STBC 0x007c9580 _$E57
-// FUNCTION: STBC 0x007c9630 _$E64
-// FUNCTION: STBC 0x007c9640 _$E77
-// FUNCTION: STBC 0x007c9650 _$E81
-// FUNCTION: STBC 0x007c9660 _$E85
-// FUNCTION: STBC 0x007c9670 _$E89
-// FUNCTION: STBC 0x007c9680 _$E93
-// FUNCTION: STBC 0x007c9690 _$E115
-// FUNCTION: STBC 0x007c96a0 _$E120
-// FUNCTION: STBC 0x007c96b0 _$E127
+// FUNCTION: STBC 0x007c9520 _$E56
+// FUNCTION: STBC 0x007c9580 _$E60
+// FUNCTION: STBC 0x007c9630 _$E71
+// FUNCTION: STBC 0x007c9640 _$E85
+// FUNCTION: STBC 0x007c9650 _$E105
+// FUNCTION: STBC 0x007c9660 _$E109
+// FUNCTION: STBC 0x007c9670 _$E113
+// FUNCTION: STBC 0x007c9680 _$E117
+// FUNCTION: STBC 0x007c9690 _$E123
+// FUNCTION: STBC 0x007c96a0 _$E128
+// FUNCTION: STBC 0x007c96b0 _$E137
 
-// FUNCTION: STBC 0x007c7bc0 _$E150
-// FUNCTION: STBC 0x007c7c00 _$E147
+// FUNCTION: STBC 0x007c7bc0 _$E154
+// FUNCTION: STBC 0x007c7c00 _$E151
 // DATA: STBC 0x9A1268 ?objects@DDDeviceObject@@2V?$NiTList@PAVDDDeviceObject@@@@A
 NiTList<DDDeviceObject *> DDDeviceObject::objects( 2 );
 
-// DATA: STBC 0x9A1294 ?devices@DDDeviceObject@@2PAV?$NiTList@PAVNi3DDeviceDesc@@@@A
-NiTList<Ni3DDeviceDesc *> *DDDeviceObject::devices;
-// DATA: STBC 0x9A1298 ?defFullscreenDev@DDDeviceObject@@2PAVNi3DDeviceDesc@@A
-Ni3DDeviceDesc *DDDeviceObject::defFullscreenDev;
-// DATA: STBC 0x9A129C ?defWindowedDev@DDDeviceObject@@2PAVNi3DDeviceDesc@@A
-Ni3DDeviceDesc *DDDeviceObject::defWindowedDev;
-// DATA: STBC 0x9A12A0 ?defSoftwareDev@DDDeviceObject@@2PAVNi3DDeviceDesc@@A
-Ni3DDeviceDesc *DDDeviceObject::defSoftwareDev;
+// DATA: STBC 0x9A1294 ?devices@DDDeviceObject@@2PAV?$NiTList@PBVNi3DDeviceDesc@@@@A
+NiTList<const Ni3DDeviceDesc *> *DDDeviceObject::devices;
+// DATA: STBC 0x9A1298 ?defFullscreenDev@DDDeviceObject@@2PBVNi3DDeviceDesc@@B
+const Ni3DDeviceDesc *DDDeviceObject::defFullscreenDev;
+// DATA: STBC 0x9A129C ?defWindowedDev@DDDeviceObject@@2PBVNi3DDeviceDesc@@B
+const Ni3DDeviceDesc *DDDeviceObject::defWindowedDev;
+// DATA: STBC 0x9A12A0 ?defSoftwareDev@DDDeviceObject@@2PBVNi3DDeviceDesc@@B
+const Ni3DDeviceDesc *DDDeviceObject::defSoftwareDev;
 // DATA: STBC 0x9A12A4 ?directDrawCreateEx@DDDeviceObject@@2P6GJPAU_GUID@@PAPAXABU2@PAUIUnknown@@@ZA
 DirectDrawCreateExFunction DDDeviceObject::directDrawCreateEx;
 
@@ -60,7 +60,7 @@ public:
 	~Ni3DDeviceDescCleanup() {
 		if ( DDDeviceObject::devices ) {
 			while ( DDDeviceObject::devices->GetSize() ) {
-				delete DDDeviceObject::devices->RemoveHead();
+				delete (Ni3DDeviceDesc *)DDDeviceObject::devices->RemoveHead();
 			}
 			delete DDDeviceObject::devices;
 			DDDeviceObject::devices = 0;
@@ -71,8 +71,8 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x007c7c70 _$E155
-// FUNCTION: STBC 0x007c7c80 _$E153
+// FUNCTION: STBC 0x007c7c70 _$E159
+// FUNCTION: STBC 0x007c7c80 _$E157
 static Ni3DDeviceDescCleanup displayDeviceCleanup;
 
 /*
@@ -132,7 +132,7 @@ release merges them, keeping only the argument's test.
 */
 // FUNCTION: STBC 0x7C7F60 ?Create@DDDeviceObject@@SAPAV1@_N@Z
 DDDeviceObject *DDDeviceObject::Create( bool unknown ) {
-	Ni3DDeviceDesc *device = 0;
+	const Ni3DDeviceDesc *device = 0;
 	if ( unknown ) {
 		device = defWindowedDev;
 	} else if ( defFullscreenDev ) {
@@ -333,7 +333,7 @@ Adds the Direct3D devices of a driver with hardware capabilities.
 ================
 */
 // FUNCTION: STBC 0x7C87B0
-void DDDeviceObject::CharacterizeDirectDrawObject( IDirectDraw7 *directDraw_, GUID *driverGuid, NiTList<Ni3DDeviceDesc *> *devices ) {
+void DDDeviceObject::CharacterizeDirectDrawObject( IDirectDraw7 *directDraw_, GUID *driverGuid, NiTList<const Ni3DDeviceDesc *> *devices ) {
 	DDCAPS_DX7 driverCaps;
 	DDCAPS_DX7 helCaps;
 	memset( &driverCaps, 0, sizeof( driverCaps ) );
@@ -432,7 +432,7 @@ DDDeviceObject::DirectDrawEnumCallbackEx
 */
 // FUNCTION: STBC 0x7C8C70
 BOOL WINAPI DDDeviceObject::DirectDrawEnumCallbackEx( GUID *guid, LPSTR description, LPSTR name, LPVOID context, HMONITOR monitor ) {
-	NiTList<Ni3DDeviceDesc *> *driverDevices = (NiTList<Ni3DDeviceDesc *> *)context;	// (name invented)
+	NiTList<const Ni3DDeviceDesc *> *driverDevices = (NiTList<const Ni3DDeviceDesc *> *)context;	// (name invented)
 	IDirectDraw7 *driver;
 	if ( !IsDirectDrawCreateEx() || directDrawCreateEx( guid, (LPVOID *)&driver, IID_IDirectDraw7, 0 ) != DD_OK ) {
 		return DDENUMRET_OK;
@@ -463,9 +463,9 @@ rasterization; the fullscreen device prefers the same, on any driver.
 ================
 */
 // FUNCTION: STBC 0x7C8EB0
-NiTList<Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
+const NiTList<const Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
 	if ( !devices ) {
-		devices = new NiTList<Ni3DDeviceDesc *>( 2 );
+		devices = new NiTList<const Ni3DDeviceDesc *>( 2 );
 
 		// every driver, through DirectDrawEnumerateEx when DDRAW.DLL has it
 		HMODULE module = GetModuleHandle( "DDRAW.DLL" );
@@ -483,7 +483,7 @@ NiTList<Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
 
 		NiTListIterator pos = devices->GetHeadPos();
 		while ( pos ) {
-			Ni3DDeviceDesc *device = devices->GetNext( pos );
+			const Ni3DDeviceDesc *device = devices->GetNext( pos );
 			if ( !device->IsHardware() ) {
 				defSoftwareDev = device;
 				break;
@@ -492,7 +492,7 @@ NiTList<Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
 
 		pos = devices->GetHeadPos();
 		while ( pos ) {
-			Ni3DDeviceDesc *device = devices->GetNext( pos );
+			const Ni3DDeviceDesc *device = devices->GetNext( pos );
 			if ( device->IsWindowed() && !device->GetDriverGuid() ) {
 				if ( device->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
 					defWindowedDev = device;
@@ -510,7 +510,7 @@ NiTList<Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
 
 		pos = devices->GetHeadPos();
 		while ( pos ) {
-			Ni3DDeviceDesc *device = devices->GetNext( pos );
+			const Ni3DDeviceDesc *device = devices->GetNext( pos );
 			if ( device->IsFullscreen() ) {
 				if ( !device->GetDriverGuid() ) {
 					if ( device->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
@@ -570,7 +570,7 @@ bool DDDeviceObject::SetDisplayMode( HWND window_, bool fullscreen_, unsigned in
 			bool supported = false;
 			NiTListIterator pos = displayDevice->GetDisplayModes()->GetHeadPos();
 			while ( pos ) {
-				Ni3DDeviceDesc::DisplayMode *mode = displayDevice->GetDisplayModes()->GetNext( pos );
+				const Ni3DDeviceDesc::DisplayMode *mode = displayDevice->GetDisplayModes()->GetNext( pos );
 				if ( mode->height == height && mode->width == width && mode->bitDepth == bitDepth_ ) {
 					supported = true;
 					break;

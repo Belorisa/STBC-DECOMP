@@ -27,21 +27,22 @@
 #define __SETOBJECTTABLE_H__
 
 #include "TGSortedList.h"
-#include "BaseObjectClass.h"
 
+class BaseObjectClass;
 class SetClass;
 
 // The set's objects of one class type, sorted by ID. The objects belong to
 // the set, not to the list.
-// FUNCTION: STBC 0x0040BF70 ??_GSetObjectTypeList@@UAEPAXI@Z
+// FUNCTION: STBC 0x0040BF70 ??_GSetObjectTypeList@@UAEPAXI@Z @game/SetObjectTypeList
 class SetObjectTypeList {
 public:
 					SetObjectTypeList( void );
 	virtual			~SetObjectTypeList( void );
 
-	// Compare the list's type with a type, or with another list's.
-	virtual int		CompareKey( int type_ );
-	virtual int		Compare( SetObjectTypeList *other );
+	// Compare the list's type with another list's, or with a type.
+	// FUNCTION: STBC 0x0040bf60 ?Compare@SetObjectTypeList@@UAEHPAV1@@Z @game/SetObjectTypeList
+	virtual int		Compare( SetObjectTypeList *other ) { return Compare( other->GetType() ); }
+	virtual int		Compare( int type_ );
 
 	TGSortedList<BaseObjectClass, long>	objects;	// 0x04
 	int				GetType( void ) { return type; }
@@ -50,7 +51,7 @@ public:
 };
 
 // The type lists of a set, sorted by type. The table owns the lists.
-// FUNCTION: STBC 0x0040AF60 ??_GSetObjectTable@@UAEPAXI@Z
+// FUNCTION: STBC 0x0040AF60 ??_GSetObjectTable@@UAEPAXI@Z @game/SetObjectTable
 class SetObjectTable {
 public:
 					SetObjectTable( void );

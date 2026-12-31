@@ -17,13 +17,14 @@
 #include "EnergyWeaponProperty.h"
 #include "NiColor.h"
 #include "TGPoint3.h"
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type TractorBeamProperty::Cast (0x6966B0) checks.
 #define CT_TRACTOR_BEAM_PROPERTY		0x8136
 
-// FUNCTION: STBC 0x00696b20 ??_GTractorBeamProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00696b20 ??_GTractorBeamProperty@@UAEPAXI@Z @game/TractorBeamProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TractorBeamProperty : public EnergyWeaponProperty {
 public:
@@ -31,22 +32,49 @@ public:
 	virtual			~TractorBeamProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00696990 ?GetObjType@TractorBeamProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00696990 ?GetObjType@TractorBeamProperty@@UAEHXZ @game/TractorBeamProperty
 	virtual int		GetObjType( void ) { return CT_TRACTOR_BEAM_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006969a0 ?IsTypeOf@TractorBeamProperty@@UAE_NH@Z @game/TractorBeamProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TRACTOR_BEAM_PROPERTY ) {
+			return true;
+		}
+		return EnergyWeaponProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006969f0 ?GetClassName@TractorBeamProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x006969f0 ?GetClassNameA@TractorBeamProperty@@UAEPADXZ @game/TractorBeamProperty
 	virtual char *	GetClassName( void ) { return "TractorBeamProperty"; }
-	// FUNCTION: STBC 0x00696a00 ?GetSwigTypeName@TractorBeamProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00696a00 ?GetSwigTypeName@TractorBeamProperty@@UAEPADXZ @game/TractorBeamProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_TractorBeamProperty"; }
-	// FUNCTION: STBC 0x00696a10 ?GetPythonClassName@TractorBeamProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00696a10 ?GetPythonClassName@TractorBeamProperty@@UAEPADXZ @game/TractorBeamProperty
 	virtual char *	GetPythonClassName( void ) { return "TractorBeamPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.TractorBeamProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00696a20 ?WriteScript@TractorBeamProperty@@UAEXPAVTGStream@@@Z @game/TractorBeamProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.TractorBeamProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -83,13 +111,13 @@ public:
 	NiColorA		GetOuterCoreColor( void ) { return outerCoreColor; }
 	NiColorA		GetInnerCoreColor( void ) { return innerCoreColor; }
 	// The copies kept out of line are the SWIG wrappers' (Copy calls them).
-	// FUNCTION: STBC 0x00640b20 ?SetOuterShellColor@TractorBeamProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x00640b20 ?SetOuterShellColor@TractorBeamProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetOuterShellColor( NiColorA color ) { outerShellColor = color; }
-	// FUNCTION: STBC 0x00640c10 ?SetInnerShellColor@TractorBeamProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x00640c10 ?SetInnerShellColor@TractorBeamProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetInnerShellColor( NiColorA color ) { innerShellColor = color; }
-	// FUNCTION: STBC 0x00640d00 ?SetOuterCoreColor@TractorBeamProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x00640d00 ?SetOuterCoreColor@TractorBeamProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetOuterCoreColor( NiColorA color ) { outerCoreColor = color; }
-	// FUNCTION: STBC 0x00640df0 ?SetInnerCoreColor@TractorBeamProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x00640df0 ?SetInnerCoreColor@TractorBeamProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetInnerCoreColor( NiColorA color ) { innerCoreColor = color; }
 	int				GetNumSides( void ) { return numSides; }
 	void			SetNumSides( int numSides_ ) { numSides = numSides_; }
@@ -156,7 +184,7 @@ protected:
 TractorBeamProperty::GetOrientationForward
 ================
 */
-// FUNCTION: STBC 0x0057ead0
+// FUNCTION: STBC 0x0057ead0 @game/TractorBeamProjector
 inline TGPoint3 TractorBeamProperty::GetOrientationForward( void ) {
 	return orientationForward;
 }
@@ -166,7 +194,7 @@ inline TGPoint3 TractorBeamProperty::GetOrientationForward( void ) {
 TractorBeamProperty::GetOrientationUp
 ================
 */
-// FUNCTION: STBC 0x0057eb30
+// FUNCTION: STBC 0x0057eb30 @game/TractorBeamProjector
 inline TGPoint3 TractorBeamProperty::GetOrientationUp( void ) {
 	return orientationUp;
 }
@@ -176,22 +204,9 @@ inline TGPoint3 TractorBeamProperty::GetOrientationUp( void ) {
 TractorBeamProperty::GetOrientationRight
 ================
 */
-// FUNCTION: STBC 0x0057f530
+// FUNCTION: STBC 0x0057f530 @game/TractorBeamProjector
 inline TGPoint3 TractorBeamProperty::GetOrientationRight( void ) {
 	return orientationRight;
-}
-
-/*
-================
-TractorBeamProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006969a0
-inline bool TractorBeamProperty::IsTypeOf( int type ) {
-	if ( type == CT_TRACTOR_BEAM_PROPERTY ) {
-		return true;
-	}
-	return EnergyWeaponProperty::IsTypeOf( type );
 }
 
 #endif /* !__TRACTORBEAMPROPERTY_H__ */

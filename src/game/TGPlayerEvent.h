@@ -39,8 +39,14 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006b3700 ?GetObjType@TGPlayerEvent@@UAEHXZ @game/TGNetworkModule
 	virtual int		GetObjType( void ) { return CT_PLAYER_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x006b3740 ?GetClassName@TGPlayerEvent@@UAEPADXZ @game/TGNetworkModule
+	// FUNCTION: STBC 0x006b3710 ?IsTypeOf@TGPlayerEvent@@UAE_NH@Z @game/TGNetworkModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLAYER_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x006b3740 ?GetClassNameA@TGPlayerEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGPlayerEvent"; }
 	// FUNCTION: STBC 0x006b3750 ?GetSwigTypeName@TGPlayerEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGPlayerEvent"; }
@@ -60,18 +66,5 @@ public:
 protected:
 	int				playerID;			// 0x28 a byte on the network
 };
-
-/*
-================
-TGPlayerEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006b3710 ?IsTypeOf@TGPlayerEvent@@UAE_NH@Z @game/TGNetworkModule
-inline bool TGPlayerEvent::IsTypeOf( int type ) {
-	if ( type == CT_PLAYER_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGPLAYEREVENT_H__ */

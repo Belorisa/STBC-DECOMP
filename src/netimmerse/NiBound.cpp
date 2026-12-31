@@ -19,21 +19,21 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00812ca0 _$E107
+// FUNCTION: STBC 0x00812ca0 _$E111
 // FUNCTION: STBC 0x00812c40 _$E17
 // FUNCTION: STBC 0x00812c60 _$E15
 // FUNCTION: STBC 0x00812c70 _$E23
 // FUNCTION: STBC 0x00812c90 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00812cc0 _$E62
-// FUNCTION: STBC 0x00812cd0 _$E66
-// FUNCTION: STBC 0x00812ce0 _$E70
-// FUNCTION: STBC 0x00812cf0 _$E74
-// FUNCTION: STBC 0x00812d00 _$E78
-// FUNCTION: STBC 0x00812d10 _$E91
-// FUNCTION: STBC 0x00812d20 _$E96
-// FUNCTION: STBC 0x00812d30 _$E100
+// FUNCTION: STBC 0x00812cc0 _$E72
+// FUNCTION: STBC 0x00812cd0 _$E76
+// FUNCTION: STBC 0x00812ce0 _$E80
+// FUNCTION: STBC 0x00812cf0 _$E84
+// FUNCTION: STBC 0x00812d00 _$E88
+// FUNCTION: STBC 0x00812d10 _$E94
+// FUNCTION: STBC 0x00812d20 _$E99
+// FUNCTION: STBC 0x00812d30 _$E103
 
 // The containment comparisons' slack (Gamebryo 1.1.2: NiBound::ms_fFuzzFactor
 // and ms_fTolerance).

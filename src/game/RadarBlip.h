@@ -45,16 +45,27 @@ public:
 	static RadarBlip *	Create( char *groupName, int iconNum ) { return new RadarBlip( groupName, iconNum, 0 ); }
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00543200 ?GetObjType@RadarBlip@@UAEHXZ @game/RadarScope
+	virtual int		GetObjType( void ) { return CT_RADAR_BLIP; }
+	// FUNCTION: STBC 0x00543210 ?IsTypeOf@RadarBlip@@UAE_NH@Z @game/RadarScope
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_RADAR_BLIP ) {
+			return true;
+		}
+		return TGIcon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00543270 ?GetClassNameA@RadarBlip@@UAEPADXZ @game/RadarScope
+	virtual char *	GetClassName( void ) { return "RadarBlip"; }
+	// FUNCTION: STBC 0x00543280 ?GetSwigTypeName@RadarBlip@@UAEPADXZ @game/RadarScope
+	virtual char *	GetSwigTypeName( void ) { return "_p_RadarBlip"; }
+	// FUNCTION: STBC 0x00543290 ?GetPythonClassName@RadarBlip@@UAEPADXZ @game/RadarScope
+	virtual char *	GetPythonClassName( void ) { return "RadarBlipPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x005432a0 ?GetClassHandlers@RadarBlip@@UAEPAVTGEventHandlerTable@@XZ @game/RadarScope
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	Layout( void );

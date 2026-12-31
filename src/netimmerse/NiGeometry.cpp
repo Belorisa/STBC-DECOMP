@@ -2,38 +2,39 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiGeometry.h"
+// first, as in Gamebryo 1.2.2: retail registers NiCamera (0x7EEA80) ahead of NiGeometryData (0x7EEA90)
 #include "NiCamera.h"
+#include "NiGeometry.h"
 #include "NiProcessorSpecificCode.h"
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ee9b0 _$E53
-// FUNCTION: STBC 0x007ee9c0 _$E57
-// FUNCTION: STBC 0x007ee9d0 _$E61
-// FUNCTION: STBC 0x007ee9e0 _$E65
-// FUNCTION: STBC 0x007ee9f0 _$E69
-// FUNCTION: STBC 0x007eea00 _$E91
-// FUNCTION: STBC 0x007eea10 _$E112
-// FUNCTION: STBC 0x007eea20 _$E119
-// FUNCTION: STBC 0x007eea30 _$E132
-// FUNCTION: STBC 0x007eea40 _$E137
-// FUNCTION: STBC 0x007eea50 _$E143
-// FUNCTION: STBC 0x007eea60 _$E147
-// FUNCTION: STBC 0x007eea70 _$E151
-// FUNCTION: STBC 0x007eea80 _$E158
-// FUNCTION: STBC 0x007eea90 _$E104
-// FUNCTION: STBC 0x007eead0 _$E108
+// FUNCTION: STBC 0x007ee9b0 _$E72
+// FUNCTION: STBC 0x007ee9c0 _$E76
+// FUNCTION: STBC 0x007ee9d0 _$E80
+// FUNCTION: STBC 0x007ee9e0 _$E84
+// FUNCTION: STBC 0x007ee9f0 _$E88
+// FUNCTION: STBC 0x007eea00 _$E94
+// FUNCTION: STBC 0x007eea10 _$E98
+// FUNCTION: STBC 0x007eea20 _$E109
+// FUNCTION: STBC 0x007eea30 _$E123
+// FUNCTION: STBC 0x007eea40 _$E128
+// FUNCTION: STBC 0x007eea50 _$E137
+// FUNCTION: STBC 0x007eea60 _$E141
+// FUNCTION: STBC 0x007eea70 _$E148
+// FUNCTION: STBC 0x007eea80 _$E155
+// FUNCTION: STBC 0x007eea90 _$E160
+// FUNCTION: STBC 0x007eead0 _$E169
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ee990 _$E178
+// FUNCTION: STBC 0x007ee990 _$E186
 // FUNCTION: STBC 0x007ee910 _$E17
 // FUNCTION: STBC 0x007ee930 _$E15
 // FUNCTION: STBC 0x007ee940 _$E23
 // FUNCTION: STBC 0x007ee960 _$E21
 
-// FUNCTION: STBC 0x007edb30 _$E169
-// FUNCTION: STBC 0x007edb50 _$E166
+// FUNCTION: STBC 0x007edb30 _$E175
+// FUNCTION: STBC 0x007edb50 _$E172
 // DATA: STBC 0x9A1A98 ?rtti@NiGeometry@@2VNiRTTI@@B
 const NiRTTI NiGeometry::rtti( "NiGeometry", &NiAVObject::rtti );
 
@@ -498,4 +499,44 @@ NiGeometry::GetViewerStrings
 void NiGeometry::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiAVObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
+}
+
+/*
+================
+NiGeometry::GetPackedVertices
+================
+*/
+// FUNCTION: STBC 0x7EE8D0
+NiPoint3 *NiGeometry::GetPackedVertices() const {
+	return modelData->GetVertices();
+}
+
+/*
+================
+NiGeometry::GetPackedNormals
+================
+*/
+// FUNCTION: STBC 0x7EE8E0
+NiPoint3 *NiGeometry::GetPackedNormals() const {
+	return modelData->GetNormals();
+}
+
+/*
+================
+NiGeometry::GetPackedTextures
+================
+*/
+// FUNCTION: STBC 0x7EE8F0
+NiPoint2 *NiGeometry::GetPackedTextures() const {
+	return modelData->GetTextures();
+}
+
+/*
+================
+NiGeometry::GetPackedColors
+================
+*/
+// FUNCTION: STBC 0x7EE900
+NiColorA *NiGeometry::GetPackedColors() const {
+	return modelData->GetColors();
 }

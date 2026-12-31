@@ -35,10 +35,10 @@ DisruptorGraphic
 A disruptor bolt's shell and core.
 ================
 */
-// FUNCTION: STBC 0x004ddb60 ??_GDisruptorGraphic@@UAEPAXI@Z
+// FUNCTION: STBC 0x004ddb60 ??_GDisruptorGraphic@@UAEPAXI@Z @game/DisruptorGraphic
 class DisruptorGraphic : public TGFuzzyTriShape {
 public:
-	// FUNCTION: STBC 0x004ddde0 ?GetRTTI@DisruptorGraphic@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004ddde0 ?GetRTTI@DisruptorGraphic@@UBEPBVNiRTTI@@XZ @game/DisruptorGraphic
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	virtual					~DisruptorGraphic();

@@ -225,7 +225,6 @@ __CIacos 0x00859e20   # VC6 CRT intrinsic acos (operand on the FPU stack); NiMat
 __EH_prolog 0x0085ffa8   # VC6 LIBCMT.LIB ehprolog.obj (MASM 6.13.7299; no source in VC98\CRT\SRC): its masked bytes occur once in retail
 _memcmp 0x00860920   # VC6 LIBCMT.LIB memcmp.obj (MASM 6.13.7299; no source in VC98\CRT\SRC): its masked bytes occur once in retail
 __imp__InterlockedExchange@8       0x00888150   # IAT slot: the import table names KERNEL32.dll!InterlockedExchange at this slot; called through it by the VC6 CRT
-??_H@YGXPAXIHP6EX0@Z@Z 0x00401dc0   # VC6 compiler-generated `vector constructor iterator'' (__stdcall: calls the constructor at each stride, count times, ret 0x10), which new[] of elements with a constructor and no destructor calls; its only copy in retail, called from NiBezierTriangle3::CreateTriangle2, NiBezierRectangle3::CreateRectangle2 and eleven more sites
 ??_7type_info@@6B@ 0x0089b34c   # VC6 LIBCMT.LIB typinfo.obj vtable of type_info (no source in VC98\CRT\SRC): the first pointer of every retail RTTI type descriptor (??_R0) that the byte-identical LIBCPMT throw sites reference
 ?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA 0x009b3fd0   # function-local static _Stinit of basic_filebuf<char>::_Init (<fstream>), a communal datum with no line to annotate: the byte-identical LIBCPMT _Init (0x856C65) reads it here
 ?_Stinit@?1??_Init@?$basic_filebuf@GU?$char_traits@G@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA 0x009b3fc8   # function-local static _Stinit of basic_filebuf<wchar_t>::_Init (<fstream>), a communal datum with no line to annotate: the byte-identical LIBCPMT _Init (0x857BFD) reads it here
@@ -873,6 +872,9 @@ _$E27 0x00855e29   # VC6 runtime, cpprt/iostream
 _$E26 0x00855e35   # VC6 runtime, cpprt/iostream
 ??_D?$basic_istream@DU?$char_traits@D@std@@@std@@QAEXXZ 0x00855e3f   # VC6 runtime, cpprt/iostream
 _$E33 0x00855e54   # VC6 runtime, cpprt/iostream
+_$E30 0x00855e5e   # VC6 runtime, cpprt/iostream
+_$E32 0x00855e6d   # VC6 runtime, cpprt/iostream
+_$E31 0x00855e79   # VC6 runtime, cpprt/iostream
 ??_D?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ 0x00855e83   # VC6 runtime, cpprt/iostream
 _$E38 0x00855e98   # VC6 runtime, cpprt/iostream
 _$E35 0x00855ea2   # VC6 runtime, cpprt/iostream
@@ -944,6 +946,7 @@ _$E46 0x00855f19   # VC6 runtime, cpprt/iostream
 _$E60 0x00856dcd   # VC6 runtime, cpprt/iostream
 _$E56 0x00856df7   # VC6 runtime, cpprt/iostream
 _$E59 0x00856e03   # VC6 runtime, cpprt/iostream
+?id@?$collate@D@std@@$E 0x00856e0f   # VC6 runtime, cpprt/iostream
 _$E18 0x00856e10   # VC6 runtime, cpprt/wiostrea
 _$E15 0x00856e1a   # VC6 runtime, cpprt/wiostrea
 _$E17 0x00856e24   # VC6 runtime, cpprt/wiostrea
@@ -970,6 +973,9 @@ _$E43 0x00856f04   # VC6 runtime, cpprt/wiostrea
 _$E42 0x00856f10   # VC6 runtime, cpprt/wiostrea
 ??_D?$basic_istream@GU?$char_traits@G@std@@@std@@QAEXXZ 0x00856f1a   # VC6 runtime, cpprt/wiostrea
 _$E49 0x00856f2f   # VC6 runtime, cpprt/wiostrea
+_$E46 0x00856f39   # VC6 runtime, cpprt/wiostrea
+_$E48 0x00856f48   # VC6 runtime, cpprt/wiostrea
+_$E47 0x00856f54   # VC6 runtime, cpprt/wiostrea
 ??_D?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEXXZ 0x00856f5e   # VC6 runtime, cpprt/wiostrea
 _$E54 0x00856f73   # VC6 runtime, cpprt/wiostrea
 _$E51 0x00856f7d   # VC6 runtime, cpprt/wiostrea
@@ -1045,6 +1051,8 @@ _$E69 0x00857ccb   # VC6 runtime, cpprt/wiostrea
 ??_Gout_of_range@std@@UAEPAXI@Z 0x00857fb7   # VC6 runtime, cpprt/string
 ??0out_of_range@std@@QAE@ABV01@@Z 0x00857fd3   # VC6 runtime, cpprt/string
 _$E24 0x00857feb   # VC6 runtime, cpprt/string
+_$E20 0x00858015   # VC6 runtime, cpprt/string
+_$E23 0x00858021   # VC6 runtime, cpprt/string
 ?uncaught_exception@std@@YA_NXZ 0x0085802d   # VC6 runtime, cpprt/uncaught
 ?clear@ios_base@std@@QAEXH_N@Z 0x00858030   # VC6 runtime, cpprt/ios
 ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z 0x008580cc   # VC6 runtime, cpprt/ios
@@ -1105,6 +1113,7 @@ _mbsrtowcs 0x00858eb2   # VC6 runtime, crt/xmbtowc
 ?_Doraise@bad_alloc@std@@MBEXXZ 0x00859016   # VC6 runtime, cpprt/nomemory
 ??_Gbad_alloc@std@@UAEPAXI@Z 0x00859033   # VC6 runtime, cpprt/nomemory
 ??0bad_alloc@std@@QAE@ABV01@@Z 0x0085904f   # VC6 runtime, cpprt/nomemory
+_$E2 0x00859067   # VC6 runtime, cpprt/nomemory
 ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z 0x00859071   # VC6 runtime, cpprt/trnsctrl
 ?_CallMemberFunction0@@YGXPAX0@Z 0x008590a5   # VC6 runtime, cpprt/trnsctrl
 ?_CallMemberFunction1@@YGXPAX00@Z 0x008590ac   # VC6 runtime, cpprt/trnsctrl
@@ -1258,6 +1267,7 @@ _setlocale 0x0085cd0e   # VC6 runtime, crt/setlocal
 __setlocale_set_cat 0x0085cf54   # VC6 runtime, crt/setlocal
 __setlocale_get_all 0x0085d06f   # VC6 runtime, crt/setlocal
 __expandlocale 0x0085d128   # VC6 runtime, crt/setlocal
+___init_dummy 0x0085d240   # VC6 runtime, crt/setlocal
 __strcats 0x0085d243   # VC6 runtime, crt/setlocal
 ___lc_strtolc 0x0085d268   # VC6 runtime, crt/setlocal
 ___lc_lctostr 0x0085d334   # VC6 runtime, crt/setlocal
@@ -1360,6 +1370,8 @@ __mtterm 0x008613b0   # VC6 runtime, crt/tidtable
 __initptd 0x008613ce   # VC6 runtime, crt/tidtable
 __getptd 0x008613e1   # VC6 runtime, crt/tidtable
 __freeptd 0x00861448   # VC6 runtime, crt/tidtable
+___threadid 0x008614e8   # VC6 runtime, crt/tidtable
+___threadhandle 0x008614ee   # VC6 runtime, crt/tidtable
 ?terminate@@YAXXZ 0x008614f4   # VC6 runtime, cpprt/hooks
 ?unexpected@@YAXXZ 0x00861555   # VC6 runtime, cpprt/hooks
 ?_inconsistency@@YAXXZ 0x0086156d   # VC6 runtime, cpprt/hooks

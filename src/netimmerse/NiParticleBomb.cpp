@@ -8,8 +8,8 @@
 #include "NiMatrix3.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079fa50 _$E81
-// FUNCTION: STBC 0x0079fa70 _$E80
+// FUNCTION: STBC 0x0079fa50 _$E84
+// FUNCTION: STBC 0x0079fa70 _$E83
 // FUNCTION: STBC 0x0079fa80 _$E17
 // FUNCTION: STBC 0x0079fa90 _$E14
 // FUNCTION: STBC 0x0079faa0 _$E16
@@ -20,17 +20,17 @@
 // FUNCTION: STBC 0x0079faf0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079fb00 _$E53
-// FUNCTION: STBC 0x0079fb10 _$E52
-// FUNCTION: STBC 0x0079fb20 _$E57
-// FUNCTION: STBC 0x0079fb30 _$E56
-// FUNCTION: STBC 0x0079fb80 _$E66
-// FUNCTION: STBC 0x0079fb90 _$E65
+// FUNCTION: STBC 0x0079fb00 _$E56
+// FUNCTION: STBC 0x0079fb10 _$E55
+// FUNCTION: STBC 0x0079fb20 _$E60
+// FUNCTION: STBC 0x0079fb30 _$E59
+// FUNCTION: STBC 0x0079fb80 _$E69
+// FUNCTION: STBC 0x0079fb90 _$E68
 
-// FUNCTION: STBC 0x0079f0b0 _$E74
-// FUNCTION: STBC 0x0079f0c0 _$E70
-// FUNCTION: STBC 0x0079f0e0 _$E73
-// FUNCTION: STBC 0x0079f0f0 _$E71
+// FUNCTION: STBC 0x0079f0b0 _$E77
+// FUNCTION: STBC 0x0079f0c0 _$E73
+// FUNCTION: STBC 0x0079f0e0 _$E76
+// FUNCTION: STBC 0x0079f0f0 _$E74
 // DATA: STBC 0x9A0368 ?rtti@NiParticleBomb@@2VNiRTTI@@B
 const NiRTTI NiParticleBomb::rtti( "NiParticleBomb", &NiForce::rtti );
 

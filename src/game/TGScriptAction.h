@@ -28,25 +28,31 @@
 // GetObjType's value for a TGScriptAction.
 #define CT_TG_SCRIPT_ACTION		0x70A
 
-// FUNCTION: STBC 0x00403430 ??_GTGScriptAction@@UAEPAXI@Z @game/LoadMissionAction
+// FUNCTION: STBC 0x00403430 ??_GTGScriptAction@@UAEPAXI@Z @game/LoadEpisodeAction
 class TGScriptAction : public TGAction {
 public:
-	// FUNCTION: STBC 0x006fd270 ??0TGScriptAction@@QAE@J@Z
+	// FUNCTION: STBC 0x006fd270 ??0TGScriptAction@@QAE@J@Z @game/TGActionModule
 					TGScriptAction( long id = 0 ) : TGAction( id ) { module = NULL; function = NULL; arguments = PyList_New( 0 ); }
 					TGScriptAction( char *module, char *function );
 	virtual			~TGScriptAction( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x004033c0 ?GetObjType@TGScriptAction@@UAEHXZ @game/LoadMissionAction
+	// FUNCTION: STBC 0x004033c0 ?GetObjType@TGScriptAction@@UAEHXZ @game/LoadEpisodeAction
 	virtual int		GetObjType( void ) { return CT_TG_SCRIPT_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004033d0 ?IsTypeOf@TGScriptAction@@UAE_NH@Z @game/LoadEpisodeAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_SCRIPT_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00403400 ?GetClassName@TGScriptAction@@UAEPADXZ @game/LoadMissionAction
+	// FUNCTION: STBC 0x00403400 ?GetClassNameA@TGScriptAction@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetClassName( void ) { return "TGScriptAction"; }
-	// FUNCTION: STBC 0x00403410 ?GetSwigTypeName@TGScriptAction@@UAEPADXZ @game/LoadMissionAction
+	// FUNCTION: STBC 0x00403410 ?GetSwigTypeName@TGScriptAction@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGScriptAction"; }
-	// FUNCTION: STBC 0x00403420 ?GetPythonClassName@TGScriptAction@@UAEPADXZ @game/LoadMissionAction
+	// FUNCTION: STBC 0x00403420 ?GetPythonClassName@TGScriptAction@@UAEPADXZ @game/LoadEpisodeAction
 	virtual char *	GetPythonClassName( void ) { return "TGScriptActionPtr"; }
 
 	// TGAction
@@ -60,19 +66,6 @@ protected:
 	char *			function;				// 0x24 copied
 	PyObject *		arguments;				// 0x28 a list; Play puts the action's shadow in front
 };
-
-/*
-================
-TGScriptAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004033d0 ?IsTypeOf@TGScriptAction@@UAE_NH@Z @game/LoadMissionAction
-inline bool TGScriptAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_SCRIPT_ACTION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 // App's TGScriptAction_Create( module, function, arguments... ): the new
 // action's shadow instance, None when the arguments are wrong.

@@ -7,9 +7,12 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiVisibilityMatrix.h"
+// the items' class: DamageTool.exe's initialiser numbers count its three static members and
+// NiPoint3.h's in this object
+#include "NiClusterSortEntry.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00825b70 _$E30
+// FUNCTION: STBC 0x00825b70 _$E64
 // FUNCTION: STBC 0x00825b90 _$E17
 // FUNCTION: STBC 0x00825bb0 _$E15
 // FUNCTION: STBC 0x00825bc0 _$E23

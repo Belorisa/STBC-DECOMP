@@ -24,6 +24,7 @@
 
 // FUNCTION: STBC 0x004d3560 ??1NiLinPosKey@@QAE@XZ @game/SparkParticleController
 // FUNCTION: STBC 0x004d38c0 ??_ENiLinPosKey@@QAEPAXI@Z @game/SparkParticleController
+// FUNCTION: STBC 0x004d4080 ??4NiLinPosKey@@QAEAAV0@ABV0@@Z @game/SparkParticleController
 class NiLinPosKey : public NiPosKey {
 public:
 							// FUNCTION: STBC 0x004d3550 ??0NiLinPosKey@@QAE@XZ @game/SparkParticleController

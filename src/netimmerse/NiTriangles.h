@@ -26,9 +26,16 @@
 #include "NiTrianglesData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x0080C210 ??_GNiTriangles@@UAEPAXI@Z
+// FUNCTION: STBC 0x0080C210 ??_GNiTriangles@@UAEPAXI@Z @netimmerse/NiTriangles
+// FUNCTION: STBC 0x80C230 ??1NiTriangles@@UAE@XZ @netimmerse/NiTriangles
 class NiTriangles : public NiTriBasedGeom {
 public:
+	// FUNCTION: STBC 0x80C200 ?GetRTTI@NiTriangles@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriangles
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriangles );
+public:
+
 	/*
 	================
 	NiTriangles::LinkRecord
@@ -40,16 +47,10 @@ public:
 	model data's link ID at 0x28.
 	================
 	*/
-	// FUNCTION: STBC 0x80BEC0 ??_GLinkRecord@NiTriangles@@UAEPAXI@Z
-	// FUNCTION: STBC 0x80BEE0 ??1LinkRecord@NiTriangles@@UAE@XZ
+	// FUNCTION: STBC 0x80BEC0 ??_GLinkRecord@NiTriangles@@UAEPAXI@Z @netimmerse/NiTriangles
+	// FUNCTION: STBC 0x80BEE0 ??1LinkRecord@NiTriangles@@UAE@XZ @netimmerse/NiTriangles
 	class LinkRecord : public NiTriBasedGeom::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80C200 ?GetRTTI@NiTriangles@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -83,8 +84,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriangles *dest );
-
 	// the class's own active counts, which read the member where the base
 	// classes' go through the virtual accessor (AnimOnly.exe 0x451210 and
 	// 0x451240, in NiTriangles.cpp, called by Display)

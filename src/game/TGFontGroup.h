@@ -32,7 +32,7 @@
 #include "TGIconManager.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x007358c0 ??_GTGFontGroup@@UAEPAXI@Z
+// FUNCTION: STBC 0x007358c0 ??_GTGFontGroup@@UAEPAXI@Z @game/TGFontManager
 class TGFontGroup : public TGIconGroup {
 public:
 					TGFontGroup( char *fontName, float fontSize );

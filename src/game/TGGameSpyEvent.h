@@ -43,8 +43,14 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006b37f0 ?GetObjType@TGGameSpyEvent@@UAEHXZ @game/TGNetworkModule
 	virtual int		GetObjType( void ) { return CT_GAMESPY_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x006b3830 ?GetClassName@TGGameSpyEvent@@UAEPADXZ @game/TGNetworkModule
+	// FUNCTION: STBC 0x006b3800 ?IsTypeOf@TGGameSpyEvent@@UAE_NH@Z @game/TGNetworkModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_GAMESPY_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x006b3830 ?GetClassNameA@TGGameSpyEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGGameSpyEvent"; }
 	// FUNCTION: STBC 0x006b3840 ?GetSwigTypeName@TGGameSpyEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGGameSpyEvent"; }
@@ -68,18 +74,5 @@ protected:
 	sockaddr_in *	address;			// 0x28 owned: the sender's (invented name)
 	char *			text;				// 0x2C owned: the query (invented name)
 };
-
-/*
-================
-TGGameSpyEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006b3800 ?IsTypeOf@TGGameSpyEvent@@UAE_NH@Z @game/TGNetworkModule
-inline bool TGGameSpyEvent::IsTypeOf( int type ) {
-	if ( type == CT_GAMESPY_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGGAMESPYEVENT_H__ */

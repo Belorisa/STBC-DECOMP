@@ -26,23 +26,34 @@ class NiLines;
 // the constructor 0x498E20, which stores the vtable 0x88C304 (ObjectClass's
 // 67 slots) after ObjectClass's constructor; the deleting destructor
 // 0x498F40 frees through the pool of that size.
-// FUNCTION: STBC 0x00498f40 ??_GGridClass@@UAEPAXI@Z
+// FUNCTION: STBC 0x00498f40 ??_GGridClass@@UAEPAXI@Z @game/GridClass
 class GridClass : public ObjectClass {
 public:
 					GridClass( long id = 0 );
 	virtual			~GridClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00498e90 ?GetObjType@GridClass@@UAEHXZ @game/GridClass
+	virtual int		GetObjType( void ) { return CT_GRID; }
+	// FUNCTION: STBC 0x00498ea0 ?IsTypeOf@GridClass@@UAE_NH@Z @game/GridClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_GRID ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00498f00 ?GetClassNameA@GridClass@@UAEPADXZ @game/GridClass
+	virtual char *	GetClassName( void ) { return "GridClass"; }
+	// FUNCTION: STBC 0x00498f10 ?GetSwigTypeName@GridClass@@UAEPADXZ @game/GridClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_GridClass"; }
+	// FUNCTION: STBC 0x00498f20 ?GetPythonClassName@GridClass@@UAEPADXZ @game/GridClass
+	virtual char *	GetPythonClassName( void ) { return "GridClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00498f30 ?GetClassHandlers@GridClass@@UAEPAVTGEventHandlerTable@@XZ @game/GridClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// BaseObjectClass
 	virtual void	Update( float time );

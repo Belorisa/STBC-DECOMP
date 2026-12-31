@@ -91,7 +91,7 @@ class TGObject;
 #define STMENU_NUM_UI_HEIGHTS			4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00525720 ??_GSTMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x00525720 ??_GSTMenu@@UAEPAXI@Z @game/STMenu
 class STMenu : public TGWindow {
 public:
 	// The colours of one state: the title bar's and icons' and the
@@ -115,22 +115,28 @@ public:
 	virtual			~STMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00525670 ?GetObjType@STMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00525670 ?GetObjType@STMenu@@UAEHXZ @game/STMenu
 	virtual int		GetObjType( void ) { return CT_ST_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00525680 ?IsTypeOf@STMenu@@UAE_NH@Z @game/STMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_MENU ) {
+			return true;
+		}
+		return TGWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x005256e0 ?GetClassName@STMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005256e0 ?GetClassNameA@STMenu@@UAEPADXZ @game/STMenu
 	virtual char *	GetClassName( void ) { return "STMenu"; }
-	// FUNCTION: STBC 0x005256f0 ?GetSwigTypeName@STMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005256f0 ?GetSwigTypeName@STMenu@@UAEPADXZ @game/STMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STMenu"; }
-	// FUNCTION: STBC 0x00525700 ?GetPythonClassName@STMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00525700 ?GetPythonClassName@STMenu@@UAEPADXZ @game/STMenu
 	virtual char *	GetPythonClassName( void ) { return "STMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00525710 ?GetClassHandlers@STMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00525710 ?GetClassHandlers@STMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -307,18 +313,5 @@ protected:
 
 // The colour scheme of each menu depth (the SWIG variable g_kSTMenuColors).
 extern STMenu::STMenuColorScheme *	g_kSTMenuColors[STMENU_NUM_UI_HEIGHTS];
-
-/*
-================
-STMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00525680
-inline bool STMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_MENU ) {
-		return true;
-	}
-	return TGWindow::IsTypeOf( type );
-}
 
 #endif /* !__STMENU_H__ */

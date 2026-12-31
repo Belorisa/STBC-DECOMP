@@ -36,8 +36,6 @@
 #define __STTARGETMENU_H__
 
 #include "STTopLevelMenu.h"
-#include "STSubPane.h"
-#include "STTargetMenuSubPane.h"
 #include "TimeSliceProcess.h"
 
 class ObjectClass;
@@ -78,15 +76,15 @@ the data (0x34); the vtable 0x89130C has Update (0x537E10) and the scalar
 deleting destructor (0x537E40), which frees with operator delete.
 ================
 */
-// FUNCTION: STBC 0x00537e40 ??_GSTTargetMenuProcess@@UAEPAXI@Z
-// FUNCTION: STBC 0x00537e60 ??1STTargetMenuProcess@@UAE@XZ
+// FUNCTION: STBC 0x00537e40 ??_GSTTargetMenuProcess@@UAEPAXI@Z @game/STTargetMenu
+// FUNCTION: STBC 0x00537e60 ??1STTargetMenuProcess@@UAE@XZ @game/STTargetMenu
 class STTargetMenuProcess : public TimeSliceProcess {
 public:
 	typedef void	( *Function )( double time, void *data );
 
 					STTargetMenuProcess( Function function_, void *data_ ) { function = function_; data = data_; }
 
-					// FUNCTION: STBC 0x00537e10 ?Update@STTargetMenuProcess@@UAEXN@Z
+					// FUNCTION: STBC 0x00537e10 ?Update@STTargetMenuProcess@@UAEXN@Z @game/STTargetMenu
 	virtual void	Update( double time ) {
 						TimeSliceProcess::Update( time );
 						function( time, data );
@@ -98,7 +96,7 @@ protected:
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00537f50 ??_GSTTargetMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x00537f50 ??_GSTTargetMenu@@UAEPAXI@Z @game/STTargetMenu
 class STTargetMenu : public STTopLevelMenu {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -107,20 +105,26 @@ public:
 	virtual			~STTargetMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00537e70 ?GetObjType@STTargetMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00537e70 ?GetObjType@STTargetMenu@@UAEHXZ @game/STTargetMenu
 	virtual int		GetObjType( void ) { return CT_ST_TARGET_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00537e80 ?IsTypeOf@STTargetMenu@@UAE_NH@Z @game/STTargetMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_TARGET_MENU ) {
+			return true;
+		}
+		return STTopLevelMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00537f00 ?GetClassName@STTargetMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00537f00 ?GetClassNameA@STTargetMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetClassName( void ) { return "STTargetMenu"; }
-	// FUNCTION: STBC 0x00537f10 ?GetSwigTypeName@STTargetMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00537f10 ?GetSwigTypeName@STTargetMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STTargetMenu"; }
-	// FUNCTION: STBC 0x00537f20 ?GetPythonClassName@STTargetMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00537f20 ?GetPythonClassName@STTargetMenu@@UAEPADXZ @game/STTargetMenu
 	virtual char *	GetPythonClassName( void ) { return "STTargetMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00537f30 ?GetClassHandlers@STTargetMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00537f30 ?GetClassHandlers@STTargetMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STTargetMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGPane
@@ -154,7 +158,8 @@ public:
 
 protected:
 	// The process's callback: refreshes the menu of data (invented name).
-	static void		ProcessCallback( double time, void *data );
+	// FUNCTION: STBC 0x00537f40 ?ProcessCallback@STTargetMenu@@KAXNPAX@Z @game/STTargetMenu
+	static void		ProcessCallback( double time, void *data ) { ( (STTargetMenu *)data )->Refresh(); }
 	// Calls UpdateTargets: the process callback's refresh (name invented).
 	void			Refresh( void );
 	// Adds the targets of the player's set, hides the ones the sensors do
@@ -188,18 +193,5 @@ public:
 					STTargetMenu( long id );
 	static STTargetMenu *	CreateW( TGString *name ) { return new STTargetMenu( name ); }	// the SWIG wrapper STTargetMenu_CreateW expands it
 };
-
-/*
-================
-STTargetMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00537e80 ?IsTypeOf@STTargetMenu@@UAE_NH@Z
-inline bool STTargetMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_TARGET_MENU ) {
-		return true;
-	}
-	return STTopLevelMenu::IsTypeOf( type );
-}
 
 #endif /* !__STTARGETMENU_H__ */

@@ -124,16 +124,27 @@ public:
 	virtual			~SensorSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00566d70 ?GetObjType@SensorSubsystem@@UAEHXZ @game/SensorSubsystem
+	virtual int		GetObjType( void ) { return CT_SENSOR_SUBSYSTEM; }
+	// FUNCTION: STBC 0x00566d80 ?IsTypeOf@SensorSubsystem@@UAE_NH@Z @game/SensorSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SENSOR_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00566de0 ?GetClassNameA@SensorSubsystem@@UAEPADXZ @game/SensorSubsystem
+	virtual char *	GetClassName( void ) { return "SensorSubsystem"; }
+	// FUNCTION: STBC 0x00566df0 ?GetSwigTypeName@SensorSubsystem@@UAEPADXZ @game/SensorSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_SensorSubsystem"; }
+	// FUNCTION: STBC 0x00566e00 ?GetPythonClassName@SensorSubsystem@@UAEPADXZ @game/SensorSubsystem
+	virtual char *	GetPythonClassName( void ) { return "SensorSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00566e10 ?GetClassHandlers@SensorSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/SensorSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -191,18 +202,5 @@ protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static SensorData	sensorData;		// invented name
 };
-
-/*
-================
-SensorSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00566d80
-inline bool SensorSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_SENSOR_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__SENSORSUBSYSTEM_H__ */

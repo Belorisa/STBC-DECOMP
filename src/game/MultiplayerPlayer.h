@@ -24,7 +24,7 @@
 #define FIRST_CLIENT_ID			0x3FFFFFFF
 #define CLIENT_ID_BLOCK_SIZE	0x40000
 
-// FUNCTION: STBC 0x006a7740 ??_GMultiplayerPlayer@@UAEPAXI@Z
+// FUNCTION: STBC 0x006a7740 ??_GMultiplayerPlayer@@UAEPAXI@Z @game/MultiplayerPlayer
 class MultiplayerPlayer {
 public:
 					MultiplayerPlayer( void );

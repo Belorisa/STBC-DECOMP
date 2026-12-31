@@ -22,7 +22,7 @@
 #define TGDONOTHINGMESSAGE_TYPE		2
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006bdca0 ??_GTGDoNothingMessage@@UAEPAXI@Z
+// FUNCTION: STBC 0x006bdca0 ??_GTGDoNothingMessage@@UAEPAXI@Z @game/TGDoNothingMessage
 class TGDoNothingMessage : public TGMessage {
 public:
 					TGDoNothingMessage( void );

@@ -27,7 +27,7 @@ class TGObject;
 // The SWIG inline accessors read GetModelName 0x68, IsStatic 0x6C and
 // IsNavPoint 0x6D.
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00440e20 ??_GPlacementObject@@UAEPAXI@Z
+// FUNCTION: STBC 0x00440e20 ??_GPlacementObject@@UAEPAXI@Z @game/UtopiaModule
 class NiColorA;
 class NiTriangles;
 class PlacementObject;
@@ -49,16 +49,27 @@ public:
 	virtual			~PlacementObject( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00440d60 ?GetObjType@PlacementObject@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_PLACEMENT; }
+	// FUNCTION: STBC 0x00440d70 ?IsTypeOf@PlacementObject@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLACEMENT ) {
+			return true;
+		}
+		return ObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );		// 0x4A2F30
 	virtual bool	UnSerialize( TGStream *stream );		// 0x4A3000
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00440dd0 ?GetClassNameA@PlacementObject@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "PlacementObject"; }
+	// FUNCTION: STBC 0x00440de0 ?GetSwigTypeName@PlacementObject@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_PlacementObject"; }
+	// FUNCTION: STBC 0x00440df0 ?GetPythonClassName@PlacementObject@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "PlacementObjectPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00440e00 ?GetClassHandlers@PlacementObject@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ObjectClass
 	virtual void	Update( float time );					// 0x4A1730
@@ -133,73 +144,10 @@ protected:
 
 	// The placed objects of every set, by the set's name (invented name):
 	// each list is sorted by object ID (GetObjectByID's binary search
-	// compares through BaseObjectClass::CompareKey, 0x431030). A class
+	// compares through BaseObjectClass::Compare, 0x431030). A class
 	// static: its exit-time destructor is guarded (0x4A10B0), as only a
 	// class static's is.
 	static NiTStringMap<PlacementList *>	placementsBySet;
 };
-
-/*
-================
-PlacementObject::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00440d60
-inline int PlacementObject::GetObjType( void ) {
-	return CT_PLACEMENT;
-}
-
-/*
-================
-PlacementObject::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00440d70
-inline bool PlacementObject::IsTypeOf( int type ) {
-	if ( type == CT_PLACEMENT ) {
-		return true;
-	}
-	return ObjectClass::IsTypeOf( type );
-}
-
-/*
-================
-PlacementObject::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00440dd0
-inline char *PlacementObject::GetClassName( void ) {
-	return "PlacementObject";
-}
-
-/*
-================
-PlacementObject::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00440de0
-inline char *PlacementObject::GetSwigTypeName( void ) {
-	return "_p_PlacementObject";
-}
-
-/*
-================
-PlacementObject::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00440df0
-inline char *PlacementObject::GetPythonClassName( void ) {
-	return "PlacementObjectPtr";
-}
-
-/*
-================
-PlacementObject::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00440e00
-inline TGEventHandlerTable *PlacementObject::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__PLACEMENTOBJECT_H__ */

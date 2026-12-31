@@ -42,8 +42,8 @@ class TGString;
 #define STROUNDEDBUTTON_PANE		1
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0052de40 ??_GSTRoundedButton@@UAEPAXI@Z
-// FUNCTION: STBC 0x0052de70 ??1STRoundedButton@@UAE@XZ
+// FUNCTION: STBC 0x0052de40 ??_GSTRoundedButton@@UAEPAXI@Z @game/STRoundedButton
+// FUNCTION: STBC 0x0052de70 ??1STRoundedButton@@UAE@XZ @game/STRoundedButton
 class STRoundedButton : public TGButtonBase {
 	friend class STNumericBar;		// builds its arrows with the first depth's colours
 public:
@@ -56,20 +56,26 @@ public:
 	static STRoundedButton *	CreateW( TGString *name, TGEvent *event, float width, float height, bool rightRounded ) { return new STRoundedButton( name, event, width, height, rightRounded ); }	// the SWIG wrapper STRoundedButton_CreateW expands it
 
 	// TGObject
-	// FUNCTION: STBC 0x0052dd70 ?GetObjType@STRoundedButton@@UAEHXZ
+	// FUNCTION: STBC 0x0052dd70 ?GetObjType@STRoundedButton@@UAEHXZ @game/STRoundedButton
 	virtual int		GetObjType( void ) { return CT_ST_ROUNDED_BUTTON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0052dd80 ?IsTypeOf@STRoundedButton@@UAE_NH@Z @game/STRoundedButton
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_ROUNDED_BUTTON ) {
+			return true;
+		}
+		return TGButtonBase::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0052dde0 ?GetClassName@STRoundedButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052dde0 ?GetClassNameA@STRoundedButton@@UAEPADXZ @game/STRoundedButton
 	virtual char *	GetClassName( void ) { return "STRoundedButton"; }
-	// FUNCTION: STBC 0x0052ddf0 ?GetSwigTypeName@STRoundedButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052ddf0 ?GetSwigTypeName@STRoundedButton@@UAEPADXZ @game/STRoundedButton
 	virtual char *	GetSwigTypeName( void ) { return "_p_STRoundedButton"; }
-	// FUNCTION: STBC 0x0052de00 ?GetPythonClassName@STRoundedButton@@UAEPADXZ
+	// FUNCTION: STBC 0x0052de00 ?GetPythonClassName@STRoundedButton@@UAEPADXZ @game/STRoundedButton
 	virtual char *	GetPythonClassName( void ) { return "STRoundedButtonPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0052de10 ?GetClassHandlers@STRoundedButton@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0052de10 ?GetClassHandlers@STRoundedButton@@UAEPAVTGEventHandlerTable@@XZ @game/STRoundedButton
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -86,10 +92,10 @@ public:
 	virtual void	Layout( void );
 
 	// TGPane: a button keeps no focus among its children.
-	// FUNCTION: STBC 0x0052de30 ?SetFocus@STRoundedButton@@UAEXPAVTGUIObject@@_N@Z
-	virtual void	SetFocus( TGUIObject *child, bool layout = true ) {}
-	// FUNCTION: STBC 0x0052de20 ?GetFocus@STRoundedButton@@UAEPAVTGUIObject@@XZ
+	// FUNCTION: STBC 0x0052de20 ?GetFocus@STRoundedButton@@UAEPAVTGUIObject@@XZ @game/STRoundedButton
 	virtual TGUIObject *	GetFocus( void ) { return NULL; }
+	// FUNCTION: STBC 0x0052de30 ?SetFocus@STRoundedButton@@UAEXPAVTGUIObject@@_N@Z @game/STRoundedButton
+	virtual void	SetFocus( TGUIObject *child, bool layout = true ) {}
 
 	// TGButtonBase
 	virtual void	SendActivationEvent( void );
@@ -134,18 +140,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STRoundedButton::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0052dd80
-inline bool STRoundedButton::IsTypeOf( int type ) {
-	if ( type == CT_ST_ROUNDED_BUTTON ) {
-		return true;
-	}
-	return TGButtonBase::IsTypeOf( type );
-}
 
 #endif /* !__STROUNDEDBUTTON_H__ */

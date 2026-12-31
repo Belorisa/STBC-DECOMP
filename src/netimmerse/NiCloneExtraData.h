@@ -21,10 +21,11 @@
 
 #include "NiExtraData.h"
 
-// FUNCTION: STBC 0x007dba90 ??_GNiCloneExtraData@@UAEPAXI@Z @netimmerse/NiAmbientLight
+// FUNCTION: STBC 0x007dba90 ??_GNiCloneExtraData@@UAEPAXI@Z @netimmerse/NiObjectNET
+// FUNCTION: STBC 0x7DBAB0 ??1NiCloneExtraData@@UAE@XZ @netimmerse/NiObjectNET
 class NiCloneExtraData : public NiExtraData {
 public:
-	// FUNCTION: STBC 0x7DBA80 ?GetRTTI@NiCloneExtraData@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7DBA80 ?GetRTTI@NiCloneExtraData@@UBEPBVNiRTTI@@XZ @netimmerse/NiObjectNET
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 							NiCloneExtraData( NiObject *clone_ ) { clone = clone_; }

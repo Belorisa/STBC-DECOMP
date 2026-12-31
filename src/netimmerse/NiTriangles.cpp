@@ -1,42 +1,42 @@
 // NiTriangles.cpp -- triangle list geometry objects without an index list
 
 #include "NiRTLib.h"
-#include "NiOBBRoot.h"
 #include "NiCamera.h"
+#include "NiOBBRoot.h"
 #include "NiStream.h"
 #include "NiTriangles.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080c0d0 _$E60
-// FUNCTION: STBC 0x0080c0e0 _$E68
-// FUNCTION: STBC 0x0080c0f0 _$E72
-// FUNCTION: STBC 0x0080c100 _$E76
-// FUNCTION: STBC 0x0080c110 _$E80
-// FUNCTION: STBC 0x0080c120 _$E95
-// FUNCTION: STBC 0x0080c130 _$E64
-// FUNCTION: STBC 0x0080c140 _$E102
-// FUNCTION: STBC 0x0080c150 _$E115
-// FUNCTION: STBC 0x0080c160 _$E120
-// FUNCTION: STBC 0x0080c170 _$E127
-// FUNCTION: STBC 0x0080c180 _$E131
-// FUNCTION: STBC 0x0080c190 _$E135
-// FUNCTION: STBC 0x0080c1a0 _$E142
-// FUNCTION: STBC 0x0080c1b0 _$E154
-// FUNCTION: STBC 0x0080c1c0 _$E158
-// FUNCTION: STBC 0x0080c1d0 _$E162
-// FUNCTION: STBC 0x0080c1e0 _$E169
-// FUNCTION: STBC 0x0080c1f0 _$E173
-// FUNCTION: STBC 0x0080c240 _$E177
+// FUNCTION: STBC 0x0080c0d0 _$E72
+// FUNCTION: STBC 0x0080c0e0 _$E76
+// FUNCTION: STBC 0x0080c0f0 _$E80
+// FUNCTION: STBC 0x0080c100 _$E84
+// FUNCTION: STBC 0x0080c110 _$E88
+// FUNCTION: STBC 0x0080c120 _$E94
+// FUNCTION: STBC 0x0080c130 _$E98
+// FUNCTION: STBC 0x0080c140 _$E109
+// FUNCTION: STBC 0x0080c150 _$E123
+// FUNCTION: STBC 0x0080c160 _$E128
+// FUNCTION: STBC 0x0080c170 _$E137
+// FUNCTION: STBC 0x0080c180 _$E141
+// FUNCTION: STBC 0x0080c190 _$E148
+// FUNCTION: STBC 0x0080c1a0 _$E155
+// FUNCTION: STBC 0x0080c1b0 _$E160
+// FUNCTION: STBC 0x0080c1c0 _$E169
+// FUNCTION: STBC 0x0080c1d0 _$E173
+// FUNCTION: STBC 0x0080c1e0 _$E180
+// FUNCTION: STBC 0x0080c1f0 _$E184
+// FUNCTION: STBC 0x0080c240 _$E188
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080c0b0 _$E190
+// FUNCTION: STBC 0x0080c0b0 _$E203
 // FUNCTION: STBC 0x0080c050 _$E17
 // FUNCTION: STBC 0x0080c070 _$E15
 // FUNCTION: STBC 0x0080c080 _$E23
 // FUNCTION: STBC 0x0080c0a0 _$E21
 
-// FUNCTION: STBC 0x0080b880 _$E183
-// FUNCTION: STBC 0x0080b8a0 _$E180
+// FUNCTION: STBC 0x0080b880 _$E194
+// FUNCTION: STBC 0x0080b8a0 _$E191
 // DATA: STBC 0x9A2598 ?rtti@NiTriangles@@2VNiRTTI@@B
 const NiRTTI NiTriangles::rtti( "NiTriangles", &NiTriBasedGeom::rtti );
 
@@ -145,7 +145,7 @@ void NiTriangles::Display( NiCamera *camera ) {
 		camera->UpdateRenderClipPlanes();
 		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
 		renderer->RenderTriangles( NiSmartPointerCast( NiTrianglesData, modelData ), GetWorldBound() );
-		shapesDrawn++;
+		objectsDrawn++;
 		trianglesDrawn += GetActiveTriangleCount();
 		verticesDrawn += GetActiveVertexCount();
 	}

@@ -22,7 +22,7 @@
 #define TGACKMESSAGE_TYPE	1
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x006bd150 ??_GTGAckMessage@@UAEPAXI@Z
+// FUNCTION: STBC 0x006bd150 ??_GTGAckMessage@@UAEPAXI@Z @game/TGAckMessage
 class TGAckMessage : public TGMessage {
 public:
 					TGAckMessage( void );

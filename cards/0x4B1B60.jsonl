@@ -1,0 +1,2 @@
+{"date": "2026-12-28", "kind": "try", "lane": "pieces-199", "by": "opus", "from": null, "to": 100.0, "how": "pieces-199: new, exact in 14 variants, pending. The count written out as retail's x / x: 80.0 (eax for the polygonizer, retail ecx); the grid in a local 90.0; the polygonizer in a local exact; the count or a float in a local 80.0", "wall": "register"}
+{"date": "2026-12-28", "kind": "score", "lane": "pieces-199", "commit": "54ee42b22f", "from": null, "to": 100.0, "status": "MATCH-PENDING"}

@@ -26,7 +26,7 @@
 // GetObjType's value for a SayLineEvent (CT_SAY_LINE_EVENT).
 #define CT_SAY_LINE_EVENT		0x8123
 
-// FUNCTION: STBC 0x006755f0 ??_GSayLineEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x006755f0 ??_GSayLineEvent@@UAEPAXI@Z @game/SayLineEvent
 class SayLineEvent : public TGEvent {
 public:
 					SayLineEvent( long id );
@@ -34,13 +34,23 @@ public:
 	virtual			~SayLineEvent( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00675580 ?GetObjType@SayLineEvent@@UAEHXZ @game/SayLineEvent
+	virtual int		GetObjType( void ) { return CT_SAY_LINE_EVENT; }
+	// FUNCTION: STBC 0x00675590 ?IsTypeOf@SayLineEvent@@UAE_NH@Z @game/SayLineEvent
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SAY_LINE_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x006755c0 ?GetClassNameA@SayLineEvent@@UAEPADXZ @game/SayLineEvent
+	virtual char *	GetClassName( void ) { return "SayLineEvent"; }
+	// FUNCTION: STBC 0x006755d0 ?GetSwigTypeName@SayLineEvent@@UAEPADXZ @game/SayLineEvent
+	virtual char *	GetSwigTypeName( void ) { return "_p_SayLineEvent"; }
+	// FUNCTION: STBC 0x006755e0 ?GetPythonClassName@SayLineEvent@@UAEPADXZ @game/SayLineEvent
+	virtual char *	GetPythonClassName( void ) { return "SayLineEventPtr"; }
 
 	// TGEvent
 	virtual bool	Copy( TGEvent *event );

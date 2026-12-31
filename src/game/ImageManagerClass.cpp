@@ -14,50 +14,50 @@
 #include "renderer/NiRender.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0044f170 _$E164
-// FUNCTION: STBC 0x0044f190 _$E163
+// FUNCTION: STBC 0x0044f170 _$E178
+// FUNCTION: STBC 0x0044f190 _$E177
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0044ef20 _$E32
-// FUNCTION: STBC 0x0044ef30 _$E29
-// FUNCTION: STBC 0x0044ef40 _$E31
-// FUNCTION: STBC 0x0044ef50 _$E30
-// FUNCTION: STBC 0x0044ef60 _$E38
-// FUNCTION: STBC 0x0044ef70 _$E35
-// FUNCTION: STBC 0x0044ef80 _$E37
-// FUNCTION: STBC 0x0044ef90 _$E36
+// FUNCTION: STBC 0x0044ef20 _$E36
+// FUNCTION: STBC 0x0044ef30 _$E33
+// FUNCTION: STBC 0x0044ef40 _$E35
+// FUNCTION: STBC 0x0044ef50 _$E34
+// FUNCTION: STBC 0x0044ef60 _$E42
+// FUNCTION: STBC 0x0044ef70 _$E39
+// FUNCTION: STBC 0x0044ef80 _$E41
+// FUNCTION: STBC 0x0044ef90 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0044f1a0 _$E68
-// FUNCTION: STBC 0x0044f1b0 _$E67
-// FUNCTION: STBC 0x0044f1c0 _$E75
-// FUNCTION: STBC 0x0044f1d0 _$E74
-// FUNCTION: STBC 0x0044f1e0 _$E88
-// FUNCTION: STBC 0x0044f1f0 _$E87
-// FUNCTION: STBC 0x0044f200 _$E92
-// FUNCTION: STBC 0x0044f210 _$E91
-// FUNCTION: STBC 0x0044f220 _$E96
-// FUNCTION: STBC 0x0044f230 _$E95
-// FUNCTION: STBC 0x0044f240 _$E100
-// FUNCTION: STBC 0x0044f250 _$E99
-// FUNCTION: STBC 0x0044f260 _$E104
-// FUNCTION: STBC 0x0044f270 _$E103
-// FUNCTION: STBC 0x0044f280 _$E109
-// FUNCTION: STBC 0x0044f290 _$E108
-// FUNCTION: STBC 0x0044f2a0 _$E114
-// FUNCTION: STBC 0x0044f2b0 _$E113
-// FUNCTION: STBC 0x0044f2c0 _$E118
-// FUNCTION: STBC 0x0044f2d0 _$E117
-// FUNCTION: STBC 0x0044f2e0 _$E140
-// FUNCTION: STBC 0x0044f2f0 _$E139
-// FUNCTION: STBC 0x0044f320 _$E152
-// FUNCTION: STBC 0x0044f330 _$E151
+// FUNCTION: STBC 0x0044f1a0 _$E75
+// FUNCTION: STBC 0x0044f1b0 _$E74
+// FUNCTION: STBC 0x0044f1c0 _$E82
+// FUNCTION: STBC 0x0044f1d0 _$E81
+// FUNCTION: STBC 0x0044f1e0 _$E96
+// FUNCTION: STBC 0x0044f1f0 _$E95
+// FUNCTION: STBC 0x0044f200 _$E100
+// FUNCTION: STBC 0x0044f210 _$E99
+// FUNCTION: STBC 0x0044f220 _$E104
+// FUNCTION: STBC 0x0044f230 _$E103
+// FUNCTION: STBC 0x0044f240 _$E108
+// FUNCTION: STBC 0x0044f250 _$E107
+// FUNCTION: STBC 0x0044f260 _$E112
+// FUNCTION: STBC 0x0044f270 _$E111
+// FUNCTION: STBC 0x0044f280 _$E117
+// FUNCTION: STBC 0x0044f290 _$E116
+// FUNCTION: STBC 0x0044f2a0 _$E122
+// FUNCTION: STBC 0x0044f2b0 _$E121
+// FUNCTION: STBC 0x0044f2c0 _$E126
+// FUNCTION: STBC 0x0044f2d0 _$E125
+// FUNCTION: STBC 0x0044f2e0 _$E152
+// FUNCTION: STBC 0x0044f2f0 _$E151
+// FUNCTION: STBC 0x0044f320 _$E166
+// FUNCTION: STBC 0x0044f330 _$E165
 
 // The path of the image being looked up, and the path of its version at the
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x0044f300 _$E145
-// FUNCTION: STBC 0x0044f310 _$E144
+// FUNCTION: STBC 0x0044f300 _$E157
+// FUNCTION: STBC 0x0044f310 _$E156
 // current detail (the string FindDetailPath returns) (names invented).
 // DATA: STBC 0x00980644
 static char imagePath[256];
@@ -74,10 +74,10 @@ static const char MEDIUM_DETAIL_DIRECTORY[] = "/Medium";
 static const char HIGH_DETAIL_DIRECTORY[] = "/High";
 
 // The image manager (the SWIG variable g_kImageManager).
-// FUNCTION: STBC 0x0044e2d0 _$E157
-// FUNCTION: STBC 0x0044e2e0 _$E154
-// FUNCTION: STBC 0x0044e2f0 _$E156
-// FUNCTION: STBC 0x0044e300 _$E155
+// FUNCTION: STBC 0x0044e2d0 _$E171
+// FUNCTION: STBC 0x0044e2e0 _$E168
+// FUNCTION: STBC 0x0044e2f0 _$E170
+// FUNCTION: STBC 0x0044e300 _$E169
 // DATA: STBC 0x00980618
 ImageManagerClass	g_kImageManager;
 
@@ -203,7 +203,7 @@ NiImage *ImageManagerClass::GetImage( char *file, bool load, bool mipMap ) {
 		}
 		for ( ;; ) {
 			char *detailPath = FindDetailPath( file );
-			image = NiImage::Create( detailPath, mipMap, 7, 2 );
+			image = NiImage::Create( detailPath, (NiImage::Flag)mipMap, NiImage::TEX_DEFAULT, NiImage::FLAG_DEFAULT );
 			if ( image == NULL || mipMap || imageDetail <= 0 ) {
 				break;
 			}
@@ -214,7 +214,7 @@ NiImage *ImageManagerClass::GetImage( char *file, bool load, bool mipMap ) {
 		}
 		imageDetail = savedDetail;
 		if ( image == NULL ) {
-			image = NiImage::Create( file, mipMap, 7, 2 );
+			image = NiImage::Create( file, (NiImage::Flag)mipMap, NiImage::TEX_DEFAULT, NiImage::FLAG_DEFAULT );
 		}
 		if ( image != NULL ) {
 			images.SetAt( file, image );
@@ -246,6 +246,21 @@ void ImageManagerClass::SetMipmapSkipLevel( unsigned int level ) {
 			image->IncChangeCount();
 		}
 	}
+}
+
+/*
+================
+ImageManagerClass::GetMipmapSkipLevel
+
+The renderer's level; 0 without a renderer. Nothing in retail calls it.
+================
+*/
+// FUNCTION: STBC 0x0044e930
+unsigned int ImageManagerClass::GetMipmapSkipLevel( void ) {
+	if ( renderer == NULL ) {
+		return 0;
+	}
+	return renderer->GetMipmapSkipLevel();
 }
 
 /*

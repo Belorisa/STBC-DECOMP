@@ -27,10 +27,16 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x430210 ??_GNiTextureModeProperty@@UAEPAXI@Z @game/AnimTSParticleController
-// FUNCTION: STBC 0x430230 ??1NiTextureModeProperty@@UAE@XZ @game/AnimTSParticleController
+// FUNCTION: STBC 0x430210 ??_GNiTextureModeProperty@@UAEPAXI@Z @game/SpaceCamera
+// FUNCTION: STBC 0x430230 ??1NiTextureModeProperty@@UAE@XZ @game/SpaceCamera
 class NiTextureModeProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x430200 ?GetRTTI@NiTextureModeProperty@@UBEPBVNiRTTI@@XZ @game/SpaceCamera
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTextureModeProperty );
+public:
+
 	/*
 	================
 	NiTextureModeProperty::LinkRecord
@@ -40,14 +46,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x00801540 ??_GLinkRecord@NiTextureModeProperty@@UAEPAXI@Z @netimmerse/NiTextureModeProperty
+	// FUNCTION: STBC 0x801560 ??1LinkRecord@NiTextureModeProperty@@UAE@XZ @netimmerse/NiTextureModeProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x430200 ?GetRTTI@NiTextureModeProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -57,9 +58,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x430260 ?Type@NiTextureModeProperty@@UAEHXZ @game/AnimTSParticleController
-	virtual int				Type() { return TEXTURE_MODE; }
-	static int				GetType() { return TEXTURE_MODE; }
+	virtual int				Type();
+	static int				GetType();
 
 	// how the texture combines with the surface colour, as the viewer
 	// strings name the values
@@ -88,23 +88,21 @@ public:
 		WRAP_S_WRAP_T
 	};
 
-							// FUNCTION: STBC 0x004a3e30 ??0NiTextureModeProperty@@QAE@XZ @game/PlacementObject
-							NiTextureModeProperty() {
-								SetApplyMode( APPLY_MODULATE );
-								SetFilterMode( FILTER_NEAREST );
-								SetClampMode( WRAP_S_WRAP_T );
-								l = 0;
-								k = -75;
-							}
+							NiTextureModeProperty();
 
-	void					SetApplyMode( ApplyMode mode ) { SetField( mode, APPLY_MASK, APPLY_POS ); }
-	ApplyMode				GetApplyMode() const { return (ApplyMode)GetField( APPLY_MASK, APPLY_POS ); }
-	void					SetFilterMode( FilterMode mode ) { SetField( mode, FILTER_MASK, FILTER_POS ); }
-	FilterMode				GetFilterMode() const { return (FilterMode)GetField( FILTER_MASK, FILTER_POS ); }
-	void					SetClampMode( ClampMode mode ) { SetField( mode, CLAMP_MASK, CLAMP_POS ); }
-	ClampMode				GetClampMode() const { return (ClampMode)GetField( CLAMP_MASK, CLAMP_POS ); }
-	short					GetL() const { return l; }
-	short					GetK() const { return k; }
+	void					SetApplyMode( ApplyMode mode );
+	ApplyMode				GetApplyMode() const;
+	void					SetFilterMode( FilterMode mode );
+	FilterMode				GetFilterMode() const;
+	void					SetClampMode( ClampMode mode );
+	ClampMode				GetClampMode() const;
+	// l and k, each setter marking its value as set by hand in the flags, as
+	// NiMultiTextureProperty::Map's do. Retail calls neither setter; the SDK's
+	// STBCExporter.dlu expands both (0x1002E169, 0x1002E19B)
+	void					SetL( short l_ );
+	short					GetL() const;
+	void					SetK( short k_ );
+	short					GetK() const;
 
 	// the modes by name, "prefix = APPLY_MODULATE"
 	static char *			GetViewerString( const char *prefix, ApplyMode mode );
@@ -112,8 +110,7 @@ public:
 	static char *			GetViewerString( const char *prefix, ClampMode mode );
 
 	// the texture mode property of objects without one
-	// FUNCTION: STBC 0x820C30 ?GetDefault@NiTextureModeProperty@@SA?AV?$NiPointer@VNiTextureModeProperty@@@@XZ
-	static NiPointer<NiTextureModeProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiTextureModeProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -122,11 +119,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiTextureModeProperty>	defaultProperty;	// name invented
+	static NiPointer<NiTextureModeProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiTextureModeProperty *dest );
-
 	short					l;				// the PS2 mipmap level selection's L and K ("m_sL", "m_sK"; Gamebryo 1.2.2's NiTexturingProperty.h: "PS2 ONLY: mip-map LOD selection parameters")
 	short					k;
 
@@ -137,10 +132,147 @@ protected:
 		FILTER_MASK			= 0x7,
 		FILTER_POS			= 3,
 		CLAMP_MASK			= 0x3,
-		CLAMP_POS			= 6
+		CLAMP_POS			= 6,
+		MANUAL_L_POS		= 8,		// SetL's and SetK's; nothing in retail reads them (names invented)
+		MANUAL_K_POS		= 9
 	};
 };
 
 NiRegisterStream( NiTextureModeProperty );
+
+/*
+================
+NiTextureModeProperty::NiTextureModeProperty
+================
+*/
+// FUNCTION: STBC 0x004a3e30 ??0NiTextureModeProperty@@QAE@XZ @game/PlacementObject
+inline NiTextureModeProperty::NiTextureModeProperty() {
+	SetApplyMode( APPLY_MODULATE );
+	SetFilterMode( FILTER_NEAREST );
+	SetClampMode( WRAP_S_WRAP_T );
+	l = 0;
+	k = -75;
+}
+
+/*
+================
+NiTextureModeProperty::GetType
+================
+*/
+inline int NiTextureModeProperty::GetType() {
+	return TEXTURE_MODE;
+}
+
+/*
+================
+NiTextureModeProperty::SetApplyMode
+================
+*/
+inline void NiTextureModeProperty::SetApplyMode( ApplyMode mode ) {
+	SetField( mode, APPLY_MASK, APPLY_POS );
+}
+
+/*
+================
+NiTextureModeProperty::GetApplyMode
+================
+*/
+inline NiTextureModeProperty::ApplyMode NiTextureModeProperty::GetApplyMode() const {
+	return (ApplyMode)GetField( APPLY_MASK, APPLY_POS );
+}
+
+/*
+================
+NiTextureModeProperty::SetFilterMode
+================
+*/
+inline void NiTextureModeProperty::SetFilterMode( FilterMode mode ) {
+	SetField( mode, FILTER_MASK, FILTER_POS );
+}
+
+/*
+================
+NiTextureModeProperty::GetFilterMode
+================
+*/
+inline NiTextureModeProperty::FilterMode NiTextureModeProperty::GetFilterMode() const {
+	return (FilterMode)GetField( FILTER_MASK, FILTER_POS );
+}
+
+/*
+================
+NiTextureModeProperty::SetClampMode
+================
+*/
+inline void NiTextureModeProperty::SetClampMode( ClampMode mode ) {
+	SetField( mode, CLAMP_MASK, CLAMP_POS );
+}
+
+/*
+================
+NiTextureModeProperty::GetClampMode
+================
+*/
+inline NiTextureModeProperty::ClampMode NiTextureModeProperty::GetClampMode() const {
+	return (ClampMode)GetField( CLAMP_MASK, CLAMP_POS );
+}
+
+/*
+================
+NiTextureModeProperty::SetL
+================
+*/
+inline void NiTextureModeProperty::SetL( short l_ ) {
+	l = l_;
+	SetBit( true, MANUAL_L_POS );
+}
+
+/*
+================
+NiTextureModeProperty::GetL
+================
+*/
+inline short NiTextureModeProperty::GetL() const {
+	return l;
+}
+
+/*
+================
+NiTextureModeProperty::SetK
+================
+*/
+inline void NiTextureModeProperty::SetK( short k_ ) {
+	k = k_;
+	SetBit( true, MANUAL_K_POS );
+}
+
+/*
+================
+NiTextureModeProperty::GetK
+================
+*/
+inline short NiTextureModeProperty::GetK() const {
+	return k;
+}
+
+/*
+================
+NiTextureModeProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820C30 ?GetDefault@NiTextureModeProperty@@SA?AV?$NiPointer@VNiTextureModeProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiTextureModeProperty> NiTextureModeProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiTextureModeProperty::Type
+================
+*/
+// FUNCTION: STBC 0x430260 ?Type@NiTextureModeProperty@@UAEHXZ @game/SpaceCamera
+inline int NiTextureModeProperty::Type() {
+	return TEXTURE_MODE;
+}
 
 #endif /* !__NITEXTUREMODEPROPERTY_H__ */

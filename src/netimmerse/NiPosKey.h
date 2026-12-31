@@ -39,6 +39,7 @@ class NiPosKey {
 public:
 							NiPosKey() {}
 							NiPosKey( float time_, const NiPoint3 &pos_ ) { time = time_; pos = pos_; }	// assigns: retail calls NiPoint3::operator= (0x414560)
+							// FUNCTION: STBC 0x6CC720 ??1NiPosKey@@QAE@XZ @game/TGAnimationEntry
 							~NiPosKey() {}
 
 	// the interpolation types (Gamebryo lineage names)

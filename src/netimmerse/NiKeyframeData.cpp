@@ -6,8 +6,8 @@
 #include <assert.h>
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00792960 _$E113
-// FUNCTION: STBC 0x00792980 _$E112
+// FUNCTION: STBC 0x00792960 _$E116
+// FUNCTION: STBC 0x00792980 _$E115
 // FUNCTION: STBC 0x00792990 _$E26
 // FUNCTION: STBC 0x007929a0 _$E23
 // FUNCTION: STBC 0x007929b0 _$E25
@@ -20,21 +20,21 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00792520 _$E8
 // FUNCTION: STBC 0x00792530 _$E7
-// FUNCTION: STBC 0x00792a10 _$E48
-// FUNCTION: STBC 0x00792a20 _$E47
-// FUNCTION: STBC 0x00792a30 _$E52
-// FUNCTION: STBC 0x00792a40 _$E51
-// FUNCTION: STBC 0x00792a50 _$E82
-// FUNCTION: STBC 0x00792a60 _$E81
-// FUNCTION: STBC 0x00792a70 _$E96
-// FUNCTION: STBC 0x00792a80 _$E95
-// FUNCTION: STBC 0x00792ac0 _$E100
-// FUNCTION: STBC 0x00792ad0 _$E99
+// FUNCTION: STBC 0x00792a10 _$E74
+// FUNCTION: STBC 0x00792a20 _$E73
+// FUNCTION: STBC 0x00792a30 _$E78
+// FUNCTION: STBC 0x00792a40 _$E77
+// FUNCTION: STBC 0x00792a50 _$E85
+// FUNCTION: STBC 0x00792a60 _$E84
+// FUNCTION: STBC 0x00792a70 _$E99
+// FUNCTION: STBC 0x00792a80 _$E98
+// FUNCTION: STBC 0x00792ac0 _$E103
+// FUNCTION: STBC 0x00792ad0 _$E102
 
-// FUNCTION: STBC 0x00791de0 _$E106
-// FUNCTION: STBC 0x00791df0 _$E102
-// FUNCTION: STBC 0x00791e10 _$E105
-// FUNCTION: STBC 0x00791e20 _$E103
+// FUNCTION: STBC 0x00791de0 _$E109
+// FUNCTION: STBC 0x00791df0 _$E105
+// FUNCTION: STBC 0x00791e10 _$E108
+// FUNCTION: STBC 0x00791e20 _$E106
 // DATA: STBC 0x9A0028 ?rtti@NiKeyframeData@@2VNiRTTI@@B
 const NiRTTI NiKeyframeData::rtti( "NiKeyframeData", &NiObject::rtti );
 
@@ -186,6 +186,18 @@ The clones of a controller share its keys.
 // FUNCTION: STBC 0x792240
 NiObject *NiKeyframeData::CreateClone() {
 	return this;
+}
+
+/*
+================
+NiKeyframeData::CopyMembers
+
+Never called: the clone is the data itself (the assert: AnimOnly.exe 0x47C239).
+================
+*/
+// FUNCTION: STBC 0x792250
+void NiKeyframeData::CopyMembers( NiKeyframeData *dest ) {
+	assert( false );
 }
 
 /*

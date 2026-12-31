@@ -41,12 +41,16 @@ class TGStream;
 ProximityEndpoint
 
 One end of an object's extent along an axis (0xC bytes; the name is invented).
+boundValue and owner are SWON's m_fBoundValue and m_iOwner: Tesla_pt.exe 0xAE3FC0
+asserts "GetAt(iSanityEntry - 1).m_fBoundValue <= GetAt(iSanityEntry).m_fBoundValue"
+of a sorted axis, 0xAE0C70 "(kCoord.m_iOwner == iObjectIndex) && "Coordinate list
+owner index is out of synch."".
 ================
 */
 struct ProximityEndpoint {
-	float				value;			// 0x00 the coordinate
+	float				boundValue;			// 0x00 the coordinate
 	bool				isMin;			// 0x04 true for the lower end of the extent, false for the upper
-	int					entry;			// 0x08 the index of the object's entry in the manager's table
+	int					owner;			// 0x08 the index of the object's entry in the manager's table
 };
 
 /*
@@ -69,7 +73,9 @@ struct ProximityEntry {
 ProximityObjectTable
 
 The manager's objects, one entry each (0x8 bytes; the name is invented).
-Constructor 0x5A9450, destructor 0x5A94D0.
+Constructor 0x5A9450, destructor 0x5A94D0. FindIndex and numAllocated are SWON's:
+Tesla_pt.exe 0xADD8C0 asserts "m_kObjectInfoList.FindIndex(pObject) == -1", and its
+Remove (0xAE5F10) "iIndex >= 0 && iIndex < m_iNumAllocated".
 ================
 */
 class ProximityObjectTable {
@@ -78,12 +84,12 @@ public:
 						~ProximityObjectTable( void );
 
 	int					Add( ObjectClass *object );
-	int					Find( ObjectClass *object );
-	int					GetSize( void ) { return numEntries; }	// the name in an assert of Tesla_pt.exe (m_kObjectInfoList.GetSize())
+	int					FindIndex( ObjectClass *object );
+	int					GetSize( void ) { return numAllocated; }	// the name in an assert of Tesla_pt.exe (m_kObjectInfoList.GetSize())
 	ObjectClass *		GetObject( int index ) { return entries[index].object; }
 	void				Remove( int index, ProximityManager *manager );
 
-	int					numEntries;		// 0x00 the entries the block holds
+	int					numAllocated;		// 0x00 the entries the block holds
 	ProximityEntry *	entries;		// 0x04
 };
 
@@ -149,7 +155,7 @@ public:
 	void				ClearCount( int a, int b ) { counts[PairIndex( a, b )] = 0; }
 
 	int					numEntries;		// 0x00
-	int					numCounts;		// 0x04 the counts the block holds: one per pair
+	int					numBytes;		// 0x04 the block's size, a byte per pair (SWON's m_iNumBytes: Tesla_pt.exe 0xADE8D0, the pair index function)
 	char *				counts;			// 0x08
 };
 
@@ -191,6 +197,13 @@ public:
 	int					numEndpoints;	// 0x08
 	int					capacity;		// 0x0C the endpoints the block holds
 	class ProximityManager *	owner;	// 0x10 (invented name)
+
+	// The endpoints an axis first has room for, and what it grows by (names
+	// invented). Retail keeps both unread, 0x8942C4, between two equal pairs
+	// (128, 32): the first size and growth of the object table and of the pair
+	// counts, in an order nothing shows.
+	static const int	INITIAL_ENDPOINTS;
+	static const int	ENDPOINT_GROWTH;
 };
 
 class ProximityManager {
@@ -215,7 +228,7 @@ public:
 	// EndObjectIteration (0x5A8350) runs the destructor 0x5A8370, which
 	// frees the array and clears its three pointers (vector's destructor),
 	// then frees the block. The queries (not reconstructed yet) fill it.
-	// FUNCTION: STBC 0x005a8370 ??1ObjectIterator@ProximityManager@@QAE@XZ
+	// FUNCTION: STBC 0x005a8370 ??1ObjectIterator@ProximityManager@@QAE@XZ @game/ProximityManager
 	class ObjectIterator {
 	public:
 		unsigned int	index;			// 0x00 the next object GetNextObject returns (invented name)
@@ -267,7 +280,7 @@ public:
 	SetClass *		set;				// 0x04 the set that owns the manager
 	std::list<ProximityPair>	touching;	// 0x08 the pairs of objects whose extents overlap on all three axes (invented name; allocator byte, head node at 0x0C, count at 0x10)
 	ProximityAxis	axes[3];			// 0x14 (invented name)
-	ProximityObjectTable	table;		// 0x50 (invented name)
+	ProximityObjectTable	objectInfoList;		// 0x50 (SWON's m_kObjectInfoList: Tesla_pt.exe 0xADD8C0)
 	ProximityPairCounts	pairCounts;		// 0x58 (invented name)
 
 	// Declared for the SWIG wrappers that call them.

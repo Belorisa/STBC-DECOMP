@@ -170,3 +170,19 @@ record only: workers and tools don't read this file. Each entry keeps its origin
   words (`mov dx, word ptr [esp+N]`) and keeps `ring * n` as an `imul` each pass where ours strength-reduces it, the
   index locals are `unsigned short` (PhaserBeam::PhaserBeam, TractorBeamShape::TractorBeamShape, both *(open)*). A census of signed/unsigned jumps, movsx/movzx and 16-bit operands, ours against retail, finds
   these sites over every DIFF function.
+
+## superseded: the budgets of both agree with retail's now; what is left of the two functions is EH states (walls.md)
+
+- MetaNebula::CreateExterior (0x59A2C0): ours expands the last `~NiPointer<NiVertexColorProperty>`'s DecRefCount
+  (nested budget 68, cost 66), retail calls it. Retail's nested budget there was below 66: three or more budget
+  units more were spent before that site in retail, or one site fewer remained (a smaller divisor makes the last
+  share larger, not smaller). The material-thunks dip (99.5 -> 98.3) fits: the SetChanged level changed costs before
+  the last site.
+- PhaserGlow::PhaserGlow (0x4E60C0): own cost 1550, budget 3100, 51 sites; ours gives the first NiBillboardNode
+  constructor's nested SetMode -> SetField a share of `3025 / 51 = 59 >= 50`, so it is expanded; retail calls
+  SetField (0x4D4F90). Retail's share was below 50, which needs a smaller own cost (a budget under ~2550: own cost
+  below ~1275 or the 1000 floor) or more than 60 sites. Retail also calls `NiPoint3()` and NiColorA constructors of
+  cost 20-56 at depth 2-3 that ours expands for free; a free (cost <= 40) callee fails only on depth, the 35000 total,
+  or an argument mismatch, so those are depth limits: an `inline_depth` lower than ours in effect where the
+  NetImmerse inline functions holding those sites were defined, or a different IL shape (the site not being a direct
+  call).

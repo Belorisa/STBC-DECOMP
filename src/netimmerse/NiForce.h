@@ -39,8 +39,8 @@ public:
 	// FUNCTION: STBC 0x79EFF0 ?GetRTTI@NiForce@@UBEPBVNiRTTI@@XZ @netimmerse/NiGravity
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiForce );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -75,8 +75,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiForce *dest );
-
 	NiForce *				next;		// the next force of the chain, NULL at its end
 };
 

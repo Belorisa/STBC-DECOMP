@@ -3,41 +3,40 @@
 #include "NiRTLib.h"
 #include <stdio.h>
 
-#include "renderer/NiDirect3D.h"
-#include "renderer/DDDevice.h"
 #include "NiRendererDialog.h"
+#include "renderer/NiDirect3D.h"
 #include "NiSystem.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ba4c0 _$E155
+// FUNCTION: STBC 0x007ba4c0 _$E154
 // FUNCTION: STBC 0x007ba460 _$E17
 // FUNCTION: STBC 0x007ba480 _$E15
 // FUNCTION: STBC 0x007ba490 _$E23
 // FUNCTION: STBC 0x007ba4b0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ba4e0 _$E53
-// FUNCTION: STBC 0x007ba4f0 _$E57
-// FUNCTION: STBC 0x007ba500 _$E64
-// FUNCTION: STBC 0x007ba510 _$E77
-// FUNCTION: STBC 0x007ba520 _$E81
-// FUNCTION: STBC 0x007ba530 _$E85
-// FUNCTION: STBC 0x007ba540 _$E89
-// FUNCTION: STBC 0x007ba550 _$E93
-// FUNCTION: STBC 0x007ba560 _$E115
-// FUNCTION: STBC 0x007ba570 _$E120
-// FUNCTION: STBC 0x007ba580 _$E127
+// FUNCTION: STBC 0x007ba4e0 _$E61
+// FUNCTION: STBC 0x007ba4f0 _$E65
+// FUNCTION: STBC 0x007ba500 _$E76
+// FUNCTION: STBC 0x007ba510 _$E90
+// FUNCTION: STBC 0x007ba520 _$E110
+// FUNCTION: STBC 0x007ba530 _$E114
+// FUNCTION: STBC 0x007ba540 _$E118
+// FUNCTION: STBC 0x007ba550 _$E122
+// FUNCTION: STBC 0x007ba560 _$E128
+// FUNCTION: STBC 0x007ba570 _$E133
+// FUNCTION: STBC 0x007ba580 _$E142
 
 // The statics are the class's, as in DamageTool.exe (ms_pDesc, ms_pMode,
 // ms_bFullscreen and ms_b32BitZBuffer, protected there too).
 // DATA: STBC 0x9A0B34
-Ni3DDeviceDesc *NiD3DSelect::selectedDevice;
+const Ni3DDeviceDesc *NiD3DSelect::desc;
 
 // DATA: STBC 0x9A0B38
-Ni3DDeviceDesc::DisplayMode *NiD3DSelect::selectedMode;
+const Ni3DDeviceDesc::DisplayMode *NiD3DSelect::mode;
 
 // DATA: STBC 0x9A0B3C
-bool NiD3DSelect::fullscreenSelected;
+bool NiD3DSelect::fullscreen;
 
 // DATA: STBC 0x9A0B3D
 bool NiD3DSelect::deepZBufferSelected;
@@ -54,13 +53,13 @@ the first.
 void NiD3DSelect::EnumerateDrivers( HWND dialog ) {
 	SendDlgItemMessage( dialog, IDC_DEVICE, CB_RESETCONTENT, 0, 0 );
 
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
+	const NiTList<const Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	bool listed = false;
 	if ( devices ) {
 		NiTListIterator pos = devices->GetHeadPos();
 		while ( pos ) {
-			Ni3DDeviceDesc *device = devices->GetNext( pos );
-			if ( fullscreenSelected || device->windowed ) {
+			const Ni3DDeviceDesc *device = devices->GetNext( pos );
+			if ( fullscreen || device->windowed ) {
 				char *deviceName = device->name;
 				int index = SendDlgItemMessage( dialog, IDC_DEVICE, CB_ADDSTRING, 0, (LPARAM)deviceName );
 				SendDlgItemMessage( dialog, IDC_DEVICE, CB_SETITEMDATA, index, (LPARAM)device );
@@ -71,9 +70,9 @@ void NiD3DSelect::EnumerateDrivers( HWND dialog ) {
 
 	SendDlgItemMessage( dialog, IDC_DEVICE, CB_SETCURSEL, 0, 0 );
 	if ( listed ) {
-		selectedDevice = (Ni3DDeviceDesc *)SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETITEMDATA, 0, 0 );
+		desc = (const Ni3DDeviceDesc *)SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETITEMDATA, 0, 0 );
 	} else {
-		selectedDevice = 0;
+		desc = 0;
 	}
 }
 
@@ -89,17 +88,17 @@ whichever one the list shows (a bug of the original).
 // FUNCTION: STBC 0x7B9940
 void NiD3DSelect::EnumerateResolutions( HWND dialog ) {
 	SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_RESETCONTENT, 0, 0 );
-	if ( !fullscreenSelected ) {
+	if ( !fullscreen ) {
 		return;
 	}
 
-	NiTList<Ni3DDeviceDesc::DisplayMode *> *modes = selectedDevice ? selectedDevice->modes : 0;
+	NiTList<const Ni3DDeviceDesc::DisplayMode *> *modes = desc ? desc->modes : 0;
 	int defaultIndex = 0;
 	bool listed = false;
 	if ( modes ) {
 		NiTListIterator pos = modes->GetHeadPos();
 		while ( pos ) {
-			Ni3DDeviceDesc::DisplayMode *mode = modes->GetNext( pos );
+			const Ni3DDeviceDesc::DisplayMode *mode = modes->GetNext( pos );
 			char text[256];
 			sprintf( text, "%u x %u x %u bpp", mode->width, mode->height, mode->bitDepth );
 			int index = SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_ADDSTRING, 0, (LPARAM)text );
@@ -113,9 +112,9 @@ void NiD3DSelect::EnumerateResolutions( HWND dialog ) {
 
 	SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_SETCURSEL, defaultIndex, 0 );
 	if ( listed ) {
-		selectedMode = (Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, 0, 0 );
+		mode = (const Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, 0, 0 );
 	} else {
-		selectedMode = 0;
+		mode = 0;
 	}
 }
 
@@ -128,9 +127,9 @@ NiD3DSelect::UpdateDriver
 void NiD3DSelect::UpdateDriver( HWND dialog ) {
 	int index = SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETCURSEL, 0, 0 );
 	if ( index >= 0 ) {
-		selectedDevice = (Ni3DDeviceDesc *)SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETITEMDATA, index, 0 );
+		desc = (const Ni3DDeviceDesc *)SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETITEMDATA, index, 0 );
 	} else {
-		selectedDevice = 0;
+		desc = 0;
 	}
 }
 
@@ -143,9 +142,9 @@ NiD3DSelect::UpdateResolution
 void NiD3DSelect::UpdateResolution( HWND dialog ) {
 	int index = SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETCURSEL, 0, 0 );
 	if ( index >= 0 ) {
-		selectedMode = (Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, index, 0 );
+		mode = (const Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, index, 0 );
 	} else {
-		selectedMode = 0;
+		mode = 0;
 	}
 }
 
@@ -165,7 +164,7 @@ BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, L
 			int index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_ADDSTRING, 0, (LPARAM)"Windowed" );
 			SendDlgItemMessage( dialog, IDC_WINDOWED, CB_SETITEMDATA, index, FALSE );
 			SendDlgItemMessage( dialog, IDC_WINDOWED, CB_SETCURSEL, 0, 0 );
-			fullscreenSelected = false;
+			fullscreen = false;
 			index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_ADDSTRING, 0, (LPARAM)"Fullscreen" );
 			SendDlgItemMessage( dialog, IDC_WINDOWED, CB_SETITEMDATA, index, TRUE );
 			EnumerateDrivers( dialog );
@@ -205,11 +204,11 @@ BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, L
 					// first and the old mode after it, as retail loads the flag
 					// after the CB_GETCURSEL call
 					int index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETCURSEL, 0, 0 );
-					bool wasFullscreen = fullscreenSelected;
+					bool wasFullscreen = fullscreen;
 					if ( index >= 0 ) {
-						fullscreenSelected = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETITEMDATA, index, 0 ) ? true : false;
+						fullscreen = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETITEMDATA, index, 0 ) ? true : false;
 					}
-					if ( wasFullscreen != fullscreenSelected ) {
+					if ( wasFullscreen != fullscreen ) {
 						EnumerateDrivers( dialog );
 						EnumerateResolutions( dialog );
 					}
@@ -319,18 +318,18 @@ NiD3DSelect::Select
 ================
 */
 // FUNCTION: STBC 0x7BA250
-NiD3DSelect::ReturnVal NiD3DSelect::Select( HWND window, bool &fullscreen, bool &deepZBuffer, Ni3DDeviceDesc *&device,
-							 Ni3DDeviceDesc::DisplayMode *&mode ) {
-	fullscreen = false;
+NiD3DSelect::ReturnVal NiD3DSelect::Select( HWND window, bool &fullscreen_, bool &deepZBuffer, const Ni3DDeviceDesc *&device,
+							 const Ni3DDeviceDesc::DisplayMode *&mode_ ) {
+	fullscreen_ = false;
 	HINSTANCE instance = (HINSTANCE)GetWindowLong( window, GWL_HINSTANCE );
 	DLGTEMPLATE *dlgTemplate = BuildDriverSelectTemplate();
 	if ( dlgTemplate ) {
 		int result = DialogBoxIndirectParam( instance, dlgTemplate, window, Callback, 0 );
 		delete [] dlgTemplate;
 		if ( result ) {
-			device = selectedDevice;
-			fullscreen = fullscreenSelected;
-			mode = fullscreenSelected ? selectedMode : 0;
+			device = desc;
+			fullscreen_ = fullscreen;
+			mode_ = fullscreen ? mode : 0;
 			deepZBuffer = deepZBufferSelected;
 			return RETURN_OK;
 		}
@@ -354,45 +353,45 @@ NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool s
 
 	unsigned int flags = 0;
 	if ( stencil ) {
-		flags = RENDER_Z_BUFFER_STENCIL;
+		flags = NiD3DRender::USE_STENCIL;
 	}
 	NiD3DRender *renderer = NULL;
 	while ( !renderer ) {
-		Ni3DDeviceDesc *device;
-		Ni3DDeviceDesc::DisplayMode *mode;
+		const Ni3DDeviceDesc *device;
+		const Ni3DDeviceDesc::DisplayMode *mode;
 		bool deepZBuffer;
 		if ( Select( window, fullscreen, deepZBuffer, device, mode ) != RETURN_OK ) {
 			return 0;
 		}
 
 		if ( deepZBuffer ) {
-			flags |= RENDER_Z_BUFFER_DEEP;
+			flags |= NiD3DRender::USE_DEEP_ZBUFFER;
 		} else {
-			flags |= RENDER_Z_BUFFER;
+			flags |= NiD3DRender::USE_ZBUFFER;
 		}
 
 		if ( fullscreen ) {
 			if ( mode ) {
 				switch ( mode->bitDepth ) {
 					case 16:
-						flags |= 8;
+						flags |= NiD3DRender::USE_16BITBUFFERS;
 						break;
 					case 32:
-						flags |= 0x10;
+						flags |= NiD3DRender::USE_32BITBUFFERS;
 						break;
 				}
-				renderer = NiD3DRender::Create( RENDER_FULLSCREEN, mode->width, mode->height, flags, window, window, device );
+				renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, mode->width, mode->height, (NiD3DRender::FlagType)flags, window, window, device );
 			} else {
-				flags |= 8;
-				renderer = NiD3DRender::Create( RENDER_FULLSCREEN, 640, 480, flags, window, window, device );
+				flags |= NiD3DRender::USE_16BITBUFFERS;
+				renderer = NiD3DRender::Create( NiD3DRender::RENDER_FULLSCREEN, 640, 480, (NiD3DRender::FlagType)flags, window, window, device );
 			}
 		} else {
-			renderer = NiD3DRender::Create( RENDER_WINDOWED, 0, 0, flags, renderWindow, window, device );
+			renderer = NiD3DRender::Create( NiD3DRender::RENDER_WINDOWED, 0, 0, (NiD3DRender::FlagType)flags, renderWindow, window, device );
 		}
 		if ( !renderer ) {
 			MoveWindow( window, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, TRUE );
 			char text[512];
-			sprintf( text, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiD3DRender::errorString );
+			sprintf( text, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiRender::errorString );
 			NiMessageBox( text, "Renderer Creation Failure" );
 			flags = 0;
 		}

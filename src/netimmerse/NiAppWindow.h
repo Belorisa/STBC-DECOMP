@@ -69,6 +69,11 @@ public:
 								}
 							}
 
+	// the class both windows are created with, and the caption when none is
+	// given (DamageTool.exe's ms_pWindowClassName, 0x4CB7EC; Gamebryo 1.2.2's
+	// ms_acWindowClassName, read in the same places through GetWindowClassName)
+	static char				windowClassName[];
+
 protected:
 	HWND					window;					// 0x04
 	HWND					renderWindow;			// 0x08 a child window covering the client size, drawn into when windowed (Gamebryo lineage name)
@@ -82,17 +87,5 @@ protected:
 	bool					statusBarCreated;		// 0x28
 	unsigned long			style;					// 0x2C
 };
-
-// NiApplication's window accessors, defined where the app window is complete
-// (Gamebryo lineage: NiApplication.inl)
-#include "NiApplication.h"
-
-inline HWND NiApplication::GetWindowReference() const {
-	return appWindow->GetWindow();
-}
-
-inline HWND NiApplication::GetRenderWindowReference() const {
-	return appWindow->GetRenderWindow();
-}
 
 #endif /* !__NIAPPWINDOW_H__ */

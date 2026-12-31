@@ -79,6 +79,9 @@ public:
 	// the state the last geometry object took: the next object takes it
 	// again when its own state is equal (Gamebryo 1.1.2's ms_spCachedState)
 	static NiPointer<NiDynamicEffectState>	cachedState;
+	// DamageTool.exe's ms_uiObjects, a count of live states by its name; nothing in retail
+	// reads or writes it
+	static unsigned int		objects;
 	// the cached state and setting it (Gamebryo 1.1.2 names,
 	// NiDynamicEffectState.inl)
 	static NiDynamicEffectState *	GetCachedState() { return cachedState; }

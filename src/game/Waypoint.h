@@ -29,8 +29,8 @@
 #define __WAYPOINT_H__
 
 #include "PlacementObject.h"
-#include "BezierCurve.h"
 
+class BezierCurve;
 class TGObject;
 class TGEvent;
 class TGEventHandlerTable;
@@ -45,7 +45,7 @@ class WaypointPathDisplay;
 #define ET_SET_WAYPOINT_SPEED	0x8000C3
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00440f60 ??_GWaypoint@@UAEPAXI@Z
+// FUNCTION: STBC 0x00440f60 ??_GWaypoint@@UAEPAXI@Z @game/UtopiaModule
 class Waypoint : public PlacementObject {
 public:
 	// FUNCTION: STBC 0x00440e90 ??0Waypoint@@QAE@J@Z @game/UtopiaModule
@@ -54,18 +54,29 @@ public:
 	virtual			~Waypoint( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00440eb0 ?GetObjType@Waypoint@@UAEHXZ @game/UtopiaModule
+	virtual int		GetObjType( void ) { return CT_WAYPOINT; }
+	// FUNCTION: STBC 0x00440ec0 ?IsTypeOf@Waypoint@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_WAYPOINT ) {
+			return true;
+		}
+		return PlacementObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00440f20 ?GetClassNameA@Waypoint@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetClassName( void ) { return "Waypoint"; }
+	// FUNCTION: STBC 0x00440f30 ?GetSwigTypeName@Waypoint@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetSwigTypeName( void ) { return "_p_Waypoint"; }
+	// FUNCTION: STBC 0x00440f40 ?GetPythonClassName@Waypoint@@UAEPADXZ @game/UtopiaModule
+	virtual char *	GetPythonClassName( void ) { return "WaypointPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00440f50 ?GetClassHandlers@Waypoint@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -126,68 +137,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-Waypoint::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00440eb0
-inline int Waypoint::GetObjType( void ) {
-	return CT_WAYPOINT;
-}
-
-/*
-================
-Waypoint::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00440ec0
-inline bool Waypoint::IsTypeOf( int type ) {
-	if ( type == CT_WAYPOINT ) {
-		return true;
-	}
-	return PlacementObject::IsTypeOf( type );
-}
-
-/*
-================
-Waypoint::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00440f20
-inline char *Waypoint::GetClassName( void ) {
-	return "Waypoint";
-}
-
-/*
-================
-Waypoint::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00440f30
-inline char *Waypoint::GetSwigTypeName( void ) {
-	return "_p_Waypoint";
-}
-
-/*
-================
-Waypoint::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00440f40
-inline char *Waypoint::GetPythonClassName( void ) {
-	return "WaypointPtr";
-}
-
-/*
-================
-Waypoint::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00440f50
-inline TGEventHandlerTable *Waypoint::GetClassHandlers( void ) {
-	return &classHandlers;
-}
 
 #endif /* !__WAYPOINT_H__ */

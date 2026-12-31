@@ -56,25 +56,36 @@ class TGIEvent;
 #define FPS_PERIODS				3
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00727760 ??_GTGRootPane@@UAEPAXI@Z
+// FUNCTION: STBC 0x00727760 ??_GTGRootPane@@UAEPAXI@Z @game/TGRootPane
 class TGRootPane : public TGPane {
 public:
 					TGRootPane( long id = 0 );
 	virtual			~TGRootPane( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007276b0 ?GetObjType@TGRootPane@@UAEHXZ @game/TGRootPane
+	virtual int		GetObjType( void ) { return TGROOTPANE_TYPE; }
+	// FUNCTION: STBC 0x007276c0 ?IsTypeOf@TGRootPane@@UAE_NH@Z @game/TGRootPane
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGROOTPANE_TYPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00727720 ?GetClassNameA@TGRootPane@@UAEPADXZ @game/TGRootPane
+	virtual char *	GetClassName( void ) { return "TGRootPane"; }
+	// FUNCTION: STBC 0x00727730 ?GetSwigTypeName@TGRootPane@@UAEPADXZ @game/TGRootPane
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGRootPane"; }
+	// FUNCTION: STBC 0x00727740 ?GetPythonClassName@TGRootPane@@UAEPADXZ @game/TGRootPane
+	virtual char *	GetPythonClassName( void ) { return "TGRootPanePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00727750 ?GetClassHandlers@TGRootPane@@UAEPAVTGEventHandlerTable@@XZ @game/TGRootPane
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
 	virtual void	Layout( void );

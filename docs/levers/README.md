@@ -3,7 +3,8 @@
 What earlier lanes learned about this compiler and this code, one file per compiler decision. Start from the
 function's packet (`tools/packet.py`): it quotes the entries closest to the function's note. Open a file below
 when the quotes don't explain the wall, by the wall class `build` prints under the DIFF row. [triage.md](triage.md)
-gives, per wall class, the order to check things in and when to stop and park.
+gives, per wall class, the order to check things in and when to stop and park. What was swept over many functions already, and what
+is settled about headers and the build, is in [../tried.md](../tried.md).
 
 | file | wall class | what it covers |
 |---|---|---|

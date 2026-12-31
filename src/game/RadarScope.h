@@ -63,7 +63,7 @@ struct RadarBracket {
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00543860 ??_GRadarScope@@UAEPAXI@Z
+// FUNCTION: STBC 0x00543860 ??_GRadarScope@@UAEPAXI@Z @game/RadarScope
 class RadarScope : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -87,22 +87,28 @@ public:
 	virtual			~RadarScope( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x005437b0 ?GetObjType@RadarScope@@UAEHXZ
+	// FUNCTION: STBC 0x005437b0 ?GetObjType@RadarScope@@UAEHXZ @game/RadarScope
 	virtual int		GetObjType( void ) { return CT_RADAR_SCOPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005437c0 ?IsTypeOf@RadarScope@@UAE_NH@Z @game/RadarScope
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_RADAR_SCOPE ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00543820 ?GetClassName@RadarScope@@UAEPADXZ
+	// FUNCTION: STBC 0x00543820 ?GetClassNameA@RadarScope@@UAEPADXZ @game/RadarScope
 	virtual char *	GetClassName( void ) { return "RadarScope"; }
-	// FUNCTION: STBC 0x00543830 ?GetSwigTypeName@RadarScope@@UAEPADXZ
+	// FUNCTION: STBC 0x00543830 ?GetSwigTypeName@RadarScope@@UAEPADXZ @game/RadarScope
 	virtual char *	GetSwigTypeName( void ) { return "_p_RadarScope"; }
-	// FUNCTION: STBC 0x00543840 ?GetPythonClassName@RadarScope@@UAEPADXZ
+	// FUNCTION: STBC 0x00543840 ?GetPythonClassName@RadarScope@@UAEPADXZ @game/RadarScope
 	virtual char *	GetPythonClassName( void ) { return "RadarScopePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00543850 ?GetClassHandlers@RadarScope@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00543850 ?GetClassHandlers@RadarScope@@UAEPAVTGEventHandlerTable@@XZ @game/RadarScope
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static RadarScope *	Create( float width, float height ) { return new RadarScope( width, height ); }	// the SWIG wrapper RadarScope_Create expands it
@@ -147,18 +153,5 @@ protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static float	unknown8E3E44;			// saved and loaded with the scope; nothing else reads it
 };
-
-/*
-================
-RadarScope::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005437c0 ?IsTypeOf@RadarScope@@UAE_NH@Z
-inline bool RadarScope::IsTypeOf( int type ) {
-	if ( type == CT_RADAR_SCOPE ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__RADARSCOPE_H__ */

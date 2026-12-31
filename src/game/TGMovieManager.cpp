@@ -10,6 +10,8 @@
 
 #include <iostream>
 
+// first: retail registers NiAccumulator (0x6AE390) ahead of NiExtraData (0x6AE3B0)
+#include "NiMain.h"
 #include "TGModule.h"
 #include "TGMovieManager.h"
 #include "TGMovieAction.h"
@@ -23,178 +25,177 @@
 #include "renderer/NiDirect3D.h"
 #include "renderer/NiDDImage.h"
 #include "TGBinkImports.h"
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006b03c0 _$E477
-// FUNCTION: STBC 0x006b03e0 _$E476
+// FUNCTION: STBC 0x006b03c0 _$E497
+// FUNCTION: STBC 0x006b03e0 _$E496
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006ae2f0 _$E32
-// FUNCTION: STBC 0x006ae300 _$E29
-// FUNCTION: STBC 0x006ae310 _$E31
-// FUNCTION: STBC 0x006ae320 _$E30
-// FUNCTION: STBC 0x006ae330 _$E38
-// FUNCTION: STBC 0x006ae340 _$E35
-// FUNCTION: STBC 0x006ae350 _$E37
-// FUNCTION: STBC 0x006ae360 _$E36
+// FUNCTION: STBC 0x006ae2f0 _$E36
+// FUNCTION: STBC 0x006ae300 _$E33
+// FUNCTION: STBC 0x006ae310 _$E35
+// FUNCTION: STBC 0x006ae320 _$E34
+// FUNCTION: STBC 0x006ae330 _$E42
+// FUNCTION: STBC 0x006ae340 _$E39
+// FUNCTION: STBC 0x006ae350 _$E41
+// FUNCTION: STBC 0x006ae360 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006ae370 _$E77
-// FUNCTION: STBC 0x006ae380 _$E76
-// FUNCTION: STBC 0x006ae390 _$E84
-// FUNCTION: STBC 0x006ae3a0 _$E83
-// FUNCTION: STBC 0x006ae3b0 _$E88
-// FUNCTION: STBC 0x006ae3c0 _$E87
-// FUNCTION: STBC 0x006ae3d0 _$E92
-// FUNCTION: STBC 0x006ae3e0 _$E91
-// FUNCTION: STBC 0x006ae3f0 _$E96
-// FUNCTION: STBC 0x006ae400 _$E95
-// FUNCTION: STBC 0x006ae410 _$E100
-// FUNCTION: STBC 0x006ae420 _$E99
-// FUNCTION: STBC 0x006ae430 _$E122
-// FUNCTION: STBC 0x006ae440 _$E121
-// FUNCTION: STBC 0x006ae450 _$E129
-// FUNCTION: STBC 0x006ae460 _$E128
+// FUNCTION: STBC 0x006ae370 _$E75
+// FUNCTION: STBC 0x006ae380 _$E74
+// FUNCTION: STBC 0x006ae390 _$E79
+// FUNCTION: STBC 0x006ae3a0 _$E78
+// FUNCTION: STBC 0x006ae3b0 _$E99
+// FUNCTION: STBC 0x006ae3c0 _$E98
+// FUNCTION: STBC 0x006ae3d0 _$E103
+// FUNCTION: STBC 0x006ae3e0 _$E102
+// FUNCTION: STBC 0x006ae3f0 _$E107
+// FUNCTION: STBC 0x006ae400 _$E106
+// FUNCTION: STBC 0x006ae410 _$E111
+// FUNCTION: STBC 0x006ae420 _$E110
+// FUNCTION: STBC 0x006ae430 _$E117
+// FUNCTION: STBC 0x006ae440 _$E116
+// FUNCTION: STBC 0x006ae450 _$E128
+// FUNCTION: STBC 0x006ae460 _$E127
 // FUNCTION: STBC 0x006ae470 _$E142
 // FUNCTION: STBC 0x006ae480 _$E141
 // FUNCTION: STBC 0x006ae490 _$E147
 // FUNCTION: STBC 0x006ae4a0 _$E146
-// FUNCTION: STBC 0x006ae4b0 _$E154
-// FUNCTION: STBC 0x006ae4c0 _$E153
-// FUNCTION: STBC 0x006ae4d0 _$E158
-// FUNCTION: STBC 0x006ae4e0 _$E157
-// FUNCTION: STBC 0x006ae4f0 _$E162
-// FUNCTION: STBC 0x006ae500 _$E161
-// FUNCTION: STBC 0x006ae510 _$E169
-// FUNCTION: STBC 0x006ae520 _$E168
-// FUNCTION: STBC 0x006ae530 _$E209
-// FUNCTION: STBC 0x006ae540 _$E208
-// FUNCTION: STBC 0x006ae550 _$E213
-// FUNCTION: STBC 0x006ae560 _$E212
-// FUNCTION: STBC 0x006ae570 _$E218
-// FUNCTION: STBC 0x006ae580 _$E217
-// FUNCTION: STBC 0x006ae590 _$E223
-// FUNCTION: STBC 0x006ae5a0 _$E222
-// FUNCTION: STBC 0x006ae5b0 _$E227
-// FUNCTION: STBC 0x006ae5c0 _$E226
-// FUNCTION: STBC 0x006ae5d0 _$E231
-// FUNCTION: STBC 0x006ae5e0 _$E230
-// FUNCTION: STBC 0x006ae5f0 _$E238
-// FUNCTION: STBC 0x006ae600 _$E237
-// FUNCTION: STBC 0x006ae610 _$E242
-// FUNCTION: STBC 0x006ae620 _$E241
-// FUNCTION: STBC 0x006ae630 _$E248
-// FUNCTION: STBC 0x006ae640 _$E247
-// FUNCTION: STBC 0x006ae650 _$E252
-// FUNCTION: STBC 0x006ae660 _$E251
-// FUNCTION: STBC 0x006ae670 _$E256
-// FUNCTION: STBC 0x006ae680 _$E255
-// FUNCTION: STBC 0x006ae690 _$E260
-// FUNCTION: STBC 0x006ae6a0 _$E259
-// FUNCTION: STBC 0x006ae6b0 _$E264
-// FUNCTION: STBC 0x006ae6c0 _$E263
-// FUNCTION: STBC 0x006ae6d0 _$E268
-// FUNCTION: STBC 0x006ae6e0 _$E267
-// FUNCTION: STBC 0x006ae6f0 _$E272
-// FUNCTION: STBC 0x006ae700 _$E271
-// FUNCTION: STBC 0x006ae710 _$E276
-// FUNCTION: STBC 0x006ae720 _$E275
-// FUNCTION: STBC 0x006ae730 _$E280
-// FUNCTION: STBC 0x006ae740 _$E279
-// FUNCTION: STBC 0x006ae750 _$E284
-// FUNCTION: STBC 0x006ae760 _$E283
-// FUNCTION: STBC 0x006ae770 _$E288
-// FUNCTION: STBC 0x006ae780 _$E287
-// FUNCTION: STBC 0x006ae790 _$E293
-// FUNCTION: STBC 0x006ae7a0 _$E292
-// FUNCTION: STBC 0x006ae7b0 _$E297
-// FUNCTION: STBC 0x006ae7c0 _$E296
-// FUNCTION: STBC 0x006ae7d0 _$E302
-// FUNCTION: STBC 0x006ae7e0 _$E301
-// FUNCTION: STBC 0x006ae7f0 _$E306
-// FUNCTION: STBC 0x006ae800 _$E305
-// FUNCTION: STBC 0x006ae810 _$E310
-// FUNCTION: STBC 0x006ae820 _$E309
-// FUNCTION: STBC 0x006ae830 _$E314
-// FUNCTION: STBC 0x006ae840 _$E313
-// FUNCTION: STBC 0x006ae850 _$E318
-// FUNCTION: STBC 0x006ae860 _$E317
-// FUNCTION: STBC 0x006ae870 _$E323
-// FUNCTION: STBC 0x006ae880 _$E322
-// FUNCTION: STBC 0x006ae890 _$E327
-// FUNCTION: STBC 0x006ae8a0 _$E326
-// FUNCTION: STBC 0x006ae8b0 _$E331
-// FUNCTION: STBC 0x006ae8c0 _$E330
-// FUNCTION: STBC 0x006ae8d0 _$E335
-// FUNCTION: STBC 0x006ae8e0 _$E334
-// FUNCTION: STBC 0x006ae8f0 _$E341
-// FUNCTION: STBC 0x006ae900 _$E340
-// FUNCTION: STBC 0x006ae910 _$E346
-// FUNCTION: STBC 0x006ae920 _$E345
-// FUNCTION: STBC 0x006ae930 _$E351
-// FUNCTION: STBC 0x006ae940 _$E350
-// FUNCTION: STBC 0x006ae950 _$E355
-// FUNCTION: STBC 0x006ae960 _$E354
-// FUNCTION: STBC 0x006ae970 _$E360
-// FUNCTION: STBC 0x006ae980 _$E359
-// FUNCTION: STBC 0x006ae990 _$E364
-// FUNCTION: STBC 0x006ae9a0 _$E363
-// FUNCTION: STBC 0x006ae9b0 _$E368
-// FUNCTION: STBC 0x006ae9c0 _$E367
-// FUNCTION: STBC 0x006ae9d0 _$E373
-// FUNCTION: STBC 0x006ae9e0 _$E372
-// FUNCTION: STBC 0x006ae9f0 _$E377
-// FUNCTION: STBC 0x006aea00 _$E376
-// FUNCTION: STBC 0x006aea10 _$E382
-// FUNCTION: STBC 0x006aea20 _$E381
-// FUNCTION: STBC 0x006aea30 _$E386
-// FUNCTION: STBC 0x006aea40 _$E385
-// FUNCTION: STBC 0x006aea50 _$E390
-// FUNCTION: STBC 0x006aea60 _$E389
-// FUNCTION: STBC 0x006aea70 _$E395
-// FUNCTION: STBC 0x006aea80 _$E394
-// FUNCTION: STBC 0x006aea90 _$E400
-// FUNCTION: STBC 0x006aeaa0 _$E399
-// FUNCTION: STBC 0x006aeab0 _$E404
-// FUNCTION: STBC 0x006aeac0 _$E403
-// FUNCTION: STBC 0x006aead0 _$E408
-// FUNCTION: STBC 0x006aeae0 _$E407
-// FUNCTION: STBC 0x006aeaf0 _$E412
-// FUNCTION: STBC 0x006aeb00 _$E411
-// FUNCTION: STBC 0x006aeb10 _$E416
-// FUNCTION: STBC 0x006aeb20 _$E415
-// FUNCTION: STBC 0x006aeb30 _$E420
-// FUNCTION: STBC 0x006aeb40 _$E419
-// FUNCTION: STBC 0x006aeb50 _$E424
-// FUNCTION: STBC 0x006aeb60 _$E423
-// FUNCTION: STBC 0x006aeb70 _$E428
-// FUNCTION: STBC 0x006aeb80 _$E427
-// FUNCTION: STBC 0x006aeb90 _$E432
-// FUNCTION: STBC 0x006aeba0 _$E431
-// FUNCTION: STBC 0x006aebb0 _$E437
-// FUNCTION: STBC 0x006aebc0 _$E436
-// FUNCTION: STBC 0x006aebd0 _$E441
-// FUNCTION: STBC 0x006aebe0 _$E440
-// FUNCTION: STBC 0x006aebf0 _$E446
-// FUNCTION: STBC 0x006aec00 _$E445
-// FUNCTION: STBC 0x006aec10 _$E451
-// FUNCTION: STBC 0x006aec20 _$E450
-// FUNCTION: STBC 0x006aec30 _$E455
-// FUNCTION: STBC 0x006aec40 _$E454
-// FUNCTION: STBC 0x006aec50 _$E460
-// FUNCTION: STBC 0x006aec60 _$E459
-// FUNCTION: STBC 0x006aec70 _$E464
-// FUNCTION: STBC 0x006aec80 _$E463
+// FUNCTION: STBC 0x006ae4b0 _$E156
+// FUNCTION: STBC 0x006ae4c0 _$E155
+// FUNCTION: STBC 0x006ae4d0 _$E160
+// FUNCTION: STBC 0x006ae4e0 _$E159
+// FUNCTION: STBC 0x006ae4f0 _$E167
+// FUNCTION: STBC 0x006ae500 _$E166
+// FUNCTION: STBC 0x006ae510 _$E174
+// FUNCTION: STBC 0x006ae520 _$E173
+// FUNCTION: STBC 0x006ae530 _$E184
+// FUNCTION: STBC 0x006ae540 _$E183
+// FUNCTION: STBC 0x006ae550 _$E188
+// FUNCTION: STBC 0x006ae560 _$E187
+// FUNCTION: STBC 0x006ae570 _$E193
+// FUNCTION: STBC 0x006ae580 _$E192
+// FUNCTION: STBC 0x006ae590 _$E198
+// FUNCTION: STBC 0x006ae5a0 _$E197
+// FUNCTION: STBC 0x006ae5b0 _$E207
+// FUNCTION: STBC 0x006ae5c0 _$E206
+// FUNCTION: STBC 0x006ae5d0 _$E211
+// FUNCTION: STBC 0x006ae5e0 _$E210
+// FUNCTION: STBC 0x006ae5f0 _$E218
+// FUNCTION: STBC 0x006ae600 _$E217
+// FUNCTION: STBC 0x006ae610 _$E222
+// FUNCTION: STBC 0x006ae620 _$E221
+// FUNCTION: STBC 0x006ae630 _$E228
+// FUNCTION: STBC 0x006ae640 _$E227
+// FUNCTION: STBC 0x006ae650 _$E232
+// FUNCTION: STBC 0x006ae660 _$E231
+// FUNCTION: STBC 0x006ae670 _$E236
+// FUNCTION: STBC 0x006ae680 _$E235
+// FUNCTION: STBC 0x006ae690 _$E240
+// FUNCTION: STBC 0x006ae6a0 _$E239
+// FUNCTION: STBC 0x006ae6b0 _$E244
+// FUNCTION: STBC 0x006ae6c0 _$E243
+// FUNCTION: STBC 0x006ae6d0 _$E248
+// FUNCTION: STBC 0x006ae6e0 _$E247
+// FUNCTION: STBC 0x006ae6f0 _$E252
+// FUNCTION: STBC 0x006ae700 _$E251
+// FUNCTION: STBC 0x006ae710 _$E256
+// FUNCTION: STBC 0x006ae720 _$E255
+// FUNCTION: STBC 0x006ae730 _$E260
+// FUNCTION: STBC 0x006ae740 _$E259
+// FUNCTION: STBC 0x006ae750 _$E264
+// FUNCTION: STBC 0x006ae760 _$E263
+// FUNCTION: STBC 0x006ae770 _$E269
+// FUNCTION: STBC 0x006ae780 _$E268
+// FUNCTION: STBC 0x006ae790 _$E274
+// FUNCTION: STBC 0x006ae7a0 _$E273
+// FUNCTION: STBC 0x006ae7b0 _$E278
+// FUNCTION: STBC 0x006ae7c0 _$E277
+// FUNCTION: STBC 0x006ae7d0 _$E283
+// FUNCTION: STBC 0x006ae7e0 _$E282
+// FUNCTION: STBC 0x006ae7f0 _$E287
+// FUNCTION: STBC 0x006ae800 _$E286
+// FUNCTION: STBC 0x006ae810 _$E291
+// FUNCTION: STBC 0x006ae820 _$E290
+// FUNCTION: STBC 0x006ae830 _$E295
+// FUNCTION: STBC 0x006ae840 _$E294
+// FUNCTION: STBC 0x006ae850 _$E299
+// FUNCTION: STBC 0x006ae860 _$E298
+// FUNCTION: STBC 0x006ae870 _$E304
+// FUNCTION: STBC 0x006ae880 _$E303
+// FUNCTION: STBC 0x006ae890 _$E308
+// FUNCTION: STBC 0x006ae8a0 _$E307
+// FUNCTION: STBC 0x006ae8b0 _$E312
+// FUNCTION: STBC 0x006ae8c0 _$E311
+// FUNCTION: STBC 0x006ae8d0 _$E316
+// FUNCTION: STBC 0x006ae8e0 _$E315
+// FUNCTION: STBC 0x006ae8f0 _$E322
+// FUNCTION: STBC 0x006ae900 _$E321
+// FUNCTION: STBC 0x006ae910 _$E327
+// FUNCTION: STBC 0x006ae920 _$E326
+// FUNCTION: STBC 0x006ae930 _$E332
+// FUNCTION: STBC 0x006ae940 _$E331
+// FUNCTION: STBC 0x006ae950 _$E336
+// FUNCTION: STBC 0x006ae960 _$E335
+// FUNCTION: STBC 0x006ae970 _$E341
+// FUNCTION: STBC 0x006ae980 _$E340
+// FUNCTION: STBC 0x006ae990 _$E345
+// FUNCTION: STBC 0x006ae9a0 _$E344
+// FUNCTION: STBC 0x006ae9b0 _$E349
+// FUNCTION: STBC 0x006ae9c0 _$E348
+// FUNCTION: STBC 0x006ae9d0 _$E354
+// FUNCTION: STBC 0x006ae9e0 _$E353
+// FUNCTION: STBC 0x006ae9f0 _$E358
+// FUNCTION: STBC 0x006aea00 _$E357
+// FUNCTION: STBC 0x006aea10 _$E363
+// FUNCTION: STBC 0x006aea20 _$E362
+// FUNCTION: STBC 0x006aea30 _$E367
+// FUNCTION: STBC 0x006aea40 _$E366
+// FUNCTION: STBC 0x006aea50 _$E371
+// FUNCTION: STBC 0x006aea60 _$E370
+// FUNCTION: STBC 0x006aea70 _$E376
+// FUNCTION: STBC 0x006aea80 _$E375
+// FUNCTION: STBC 0x006aea90 _$E381
+// FUNCTION: STBC 0x006aeaa0 _$E380
+// FUNCTION: STBC 0x006aeab0 _$E385
+// FUNCTION: STBC 0x006aeac0 _$E384
+// FUNCTION: STBC 0x006aead0 _$E389
+// FUNCTION: STBC 0x006aeae0 _$E388
+// FUNCTION: STBC 0x006aeaf0 _$E394
+// FUNCTION: STBC 0x006aeb00 _$E393
+// FUNCTION: STBC 0x006aeb10 _$E398
+// FUNCTION: STBC 0x006aeb20 _$E397
+// FUNCTION: STBC 0x006aeb30 _$E402
+// FUNCTION: STBC 0x006aeb40 _$E401
+// FUNCTION: STBC 0x006aeb50 _$E406
+// FUNCTION: STBC 0x006aeb60 _$E405
+// FUNCTION: STBC 0x006aeb70 _$E410
+// FUNCTION: STBC 0x006aeb80 _$E409
+// FUNCTION: STBC 0x006aeb90 _$E419
+// FUNCTION: STBC 0x006aeba0 _$E418
+// FUNCTION: STBC 0x006aebb0 _$E424
+// FUNCTION: STBC 0x006aebc0 _$E423
+// FUNCTION: STBC 0x006aebd0 _$E428
+// FUNCTION: STBC 0x006aebe0 _$E427
+// FUNCTION: STBC 0x006aebf0 _$E433
+// FUNCTION: STBC 0x006aec00 _$E432
+// FUNCTION: STBC 0x006aec10 _$E438
+// FUNCTION: STBC 0x006aec20 _$E437
+// FUNCTION: STBC 0x006aec30 _$E473
+// FUNCTION: STBC 0x006aec40 _$E472
+// FUNCTION: STBC 0x006aec50 _$E478
+// FUNCTION: STBC 0x006aec60 _$E477
+// FUNCTION: STBC 0x006aec70 _$E482
+// FUNCTION: STBC 0x006aec80 _$E481
 
 // Its construction and exit-time destruction.
-// FUNCTION: STBC 0x006aec90 _$E469
-// FUNCTION: STBC 0x006aeca0 _$E466
-// FUNCTION: STBC 0x006aecb0 _$E468
-// FUNCTION: STBC 0x006aecc0 _$E467
+// FUNCTION: STBC 0x006aec90 _$E487
+// FUNCTION: STBC 0x006aeca0 _$E484
+// FUNCTION: STBC 0x006aecb0 _$E486
+// FUNCTION: STBC 0x006aecc0 _$E485
 // DATA: STBC 0x00995a00
 TGMovieManager g_kMovieManager;
 
@@ -319,11 +320,11 @@ bool TGMovieManager::OpenBuffer( void ) {
 	}
 
 	IDirectDraw7 *directDraw = renderer->GetDirectDraw();
-	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( NiRender::BACK_BUFFER );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->GetDDSourceSurface( &surface );
+	bufferImage->GetDDSourceSurface( surface );
 	IDirectDrawSurface *primary;
 	surface->QueryInterface( IID_IDirectDrawSurface, (void **)&primary );
 	BinkBufferSetDirectDraw( directDraw, primary );
@@ -360,11 +361,11 @@ void TGMovieManager::PlayNextFrame( void ) {
 
 	NiTList<TGAction *> finished( 2 );
 	renderer->GetDirectDraw();
-	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( NiRender::BACK_BUFFER );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->GetDDSourceSurface( &surface );
+	bufferImage->GetDDSourceSurface( surface );
 	DDSURFACEDESC2 desc;
 	desc.dwSize = sizeof( desc );
 	int surfaceType = BinkDDSurfaceType( surface );
@@ -535,7 +536,7 @@ void TGMovieManager::SwitchToMovieMode( void ) {
 		return;
 
 	TGModule::CallReleaseRenderer();
-	NiD3DRender *renderer = NiD3DRender::Create( mode, width, height, flags, (HWND)window,
+	NiD3DRender *renderer = NiD3DRender::Create( (NiD3DRender::ModeType)mode, width, height, (NiD3DRender::FlagType)flags, (HWND)window,
 												 NiApplication::application->GetWindowReference(), device );
 	if ( renderer == NULL )
 		SwitchOutOfMovieMode();
@@ -578,7 +579,7 @@ void TGMovieManager::SwitchOutOfMovieMode( void ) {
 	}
 
 	TGModule::CallReleaseRenderer();
-	NiD3DRender *renderer = NiD3DRender::Create( mode, width, height, flags, (HWND)window,
+	NiD3DRender *renderer = NiD3DRender::Create( (NiD3DRender::ModeType)mode, width, height, (NiD3DRender::FlagType)flags, (HWND)window,
 												 NiApplication::application->GetWindowReference(), device );
 	if ( renderer == NULL ) {
 		TGModule::CallPreUnloadAndUnload();
@@ -818,11 +819,11 @@ void TGMovieManager::PlayForcedMovieFrame( void ) {
 	}
 
 	renderer->GetDirectDraw();
-	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( NiRender::BACK_BUFFER );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->GetDDSourceSurface( &surface );
+	bufferImage->GetDDSourceSurface( surface );
 	DDSURFACEDESC2 desc;
 	desc.dwSize = sizeof( desc );
 	int surfaceType = BinkDDSurfaceType( surface );

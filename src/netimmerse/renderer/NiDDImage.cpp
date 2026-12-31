@@ -5,38 +5,38 @@
 #include <string.h>
 
 #include "NiDDImage.h"
-#include "NiD3DPixelFormat.h"
+#include "NiDDPixelDesc.h"
 #include "NiDirect3D.h"
 #include "NiRawImageData.h"
 #include "NiFile.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007c7a80 _$E171
+// FUNCTION: STBC 0x007c7a80 _$E167
 // FUNCTION: STBC 0x007c72d0 _$E17
 // FUNCTION: STBC 0x007c72f0 _$E15
 // FUNCTION: STBC 0x007c7300 _$E23
 // FUNCTION: STBC 0x007c7320 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007c7510 _$E53
-// FUNCTION: STBC 0x007c75a0 _$E60
-// FUNCTION: STBC 0x007c75b0 _$E73
-// FUNCTION: STBC 0x007c7b40 _$E85
-// FUNCTION: STBC 0x007c7b50 _$E89
-// FUNCTION: STBC 0x007c7b60 _$E93
-// FUNCTION: STBC 0x007c7b70 _$E97
-// FUNCTION: STBC 0x007c7b80 _$E101
-// FUNCTION: STBC 0x007c7b90 _$E123
-// FUNCTION: STBC 0x007c7ba0 _$E128
-// FUNCTION: STBC 0x007c7bb0 _$E135
+// FUNCTION: STBC 0x007c7510 _$E56
+// FUNCTION: STBC 0x007c75a0 _$E63
+// FUNCTION: STBC 0x007c75b0 _$E77
+// FUNCTION: STBC 0x007c7b40 _$E86
+// FUNCTION: STBC 0x007c7b50 _$E110
+// FUNCTION: STBC 0x007c7b60 _$E114
+// FUNCTION: STBC 0x007c7b70 _$E118
+// FUNCTION: STBC 0x007c7b80 _$E122
+// FUNCTION: STBC 0x007c7b90 _$E128
+// FUNCTION: STBC 0x007c7ba0 _$E133
+// FUNCTION: STBC 0x007c7bb0 _$E142
 
-// FUNCTION: STBC 0x007c4cc0 _$E153
-// FUNCTION: STBC 0x007c4ce0 _$E150
+// FUNCTION: STBC 0x007c4cc0 _$E149
+// FUNCTION: STBC 0x007c4ce0 _$E146
 // DATA: STBC 0x9A1218 ?rtti@NiDDImage@@2VNiRTTI@@B
 const NiRTTI NiDDImage::rtti( "NiDDImage", &NiImage::rtti );
 
-// FUNCTION: STBC 0x007c4d00 _$E158
-// FUNCTION: STBC 0x007c4d20 _$E156
+// FUNCTION: STBC 0x007c4d00 _$E154
+// FUNCTION: STBC 0x007c4d20 _$E152
 // DATA: STBC 0x9A1230 ?rtti@NiDDBufferImage@@2VNiRTTI@@B
 const NiRTTI NiDDBufferImage::rtti( "NiDDBufferImage", &NiDDImage::rtti );
 
@@ -91,8 +91,8 @@ NiDDImage::~NiDDImage() {
 
 // The list's guard byte is not the NiRTTIs' (0x9A11E5, not 0x9A11E4), so
 // a function definition separates them.
-// FUNCTION: STBC 0x007c4d40 _$E164
-// FUNCTION: STBC 0x007c4d80 _$E161
+// FUNCTION: STBC 0x007c4d40 _$E160
+// FUNCTION: STBC 0x007c4d80 _$E157
 // DATA: STBC 0x9A11E8 ?allImages@NiDDImage@@1V?$NiTList@PAVNiDDImage@@@@A
 NiTList<NiDDImage *> NiDDImage::allImages( 2 );
 
@@ -1070,11 +1070,11 @@ NiDDBufferImage::GetDDSourceSurface
 ================
 */
 // FUNCTION: STBC 0x7C70C0
-bool NiDDBufferImage::GetDDSourceSurface( IDirectDrawSurface7 **surface ) {
+bool NiDDBufferImage::GetDDSourceSurface( IDirectDrawSurface7 *&surface ) {
 	if ( bufferSurface ) {
-		*surface = bufferSurface->surf;
+		surface = bufferSurface->surf;
 	} else {
-		*surface = 0;
+		surface = 0;
 	}
 	return true;
 }

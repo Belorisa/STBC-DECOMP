@@ -73,7 +73,7 @@ public:
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0043f060 ?GetClassName@ObjectGroup@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043f060 ?GetClassNameA@ObjectGroup@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ObjectGroup"; }
 	// FUNCTION: STBC 0x0043f070 ?GetSwigTypeName@ObjectGroup@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ObjectGroup"; }

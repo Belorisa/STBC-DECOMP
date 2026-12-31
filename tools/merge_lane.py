@@ -28,6 +28,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -767,11 +768,57 @@ INVENTED_SHOWN = 40   # invented markers printed in full; the rest are counted p
 
 def report_notes(slot):
     """Say, and return as (notes, ledgers), the lines the reviewer reads before merging."""
-    notes = notes_lines(added_notes(slot))
+    notes = notes_lines(added_notes(slot)) + order_lines(slot) + census_lines(slot, main_tree(slot))
     ledgers = ledger_lines(git(slot, "diff", "--numstat", "main...HEAD", "--", *LISTED_PATHS))
     for line in notes + ledgers:
         say(line)
     return notes, ledgers
+
+
+def order_lines(slot):
+    """The units newly out of retail's include order (`statics.py order --check`, on the objects just built), as lines
+    for the reviewer. A report: it never stops the merge, not even when the check itself fails."""
+    p = subprocess.run([sys.executable, str(Path(slot) / "tools" / "statics.py"), "order", "--check"], cwd=str(slot),
+                       capture_output=True, text=True, errors="replace")
+    out = [l for l in p.stdout.splitlines() if l.strip()]
+    if not out or not out[-1].startswith("include order:"):
+        why = (p.stdout + p.stderr).strip().splitlines()
+        return ["  include order: not checked (%s)" % (why[-1][:160] if why else "no output")]
+    review = "" if p.returncode == 0 else " (review: what moved the unit out of retail's order, or wasn't judged?)"
+    return ["  " + out[-1] + review] + ["    " + l for l in out[:-1]]
+
+
+def main_tree(slot):
+    """The main checkout: the first entry of `git worktree list`."""
+    out = git(slot, "worktree", "list", "--porcelain").splitlines()
+    return Path(out[0][len("worktree "):]) if out and out[0].startswith("worktree ") else MAIN
+
+
+def census_lines(slot, main):
+    """How many functions stand out of retail's order in the slot's objects and in main's (`comdat.py census`, both
+    trees at once), and the units where the number rose. A report: it never stops the merge, not even when it fails."""
+    with tempfile.TemporaryDirectory() as d:
+        runs = []
+        for i, tree in enumerate((slot, main)):
+            f = Path(d) / ("%d.json" % i)
+            runs.append((f, subprocess.Popen([sys.executable, str(Path(tree) / "tools" / "comdat.py"), "census", "--json",
+                                              str(f)], cwd=str(tree), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                             text=True, errors="replace")))
+        got = []
+        for f, p in runs:
+            text = [l for l in (p.communicate()[0] or "").splitlines() if l.strip()]
+            ok = p.returncode == 0 and text and text[-1].startswith("function order:") and f.exists()
+            got.append((text[-1] if text else "no output", json.loads(f.read_text(encoding="utf-8")) if ok else None))
+    (line, ours), (why, base) = got
+    if ours is None:
+        return ["  function order: not counted (%s)" % line[:160]]
+    if base is None:
+        return ["  %s (main: not counted, %s)" % (line, why[:120])]
+    rose = sorted(u for u in ours if len(ours[u]) > len(base.get(u, [])))
+    n, m = (sum(map(len, x.values())) for x in (ours, base))
+    return ["  %s (main: %d%s)" % (line, m, "; review: a header's form, an include or an @unit moved them?" if n > m else "")] + [
+        "    %s: %d, was %d" % (u, len(ours[u]), len(base.get(u, []))) for u in rose[:20]] + (
+        ["    and %d more units" % (len(rose) - 20)] if len(rose) > 20 else [])
 
 
 def ledger_lines(numstat):

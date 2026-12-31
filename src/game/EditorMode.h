@@ -36,7 +36,7 @@ class TGMouseEvent;
 class EditorMode {
 public:
 					EditorMode( Editor *editor ) { this->editor = editor; }
-	// FUNCTION: STBC 0x00495e70 ??_GEditorMode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x00495e70 ??_GEditorMode@@UAEPAXI@Z @game/BackgroundEditor
 	virtual			~EditorMode( void ) {}
 
 	// The mouse, as Editor::MouseHandler passes it on.
@@ -44,33 +44,33 @@ public:
 	virtual void	LeftClick( TGMouseEvent *event );
 	// The mouse moved with the left button down, from where it was last.
 	virtual void	LeftDrag( NiPoint2 *lastPosition, TGMouseEvent *event );
-	// FUNCTION: STBC 0x00495db0 ?RightClick@EditorMode@@UAEXPAVTGMouseEvent@@@Z
+	// FUNCTION: STBC 0x00495db0 ?RightClick@EditorMode@@UAEXPAVTGMouseEvent@@@Z @game/BackgroundEditor
 	virtual void	RightClick( TGMouseEvent *event ) {}
-	// FUNCTION: STBC 0x00495dc0 ?RightDrag@EditorMode@@UAEXPAVNiPoint2@@PAVTGMouseEvent@@@Z
+	// FUNCTION: STBC 0x00495dc0 ?RightDrag@EditorMode@@UAEXPAVNiPoint2@@PAVTGMouseEvent@@@Z @game/BackgroundEditor
 	virtual void	RightDrag( NiPoint2 *lastPosition, TGMouseEvent *event ) {}
 	// The mouse moved with no button down.
-	// FUNCTION: STBC 0x00495dd0 ?MouseMove@EditorMode@@UAEXPAVTGMouseEvent@@@Z
+	// FUNCTION: STBC 0x00495dd0 ?MouseMove@EditorMode@@UAEXPAVTGMouseEvent@@@Z @game/BackgroundEditor
 	virtual void	MouseMove( TGMouseEvent *event ) {}
-	// FUNCTION: STBC 0x00495de0 ?VirtualSlot06@EditorMode@@UAEXPAVTGEvent@@@Z
+	// FUNCTION: STBC 0x00495de0 ?VirtualSlot06@EditorMode@@UAEXPAVTGEvent@@@Z @game/BackgroundEditor
 	virtual void	VirtualSlot06( TGEvent *event ) {}
 
 	// The keys, by key state (Editor::KeyboardHandler).
-	// FUNCTION: STBC 0x00495df0 ?KeyDown@EditorMode@@UAEXPAVTGKeyboardEvent@@@Z
+	// FUNCTION: STBC 0x00495df0 ?KeyDown@EditorMode@@UAEXPAVTGKeyboardEvent@@@Z @game/BackgroundEditor
 	virtual void	KeyDown( TGKeyboardEvent *event ) {}
 	// A character typed: the editor's menu keys.
 	virtual void	KeyTyped( TGKeyboardEvent *event );
-	// FUNCTION: STBC 0x00495e00 ?KeyUp@EditorMode@@UAEXPAVTGKeyboardEvent@@@Z
+	// FUNCTION: STBC 0x00495e00 ?KeyUp@EditorMode@@UAEXPAVTGKeyboardEvent@@@Z @game/BackgroundEditor
 	virtual void	KeyUp( TGKeyboardEvent *event ) {}
 
 	// Each frame the editor has the focus: updates the rendered set's camera.
 	virtual void	Update( void );
 	// Whether the object may be selected in this mode.
-	// FUNCTION: STBC 0x00495e60 ?CanSelect@EditorMode@@UAE_NPAVObjectClass@@@Z
+	// FUNCTION: STBC 0x00495e60 ?CanSelect@EditorMode@@UAE_NPAVObjectClass@@@Z @game/BackgroundEditor
 	virtual bool	CanSelect( ObjectClass *object ) { return false; }
 	// The editor makes the mode current, or leaves it.
-	// FUNCTION: STBC 0x00495e10 ?Start@EditorMode@@UAEXXZ
+	// FUNCTION: STBC 0x00495e10 ?Start@EditorMode@@UAEXXZ @game/BackgroundEditor
 	virtual void	Start( void ) {}
-	// FUNCTION: STBC 0x00495e20 ?End@EditorMode@@UAEXXZ
+	// FUNCTION: STBC 0x00495e20 ?End@EditorMode@@UAEXXZ @game/BackgroundEditor
 	virtual void	End( void ) {}
 
 protected:

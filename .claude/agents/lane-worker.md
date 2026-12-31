@@ -58,6 +58,8 @@ Spend tokens only where they can land a match:
     a complete body with a named wall (x87 order, register allocation, inline budget) gets `// PARKED:` instead.
   - **Phase 3 (walls):** no attempt cap; stop when no lead is left, and keep the `PARKED` note current.
   - No phase named: at most five attempts, then `PARKED` with a named wall, or revert and list it as open.
+- Before a sweep, a theory about a header or the build, or a new evidence source, read `docs/tried.md`: what is settled or used up isn't
+  done again unless your prompt names what changed.
 - Before each function, read its card in the packet ("Card"): don't repeat a try that already failed. After each
   function you changed but didn't match, record what you tried, in one line, and commit `cards/` with the work:
   `python tools/cards.py add <addr> --by <your model: sonnet or opus> --how "<what changed, what it showed>" [--wall <class>]`

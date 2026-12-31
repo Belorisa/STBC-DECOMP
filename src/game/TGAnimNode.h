@@ -42,16 +42,18 @@ class TGAnimBlender;
 typedef void ( *TGAnimCallbackPtr )( long id );
 
 // The SWIG interface derives TGAnimNode from NiNode.
-// FUNCTION: STBC 0x006c5a50 ??_GTGAnimNode@@UAEPAXI@Z
+// FUNCTION: STBC 0x006c5a50 ??_GTGAnimNode@@UAEPAXI@Z @game/TGAnimNode
 class TGAnimNode : public NiNode {
 public:
 	TGPOOL_ALLOCATION
 
-	// FUNCTION: STBC 0x006c5a40 ?GetRTTI@TGAnimNode@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x006c5a40 ?GetRTTI@TGAnimNode@@UBEPBVNiRTTI@@XZ @game/TGAnimNode
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// The macro: retail keeps ??_G (0x6C5A50) right behind GetRTTI (0x6C5A40), after the
+	// unit's code, where only a body in the class puts it (NiClone.h).
+	NiDeclareClone( TGAnimNode );
+public:
 
 	virtual					~TGAnimNode();
 
@@ -105,7 +107,6 @@ public:
 	void	SetBlendTime( float blendTime_ ) { blendTime = blendTime_; }
 
 protected:
-	void	CopyMembers( TGAnimNode *dest );
 	// A blender to play an animation on: the first of the node's that is
 	// not playing, or the first at all when exclusive (the others are
 	// stopped then); a new one when there is none.

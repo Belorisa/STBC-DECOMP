@@ -1,41 +1,54 @@
 // D3DTextureManager.cpp -- the abstract texture manager
 
 #include "NiRTLib.h"
+// first: MaskToValues (0x7D77F0) stands ahead of every registration
+#include "NiDDPixelDesc.h"
+// next: its NiRender.h registers NiAccumulator (0x7D7850) before
+// NiRawImageData (0x7D7860), as retail's .CRT$XCU table lists them
+#include "NiDirect3D.h"
 #include "D3DTextureManager.h"
 #include "NiD3DTextureManager.h"
-#include "NiD3DPixelFormat.h"
 #include "NiDDImage.h"
-#include "NiDirect3D.h"
 
 #include <assert.h>
 #include <string.h>
 
 // Static objects' construction and exit-time destruction.
-// FUNCTION: STBC 0x007d3290 _$E168
-// FUNCTION: STBC 0x007d32e0 _$E165
-// FUNCTION: STBC 0x007d3370 _$E173
-// FUNCTION: STBC 0x007d33c0 _$E171
-// FUNCTION: STBC 0x007d3450 _$E162
+// FUNCTION: STBC 0x007d3290 _$E172
+// FUNCTION: STBC 0x007d32e0 _$E169
+// FUNCTION: STBC 0x007d3370 _$E177
+// FUNCTION: STBC 0x007d33c0 _$E175
+// FUNCTION: STBC 0x007d3450 _$E180
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d7a70 _$E180
-// FUNCTION: STBC 0x007d7790 _$E32
-// FUNCTION: STBC 0x007d77b0 _$E30
-// FUNCTION: STBC 0x007d77c0 _$E38
-// FUNCTION: STBC 0x007d77e0 _$E36
+// FUNCTION: STBC 0x007d7a70 _$E187
+// FUNCTION: STBC 0x007d7790 _$E36
+// FUNCTION: STBC 0x007d77b0 _$E34
+// FUNCTION: STBC 0x007d77c0 _$E42
+// FUNCTION: STBC 0x007d77e0 _$E40
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d7840 _$E68
-// FUNCTION: STBC 0x007d7850 _$E101
-// FUNCTION: STBC 0x007d7860 _$E75
-// FUNCTION: STBC 0x007d7870 _$E88
-// FUNCTION: STBC 0x007d7a90 _$E105
-// FUNCTION: STBC 0x007d7aa0 _$E109
-// FUNCTION: STBC 0x007d7ab0 _$E113
-// FUNCTION: STBC 0x007d7ac0 _$E117
-// FUNCTION: STBC 0x007d7ad0 _$E139
-// FUNCTION: STBC 0x007d7ae0 _$E144
-// FUNCTION: STBC 0x007d7af0 _$E151
+// FUNCTION: STBC 0x007d7840 _$E76
+// FUNCTION: STBC 0x007d7850 _$E80
+// FUNCTION: STBC 0x007d7860 _$E91
+// FUNCTION: STBC 0x007d7870 _$E105
+// FUNCTION: STBC 0x007d7a90 _$E125
+// FUNCTION: STBC 0x007d7aa0 _$E129
+// FUNCTION: STBC 0x007d7ab0 _$E133
+// FUNCTION: STBC 0x007d7ac0 _$E137
+// FUNCTION: STBC 0x007d7ad0 _$E143
+// FUNCTION: STBC 0x007d7ae0 _$E148
+// FUNCTION: STBC 0x007d7af0 _$E157
+
+// The hardware map is built first: its initialiser (0x7D3290) and its
+// destructor's guard bit come before the software map's. The list is built
+// last, as in retail's .CRT$XCU table, and its AddHead (0x7D78E0) stands
+// behind the maps' copies (0x7D7880-0x7D78D0).
+// DATA: STBC 0x9A1408 ?hwManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
+NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::hwManagers;
+
+// DATA: STBC 0x9A13F0 ?swManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
+NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::swManagers;
 
 // DATA: STBC 0x9A1400 ?managerList@D3DTextureManager@@2V?$NiTSimpleList@PAVD3DTextureManager@@@@A
 NiTextureManagerList D3DTextureManager::managerList;
@@ -326,11 +339,11 @@ D3DTextureManager::~D3DTextureManager() {
 	managerList.Remove( this );
 
 	D3DTextureManager *manager = NULL;
-	if ( hardwareManagers.GetAt( directDraw, manager ) && this == manager ) {
-		hardwareManagers.RemoveAt( directDraw );
+	if ( hwManagers.GetAt( directDraw, manager ) && this == manager ) {
+		hwManagers.RemoveAt( directDraw );
 	}
-	if ( softwareManagers.GetAt( directDraw, manager ) && this == manager ) {
-		softwareManagers.RemoveAt( directDraw );
+	if ( swManagers.GetAt( directDraw, manager ) && this == manager ) {
+		swManagers.RemoveAt( directDraw );
 	}
 
 	for ( unsigned int i = 0; i < 7; i++ ) {
@@ -362,36 +375,28 @@ D3DTextureManager *D3DTextureManager::Create( bool multitexture, bool trueColor,
 	// LINEAGE: AnimOnly.exe 0x52EC0C (D3DTextureManager.cpp) stores the NULL; release drops it
 	D3DTextureManager *manager = NULL;
 	if ( hardware ) {
-		if ( !hardwareManagers.GetAt( directDraw, manager ) ) {
+		if ( !hwManagers.GetAt( directDraw, manager ) ) {
 			manager = D3DLRUTextureManager::Create( multitexture, trueColor, directDraw, device, deviceDesc );
 			if ( !manager ) {
 				return NULL;
 			}
-			hardwareManagers.SetAt( directDraw, manager );
+			hwManagers.SetAt( directDraw, manager );
 		}
 	} else {
-		if ( !softwareManagers.GetAt( directDraw, manager ) ) {
+		if ( !swManagers.GetAt( directDraw, manager ) ) {
 			manager = D3DLRUTextureManager::Create( multitexture, trueColor, directDraw, device, deviceDesc );
 			if ( !manager ) {
 				return NULL;
 			}
-			softwareManagers.SetAt( directDraw, manager );
+			swManagers.SetAt( directDraw, manager );
 		}
 	}
 	manager->AddReference();
 	return manager;
 }
 
-// The hardware map is built first: its initialiser (0x7D3290) and its
-// destructor's guard bit come before the software map's.
-// DATA: STBC 0x9A1408 ?hardwareManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
-NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::hardwareManagers;
-
-// DATA: STBC 0x9A13F0 ?softwareManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
-NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::softwareManagers;
-
-// DATA: STBC 0x977EC8 ?nextId@D3DLRUTextureManager@@2IA
-unsigned int D3DLRUTextureManager::nextId = 1;
+// DATA: STBC 0x977EC8 ?nextManagerID@D3DTextureManager@@2IA
+unsigned int D3DTextureManager::nextManagerID = 1;
 
 /*
 ================
@@ -431,8 +436,8 @@ D3DLRUTextureManager::D3DLRUTextureManager() {
 	noEviction = false;
 	staged = false;
 	currentStage = 0;
-	ids[0] = nextId++;
-	ids[1] = nextId++;
+	ids[0] = nextManagerID++;
+	ids[1] = nextManagerID++;
 }
 
 /*
@@ -907,12 +912,12 @@ bool D3DLRUTextureManager::PurgeTextures( NiDDImage *image, bool purgeLocked, in
 	}
 
 	if ( image ) {
-		_DPSetupTexture *entry = image->GetEntry( ids[0] );
+		_DPSetupTexture *entry = (_DPSetupTexture *)image->GetEntry( ids[0] );
 		if ( entry && entry->revisionID == image->GetRevisionID() ) {
 			UnloadTexture( entry );
 		}
 		if ( staged ) {
-			entry = image->GetEntry( ids[1] );
+			entry = (_DPSetupTexture *)image->GetEntry( ids[1] );
 			if ( entry && entry->revisionID == image->GetRevisionID() ) {
 				UnloadTexture( entry );
 			}
@@ -1156,7 +1161,7 @@ bool D3DLRUTextureManager::LoadTexture( NiDDImage *image ) {
 	assert( image );
 	unsigned int key;
 	IDirectDrawSurface7 *surface;
-	_DPSetupTexture *entry = image->GetEntry( ids[currentStage] );
+	_DPSetupTexture *entry = (_DPSetupTexture *)image->GetEntry( ids[currentStage] );
 	DDSURFACEDESC2 desc;
 	if ( !PrepareTextureForLoading( image, surface, desc, key ) ) {
 		return false;
@@ -1289,25 +1294,25 @@ bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiDDImage *ima
 		surface = NULL;
 	} else {
 		if ( NiIsExactKindOf( NiDDBufferImage, image ) ) {
-			static_cast<NiDDBufferImage *>( image )->GetDDSourceSurface( &surface );
+			static_cast<NiDDBufferImage *>( image )->GetDDSourceSurface( surface );
 			return true;
 		}
 
 		if ( !staged ) {
-			entry = image->GetEntry( ids[0] );
+			entry = (_DPSetupTexture *)image->GetEntry( ids[0] );
 			currentStage = 0;
 		} else if ( table == -1 ) {
-			entry = image->GetEntry( ids[0] );
+			entry = (_DPSetupTexture *)image->GetEntry( ids[0] );
 			currentStage = 0;
 			if ( !entry ) {
-				entry = image->GetEntry( ids[1] );
+				entry = (_DPSetupTexture *)image->GetEntry( ids[1] );
 				currentStage = 1;
 				if ( !entry ) {
 					currentStage = textureBytes[0] >= textureBytes[1];
 				}
 			}
 		} else {
-			entry = image->GetEntry( ids[table] );
+			entry = (_DPSetupTexture *)image->GetEntry( ids[table] );
 			currentStage = table;
 		}
 
@@ -1336,7 +1341,7 @@ bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiDDImage *ima
 			MoveEntryToEnd( entry );
 		}
 
-		entry = image->GetEntry( ids[currentStage] );
+		entry = (_DPSetupTexture *)image->GetEntry( ids[currentStage] );
 		if ( entry && entry->lastUsedFrame < frameCount ) {
 			entry->lastUsedFrame = frameCount;
 			usedTextures++;
@@ -1382,20 +1387,20 @@ locked entries.
 bool D3DLRUTextureManager::PrecacheTexture( NiDDImage *image, bool forceLoad, bool locked, int table ) {
 	_DPSetupTexture *entry = NULL;
 	if ( !staged ) {
-		entry = image->GetEntry( ids[0] );
+		entry = (_DPSetupTexture *)image->GetEntry( ids[0] );
 		currentStage = 0;
 	} else if ( table != 0 && table != 1 ) {
-		entry = image->GetEntry( ids[0] );
+		entry = (_DPSetupTexture *)image->GetEntry( ids[0] );
 		currentStage = 0;
 		if ( !entry ) {
-			entry = image->GetEntry( ids[1] );
+			entry = (_DPSetupTexture *)image->GetEntry( ids[1] );
 			currentStage = 1;
 		}
 		if ( !entry ) {
 			currentStage = textureBytes[0] >= textureBytes[1];
 		}
 	} else {
-		entry = image->GetEntry( ids[table] );
+		entry = (_DPSetupTexture *)image->GetEntry( ids[table] );
 		currentStage = table;
 	}
 
@@ -1419,7 +1424,7 @@ bool D3DLRUTextureManager::PrecacheTexture( NiDDImage *image, bool forceLoad, bo
 			noEviction = false;
 			return false;
 		}
-		entry = image->GetEntry( ids[currentStage] );
+		entry = (_DPSetupTexture *)image->GetEntry( ids[currentStage] );
 	}
 
 	if ( locked && !( entry->flags & _DPSetupTexture::TEXT_LOCKED ) ) {

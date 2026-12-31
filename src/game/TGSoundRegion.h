@@ -44,7 +44,7 @@ class TGSound;
 #define FT_MUFFLE		2		// accepted; does nothing to the sounds
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0070dd60 ??_GTGSoundRegion@@UAEPAXI@Z
+// FUNCTION: STBC 0x0070dd60 ??_GTGSoundRegion@@UAEPAXI@Z @game/TGSoundRegion
 class TGSoundRegion : public TGObject {
 public:
 					TGSoundRegion( char *name_ );
@@ -52,18 +52,24 @@ public:
 	virtual			~TGSoundRegion( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0070ec30 ?GetObjType@TGSoundRegion@@UAEHXZ
+	// FUNCTION: STBC 0x0070ec30 ?GetObjType@TGSoundRegion@@UAEHXZ @game/TGSoundRegion
 	virtual int		GetObjType( void ) { return CT_SOUND_REGION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0070ec40 ?IsTypeOf@TGSoundRegion@@UAE_NH@Z @game/TGSoundRegion
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_SOUND_REGION ) {
+			return true;
+		}
+		return TGObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x0070ec60 ?GetClassName@TGSoundRegion@@UAEPADXZ
+	// FUNCTION: STBC 0x0070ec60 ?GetClassNameA@TGSoundRegion@@UAEPADXZ @game/TGSoundRegion
 	virtual char *	GetClassName( void ) { return "TGSoundRegion"; }
-	// FUNCTION: STBC 0x0070ec70 ?GetSwigTypeName@TGSoundRegion@@UAEPADXZ
+	// FUNCTION: STBC 0x0070ec70 ?GetSwigTypeName@TGSoundRegion@@UAEPADXZ @game/TGSoundRegion
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGSoundRegion"; }
-	// FUNCTION: STBC 0x0070ec80 ?GetPythonClassName@TGSoundRegion@@UAEPADXZ
+	// FUNCTION: STBC 0x0070ec80 ?GetPythonClassName@TGSoundRegion@@UAEPADXZ @game/TGSoundRegion
 	virtual char *	GetPythonClassName( void ) { return "TGSoundRegionPtr"; }
 
 	// The region of the name; NULL for none.
@@ -104,18 +110,5 @@ protected:
 public:
 	static TGSoundRegion *	Create( char *name ) { return new TGSoundRegion( name ); }	// the SWIG wrapper TGSoundRegion_Create expands it
 };
-
-/*
-================
-TGSoundRegion::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0070ec40 ?IsTypeOf@TGSoundRegion@@UAE_NH@Z
-inline bool TGSoundRegion::IsTypeOf( int type ) {
-	if ( type == CT_SOUND_REGION ) {
-		return true;
-	}
-	return TGObject::IsTypeOf( type );
-}
 
 #endif /* !__TGSOUNDREGION_H__ */

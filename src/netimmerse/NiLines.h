@@ -24,9 +24,16 @@
 #include "NiLinesData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007FF0A0 ??_GNiLines@@UAEPAXI@Z
+// FUNCTION: STBC 0x007FF0A0 ??_GNiLines@@UAEPAXI@Z @netimmerse/NiLines
+// FUNCTION: STBC 0x7FF0C0 ??1NiLines@@UAE@XZ @netimmerse/NiLines
 class NiLines : public NiGeometry {
 public:
+	// FUNCTION: STBC 0x7FF090 ?GetRTTI@NiLines@@UBEPBVNiRTTI@@XZ @netimmerse/NiLines
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiLines );
+public:
+
 	/*
 	================
 	NiLines::LinkRecord
@@ -38,16 +45,10 @@ public:
 	model data's link ID at 0x28.
 	================
 	*/
-	// FUNCTION: STBC 0x7FED70 ??_GLinkRecord@NiLines@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FED90 ??1LinkRecord@NiLines@@UAE@XZ
+	// FUNCTION: STBC 0x7FED70 ??_GLinkRecord@NiLines@@UAEPAXI@Z @netimmerse/NiLines
+	// FUNCTION: STBC 0x7FED90 ??1LinkRecord@NiLines@@UAE@XZ @netimmerse/NiLines
 	class LinkRecord : public NiGeometry::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7FF090 ?GetRTTI@NiLines@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -73,9 +74,6 @@ public:
 	static const NiRTTI		rtti;
 
 	NiLinesData *			GetLinesData() const { return (NiLinesData *)(NiGeometryData *)modelData; }
-
-protected:
-	void					CopyMembers( NiLines *dest );
 };
 
 NiRegisterStream( NiLines );

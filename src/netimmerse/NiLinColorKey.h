@@ -34,8 +34,7 @@ public:
 	static NiColorA			Interpolate( float t, NiColorKey *key0, NiColorKey *key1 );
 	static NiColorKey *		Copy( NiColorKey *key );
 	static void				Save( NiStream &stream, NiColorKey *key );
-	// FUNCTION: STBC 0x7A73B0 ?Equal@NiLinColorKey@@SA_NPAVNiColorKey@@0@Z @netimmerse/NiLinColorKey
-	static bool				Equal( NiColorKey *key0, NiColorKey *key1 ) { return NiColorKey::Equal( key0, key1 ); }
+	static bool				Equal( NiColorKey *key0, NiColorKey *key1 );
 
 	void					LoadBinary( NiStream &stream );
 
@@ -45,5 +44,15 @@ public:
 };
 
 NiRegisterStream( NiLinColorKey );
+
+/*
+================
+NiLinColorKey::Equal
+================
+*/
+// FUNCTION: STBC 0x7A73B0 ?Equal@NiLinColorKey@@SA_NPAVNiColorKey@@0@Z @netimmerse/NiLinColorKey
+inline bool NiLinColorKey::Equal( NiColorKey *key0, NiColorKey *key1 ) {
+	return NiColorKey::Equal( key0, key1 );
+}
 
 #endif /* !__NILINCOLORKEY_H__ */

@@ -66,7 +66,7 @@ public:
 	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x004406d0 ?GetClassName@Nebula@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x004406d0 ?GetClassNameA@Nebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Nebula"; }
 	// FUNCTION: STBC 0x004406e0 ?GetSwigTypeName@Nebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_Nebula"; }
@@ -92,11 +92,12 @@ public:
 	virtual bool	CanSee( NiPoint3 *end, NiPoint3 *start ) {
 		return ( *end - *start ).Length() < visibility;
 	}
-	// the distance from the point (70) or the sphere (71) to the nebula
-	// FUNCTION: STBC 0x00440770 ?GetDistanceToPoint@Nebula@@UAEMPAVNiPoint3@@@Z @game/UtopiaModule
-	virtual float	GetDistanceToPoint( NiPoint3 *point ) { return 0.0f; }
-	// FUNCTION: STBC 0x00440760 ?GetDistanceToBound@Nebula@@UAEMPAVNiBound@@@Z @game/UtopiaModule
-	virtual float	GetDistanceToBound( NiBound *bound ) { return 0.0f; }
+	// the distance from the sphere (71) or the point (70) to the nebula: one
+	// overloaded name, retail's copies in this order, their slots in the reverse
+	// FUNCTION: STBC 0x00440760 ?GetDistance@Nebula@@UAEMPAVNiBound@@@Z @game/UtopiaModule
+	virtual float	GetDistance( NiBound *bound ) { return 0.0f; }
+	// FUNCTION: STBC 0x00440770 ?GetDistance@Nebula@@UAEMPAVNiPoint3@@@Z @game/UtopiaModule
+	virtual float	GetDistance( NiPoint3 *point ) { return 0.0f; }
 	// where a line from start to end comes into the nebula
 	// FUNCTION: STBC 0x00440780 ?GetEntryPoint@Nebula@@UAE_NPAVNiPoint3@@00@Z @game/UtopiaModule
 	virtual bool	GetEntryPoint( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry ) {

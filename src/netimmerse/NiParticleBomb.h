@@ -32,23 +32,10 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x79FB50 ??_GNiParticleBomb@@UAEPAXI@Z
-// FUNCTION: STBC 0x79FB70 ??1NiParticleBomb@@UAE@XZ
+// FUNCTION: STBC 0x79FB50 ??_GNiParticleBomb@@UAEPAXI@Z @netimmerse/NiParticleBomb
+// FUNCTION: STBC 0x79FB70 ??1NiParticleBomb@@UAE@XZ @netimmerse/NiParticleBomb
 class NiParticleBomb : public NiForce {
 public:
-	/*
-	================
-	NiParticleBomb::LinkRecord
-
-	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
-	of its own (0x898404). The class name follows DamageTool.exe's records (no build shows this one).
-	================
-	*/
-	// FUNCTION: STBC 0x79F7F0 ??_GLinkRecord@NiParticleBomb@@UAEPAXI@Z
-	// FUNCTION: STBC 0x79F810 ??1LinkRecord@NiParticleBomb@@UAE@XZ
-	class LinkRecord : public NiObject::LinkRecord {
-	};
-
 	enum DecayType {
 		NONE,
 		LINEAR,
@@ -61,11 +48,24 @@ public:
 		PLANAR
 	};
 
-	// FUNCTION: STBC 0x79FB40 ?GetRTTI@NiParticleBomb@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x79FB40 ?GetRTTI@NiParticleBomb@@UBEPBVNiRTTI@@XZ @netimmerse/NiParticleBomb
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiParticleBomb );
+public:
+
+	/*
+	================
+	NiParticleBomb::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898404). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x79F7F0 ??_GLinkRecord@NiParticleBomb@@UAEPAXI@Z @netimmerse/NiParticleBomb
+	// FUNCTION: STBC 0x79F810 ??1LinkRecord@NiParticleBomb@@UAE@XZ @netimmerse/NiParticleBomb
+	class LinkRecord : public NiObject::LinkRecord {
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -80,6 +80,18 @@ public:
 
 							NiParticleBomb();
 
+	// the setters (Gamebryo lineage names). Retail has no caller; the SDK's
+	// STBCExporter.dlu expands them (0x1003C454 to 0x1003C515). The world copy
+	// is set with the model one, until UpdateWorld comes
+	void					SetDecay( float decay_ );
+	void					SetDeltaV( float deltaV_ );
+	void					SetDuration( float duration_ );
+	void					SetStart( float start_ );
+	void					SetDecayType( DecayType decayType_ );
+	void					SetSymmetry( SymmType symmType_ );
+	void					SetPos( const NiPoint3 &pos );
+	void					SetDir( const NiPoint3 &dir );
+
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 	static int				RegisterLoader();
@@ -87,8 +99,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiParticleBomb *dest );
-
 	float					decay;			// the reach when decayType is set
 	float					duration;		// seconds
 	float					deltaV;			// the speed added per second
@@ -102,5 +112,77 @@ protected:
 };
 
 NiRegisterStream( NiParticleBomb );
+
+/*
+================
+NiParticleBomb::SetDecay
+================
+*/
+inline void NiParticleBomb::SetDecay( float decay_ ) {
+	decay = decay_;
+}
+
+/*
+================
+NiParticleBomb::SetDeltaV
+================
+*/
+inline void NiParticleBomb::SetDeltaV( float deltaV_ ) {
+	deltaV = deltaV_;
+}
+
+/*
+================
+NiParticleBomb::SetDuration
+================
+*/
+inline void NiParticleBomb::SetDuration( float duration_ ) {
+	duration = duration_;
+}
+
+/*
+================
+NiParticleBomb::SetStart
+================
+*/
+inline void NiParticleBomb::SetStart( float start_ ) {
+	start = start_;
+}
+
+/*
+================
+NiParticleBomb::SetDecayType
+================
+*/
+inline void NiParticleBomb::SetDecayType( DecayType decayType_ ) {
+	decayType = decayType_;
+}
+
+/*
+================
+NiParticleBomb::SetSymmetry
+================
+*/
+inline void NiParticleBomb::SetSymmetry( SymmType symmType_ ) {
+	symmType = symmType_;
+}
+
+/*
+================
+NiParticleBomb::SetPos
+================
+*/
+inline void NiParticleBomb::SetPos( const NiPoint3 &pos ) {
+	position = worldPosition = pos;
+}
+
+/*
+================
+NiParticleBomb::SetDir
+================
+*/
+inline void NiParticleBomb::SetDir( const NiPoint3 &dir ) {
+	direction = worldDirection = dir;
+}
 
 #endif /* !__NIPARTICLEBOMB_H__ */

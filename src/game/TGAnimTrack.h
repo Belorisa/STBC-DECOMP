@@ -46,7 +46,7 @@ public:
 
 	// The order of the blender's array: by the node's name.
 	int				Compare( TGAnimTrack *track ) { return strcmp( track->name, name ); }
-	int				CompareKey( const char *key ) { return strcmp( key, name ); }
+	int				Compare( const char *key ) { return strcmp( key, name ); }
 
 	// flags
 	enum {

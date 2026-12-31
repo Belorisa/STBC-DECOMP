@@ -30,11 +30,11 @@
 #include "Python.h"
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005fcca0 ??_GPythonMethodProcess@@UAEPAXI@Z
+// FUNCTION: STBC 0x005fcca0 ??_GPythonMethodProcess@@UAEPAXI@Z @game/AppWrap
 class PythonMethodProcess : public TimeSliceProcess {
 public:
 					PythonMethodProcess( void ) { instance = NULL; function = NULL; }
-					// FUNCTION: STBC 0x005fccc0 ??1PythonMethodProcess@@UAE@XZ
+					// FUNCTION: STBC 0x005fccc0 ??1PythonMethodProcess@@UAE@XZ @game/AppWrap
 	virtual			~PythonMethodProcess( void ) { delete function; }
 
 	// TimeSliceProcess

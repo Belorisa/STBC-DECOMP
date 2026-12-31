@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008114c0 _$E98
+// FUNCTION: STBC 0x008114c0 _$E101
 // FUNCTION: STBC 0x008114e0 _$E17
 // FUNCTION: STBC 0x00811500 _$E15
 // FUNCTION: STBC 0x00811510 _$E23
 // FUNCTION: STBC 0x00811530 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00811540 _$E53
-// FUNCTION: STBC 0x00811550 _$E57
-// FUNCTION: STBC 0x00811560 _$E61
-// FUNCTION: STBC 0x00811570 _$E65
-// FUNCTION: STBC 0x00811580 _$E69
-// FUNCTION: STBC 0x00811590 _$E74
+// FUNCTION: STBC 0x00811540 _$E56
+// FUNCTION: STBC 0x00811550 _$E60
+// FUNCTION: STBC 0x00811560 _$E64
+// FUNCTION: STBC 0x00811570 _$E68
+// FUNCTION: STBC 0x00811580 _$E72
+// FUNCTION: STBC 0x00811590 _$E77
 
-// FUNCTION: STBC 0x00810e40 _$E80
-// FUNCTION: STBC 0x00810e60 _$E77
+// FUNCTION: STBC 0x00810e40 _$E83
+// FUNCTION: STBC 0x00810e60 _$E80
 // DATA: STBC 0x9A27E8 ?rtti@NiZBufferProperty@@2VNiRTTI@@B
 const NiRTTI NiZBufferProperty::rtti( "NiZBufferProperty", &NiProperty::rtti );
 
@@ -32,15 +32,15 @@ NiZBufferProperty::RegisterLoader
 // FUNCTION: STBC 0x810E80 ?RegisterLoader@NiZBufferProperty@@SAHXZ
 NiImplementRegister( NiZBufferProperty )
 
-// FUNCTION: STBC 0x00810fd0 _$E86
-// FUNCTION: STBC 0x00810ff0 _$E83
+// FUNCTION: STBC 0x00810fd0 _$E89
+// FUNCTION: STBC 0x00810ff0 _$E86
 // DATA: STBC 0x9A27D4
 NiPointer<NiZBufferProperty> NiZBufferProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiZBufferPropertyInit (DamageTool.exe's name)
+	_NiZBufferPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -54,9 +54,9 @@ public:
 	~_NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00811030 _$E91
-// FUNCTION: STBC 0x008110f0 _$E89
-static _NiZBufferPropertyInit init;
+// FUNCTION: STBC 0x00811030 _$E94
+// FUNCTION: STBC 0x008110f0 _$E92
+static _NiZBufferPropertyInit _NiZBufferPropertyInitObject;
 
 /*
 ================

@@ -1,42 +1,42 @@
 // NiTriStrip.cpp -- single triangle strip geometry objects
 
 #include "NiRTLib.h"
-#include "NiOBBRoot.h"
 #include "NiCamera.h"
+#include "NiOBBRoot.h"
 #include "NiStream.h"
 #include "NiTriStrip.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080e280 _$E60
-// FUNCTION: STBC 0x0080e290 _$E68
-// FUNCTION: STBC 0x0080e2a0 _$E72
-// FUNCTION: STBC 0x0080e2b0 _$E76
-// FUNCTION: STBC 0x0080e2c0 _$E80
-// FUNCTION: STBC 0x0080e2d0 _$E95
-// FUNCTION: STBC 0x0080e2e0 _$E64
-// FUNCTION: STBC 0x0080e2f0 _$E102
-// FUNCTION: STBC 0x0080e300 _$E115
-// FUNCTION: STBC 0x0080e310 _$E120
-// FUNCTION: STBC 0x0080e320 _$E127
-// FUNCTION: STBC 0x0080e330 _$E131
-// FUNCTION: STBC 0x0080e340 _$E135
-// FUNCTION: STBC 0x0080e350 _$E142
-// FUNCTION: STBC 0x0080e360 _$E154
-// FUNCTION: STBC 0x0080e370 _$E158
-// FUNCTION: STBC 0x0080e380 _$E162
-// FUNCTION: STBC 0x0080e390 _$E169
-// FUNCTION: STBC 0x0080e3a0 _$E173
-// FUNCTION: STBC 0x0080e3f0 _$E177
+// FUNCTION: STBC 0x0080e280 _$E72
+// FUNCTION: STBC 0x0080e290 _$E76
+// FUNCTION: STBC 0x0080e2a0 _$E80
+// FUNCTION: STBC 0x0080e2b0 _$E84
+// FUNCTION: STBC 0x0080e2c0 _$E88
+// FUNCTION: STBC 0x0080e2d0 _$E94
+// FUNCTION: STBC 0x0080e2e0 _$E98
+// FUNCTION: STBC 0x0080e2f0 _$E109
+// FUNCTION: STBC 0x0080e300 _$E123
+// FUNCTION: STBC 0x0080e310 _$E128
+// FUNCTION: STBC 0x0080e320 _$E137
+// FUNCTION: STBC 0x0080e330 _$E141
+// FUNCTION: STBC 0x0080e340 _$E148
+// FUNCTION: STBC 0x0080e350 _$E155
+// FUNCTION: STBC 0x0080e360 _$E160
+// FUNCTION: STBC 0x0080e370 _$E169
+// FUNCTION: STBC 0x0080e380 _$E173
+// FUNCTION: STBC 0x0080e390 _$E180
+// FUNCTION: STBC 0x0080e3a0 _$E184
+// FUNCTION: STBC 0x0080e3f0 _$E188
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080e260 _$E190
+// FUNCTION: STBC 0x0080e260 _$E203
 // FUNCTION: STBC 0x0080e200 _$E17
 // FUNCTION: STBC 0x0080e220 _$E15
 // FUNCTION: STBC 0x0080e230 _$E23
 // FUNCTION: STBC 0x0080e250 _$E21
 
-// FUNCTION: STBC 0x0080da00 _$E183
-// FUNCTION: STBC 0x0080da20 _$E180
+// FUNCTION: STBC 0x0080da00 _$E194
+// FUNCTION: STBC 0x0080da20 _$E191
 // DATA: STBC 0x9A2688 ?rtti@NiTriStrip@@2VNiRTTI@@B
 const NiRTTI NiTriStrip::rtti( "NiTriStrip", &NiTriBasedGeom::rtti );
 
@@ -133,7 +133,7 @@ void NiTriStrip::Display( NiCamera *camera ) {
 		camera->UpdateRenderClipPlanes();
 		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
 		renderer->RenderTristrip( NiSmartPointerCast( NiTriStripData, modelData ), GetWorldBound() );
-		shapesDrawn++;
+		objectsDrawn++;
 		trianglesDrawn += GetActiveTriangleCount();
 		verticesDrawn += GetActiveVertexCount();
 	}
@@ -272,23 +272,4 @@ NiTriStrip::GetViewerStrings
 void NiTriStrip::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiTriBasedGeom::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiTriStrip::GetPickInfo
-
-The strip's next three vertices, the odd triangles wound the other way.
-================
-*/
-// FUNCTION: STBC 0x80E400
-void NiTriStrip::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
-	index0 = index;
-	if ( index % 2 == 0 ) {
-		index1 = index + 1;
-		index2 = index + 2;
-	} else {
-		index1 = index + 2;
-		index2 = index + 1;
-	}
 }

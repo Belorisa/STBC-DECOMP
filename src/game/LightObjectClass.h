@@ -37,14 +37,26 @@ public:
 	virtual			~LightObjectClass( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00432c40 ?GetObjType@LightObjectClass@@UAEHXZ @game/LightObjectClass
+	virtual int		GetObjType( void ) { return CT_LIGHT_OBJECT; }
+	// Inline: PulsingLight's IsTypeOf (0x4416B0) expands it.
+	// FUNCTION: STBC 0x00432c50 ?IsTypeOf@LightObjectClass@@UAE_NH@Z @game/LightObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_LIGHT_OBJECT ) {
+			return true;
+		}
+		return BaseObjectClass::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00432ca0 ?GetClassNameA@LightObjectClass@@UAEPADXZ @game/LightObjectClass
+	virtual char *	GetClassName( void ) { return "LightObjectClass"; }
+	// FUNCTION: STBC 0x00432cb0 ?GetSwigTypeName@LightObjectClass@@UAEPADXZ @game/LightObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_LightObjectClass"; }
+	// FUNCTION: STBC 0x00432cc0 ?GetPythonClassName@LightObjectClass@@UAEPADXZ @game/LightObjectClass
+	virtual char *	GetPythonClassName( void ) { return "LightObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00432cd0 ?GetClassHandlers@LightObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/LightObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -107,20 +119,5 @@ public:
 	// placement editor's light dialog read it.
 	NiLight *	GetNiLight( void );
 };
-
-/*
-================
-LightObjectClass::IsTypeOf
-
-Inline: PulsingLight's IsTypeOf (0x4416B0) expands it.
-================
-*/
-// FUNCTION: STBC 0x00432c50 @game/LightObjectClass
-inline bool LightObjectClass::IsTypeOf( int type ) {
-	if ( type == CT_LIGHT_OBJECT ) {
-		return true;
-	}
-	return BaseObjectClass::IsTypeOf( type );
-}
 
 #endif /* !__LIGHTOBJECTCLASS_H__ */

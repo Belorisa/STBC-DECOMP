@@ -44,12 +44,18 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x006fd420 ?GetObjType@TGAnimPosition@@UAEHXZ @game/TGActionModule
 	virtual int		GetObjType( void ) { return CT_TG_ANIM_POSITION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x006fd430 ?IsTypeOf@TGAnimPosition@@UAE_NH@Z @game/TGActionModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_ANIM_POSITION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x006fd460 ?GetClassName@TGAnimPosition@@UAEPADXZ @game/TGActionModule
+	// FUNCTION: STBC 0x006fd460 ?GetClassNameA@TGAnimPosition@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetClassName( void ) { return "TGAnimPosition"; }
 	// FUNCTION: STBC 0x006fd470 ?GetSwigTypeName@TGAnimPosition@@UAEPADXZ @game/TGActionModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGAnimPosition"; }
@@ -69,18 +75,5 @@ protected:
 public:
 	static TGAnimPosition *	Create( TGAnimNode *node, char *animation ) { return new TGAnimPosition( node, animation ); }	// the SWIG wrapper TGAnimPosition_Create expands it
 };
-
-/*
-================
-TGAnimPosition::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x006fd430 @game/TGActionModule
-inline bool TGAnimPosition::IsTypeOf( int type ) {
-	if ( type == CT_TG_ANIM_POSITION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 #endif /* !__TGANIMPOSITION_H__ */

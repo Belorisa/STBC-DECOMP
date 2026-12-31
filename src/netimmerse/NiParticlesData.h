@@ -29,6 +29,12 @@
 
 class NiParticlesData : public NiTriBasedGeomData {
 public:
+	// FUNCTION: STBC 0x7F4D70 ?GetRTTI@NiParticlesData@@UBEPBVNiRTTI@@XZ @netimmerse/NiParticlesData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiParticlesData );
+public:
+
 	/*
 	================
 	NiParticlesData::LinkRecord
@@ -37,15 +43,10 @@ public:
 	vtable of its own (0x8995D4). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x007F48D0 ??_GLinkRecord@NiParticlesData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x007F48D0 ??_GLinkRecord@NiParticlesData@@UAEPAXI@Z @netimmerse/NiParticlesData
+	// FUNCTION: STBC 0x7F48F0 ??1LinkRecord@NiParticlesData@@UAE@XZ @netimmerse/NiParticlesData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7F4D70 ?GetRTTI@NiParticlesData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -62,7 +63,7 @@ public:
 	float					GetRadius() const { return radius; }
 	void					SetRadius( float radius_ ) { radius = radius_; }	// name invented
 	unsigned short			GetActiveParticleCount() const { return activeVertexCount; }	// name invented: the base's GetActiveVertexCount is not overridden
-	float *					GetSizes() const { return sizes; }
+	float *					GetSizes() const;
 	// shows the first count particles, at most all of them (name invented;
 	// SpaceCamera, 0x42EE30)
 	void					SetActiveParticleCount( unsigned short count ) {
@@ -93,13 +94,31 @@ protected:
 	// count and reads the sizes directly
 	friend class NiParticleSystemController;
 
-	void					CopyMembers( NiParticlesData *dest );
-
 	float					radius;					// 1 when created
 	unsigned short			activeVertexCount;		// the particles drawn
 	float *					sizes;					// per vertex, owned
 };
 
 NiRegisterStream( NiParticlesData );
+
+/*
+================
+NiParticlesData::GetSizes
+================
+*/
+inline float *NiParticlesData::GetSizes() const {
+	return sizes;
+}
+
+/*
+================
+NiParticlesData::CalculateNormals
+
+Particles have no normals to build.
+================
+*/
+// FUNCTION: STBC 0x7F4DB0 ?CalculateNormals@NiParticlesData@@UAEXXZ @netimmerse/NiParticlesData
+inline void NiParticlesData::CalculateNormals() {
+}
 
 #endif /* !__NIPARTICLESDATA_H__ */

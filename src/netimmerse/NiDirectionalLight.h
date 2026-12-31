@@ -24,9 +24,15 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007FA380 ??_GNiDirectionalLight@@UAEPAXI@Z
+// FUNCTION: STBC 0x007FA380 ??_GNiDirectionalLight@@UAEPAXI@Z @netimmerse/NiDirectionalLight
 class NiDirectionalLight : public NiLight {
 public:
+	// FUNCTION: STBC 0x007FA370 ?GetRTTI@NiDirectionalLight@@UBEPBVNiRTTI@@XZ @netimmerse/NiDirectionalLight
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiDirectionalLight );
+public:
+
 	/*
 	================
 	NiDirectionalLight::LinkRecord
@@ -36,16 +42,10 @@ public:
 	DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7FA0D0 ??_GLinkRecord@NiDirectionalLight@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7FA0F0 ??1LinkRecord@NiDirectionalLight@@UAE@XZ
+	// FUNCTION: STBC 0x7FA0D0 ??_GLinkRecord@NiDirectionalLight@@UAEPAXI@Z @netimmerse/NiDirectionalLight
+	// FUNCTION: STBC 0x7FA0F0 ??1LinkRecord@NiDirectionalLight@@UAE@XZ @netimmerse/NiDirectionalLight
 	class LinkRecord : public NiLight::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x007FA370 ?GetRTTI@NiDirectionalLight@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -61,12 +61,11 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x007FA3B0 ?GetEffectType@NiDirectionalLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
-	virtual EffectType		GetEffectType() const { return DIR_LIGHT; }
+	virtual EffectType		GetEffectType() const;
 
 							NiDirectionalLight();
 
-	const NiPoint3 &		GetWorldDirection() const { return worldDirection; }
+	const NiPoint3 &		GetWorldDirection() const;
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -75,11 +74,28 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiDirectionalLight *dest );
-
 	NiPoint3				worldDirection;		// the local x axis in world space
 };
 
 NiRegisterStream( NiDirectionalLight );
+
+/*
+================
+NiDirectionalLight::GetWorldDirection
+================
+*/
+inline const NiPoint3 &NiDirectionalLight::GetWorldDirection() const {
+	return worldDirection;
+}
+
+/*
+================
+NiDirectionalLight::GetEffectType
+================
+*/
+// FUNCTION: STBC 0x007FA3B0 ?GetEffectType@NiDirectionalLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @netimmerse/NiDirectionalLight
+inline NiDynamicEffect::EffectType NiDirectionalLight::GetEffectType() const {
+	return DIR_LIGHT;
+}
 
 #endif /* !__NIDIRECTIONALLIGHT_H__ */

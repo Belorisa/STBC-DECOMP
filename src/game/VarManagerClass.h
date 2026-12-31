@@ -22,7 +22,6 @@
 
 #include "TGEventHandlerObject.h"
 #include "TGSortedList.h"
-#include "ScriptVariables.h"
 
 // GetObjType's value for a VarManagerClass.
 #define CT_VAR_MANAGER		0x811E
@@ -30,10 +29,12 @@
 // The event a SetFloatVarEvent is sent as (the App constant ET_SET_FLOAT_VAR).
 #define ET_SET_FLOAT_VAR			0x80002A
 
+class FloatVariableScope;
 class SetFloatVarEvent;
+class StringVariableScope;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0043d820 ??_GVarManagerClass@@UAEPAXI@Z @game/VarManagerClass
+// FUNCTION: STBC 0x0043d820 ??_GVarManagerClass@@UAEPAXI@Z @game/UtopiaModule
 class VarManagerClass : public TGEventHandlerObject {
 public:
 					VarManagerClass( void );
@@ -42,9 +43,15 @@ public:
 	virtual			~VarManagerClass( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x43D790 ?GetObjType@VarManagerClass@@UAEHXZ
+	// FUNCTION: STBC 0x43D790 ?GetObjType@VarManagerClass@@UAEHXZ @game/UtopiaModule
 	virtual int		GetObjType( void ) { return CT_VAR_MANAGER; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0043d7a0 ?IsTypeOf@VarManagerClass@@UAE_NH@Z @game/UtopiaModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_VAR_MANAGER ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	// The nth script event type, for a script that numbers its own events (the SWIG
 	// method VarManagerClass_MakeEpisodeEventType; the multiplayer mission menus call
 	// it with fixed numbers). Despite its name the base is the App constant
@@ -53,15 +60,15 @@ public:
 	// draws from. The wrapper at 0x5F9EB0 holds the value. Mission.h, which names
 	// the constant, is not included here.
 	int				MakeEpisodeEventType( int n ) { return n + 0x80C001; }
-	// FUNCTION: STBC 0x43D7E0 ?GetClassName@VarManagerClass@@UAEPADXZ
+	// FUNCTION: STBC 0x43D7E0 ?GetClassNameA@VarManagerClass@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "VarManagerClass"; }
-	// FUNCTION: STBC 0x43D7F0 ?GetSwigTypeName@VarManagerClass@@UAEPADXZ
+	// FUNCTION: STBC 0x43D7F0 ?GetSwigTypeName@VarManagerClass@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_VarManagerClass"; }
-	// FUNCTION: STBC 0x43D800 ?GetPythonClassName@VarManagerClass@@UAEPADXZ
+	// FUNCTION: STBC 0x43D800 ?GetPythonClassName@VarManagerClass@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetPythonClassName( void ) { return "VarManagerClassPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x43D810 ?GetClassHandlers@VarManagerClass@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x43D810 ?GetClassHandlers@VarManagerClass@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
@@ -88,19 +95,6 @@ protected:
 	TGSortedList<StringVariableScope, char *>	stringScopes;	// 0x20 by scope name (invented name)
 
 };
-
-/*
-================
-VarManagerClass::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0043d7a0 ?IsTypeOf@VarManagerClass@@UAE_NH@Z @game/VarManagerClass
-inline bool VarManagerClass::IsTypeOf( int type ) {
-	if ( type == CT_VAR_MANAGER ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 // The script variables (the SWIG variable g_kVarManager).
 extern VarManagerClass	g_kVarManager;

@@ -831,13 +831,13 @@ void TGStream::ReadBoundedVector( float *x, float *y, float *z, float maxLength 
 
 /*
 ================
-TGStream::SetPos
+TGStream::SetPosition
 
 Moves to offset, fseek style.
 ================
 */
 // FUNCTION: STBC 0x006d3150
-void TGStream::SetPos( long offset, int origin ) {
+void TGStream::SetPosition( long offset, int origin ) {
 	fseek( file, offset, origin );
 	if ( ferror( file ) ) {
 		Fail( TGSTREAM_SEEK_FAILED );

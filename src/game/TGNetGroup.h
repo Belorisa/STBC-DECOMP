@@ -32,7 +32,7 @@ struct TGGroupPlayer {
 	int				netID;				// 0x00
 
 	int				Compare( TGGroupPlayer *other ) { return other->netID - netID; }
-	int				CompareKey( int key ) { return key - netID; }
+	int				Compare( int key ) { return key - netID; }
 };
 
 // The members of a group, by player ID. TGSortedList's out-of-line DeleteAt
@@ -109,7 +109,7 @@ public:
 
 	// The order of the network's groups: by name.
 	int				Compare( TGNetGroup *other ) { return strcmp( other->name, name ); }
-	int				CompareKey( char *key ) { return strcmp( key, name ); }
+	int				Compare( char *key ) { return strcmp( key, name ); }
 
 protected:
 	char *			name;				// 0x04 owned

@@ -7,7 +7,8 @@
 	of TGModelProperty and TGModelPropertySet for the load (types 0x601 and
 	0x602) and, once, the "Generic Property" filter; at the end it clears
 	the property templates, and at the shutdown the registered filters.
-	The class and its names are invented.
+	The name fits retail's .bss order as the instance's, g_kTGModelPropertyModule;
+	the class's other names are invented.
 
 	Evidence: the one instance at 0x999CC0 is built by 0x6E8960 (TGModule's
 	constructor with the priority 0x20000000, then the vtable 0x896180) and
@@ -26,11 +27,10 @@
 class TGObject;
 class TGModelProperty;
 
-// FUNCTION: STBC 0x006e8950 ??1TGModelPropertyModule@@QAE@XZ
+// FUNCTION: STBC 0x006e8950 ??1TGModelPropertyModule@@QAE@XZ @game/TGModelPropertyModule
 class TGModelPropertyModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006e8960 ??0TGModelPropertyModule@@QAE@XZ
-					TGModelPropertyModule( void ) : TGModule( 0x20000000 ) {}
+					TGModelPropertyModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

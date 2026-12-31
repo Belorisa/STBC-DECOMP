@@ -24,9 +24,15 @@
 #include "NiPointLight.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x008074B0 ??_GNiSpotLight@@UAEPAXI@Z
+// FUNCTION: STBC 0x008074B0 ??_GNiSpotLight@@UAEPAXI@Z @netimmerse/NiSpotLight
 class NiSpotLight : public NiPointLight {
 public:
+	// FUNCTION: STBC 0x008074A0 ?GetRTTI@NiSpotLight@@UBEPBVNiRTTI@@XZ @netimmerse/NiSpotLight
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiSpotLight );
+public:
+
 	/*
 	================
 	NiSpotLight::LinkRecord
@@ -36,16 +42,10 @@ public:
 	is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x807020 ??_GLinkRecord@NiSpotLight@@UAEPAXI@Z
-	// FUNCTION: STBC 0x807040 ??1LinkRecord@NiSpotLight@@UAE@XZ
+	// FUNCTION: STBC 0x807020 ??_GLinkRecord@NiSpotLight@@UAEPAXI@Z @netimmerse/NiSpotLight
+	// FUNCTION: STBC 0x807040 ??1LinkRecord@NiSpotLight@@UAE@XZ @netimmerse/NiSpotLight
 	class LinkRecord : public NiPointLight::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x008074A0 ?GetRTTI@NiSpotLight@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -61,16 +61,17 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x008074E0 ?GetEffectType@NiSpotLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
-	virtual EffectType		GetEffectType() const { return SPOT_LIGHT; }
+	virtual EffectType		GetEffectType() const;
 
 							NiSpotLight();
 
-	const NiPoint3 &		GetWorldDirection() const { return worldDirection; }
-	float					GetSpotAngle() const { return spotAngle; }
-	float					GetSpotExponent() const { return spotExponent; }
+	const NiPoint3 &		GetWorldDirection() const;
+	float					GetSpotAngle() const;
+	float					GetSpotExponent() const;
 	// each marks the light changed (Gamebryo lineage names)
-	void					SetSpotAngle( float angle ) { spotAngle = angle; IncRevisionID(); }
+	void					SetSpotAngle( float angle );
+	// retail has no caller; the SDK's STBCExporter.dlu expands it (0x10027B06)
+	void					SetSpotExponent( float exponent );
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -79,13 +80,68 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiSpotLight *dest );
-
 	NiPoint3				worldDirection;		// the local x axis in world space ("m_wDir")
 	float					spotAngle;
 	float					spotExponent;
 };
 
 NiRegisterStream( NiSpotLight );
+
+/*
+================
+NiSpotLight::GetWorldDirection
+================
+*/
+inline const NiPoint3 &NiSpotLight::GetWorldDirection() const {
+	return worldDirection;
+}
+
+/*
+================
+NiSpotLight::GetSpotAngle
+================
+*/
+inline float NiSpotLight::GetSpotAngle() const {
+	return spotAngle;
+}
+
+/*
+================
+NiSpotLight::GetSpotExponent
+================
+*/
+inline float NiSpotLight::GetSpotExponent() const {
+	return spotExponent;
+}
+
+/*
+================
+NiSpotLight::SetSpotAngle
+================
+*/
+inline void NiSpotLight::SetSpotAngle( float angle ) {
+	spotAngle = angle;
+	IncRevisionID();
+}
+
+/*
+================
+NiSpotLight::SetSpotExponent
+================
+*/
+inline void NiSpotLight::SetSpotExponent( float exponent ) {
+	spotExponent = exponent;
+	IncRevisionID();
+}
+
+/*
+================
+NiSpotLight::GetEffectType
+================
+*/
+// FUNCTION: STBC 0x008074E0 ?GetEffectType@NiSpotLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @netimmerse/NiSpotLight
+inline NiDynamicEffect::EffectType NiSpotLight::GetEffectType() const {
+	return SPOT_LIGHT;
+}
 
 #endif /* !__NISPOTLIGHT_H__ */

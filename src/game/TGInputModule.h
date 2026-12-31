@@ -5,7 +5,9 @@
 
 	The module of the TG input: at startup it files the creators of the
 	input event classes for the load (types 0x401 to 0x406) and sets the
-	input manager up. The class and its names are invented.
+	input manager up.
+	The name fits retail's .bss order as the instance's, g_kTGInputModule;
+	the class's other names are invented.
 
 	Evidence: the one instance at 0x9991D0 is built by 0x6E3970
 	(TGModule's constructor with the priority 0x80000000, then the vtable
@@ -26,11 +28,10 @@
 
 class TGObject;
 
-// FUNCTION: STBC 0x006e3960 ??1TGInputModule@@QAE@XZ
+// FUNCTION: STBC 0x006e3960 ??1TGInputModule@@QAE@XZ @game/TGInputModule
 class TGInputModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006e3970 ??0TGInputModule@@QAE@XZ
-					TGInputModule( void ) : TGModule( 0x80000000 ) {}
+					TGInputModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );		// the startup

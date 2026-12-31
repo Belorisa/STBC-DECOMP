@@ -49,16 +49,18 @@ class NiVisController;
 NiKeyframeController *	FindKeyframeController( NiObjectNET *object );
 NiVisController *		FindVisController( NiObjectNET *object );
 
-// FUNCTION: STBC 0x006c73e0 ??_GTGAnimBlender@@UAEPAXI@Z
+// FUNCTION: STBC 0x006c73e0 ??_GTGAnimBlender@@UAEPAXI@Z @game/TGAnimBlender
 class TGAnimBlender : public NiTimeController {
 public:
 	TGPOOL_ALLOCATION
 
-	// FUNCTION: STBC 0x006c73d0 ?GetRTTI@TGAnimBlender@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x006c73d0 ?GetRTTI@TGAnimBlender@@UBEPBVNiRTTI@@XZ @game/TGAnimBlender
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	// The macro: retail keeps ??_G (0x6C73E0) right behind GetRTTI (0x6C73D0), after the
+	// unit's code, where only a body in the class puts it (NiClone.h).
+	NiDeclareClone( TGAnimBlender );
+public:
 
 	virtual					~TGAnimBlender();
 
@@ -123,7 +125,6 @@ protected:
 	friend class TGAnimNode;
 
 	void					Init( void );
-	void					CopyMembers( TGAnimBlender *dest );
 	void					CopyFrom( TGAnimBlender *source );
 	void					UpdateTracks( float time );
 

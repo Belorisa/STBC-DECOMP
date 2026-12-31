@@ -30,7 +30,7 @@ class TGStream;
 // GetObjType's value for an STTargetMenuSubPane.
 #define CT_ST_TARGET_MENU_SUB_PANE	0x80EB
 
-// FUNCTION: STBC 0x00539bc0 ??_GSTTargetMenuSubPane@@UAEPAXI@Z
+// FUNCTION: STBC 0x00539bc0 ??_GSTTargetMenuSubPane@@UAEPAXI@Z @game/STTargetMenuSubPane
 class STTargetMenuSubPane : public STSubPane {
 public:
 	// The class's handler table, for the module that links the tables (invented name).
@@ -38,24 +38,29 @@ public:
 
 					STTargetMenuSubPane( float vertSpacing, bool expandToFillParent );
 					STTargetMenuSubPane( long id, bool expandToFillParent );
-					// FUNCTION: STBC 0x00539c10 ??1STTargetMenuSubPane@@UAE@XZ
-	virtual			~STTargetMenuSubPane( void ) {}
+	virtual			~STTargetMenuSubPane( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00539b10 ?GetObjType@STTargetMenuSubPane@@UAEHXZ
+	// FUNCTION: STBC 0x00539b10 ?GetObjType@STTargetMenuSubPane@@UAEHXZ @game/STTargetMenuSubPane
 	virtual int		GetObjType( void ) { return CT_ST_TARGET_MENU_SUB_PANE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00539b20 ?IsTypeOf@STTargetMenuSubPane@@UAE_NH@Z @game/STTargetMenuSubPane
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_TARGET_MENU_SUB_PANE ) {
+			return true;
+		}
+		return STSubPane::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00539b80 ?GetClassName@STTargetMenuSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00539b80 ?GetClassNameA@STTargetMenuSubPane@@UAEPADXZ @game/STTargetMenuSubPane
 	virtual char *	GetClassName( void ) { return "STTargetMenuSubPane"; }
-	// FUNCTION: STBC 0x00539b90 ?GetSwigTypeName@STTargetMenuSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00539b90 ?GetSwigTypeName@STTargetMenuSubPane@@UAEPADXZ @game/STTargetMenuSubPane
 	virtual char *	GetSwigTypeName( void ) { return "_p_STTargetMenuSubPane"; }
-	// FUNCTION: STBC 0x00539ba0 ?GetPythonClassName@STTargetMenuSubPane@@UAEPADXZ
+	// FUNCTION: STBC 0x00539ba0 ?GetPythonClassName@STTargetMenuSubPane@@UAEPADXZ @game/STTargetMenuSubPane
 	virtual char *	GetPythonClassName( void ) { return "STTargetMenuSubPanePtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00539bb0 ?GetClassHandlers@STTargetMenuSubPane@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00539bb0 ?GetClassHandlers@STTargetMenuSubPane@@UAEPAVTGEventHandlerTable@@XZ @game/STTargetMenuSubPane
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -69,18 +74,5 @@ public:
 protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STTargetMenuSubPane::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00539b20 ?IsTypeOf@STTargetMenuSubPane@@UAE_NH@Z
-inline bool STTargetMenuSubPane::IsTypeOf( int type ) {
-	if ( type == CT_ST_TARGET_MENU_SUB_PANE ) {
-		return true;
-	}
-	return STSubPane::IsTypeOf( type );
-}
 
 #endif /* !__STTARGETMENUSUBPANE_H__ */

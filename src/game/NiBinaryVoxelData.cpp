@@ -9,6 +9,8 @@
 #include <iostream>
 
 // retail's registration run has only these engine classes, in this order: no NiMain.h
+// NiPoint3.h first: DamageTool.exe's object counts its five static members ahead of NiObject's registration (_$E61)
+#include "NiPoint3.h"
 #include "NiBinaryVoxelExtraData.h"
 #include "NiBinaryVoxelData.h"
 #include "NiStream.h"
@@ -19,69 +21,66 @@
 #include "NiVertexColorProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004abeb0 _$E68
-// FUNCTION: STBC 0x004abec0 _$E67
-// FUNCTION: STBC 0x004ac1e0 _$E72
-// FUNCTION: STBC 0x004ac1f0 _$E71
-// FUNCTION: STBC 0x004ac530 _$E81
-// FUNCTION: STBC 0x004ac540 _$E80
-// FUNCTION: STBC 0x004ac580 _$E85
-// FUNCTION: STBC 0x004ac590 _$E84
-// FUNCTION: STBC 0x004ac5a0 _$E89
-// FUNCTION: STBC 0x004ac5b0 _$E88
-// FUNCTION: STBC 0x004ac5c0 _$E93
-// FUNCTION: STBC 0x004ac5d0 _$E92
-// FUNCTION: STBC 0x004ac5e0 _$E97
-// FUNCTION: STBC 0x004ac5f0 _$E96
-// FUNCTION: STBC 0x004ac600 _$E114
-// FUNCTION: STBC 0x004ac610 _$E113
-// FUNCTION: STBC 0x004ac620 _$E127
-// FUNCTION: STBC 0x004ac630 _$E126
-// FUNCTION: STBC 0x004ac640 _$E131
-// FUNCTION: STBC 0x004ac650 _$E130
-// FUNCTION: STBC 0x004ac750 _$E135
-// FUNCTION: STBC 0x004ac760 _$E134
-// FUNCTION: STBC 0x004ac770 _$E139
-// FUNCTION: STBC 0x004ac780 _$E138
-// FUNCTION: STBC 0x004ac790 _$E144
-// FUNCTION: STBC 0x004ac7a0 _$E143
-// FUNCTION: STBC 0x004ac7b0 _$E148
-// FUNCTION: STBC 0x004ac7c0 _$E147
-// FUNCTION: STBC 0x004ac7d0 _$E153
-// FUNCTION: STBC 0x004ac7e0 _$E152
-// FUNCTION: STBC 0x004ac7f0 _$E159
-// FUNCTION: STBC 0x004ac800 _$E158
-// FUNCTION: STBC 0x004ac810 _$E164
-// FUNCTION: STBC 0x004ac820 _$E163
+// FUNCTION: STBC 0x004abeb0 _$E80
+// FUNCTION: STBC 0x004abec0 _$E79
+// FUNCTION: STBC 0x004ac1e0 _$E84
+// FUNCTION: STBC 0x004ac1f0 _$E83
+// FUNCTION: STBC 0x004ac530 _$E88
+// FUNCTION: STBC 0x004ac540 _$E87
+// FUNCTION: STBC 0x004ac580 _$E92
+// FUNCTION: STBC 0x004ac590 _$E91
+// FUNCTION: STBC 0x004ac5a0 _$E107
+// FUNCTION: STBC 0x004ac5b0 _$E106
+// FUNCTION: STBC 0x004ac5c0 _$E111
+// FUNCTION: STBC 0x004ac5d0 _$E110
+// FUNCTION: STBC 0x004ac5e0 _$E115
+// FUNCTION: STBC 0x004ac5f0 _$E114
+// FUNCTION: STBC 0x004ac600 _$E121
+// FUNCTION: STBC 0x004ac610 _$E120
+// FUNCTION: STBC 0x004ac620 _$E135
+// FUNCTION: STBC 0x004ac630 _$E134
+// FUNCTION: STBC 0x004ac640 _$E145
+// FUNCTION: STBC 0x004ac650 _$E144
+// FUNCTION: STBC 0x004ac750 _$E149
+// FUNCTION: STBC 0x004ac760 _$E148
+// FUNCTION: STBC 0x004ac770 _$E153
+// FUNCTION: STBC 0x004ac780 _$E152
+// FUNCTION: STBC 0x004ac790 _$E158
+// FUNCTION: STBC 0x004ac7a0 _$E157
+// FUNCTION: STBC 0x004ac7b0 _$E162
+// FUNCTION: STBC 0x004ac7c0 _$E161
+// FUNCTION: STBC 0x004ac7d0 _$E167
+// FUNCTION: STBC 0x004ac7e0 _$E166
+// FUNCTION: STBC 0x004ac7f0 _$E173
+// FUNCTION: STBC 0x004ac800 _$E172
+// FUNCTION: STBC 0x004ac810 _$E178
+// FUNCTION: STBC 0x004ac820 _$E177
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x004aa770 _$E32
-// FUNCTION: STBC 0x004aa780 _$E29
-// FUNCTION: STBC 0x004aa790 _$E31
-// FUNCTION: STBC 0x004aa7a0 _$E30
-// FUNCTION: STBC 0x004aa7b0 _$E38
-// FUNCTION: STBC 0x004aa7c0 _$E35
-// FUNCTION: STBC 0x004aa7d0 _$E37
-// FUNCTION: STBC 0x004aa7e0 _$E36
+// FUNCTION: STBC 0x004aa770 _$E36
+// FUNCTION: STBC 0x004aa780 _$E33
+// FUNCTION: STBC 0x004aa790 _$E35
+// FUNCTION: STBC 0x004aa7a0 _$E34
+// FUNCTION: STBC 0x004aa7b0 _$E42
+// FUNCTION: STBC 0x004aa7c0 _$E39
+// FUNCTION: STBC 0x004aa7d0 _$E41
+// FUNCTION: STBC 0x004aa7e0 _$E40
 // and the locale facet id's pair that <iostream> brings
-// FUNCTION: STBC 0x004ac720 _$E190
-// FUNCTION: STBC 0x004ac740 _$E189
+// FUNCTION: STBC 0x004ac720 _$E205
+// FUNCTION: STBC 0x004ac740 _$E204
 
 // The initialisers and exit-time destructors of the two classes' NiRTTI.
-// FUNCTION: STBC 0x004a7a80 _$E170
-// FUNCTION: STBC 0x004a7a90 _$E166
-// FUNCTION: STBC 0x004a7ab0 _$E169
-// FUNCTION: STBC 0x004a7ac0 _$E167
-// FUNCTION: STBC 0x004abed0 _$E182
-// FUNCTION: STBC 0x004abee0 _$E178
-// FUNCTION: STBC 0x004abf00 _$E181
-// FUNCTION: STBC 0x004abf10 _$E179
+// FUNCTION: STBC 0x004a7a80 _$E185
+// FUNCTION: STBC 0x004a7a90 _$E181
+// FUNCTION: STBC 0x004a7ab0 _$E184
+// FUNCTION: STBC 0x004a7ac0 _$E182
+// FUNCTION: STBC 0x004abed0 _$E196
+// FUNCTION: STBC 0x004abee0 _$E192
+// FUNCTION: STBC 0x004abf00 _$E195
+// FUNCTION: STBC 0x004abf10 _$E193
 
-// How far from a tree's plane a point still counts as on it.
-static const float EPSILON = 0.0001f;
-
-// DATA: STBC 0x983930 ?rtti@NiBinaryVoxelData@@2VNiRTTI@@B
-const NiRTTI NiBinaryVoxelData::rtti( "NiBinaryVoxelData", &NiObject::rtti );
+// How far from a tree's plane a point still counts as on it (DamageTool.exe's s_fEsp).
+static const float ESP = 0.0001f;
 
 /*
 ================
@@ -299,19 +298,19 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside( VoxelPackedBsp *nodes, 
 	NiPlane &splitter = planes[plane];
 	float startDistance = splitter.Distance( *start );
 	float endDistance = splitter.Distance( *end );
-	if ( startDistance >= -EPSILON && endDistance >= -EPSILON ) {
+	if ( startDistance >= -ESP && endDistance >= -ESP ) {
 		if ( front != 0 && nodes[front].IsSegmentInside( nodes, planes, start, end ) ) {
 			return true;
 		}
 		return false;
 	}
-	if ( startDistance <= EPSILON && endDistance <= EPSILON ) {
+	if ( startDistance <= ESP && endDistance <= ESP ) {
 		if ( back == 0 ) {
 			return true;
 		}
 		return nodes[back].IsSegmentInside( nodes, planes, start, end );
 	}
-	if ( ( startDistance <= EPSILON || endDistance <= EPSILON ) && back == 0 ) {
+	if ( ( startDistance <= ESP || endDistance <= ESP ) && back == 0 ) {
 		return true;
 	}
 
@@ -320,7 +319,7 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside( VoxelPackedBsp *nodes, 
 	NiPoint3 direction = *end - *start;
 	NiPoint3 crossing = direction * ( ( *start - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) ) ) + *start;
 
-	if ( front != 0 && ( startDistance >= -EPSILON || endDistance >= -EPSILON ) ) {
+	if ( front != 0 && ( startDistance >= -ESP || endDistance >= -ESP ) ) {
 		if ( startDistance >= 0.0f ) {
 			if ( nodes[front].IsSegmentInside( nodes, planes, start, &crossing ) ) {
 				return true;
@@ -331,7 +330,7 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside( VoxelPackedBsp *nodes, 
 			}
 		}
 	}
-	if ( back != 0 && ( startDistance <= EPSILON || endDistance <= EPSILON ) ) {
+	if ( back != 0 && ( startDistance <= ESP || endDistance <= ESP ) ) {
 		if ( startDistance <= 0.0f ) {
 			if ( nodes[back].IsSegmentInside( nodes, planes, start, &crossing ) ) {
 				return true;
@@ -363,20 +362,20 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	float distance1 = splitter.Distance( *point1 );
 	float distance2 = splitter.Distance( *point2 );
 	// BUG: the two tests for a triangle on one side leave out the third corner
-	if ( distance0 >= -EPSILON && distance1 >= -EPSILON ) {
+	if ( distance0 >= -ESP && distance1 >= -ESP ) {
 		if ( front != 0 ) {
 			return nodes[front].IsTriangleInside( nodes, planes, point0, point1, point2 );
 		}
 		return false;
 	}
-	if ( distance0 <= EPSILON && distance1 <= EPSILON ) {
+	if ( distance0 <= ESP && distance1 <= ESP ) {
 		if ( back != 0 ) {
 			return nodes[back].IsTriangleInside( nodes, planes, point0, point1, point2 );
 		}
 		return true;
 	}
 	// BUG: redundant: the test above has returned for these distances
-	if ( back == 0 && distance0 <= EPSILON && distance1 <= EPSILON ) {
+	if ( back == 0 && distance0 <= ESP && distance1 <= ESP ) {
 		return true;
 	}
 
@@ -386,9 +385,9 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	NiPoint3 onPlane = normal * splitter.GetConstant();
 	NiPoint3 frontPoints[4];
 	NiPoint3 backPoints[4];
-	bool isOnPlane0 = (float)fabs( distance0 ) <= EPSILON;
-	bool isOnPlane1 = (float)fabs( distance1 ) <= EPSILON;
-	bool isOnPlane2 = (float)fabs( distance2 ) <= EPSILON;
+	bool isOnPlane0 = (float)fabs( distance0 ) <= ESP;
+	bool isOnPlane1 = (float)fabs( distance1 ) <= ESP;
+	bool isOnPlane2 = (float)fabs( distance2 ) <= ESP;
 
 	float side;
 	// the edge from point0 to point1
@@ -542,8 +541,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipNeg( VoxelPackedBsp *nodes, NiPlane 
 		float lastDistance = splitter.Distance( vertices[previous] );
 		NiPoint3 &vertex = vertices[i];
 		NiPoint3 &last = vertices[previous];
-		bool isOnPlane = NiAbs( distance ) <= EPSILON;
-		bool lastIsOnPlane = NiAbs( lastDistance ) <= EPSILON;
+		bool isOnPlane = NiAbs( distance ) <= ESP;
+		bool lastIsOnPlane = NiAbs( lastDistance ) <= ESP;
 		if ( isOnPlane || lastIsOnPlane ) {
 			if ( ( isOnPlane ? lastDistance : distance ) < 0.0f || ( isOnPlane && lastIsOnPlane ) ) {
 				if ( *back == NULL ) {
@@ -606,8 +605,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg( VoxelPackedBsp *nodes, NiPla
 		float lastDistance = splitter.Distance( vertices[previous] );
 		NiPoint3 &vertex = vertices[i];
 		NiPoint3 &last = vertices[previous];
-		bool isOnPlane = (float)fabs( distance ) <= EPSILON;
-		bool lastIsOnPlane = (float)fabs( lastDistance ) <= EPSILON;
+		bool isOnPlane = (float)fabs( distance ) <= ESP;
+		bool lastIsOnPlane = (float)fabs( lastDistance ) <= ESP;
 		if ( isOnPlane || lastIsOnPlane ) {
 			if ( isOnPlane && lastIsOnPlane ) {
 				if ( *front == NULL ) {
@@ -686,7 +685,7 @@ with no node on its negative side is inside the model.
 ================
 */
 // FUNCTION: STBC 0x004a7730
-void NiBinaryVoxelData::VoxelPackedBsp::Clip( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, NiTList<VoxelBsp::ClipedPoly *> *inside ) {
+void NiBinaryVoxelData::VoxelPackedBsp::Clip( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, NiTList<VoxelBsp::ClipedPoly *> &inside ) {
 	if ( back != 0 && front != 0 ) {
 		VoxelBsp::ClipedPoly *frontPart = NULL;
 		VoxelBsp::ClipedPoly *backPart = NULL;
@@ -707,7 +706,7 @@ void NiBinaryVoxelData::VoxelPackedBsp::Clip( VoxelPackedBsp *nodes, NiPlane *pl
 			nodes[front].Clip( nodes, planes, frontPart, inside );
 		}
 		if ( backPart != NULL ) {
-			inside->AddTail( backPart );
+			inside.AddTail( backPart );
 		}
 	} else {
 		VoxelBsp::ClipedPoly *backPart = NULL;
@@ -717,7 +716,7 @@ void NiBinaryVoxelData::VoxelPackedBsp::Clip( VoxelPackedBsp *nodes, NiPlane *pl
 			if ( back != 0 ) {
 				nodes[back].Clip( nodes, planes, backPart, inside );
 			} else {
-				inside->AddTail( backPart );
+				inside.AddTail( backPart );
 			}
 		}
 	}
@@ -729,7 +728,7 @@ VoxelBsp::Clip
 ================
 */
 // FUNCTION: STBC 0x004a7980
-void VoxelBsp::Clip( ClipedPoly *polygon, NiTList<ClipedPoly *> *inside ) {
+void VoxelBsp::Clip( ClipedPoly *polygon, NiTList<ClipedPoly *> &inside ) const {
 	nodes[root].Clip( nodes, planes, polygon, inside );
 }
 
@@ -772,6 +771,9 @@ VoxelBsp::IsQuadInside
 bool VoxelBsp::IsQuadInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2, const NiPoint3 *point3 ) {
 	return IsTriangleInside( point0, point1, point2 ) || IsTriangleInside( point0, point2, point3 );
 }
+
+// DATA: STBC 0x983930 ?rtti@NiBinaryVoxelData@@2VNiRTTI@@B
+const NiRTTI NiBinaryVoxelData::rtti( "NiBinaryVoxelData", &NiObject::rtti );
 
 /*
 ================

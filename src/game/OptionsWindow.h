@@ -16,7 +16,7 @@
 	0x50C810, GetObjType 0x50C730 (0x8114), IsTypeOf 0x50C740, the class
 	strings 0x50C7A0-0x50C7C0 ("OptionsWindow", "_p_OptionsWindow",
 	"OptionsWindowPtr") and GetClassHandlers 0x50C7D0 (0x9877A8). The
-	class's own unit (0x50EE30-0x50F5F0) overrides slots 26 (GotFocus),
+	class's own code (0x50EE30-0x50F5F0) overrides slots 26 (GotFocus),
 	29 (LostFocus), 44 (SetVisible), 45 (SetNotVisible) and 82
 	(Initialize); SetHasFocusObject keeps the object's ID at 0x68. The
 	SWIG wrappers OptionsWindow_* name the rest.
@@ -47,8 +47,8 @@ class TGUIObject;
 #define CT_OPTIONS_WINDOW		0x8114
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0050c7e0 ??_GOptionsWindow@@UAEPAXI@Z
-// FUNCTION: STBC 0x0050c810 ??1OptionsWindow@@UAE@XZ
+// FUNCTION: STBC 0x0050c7e0 ??_GOptionsWindow@@UAEPAXI@Z @game/TopWindow
+// FUNCTION: STBC 0x0050c810 ??1OptionsWindow@@UAE@XZ @game/TopWindow
 class OptionsWindow : public MainWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -61,18 +61,24 @@ public:
 					OptionsWindow( void ) : MainWindow( MWT_OPTIONS, 0.55f, 0.65f ) { hasFocusObjectID = 0; }
 
 	// TGObject
-	// FUNCTION: STBC 0x0050c730 ?GetObjType@OptionsWindow@@UAEHXZ
+	// FUNCTION: STBC 0x0050c730 ?GetObjType@OptionsWindow@@UAEHXZ @game/TopWindow
 	virtual int		GetObjType( void ) { return CT_OPTIONS_WINDOW; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x0050c7a0 ?GetClassName@OptionsWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x0050c740 ?IsTypeOf@OptionsWindow@@UAE_NH@Z @game/TopWindow
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OPTIONS_WINDOW ) {
+			return true;
+		}
+		return MainWindow::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x0050c7a0 ?GetClassNameA@OptionsWindow@@UAEPADXZ @game/TopWindow
 	virtual char *	GetClassName( void ) { return "OptionsWindow"; }
-	// FUNCTION: STBC 0x0050c7b0 ?GetSwigTypeName@OptionsWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x0050c7b0 ?GetSwigTypeName@OptionsWindow@@UAEPADXZ @game/TopWindow
 	virtual char *	GetSwigTypeName( void ) { return "_p_OptionsWindow"; }
-	// FUNCTION: STBC 0x0050c7c0 ?GetPythonClassName@OptionsWindow@@UAEPADXZ
+	// FUNCTION: STBC 0x0050c7c0 ?GetPythonClassName@OptionsWindow@@UAEPADXZ @game/TopWindow
 	virtual char *	GetPythonClassName( void ) { return "OptionsWindowPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0050c7d0 ?GetClassHandlers@OptionsWindow@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0050c7d0 ?GetClassHandlers@OptionsWindow@@UAEPAVTGEventHandlerTable@@XZ @game/TopWindow
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -112,18 +118,5 @@ protected:
 	NiTArray<TGUIObject *>	previouslyVisible;	// 0x50 the IDs of the panes to show again (invented name)
 	long			hasFocusObjectID;		// 0x68 SetHasFocusObject's object (invented name)
 };
-
-/*
-================
-OptionsWindow::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0050c740 @game/TopWindow
-inline bool OptionsWindow::IsTypeOf( int type ) {
-	if ( type == CT_OPTIONS_WINDOW ) {
-		return true;
-	}
-	return MainWindow::IsTypeOf( type );
-}
 
 #endif /* !__OPTIONSWINDOW_H__ */

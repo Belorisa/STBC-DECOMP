@@ -11,26 +11,23 @@
 #include <stdio.h>
 #include <string.h>
 
-// <windows.h>'s ANSI/wide macro would rename TGObject's method.
-#undef GetClassName
-
 #include "TGScriptAction.h"
 #include "PyEmbed.h"
 #include "TGStream.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006ff660 _$E32
-// FUNCTION: STBC 0x006ff670 _$E29
-// FUNCTION: STBC 0x006ff680 _$E31
-// FUNCTION: STBC 0x006ff690 _$E30
-// FUNCTION: STBC 0x006ff6a0 _$E38
-// FUNCTION: STBC 0x006ff6b0 _$E35
-// FUNCTION: STBC 0x006ff6c0 _$E37
-// FUNCTION: STBC 0x006ff6d0 _$E36
+// FUNCTION: STBC 0x006ff660 _$E36
+// FUNCTION: STBC 0x006ff670 _$E33
+// FUNCTION: STBC 0x006ff680 _$E35
+// FUNCTION: STBC 0x006ff690 _$E34
+// FUNCTION: STBC 0x006ff6a0 _$E42
+// FUNCTION: STBC 0x006ff6b0 _$E39
+// FUNCTION: STBC 0x006ff6c0 _$E41
+// FUNCTION: STBC 0x006ff6d0 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006ffb50 _$E72
-// FUNCTION: STBC 0x006ffb70 _$E71
+// FUNCTION: STBC 0x006ffb50 _$E79
+// FUNCTION: STBC 0x006ffb70 _$E78
 
 /*
 ================

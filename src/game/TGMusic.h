@@ -83,17 +83,23 @@ struct TGMusicPeriod {
 class TGMusic : public TGEventHandlerObject {
 public:
 					TGMusic( void );
-	// FUNCTION: STBC 0x0070aa50 ??0TGMusic@@QAE@J@Z
+	// FUNCTION: STBC 0x0070aa50 ??0TGMusic@@QAE@J@Z @game/TGSoundModule
 					TGMusic( long id ) : TGEventHandlerObject( id ), fades( 2 ), fadeEvents( 2 ) {}
 	virtual			~TGMusic( void );
 
 	// TGObject
 	// FUNCTION: STBC 0x0070ade0 ?GetObjType@TGMusic@@UAEHXZ @game/TGSoundModule
 	virtual int		GetObjType( void ) { return CT_MUSIC; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0070adf0 ?IsTypeOf@TGMusic@@UAE_NH@Z @game/TGSoundModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MUSIC ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0070ae30 ?GetClassName@TGMusic@@UAEPADXZ @game/TGSoundModule
+	// FUNCTION: STBC 0x0070ae30 ?GetClassNameA@TGMusic@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetClassName( void ) { return "TGMusic"; }
 	// FUNCTION: STBC 0x0070ae40 ?GetSwigTypeName@TGMusic@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMusic"; }
@@ -155,19 +161,6 @@ public:
 	bool	LoadMusic( char *, char *, float );	// retail 0x713AD0: the SWIG wrapper TGMusic_LoadMusic calls it
 	bool	UnloadMusic( char * );	// retail 0x713C50: the SWIG wrapper TGMusic_UnloadMusic calls it
 };
-
-/*
-================
-TGMusic::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0070adf0 ?IsTypeOf@TGMusic@@UAE_NH@Z @game/TGSoundModule
-inline bool TGMusic::IsTypeOf( int type ) {
-	if ( type == CT_MUSIC ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
 
 // The music player (the SWIG variable g_kMusicManager).
 extern TGMusic	g_kMusicManager;

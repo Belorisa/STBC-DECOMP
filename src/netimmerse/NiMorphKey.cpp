@@ -1,44 +1,35 @@
-// NiMorphKey.cpp -- TCB keys with a value per morph target
+// NiMorphKey.cpp -- TCB-laid-out float keys that do not interpolate
 
 #include "NiMorphKey.h"
-// <new> declares operator delete throw(): the destructor below has no EH
-// frame for its base, which it would get with delete assumed to throw.
 #include "NiRTLib.h"
-#include <new>
-
-#include <string.h>
-
-#include "NiInterpolation.h"
-#include "NiStream.h"
+#include <assert.h>
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079c550 _$E71
-// FUNCTION: STBC 0x0079c570 _$E70
-// FUNCTION: STBC 0x0079c580 _$E26
-// FUNCTION: STBC 0x0079c590 _$E23
-// FUNCTION: STBC 0x0079c5a0 _$E25
-// FUNCTION: STBC 0x0079c5b0 _$E24
-// FUNCTION: STBC 0x0079c5c0 _$E32
-// FUNCTION: STBC 0x0079c5d0 _$E29
-// FUNCTION: STBC 0x0079c5e0 _$E31
-// FUNCTION: STBC 0x0079c5f0 _$E30
+// FUNCTION: STBC 0x0079bed0 _$E45
+// FUNCTION: STBC 0x0079bef0 _$E44
+// FUNCTION: STBC 0x0079bf00 _$E26
+// FUNCTION: STBC 0x0079bf10 _$E23
+// FUNCTION: STBC 0x0079bf20 _$E25
+// FUNCTION: STBC 0x0079bf30 _$E24
+// FUNCTION: STBC 0x0079bf40 _$E32
+// FUNCTION: STBC 0x0079bf50 _$E29
+// FUNCTION: STBC 0x0079bf60 _$E31
+// FUNCTION: STBC 0x0079bf70 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079c530 _$E8
-// FUNCTION: STBC 0x0079c540 _$E7
-// FUNCTION: STBC 0x0079c600 _$E35
-// FUNCTION: STBC 0x0079c610 _$E34
-// FUNCTION: STBC 0x0079c620 _$E38
-// FUNCTION: STBC 0x0079c630 _$E37
-// FUNCTION: STBC 0x0079c640 _$E41
-// FUNCTION: STBC 0x0079c650 _$E40
+// FUNCTION: STBC 0x0079beb0 _$E8
+// FUNCTION: STBC 0x0079bec0 _$E7
+// FUNCTION: STBC 0x0079bf80 _$E35
+// FUNCTION: STBC 0x0079bf90 _$E34
+// FUNCTION: STBC 0x0079bfa0 _$E38
+// FUNCTION: STBC 0x0079bfb0 _$E37
 
 /*
 ================
 NiMorphKey::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79BFC0
+// FUNCTION: STBC 0x79BDA0
 int NiMorphKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
@@ -56,66 +47,12 @@ int NiMorphKey::RegisterLoader() {
 
 /*
 ================
-NiMorphKey::NiMorphKey
-
-The key's own value is unused; the tangents are derived later.
+NiMorphKey::FillDerivedValues
 ================
 */
-// FUNCTION: STBC 0x79C020
-NiMorphKey::NiMorphKey( float time_, float tension_, float continuity_, float bias_, float *values_ )
-	: NiKeyType4FloatKey( time_, 0.0f, tension_, continuity_, bias_ ) {
-	values = values_;
-	dsValues = 0;
-	ddValues = 0;
-}
-
-/*
-================
-NiMorphKey::~NiMorphKey
-================
-*/
-// FUNCTION: STBC 0x79C060
-NiMorphKey::~NiMorphKey() {
-	delete [] values;
-	delete [] dsValues;
-	delete [] ddValues;
-}
-
-/*
-================
-NiMorphKey::Equal
-================
-*/
-// FUNCTION: STBC 0x79C090
-bool NiMorphKey::Equal( NiFloatKey *key0, NiFloatKey *key1, int numValues ) {
-	if ( !NiKeyType4FloatKey::Equal( key0, key1, numValues ) ) {
-		return false;
-	}
-
-	NiMorphKey *morphKey0 = (NiMorphKey *)key0;
-	NiMorphKey *morphKey1 = (NiMorphKey *)key1;
-	unsigned int size = numValues * sizeof( float );
-	if ( memcmp( morphKey0->values, morphKey1->values, size ) != 0 ) {
-		return false;
-	}
-	if ( memcmp( morphKey0->dsValues, morphKey1->dsValues, size ) != 0 ) {
-		return false;
-	}
-	if ( memcmp( morphKey0->ddValues, morphKey1->ddValues, size ) != 0 ) {
-		return false;
-	}
-	return true;
-}
-
-/*
-================
-NiMorphKey::SetValues
-================
-*/
-// FUNCTION: STBC 0x79C100
-void NiMorphKey::SetValues( float *values_ ) {
-	delete [] values;
-	values = values_;
+// FUNCTION: STBC 0x79BE00
+void NiMorphKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int unknown ) {
+	assert( false );
 }
 
 /*
@@ -123,100 +60,29 @@ void NiMorphKey::SetValues( float *values_ ) {
 NiMorphKey::Copy
 ================
 */
-// FUNCTION: STBC 0x79C120
-NiFloatKey *NiMorphKey::Copy( NiFloatKey *key, int numValues ) {
-	NiMorphKey *morphKey = (NiMorphKey *)key;
-	float *values = 0;
-	unsigned int size = numValues * sizeof( float );
-	if ( morphKey->values ) {
-		values = new float[numValues];
-		assert( values );
-		memcpy( values, morphKey->values, size );
-	}
-
-	NiMorphKey *copy = new NiMorphKey( morphKey->time, morphKey->tension, morphKey->continuity, morphKey->bias, values );
-	// BUG: a failed allocation of the copy is written to
-	copy->value = morphKey->value;
-	copy->dd = morphKey->dd;
-	copy->ds = morphKey->ds;
-
-	if ( morphKey->dsValues ) {
-		copy->dsValues = new float[numValues];
-		memcpy( copy->dsValues, morphKey->dsValues, size );
-	} else {
-		copy->dsValues = 0;
-	}
-
-	if ( morphKey->ddValues ) {
-		copy->ddValues = new float[numValues];
-		memcpy( copy->ddValues, morphKey->ddValues, size );
-	} else {
-		copy->ddValues = 0;
-	}
-
-	return copy;
+// FUNCTION: STBC 0x79BE10
+NiFloatKey *NiMorphKey::Copy( NiFloatKey *key, int unknown ) {
+	return NiTCBFloatKey::Copy( key, unknown );
 }
 
 /*
 ================
-NiMorphKey::FillDerivedValues
-
-Derives the tangents of every value in turn: the keys' own value takes each
-value of the keys around the one derived, and the TCB tangents are kept in
-the arrays.
+NiMorphKey::Equal
 ================
 */
-// FUNCTION: STBC 0x79C220
-void NiMorphKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int numValues ) {
-	NiMorphKey **morphKeys = (NiMorphKey **)keys;
-	if ( morphKeys && numKeys >= 2 ) {
-		unsigned int i;
-		for ( i = 0; i < numKeys; i++ ) {
-			delete [] morphKeys[i]->dsValues;
-			delete [] morphKeys[i]->ddValues;
-			morphKeys[i]->dsValues = new float[numValues];
-			assert( morphKeys[i]->dsValues );
-			morphKeys[i]->ddValues = new float[numValues];
-			assert( morphKeys[i]->ddValues );
-		}
-
-		for ( i = 0; i < (unsigned int)numValues; i++ ) {
-			morphKeys[0]->value = morphKeys[0]->values[i];
-			morphKeys[1]->value = morphKeys[1]->values[i];
-			CalculateDVals( morphKeys[0], 2.0f * morphKeys[0]->value - morphKeys[1]->value, morphKeys[1]->value, 1.0f, 1.0f );
-			morphKeys[0]->ddValues[i] = morphKeys[0]->dd;
-			morphKeys[0]->dsValues[i] = morphKeys[0]->ds;
-
-			unsigned int last = numKeys - 1;
-			for ( unsigned int j = 1; j < last; j++ ) {
-				morphKeys[j - 1]->value = morphKeys[j - 1]->values[i];
-				morphKeys[j]->value = morphKeys[j]->values[i];
-				morphKeys[j + 1]->value = morphKeys[j + 1]->values[i];
-				CalculateDVals( morphKeys[j], morphKeys[j - 1]->value, morphKeys[j + 1]->value,
-					morphKeys[j]->time - morphKeys[j - 1]->time, morphKeys[j + 1]->time - morphKeys[j]->time );
-				morphKeys[j]->ddValues[i] = morphKeys[j]->dd;
-				morphKeys[j]->dsValues[i] = morphKeys[j]->ds;
-			}
-
-			unsigned int previous = numKeys - 2;	// (name invented)
-			morphKeys[previous]->value = morphKeys[previous]->values[i];
-			morphKeys[last]->value = morphKeys[last]->values[i];
-			CalculateDVals( morphKeys[last], morphKeys[previous]->value, 2.0f * morphKeys[last]->value - morphKeys[previous]->value, 1.0f, 1.0f );
-			morphKeys[last]->ddValues[i] = morphKeys[last]->dd;
-			morphKeys[last]->dsValues[i] = morphKeys[last]->ds;
-		}
-	}
+// FUNCTION: STBC 0x79BE30
+bool NiMorphKey::Equal( NiFloatKey *key0, NiFloatKey *key1, int unknown ) {
+	return NiTCBFloatKey::Equal( key0, key1, unknown );
 }
 
 /*
 ================
 NiMorphKey::Interpolate
 
-A morph key's own value does not interpolate; its values do, through
-InterpolateValues.
+These keys stay at zero.
 ================
 */
-// FUNCTION: STBC 0x79C3F0
+// FUNCTION: STBC 0x79BE50
 float NiMorphKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
 	assert( false );
 	return 0.0f;
@@ -224,29 +90,15 @@ float NiMorphKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
 
 /*
 ================
-NiMorphKey::InterpolateValues
-================
-*/
-// FUNCTION: STBC 0x79C400
-float *NiMorphKey::InterpolateValues( float t, NiMorphKey *key0, NiMorphKey *key1, unsigned int numValues ) {
-	float *values = new float[numValues];
-	assert( values );
-	for ( unsigned int i = 0; i < numValues; i++ ) {
-		values[i] = NiHermiteInterp( t, key0->values[i], key0->ddValues[i], key1->values[i], key1->dsValues[i] );
-	}
-	return values;
-}
-
-/*
-================
 NiMorphKey::Create
+
+These keys are not read from a stream.
 ================
 */
-// FUNCTION: STBC 0x79C470
-NiFloatKey *NiMorphKey::Create( NiStream &stream, int numValues ) {
-	NiMorphKey *key = new NiMorphKey;
-	key->LoadBinary( stream, numValues );
-	return key;
+// FUNCTION: STBC 0x79BE60
+NiFloatKey *NiMorphKey::Create( NiStream &stream, int unknown ) {
+	assert( false );
+	return 0;
 }
 
 /*
@@ -254,12 +106,9 @@ NiFloatKey *NiMorphKey::Create( NiStream &stream, int numValues ) {
 NiMorphKey::LoadBinary
 ================
 */
-// FUNCTION: STBC 0x79C4B0
-void NiMorphKey::LoadBinary( NiStream &stream, int numValues ) {
-	NiKeyType4FloatKey::LoadBinary( stream, numValues );
-	values = new float[numValues];
-	assert( values );
-	NiStreamLoadBinary( stream, values, numValues );
+// FUNCTION: STBC 0x79BE70
+void NiMorphKey::LoadBinary( NiStream &stream, int unknown ) {
+	NiTCBFloatKey::LoadBinary( stream, unknown );
 }
 
 /*
@@ -267,10 +116,7 @@ void NiMorphKey::LoadBinary( NiStream &stream, int numValues ) {
 NiMorphKey::Save
 ================
 */
-// FUNCTION: STBC 0x79C4F0
-void NiMorphKey::Save( NiStream &stream, NiFloatKey *key, int numValues ) {
-	NiKeyType4FloatKey::Save( stream, key, numValues );
-
-	NiMorphKey *morphKey = (NiMorphKey *)key;
-	NiStreamSaveBinary( stream, morphKey->values, numValues );
+// FUNCTION: STBC 0x79BE90
+void NiMorphKey::Save( NiStream &stream, NiFloatKey *key, int unknown ) {
+	NiTCBFloatKey::Save( stream, key, unknown );
 }

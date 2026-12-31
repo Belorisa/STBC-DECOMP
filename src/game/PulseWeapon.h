@@ -35,6 +35,9 @@ enum {
 	CREATE_PULSE_HAS_TARGET	= 0x02
 };
 
+// GetObjType's value for a PulseWeapon.
+#define CT_PULSE_WEAPON		0x802D
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PulseWeapon : public EnergyWeapon {
 public:
@@ -42,16 +45,27 @@ public:
 	virtual			~PulseWeapon( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00575010 ?GetObjType@PulseWeapon@@UAEHXZ @game/PulseWeapon
+	virtual int		GetObjType( void ) { return CT_PULSE_WEAPON; }
+	// FUNCTION: STBC 0x00575020 ?IsTypeOf@PulseWeapon@@UAE_NH@Z @game/PulseWeapon
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PULSE_WEAPON ) {
+			return true;
+		}
+		return EnergyWeapon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00575080 ?GetClassNameA@PulseWeapon@@UAEPADXZ @game/PulseWeapon
+	virtual char *	GetClassName( void ) { return "PulseWeapon"; }
+	// FUNCTION: STBC 0x00575090 ?GetSwigTypeName@PulseWeapon@@UAEPADXZ @game/PulseWeapon
+	virtual char *	GetSwigTypeName( void ) { return "_p_PulseWeapon"; }
+	// FUNCTION: STBC 0x005750a0 ?GetPythonClassName@PulseWeapon@@UAEPADXZ @game/PulseWeapon
+	virtual char *	GetPythonClassName( void ) { return "PulseWeaponPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x005750b0 ?GetClassHandlers@PulseWeapon@@UAEPAVTGEventHandlerTable@@XZ @game/PulseWeapon
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
 	virtual void	SetProperty( SubsystemProperty *property_ );
@@ -62,7 +76,9 @@ public:
 	virtual bool	FireDumb( float, bool );
 	virtual bool	CanFire( void );
 	virtual TGPoint3	CalculateRoughDirection( void );
-	virtual float	CalculateWeaponAppeal( void );
+	// Full appeal while the weapon can fire, none otherwise.
+	// FUNCTION: STBC 0x005750c0 ?CalculateWeaponAppeal@PulseWeapon@@UAEMXZ @game/PulseWeapon
+	virtual float	CalculateWeaponAppeal( void ) { return CanFire(); }
 
 	virtual float	VirtualSlot37( void );	// 1.0; which code asks for it is not known
 
@@ -98,21 +114,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-// GetObjType's value for a PulseWeapon.
-#define CT_PULSE_WEAPON		0x802D
-
-/*
-================
-PulseWeapon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00575020
-inline bool PulseWeapon::IsTypeOf( int type ) {
-	if ( type == CT_PULSE_WEAPON ) {
-		return true;
-	}
-	return EnergyWeapon::IsTypeOf( type );
-}
 
 #endif /* !__PULSEWEAPON_H__ */

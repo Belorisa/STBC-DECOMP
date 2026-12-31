@@ -39,12 +39,20 @@ public:
 	virtual			~NetworkAI( void );
 
 	// ArtificialIntelligence
-	virtual void	GetAllAIsInTree( NiTList<ArtificialIntelligence *> &ais );
-	virtual void	GetFocusAIs( NiTList<ArtificialIntelligence *> &ais );
+	// FUNCTION: STBC 0x0047dd20 ?GetAllAIsInTree@NetworkAI@@UAEXAAV?$NiTList@PAVArtificialIntelligence@@@@@Z @game/NetworkAI
+	virtual void	GetAllAIsInTree( NiTList<ArtificialIntelligence *> &ais ) { ais.AddTail( this ); }
+	// FUNCTION: STBC 0x0047dd90 ?GetFocusAIs@NetworkAI@@UAEXAAV?$NiTList@PAVArtificialIntelligence@@@@@Z @game/NetworkAI
+	virtual void	GetFocusAIs( NiTList<ArtificialIntelligence *> &ais ) {
+		if ( HasFocus() ) {
+			ais.AddTail( this );
+		}
+	}
 	virtual int		Update( double time );
 	virtual bool	Serialize( TGStream *stream );
-	virtual int		GetAIType( void );
-	virtual bool	IsAIType( int type );
+	// FUNCTION: STBC 0x0047de00 ?GetAIType@NetworkAI@@UAEHXZ @game/NetworkAI
+	virtual int		GetAIType( void ) { return AI_TYPE_NETWORK; }
+	// FUNCTION: STBC 0x0047de10 ?IsAIType@NetworkAI@@UAE_NH@Z @game/NetworkAI
+	virtual bool	IsAIType( int type ) { return type == AI_TYPE_NETWORK ? true : false; }
 
 	// The AI as a NetworkAI; NULL when it is another kind or NULL.
 	static NetworkAI *	Cast( ArtificialIntelligence *ai );

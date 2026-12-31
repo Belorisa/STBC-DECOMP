@@ -5,37 +5,41 @@
 // functions, the locale pair, the <iostream> quads and the registrations.
 
 #include "NiRTLib.h"
-#include "NiDynamicEffectState.h"
 #include "NiDynamicEffect.h"
+#include "NiDynamicEffectState.h"
 #include "NiTextureEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00821390 _$E54
-// FUNCTION: STBC 0x008213a0 _$E58
-// FUNCTION: STBC 0x008213b0 _$E62
-// FUNCTION: STBC 0x008213c0 _$E66
-// FUNCTION: STBC 0x008213d0 _$E70
-// FUNCTION: STBC 0x008213e0 _$E92
-// FUNCTION: STBC 0x008213f0 _$E97
-// FUNCTION: STBC 0x00821400 _$E104
-// FUNCTION: STBC 0x00821410 _$E117
-// FUNCTION: STBC 0x00821420 _$E122
-// FUNCTION: STBC 0x00821430 _$E126
+// FUNCTION: STBC 0x00821390 _$E72
+// FUNCTION: STBC 0x008213a0 _$E76
+// FUNCTION: STBC 0x008213b0 _$E80
+// FUNCTION: STBC 0x008213c0 _$E84
+// FUNCTION: STBC 0x008213d0 _$E88
+// FUNCTION: STBC 0x008213e0 _$E94
+// FUNCTION: STBC 0x008213f0 _$E99
+// FUNCTION: STBC 0x00821400 _$E108
+// FUNCTION: STBC 0x00821410 _$E122
+// FUNCTION: STBC 0x00821420 _$E127
+// FUNCTION: STBC 0x00821430 _$E131
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00821310 _$E144
+// FUNCTION: STBC 0x00821310 _$E149
 // FUNCTION: STBC 0x00821330 _$E17
 // FUNCTION: STBC 0x00821350 _$E15
 // FUNCTION: STBC 0x00821360 _$E23
 // FUNCTION: STBC 0x00821380 _$E21
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x00820e00 _$E132
+// FUNCTION: STBC 0x00820e00 _$E137
 
 // cachedState's exit-time release
-// FUNCTION: STBC 0x00820e20 _$E129
+// FUNCTION: STBC 0x00820e20 _$E134
 // DATA: STBC 0x9A2C98
 NiPointer<NiDynamicEffectState> NiDynamicEffectState::cachedState;
+
+// the only dword among the unit's statics that no code of retail's names
+// DATA: STBC 0x9A2CA8 ?objects@NiDynamicEffectState@@2IA
+unsigned int NiDynamicEffectState::objects;
 
 // A second exit-time release of the cached state: a file-scope object with
 // only a destructor (retail registers it at 0x820E60, unguarded, and its exit
@@ -46,8 +50,8 @@ public:
 	~NiDynamicEffectStateShutdown() { NiDynamicEffectState::cachedState = 0; }
 };
 
-// FUNCTION: STBC 0x00820e60 _$E137
-// FUNCTION: STBC 0x00820e70 _$E135
+// FUNCTION: STBC 0x00820e60 _$E142
+// FUNCTION: STBC 0x00820e70 _$E140
 static NiDynamicEffectStateShutdown effectStateShutdown;
 
 /*

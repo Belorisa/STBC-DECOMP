@@ -44,29 +44,35 @@ class TGUIObject;
 #define ET_COMPONENT_LIST_CLICKED	0x8000A6
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x005353f0 ??_GSTSubsystemMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x005353f0 ??_GSTSubsystemMenu@@UAEPAXI@Z @game/STSubsystemMenu
+// FUNCTION: STBC 0x00537860 ??_9@$BBNA@AE @game/STSubsystemMenu
 class STSubsystemMenu : public STMenu {
 public:
 					STSubsystemMenu( long id );
 					STSubsystemMenu( ShipClass *ship, TGEvent *event );
-	// FUNCTION: STBC 0x00535480 ??1STSubsystemMenu@@UAE@XZ
-	virtual			~STSubsystemMenu( void ) {}
+	virtual			~STSubsystemMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00535330 ?GetObjType@STSubsystemMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00535330 ?GetObjType@STSubsystemMenu@@UAEHXZ @game/STSubsystemMenu
 	virtual int		GetObjType( void ) { return CT_ST_SUBSYSTEM_MENU; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00535340 ?IsTypeOf@STSubsystemMenu@@UAE_NH@Z @game/STSubsystemMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_SUBSYSTEM_MENU ) {
+			return true;
+		}
+		return STMenu::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005353b0 ?GetClassName@STSubsystemMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005353b0 ?GetClassNameA@STSubsystemMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetClassName( void ) { return "STSubsystemMenu"; }
-	// FUNCTION: STBC 0x005353c0 ?GetSwigTypeName@STSubsystemMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005353c0 ?GetSwigTypeName@STSubsystemMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_STSubsystemMenu"; }
-	// FUNCTION: STBC 0x005353d0 ?GetPythonClassName@STSubsystemMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x005353d0 ?GetPythonClassName@STSubsystemMenu@@UAEPADXZ @game/STSubsystemMenu
 	virtual char *	GetPythonClassName( void ) { return "STSubsystemMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x005353e0 ?GetClassHandlers@STSubsystemMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x005353e0 ?GetClassHandlers@STSubsystemMenu@@UAEPAVTGEventHandlerTable@@XZ @game/STSubsystemMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -114,18 +120,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-STSubsystemMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00535340
-inline bool STSubsystemMenu::IsTypeOf( int type ) {
-	if ( type == CT_ST_SUBSYSTEM_MENU ) {
-		return true;
-	}
-	return STMenu::IsTypeOf( type );
-}
 
 #endif /* !__STSUBSYSTEMMENU_H__ */

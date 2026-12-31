@@ -60,11 +60,60 @@ class Waypoint;
 #define CT_TORP_CAMERA_MODE					0x80CB
 #define CT_PLACE_BY_DIRECTION_MODE			0x80CC
 
-class CameraLagTracker;
 class TGStream;
 
+/*
+	A watched object's placement at one time (0x20 bytes; invented names).
+*/
+struct CameraLagSample {
+	float			time;				// 0x00 the game time of the sample
+	NiPoint3		position;			// 0x04 the world location
+	NiQuaternion	rotation;			// 0x10 the world rotation
+};
+
+/*
+	One watched object's recent placements, kept for the modes that follow
+	an object with a lag (the "LagPos" and "LagRot" attributes). 0x24 bytes:
+	the mode's list holds one per object, counted by the modes that watch it.
+	Invented names.
+*/
+class CameraLagTracker {
+public:
+					CameraLagTracker( void ) : samples( 2 ) {}
+					CameraLagTracker( ObjectClass *object, float lagTime_ );
+					~CameraLagTracker( void );
+
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
+
+	// Records where the object is now, and drops the placements older than
+	// the lag time.
+	void			AddSample( void );
+
+	// Where the object was, and how it was turned, lag seconds ago.
+	NiPoint3		GetLaggedPosition( float lag );
+	NiMatrix3		GetLaggedRotation( float lag );
+
+	// (invented)
+	long			GetObjectID( void ) { return objectID; }
+
+	static bool		IsRedundant( CameraLagSample *previous, CameraLagSample *sample, CameraLagSample *next );
+	static NiPoint3	InterpolatePosition( CameraLagSample *from, CameraLagSample *to, float time );
+	static NiQuaternion	InterpolateRotation( CameraLagSample *from, CameraLagSample *to, float time );
+
+	// IsRedundant's limits (0x888DCC-0x888DD4)
+	static const float	MAX_REDUNDANT_INTERVAL;
+	static const float	MAX_REDUNDANT_DISTANCE_SQUARED;
+	static const float	MIN_REDUNDANT_ROTATION_DOT;
+
+	int				referenceCount;		// 0x00 the watches of the object
+	long			objectID;			// 0x04 the object
+	float			lagTime;			// 0x08 how long a placement is kept
+	NiTList<CameraLagSample *>	samples;	// 0x0C oldest first
+};
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0041eb40 ??_GCameraMode@@UAEPAXI@Z
+// FUNCTION: STBC 0x0041eb40 ??_GCameraMode@@UAEPAXI@Z @game/CameraMode
 class CameraMode : public TGEventHandlerObject {
 public:
 	// The constructor (0x41E810) builds the list and the attribute maps,
@@ -76,18 +125,29 @@ public:
 	virtual			~CameraMode( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0041e960 ?GetObjType@CameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_CAMERA_MODE; }
+	// FUNCTION: STBC 0x0041e970 ?IsTypeOf@CameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CAMERA_MODE ) {
+			return true;
+		}
+		return TGEventHandlerObject::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x0041e9b0 ?GetClassNameA@CameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "CameraMode"; }
+	// FUNCTION: STBC 0x0041e9c0 ?GetSwigTypeName@CameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_CameraMode"; }
+	// FUNCTION: STBC 0x0041e9d0 ?GetPythonClassName@CameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "CameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x0041e9e0 ?GetClassHandlers@CameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -101,20 +161,30 @@ public:
 	// address of a TGPoint3 temporary, whose conversion they expand.
 	// FUNCTION: STBC 0x0041ea80 ?SetAttrPoint@CameraMode@@UAEXPADPAVTGPoint3@@@Z @game/CameraMode
 	virtual void	SetAttrPoint( char *attr, TGPoint3 *point ) { pointAttrs.SetAt( attr, *point ); }
-	virtual void	SnapToIdealPosition( void );
-	virtual void	Reset( void );
-	virtual bool	IsValid( void );
-	virtual void	Update( void );
+	// A plain mode has no ideal position.
+	// FUNCTION: STBC 0x0041eab0 ?SnapToIdealPosition@CameraMode@@UAEXXZ @game/CameraMode
+	virtual void	SnapToIdealPosition( void ) {}
+	// FUNCTION: STBC 0x0041eac0 ?Reset@CameraMode@@UAEXXZ @game/CameraMode
+	virtual void	Reset( void ) {}
+	// FUNCTION: STBC 0x0041ead0 ?IsValid@CameraMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return true; }
+	// FUNCTION: STBC 0x0041eae0 ?Update@CameraMode@@UAEXXZ @game/CameraMode
+	virtual void	Update( void ) {}
 	// The camera made the mode current, and left it; the sweep's control
 	// points and the direction a turn heads for, which the camera's Update
 	// asks of its current mode; CameraObjectClass::Rotate forwards to
 	// Rotate (names invented).
-	virtual void	Activate( void );		// sets active
-	virtual void	Deactivate( void );		// clears active
-	virtual void	UpdateSweepPoints( BezierCurve *sweep );			// fills the camera sweep's control points
-	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up );	// the direction the camera should face
+	// FUNCTION: STBC 0x0041eaf0 ?Activate@CameraMode@@UAEXXZ @game/CameraMode
+	virtual void	Activate( void ) { active = true; }		// sets active
+	// FUNCTION: STBC 0x0041eb00 ?Deactivate@CameraMode@@UAEXXZ @game/CameraMode
+	virtual void	Deactivate( void ) { active = false; }		// clears active
+	// FUNCTION: STBC 0x0041eb10 ?UpdateSweepPoints@CameraMode@@UAEXPAVBezierCurve@@@Z @game/CameraMode
+	virtual void	UpdateSweepPoints( BezierCurve *sweep ) {}			// fills the camera sweep's control points
+	// FUNCTION: STBC 0x0041eb20 ?GetTurnDirection@CameraMode@@UAEXPAVNiPoint3@@0@Z @game/CameraMode
+	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up ) {}	// the direction the camera should face
 	virtual void	Rotate( const NiMatrix3 &rotation );	// turns the camera by a world-space rotation
-	virtual void	Zoom( float zoom );			// invented name: CameraObjectClass::Zoom forwards to it
+	// FUNCTION: STBC 0x0041eb30 ?Zoom@CameraMode@@UAEXM@Z @game/CameraMode
+	virtual void	Zoom( float zoom ) {}			// invented name: CameraObjectClass::Zoom forwards to it
 
 	void			SetAttrIDObject( char *, ObjectClass * );
 	ObjectClass *	GetAttrIDObject( char * );
@@ -186,92 +256,17 @@ protected:
 
 /*
 ================
-CameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0041e970
-inline bool CameraMode::IsTypeOf( int type ) {
-	if ( type == CT_CAMERA_MODE ) {
-		return true;
-	}
-	return TGEventHandlerObject::IsTypeOf( type );
-}
-
-/*
-================
-CameraMode::Activate
-
-The camera made the mode current.
-================
-*/
-// FUNCTION: STBC 0x0041eaf0
-inline void CameraMode::Activate( void ) {
-	active = true;
-}
-
-/*
-================
 CameraMode::GetAttrPoint
 
 The point attribute; the origin when the mode has none.
 ================
 */
-// FUNCTION: STBC 0x00421290
+// FUNCTION: STBC 0x00421290 @game/CameraMode
 inline TGPoint3 CameraMode::GetAttrPoint( char *attr ) {
 	TGPoint3 point = TGPoint3::ZERO;
 	pointAttrs.GetAt( attr, point );
 	return point;
 }
-
-/*
-	A watched object's placement at one time (0x20 bytes; invented names).
-*/
-struct CameraLagSample {
-	float			time;				// 0x00 the game time of the sample
-	NiPoint3		position;			// 0x04 the world location
-	NiQuaternion	rotation;			// 0x10 the world rotation
-};
-
-/*
-	One watched object's recent placements, kept for the modes that follow
-	an object with a lag (the "LagPos" and "LagRot" attributes). 0x24 bytes:
-	the mode's list holds one per object, counted by the modes that watch it.
-	Invented names.
-*/
-class CameraLagTracker {
-public:
-					CameraLagTracker( void ) : samples( 2 ) {}
-					CameraLagTracker( ObjectClass *object, float lagTime_ );
-					~CameraLagTracker( void );
-
-	bool			Serialize( TGStream *stream );
-	bool			UnSerialize( TGStream *stream );
-
-	// Records where the object is now, and drops the placements older than
-	// the lag time.
-	void			AddSample( void );
-
-	// Where the object was, and how it was turned, lag seconds ago.
-	NiPoint3		GetLaggedPosition( float lag );
-	NiMatrix3		GetLaggedRotation( float lag );
-
-	// (invented)
-	long			GetObjectID( void ) { return objectID; }
-
-	static bool		IsRedundant( CameraLagSample *previous, CameraLagSample *sample, CameraLagSample *next );
-	static NiPoint3	InterpolatePosition( CameraLagSample *from, CameraLagSample *to, float time );
-	static NiQuaternion	InterpolateRotation( CameraLagSample *from, CameraLagSample *to, float time );
-
-	// IsRedundant's limits (0x888DCC-0x888DD4)
-	static const float	MAX_REDUNDANT_INTERVAL;
-	static const float	MAX_REDUNDANT_DISTANCE_SQUARED;
-	static const float	MIN_REDUNDANT_ROTATION_DOT;
-
-	int				referenceCount;		// 0x00 the watches of the object
-	long			objectID;			// 0x04 the object
-	float			lagTime;			// 0x08 how long a placement is kept
-	NiTList<CameraLagSample *>	samples;	// 0x0C oldest first
-};
 
 /*
 	The modes the camera moves toward an ideal position: 0x70 bytes, vtable
@@ -282,8 +277,8 @@ public:
 	camera sweep's control points from the mode swept from and this one;
 	slot 31 gives the direction the camera should face.
 */
-// FUNCTION: STBC 0x00421070 ??_GIdealControlledCameraMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x004210a0 ??1IdealControlledCameraMode@@UAE@XZ
+// FUNCTION: STBC 0x00421070 ??_GIdealControlledCameraMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x004210a0 ??1IdealControlledCameraMode@@UAE@XZ @game/CameraMode
 class IdealControlledCameraMode : public CameraMode {
 public:
 					IdealControlledCameraMode( CameraObjectClass *camera_ );
@@ -292,16 +287,27 @@ public:
 					IdealControlledCameraMode( long id ) : CameraMode( id ) {}
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00420f90 ?GetObjType@IdealControlledCameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_IDEAL_CONTROLLED_CAMERA_MODE; }
+	// FUNCTION: STBC 0x00420fa0 ?IsTypeOf@IdealControlledCameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_IDEAL_CONTROLLED_CAMERA_MODE ) {
+			return true;
+		}
+		return CameraMode::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00420ff0 ?GetClassNameA@IdealControlledCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "IdealControlledCameraMode"; }
+	// FUNCTION: STBC 0x00421000 ?GetSwigTypeName@IdealControlledCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_IdealControlledCameraMode"; }
+	// FUNCTION: STBC 0x00421010 ?GetPythonClassName@IdealControlledCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "IdealControlledCameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00421020 ?GetClassHandlers@IdealControlledCameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -313,8 +319,10 @@ public:
 	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up );
 
 	// Where the camera should be, and how it should face (invented names).
-	virtual NiPoint3	GetIdealPosition( void );
-	virtual void	GetIdealDirection( NiPoint3 *forward, NiPoint3 *up );
+	// FUNCTION: STBC 0x00421030 ?GetIdealPosition@IdealControlledCameraMode@@UAE?AVNiPoint3@@XZ @game/CameraMode
+	virtual NiPoint3	GetIdealPosition( void ) { return NiPoint3::ZERO; }
+	// FUNCTION: STBC 0x00421060 ?GetIdealDirection@IdealControlledCameraMode@@UAEXPAVNiPoint3@@0@Z @game/CameraMode
+	virtual void	GetIdealDirection( NiPoint3 *forward, NiPoint3 *up ) {}
 
 	// Moves the camera toward the ideal position when it is too far from
 	// it: at once with no "SweepTime", else over that time. Activate calls
@@ -332,27 +340,14 @@ protected:
 };
 
 /*
-================
-IdealControlledCameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00420fa0
-inline bool IdealControlledCameraMode::IsTypeOf( int type ) {
-	if ( type == CT_IDEAL_CONTROLLED_CAMERA_MODE ) {
-		return true;
-	}
-	return CameraMode::IsTypeOf( type );
-}
-
-/*
 	The chase mode (0x7C bytes, vtable 0x888F48, GetObjType 0x80C4): the
 	camera follows the "Target" object from behind ("Distance" between
 	"MinimumDistance" and "MaximumDistance"). Each mode class has two Casts
 	in retail: the one the SWIG wrapper calls (0x41DA60) and one for a
 	CameraMode (0x41D8B0), which the editor calls with the camera's modes.
 */
-// FUNCTION: STBC 0x00421fb0 ??_GChaseCameraMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00421fe0 ??1ChaseCameraMode@@UAE@XZ
+// FUNCTION: STBC 0x00421fb0 ??_GChaseCameraMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00421fe0 ??1ChaseCameraMode@@UAE@XZ @game/CameraMode
 class ChaseCameraMode : public IdealControlledCameraMode {
 public:
 					ChaseCameraMode( CameraObjectClass *camera_ );
@@ -363,23 +358,36 @@ public:
 	static ChaseCameraMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00421ee0 ?GetObjType@ChaseCameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_CHASE_CAMERA_MODE; }
+	// FUNCTION: STBC 0x00421ef0 ?IsTypeOf@ChaseCameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_CHASE_CAMERA_MODE ) {
+			return true;
+		}
+		return IdealControlledCameraMode::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00421f50 ?GetClassNameA@ChaseCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "ChaseCameraMode"; }
+	// FUNCTION: STBC 0x00421f60 ?GetSwigTypeName@ChaseCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_ChaseCameraMode"; }
+	// FUNCTION: STBC 0x00421f70 ?GetPythonClassName@ChaseCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "ChaseCameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00421f80 ?GetClassHandlers@ChaseCameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
 	virtual void	SetAttrPoint( char *attr, TGPoint3 *point );
 	virtual void	Reset( void );
-	virtual bool	IsValid( void );
+	// The mode needs its "Target" object.
+	// FUNCTION: STBC 0x00421f90 ?IsValid@ChaseCameraMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Target" ) != NULL; }
 	virtual void	Rotate( const NiMatrix3 &rotation );
 	virtual void	Zoom( float zoom );
 
@@ -401,8 +409,8 @@ protected:
 	The target mode (0x70 bytes, vtable 0x888FE0, GetObjType 0x80C5): the
 	camera looks from the "Source" object at the "Target" object.
 */
-// FUNCTION: STBC 0x00422b90 ??_GTargetCameraMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00422bc0 ??1TargetCameraMode@@UAE@XZ
+// FUNCTION: STBC 0x00422b90 ??_GTargetCameraMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00422bc0 ??1TargetCameraMode@@UAE@XZ @game/CameraMode
 class TargetCameraMode : public IdealControlledCameraMode {
 public:
 					TargetCameraMode( CameraObjectClass *camera_ );
@@ -413,23 +421,38 @@ public:
 	static TargetCameraMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00422aa0 ?GetObjType@TargetCameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_TARGET_CAMERA_MODE; }
+	// FUNCTION: STBC 0x00422ab0 ?IsTypeOf@TargetCameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TARGET_CAMERA_MODE ) {
+			return true;
+		}
+		return IdealControlledCameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00422b10 ?GetClassNameA@TargetCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "TargetCameraMode"; }
+	// FUNCTION: STBC 0x00422b20 ?GetSwigTypeName@TargetCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_TargetCameraMode"; }
+	// FUNCTION: STBC 0x00422b30 ?GetPythonClassName@TargetCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "TargetCameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00422b40 ?GetClassHandlers@TargetCameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
 	virtual void	SetAttrID( char *attr, long id );
 	virtual void	Reset( void );
-	virtual bool	IsValid( void );
+	// The mode needs both objects.
+	// FUNCTION: STBC 0x00422b50 ?IsValid@TargetCameraMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Source" ) != NULL && GetAttrIDObject( "Target" ) != NULL; }
 	virtual void	Activate( void );
-	virtual void	Rotate( const NiMatrix3 &rotation );
+	// The camera does not turn in this mode.
+	// FUNCTION: STBC 0x00422b80 ?Rotate@TargetCameraMode@@UAEXABVNiMatrix3@@@Z @game/CameraMode
+	virtual void	Rotate( const NiMatrix3 &rotation ) {}
 	virtual void	Zoom( float zoom );
 
 	// IdealControlledCameraMode
@@ -450,8 +473,8 @@ protected:
 /*
 	The zoom target mode (0x70 bytes, vtable 0x889070, GetObjType 0x80C6).
 */
-// FUNCTION: STBC 0x00423c60 ??_GZoomTargetMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00423c90 ??1ZoomTargetMode@@UAE@XZ
+// FUNCTION: STBC 0x00423c60 ??_GZoomTargetMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00423c90 ??1ZoomTargetMode@@UAE@XZ @game/CameraMode
 class ZoomTargetMode : public IdealControlledCameraMode {
 public:
 					ZoomTargetMode( CameraObjectClass *camera_ );
@@ -463,14 +486,25 @@ public:
 	static ZoomTargetMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00423bb0 ?GetObjType@ZoomTargetMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_ZOOM_TARGET_MODE; }
+	// FUNCTION: STBC 0x00423bc0 ?IsTypeOf@ZoomTargetMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ZOOM_TARGET_MODE ) {
+			return true;
+		}
+		return IdealControlledCameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00423c20 ?GetClassNameA@ZoomTargetMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "ZoomTargetMode"; }
+	// FUNCTION: STBC 0x00423c30 ?GetSwigTypeName@ZoomTargetMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_ZoomTargetMode"; }
+	// FUNCTION: STBC 0x00423c40 ?GetPythonClassName@ZoomTargetMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "ZoomTargetModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00423c50 ?GetClassHandlers@ZoomTargetMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -492,8 +526,8 @@ protected:
 /*
 	The map mode (0x7C bytes, vtable 0x889100, GetObjType 0x80C7).
 */
-// FUNCTION: STBC 0x004246c0 ??_GMapCameraMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x004246f0 ??1MapCameraMode@@UAE@XZ
+// FUNCTION: STBC 0x004246c0 ??_GMapCameraMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x004246f0 ??1MapCameraMode@@UAE@XZ @game/CameraMode
 class MapCameraMode : public IdealControlledCameraMode {
 public:
 					MapCameraMode( CameraObjectClass *camera_ );
@@ -505,21 +539,34 @@ public:
 	static MapCameraMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004245f0 ?GetObjType@MapCameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_MAP_CAMERA_MODE; }
+	// FUNCTION: STBC 0x00424600 ?IsTypeOf@MapCameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_MAP_CAMERA_MODE ) {
+			return true;
+		}
+		return IdealControlledCameraMode::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00424660 ?GetClassNameA@MapCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "MapCameraMode"; }
+	// FUNCTION: STBC 0x00424670 ?GetSwigTypeName@MapCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_MapCameraMode"; }
+	// FUNCTION: STBC 0x00424680 ?GetPythonClassName@MapCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "MapCameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00424690 ?GetClassHandlers@MapCameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
-	virtual bool	IsValid( void );
+	// The mode needs its "Target" object.
+	// FUNCTION: STBC 0x004246a0 ?IsValid@MapCameraMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Target" ) != NULL; }
 	virtual void	Activate( void );
 	virtual void	Rotate( const NiMatrix3 &rotation );
 	virtual void	Zoom( float zoom );
@@ -540,8 +587,8 @@ protected:
 /*
 	The drop-and-watch mode (0x6C bytes, vtable 0x889194, GetObjType 0x80C8).
 */
-// FUNCTION: STBC 0x00425130 ??_GDropAndWatchMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00425160 ??1DropAndWatchMode@@UAE@XZ
+// FUNCTION: STBC 0x00425130 ??_GDropAndWatchMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00425160 ??1DropAndWatchMode@@UAE@XZ @game/CameraMode
 class DropAndWatchMode : public CameraMode {
 public:
 					DropAndWatchMode( CameraObjectClass *camera_ );
@@ -553,22 +600,37 @@ public:
 	static DropAndWatchMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00425060 ?GetObjType@DropAndWatchMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_DROP_AND_WATCH_MODE; }
+	// FUNCTION: STBC 0x00425070 ?IsTypeOf@DropAndWatchMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_DROP_AND_WATCH_MODE ) {
+			return true;
+		}
+		return CameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x004250c0 ?GetClassNameA@DropAndWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "DropAndWatchMode"; }
+	// FUNCTION: STBC 0x004250d0 ?GetSwigTypeName@DropAndWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_DropAndWatchMode"; }
+	// FUNCTION: STBC 0x004250e0 ?GetPythonClassName@DropAndWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "DropAndWatchModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x004250f0 ?GetClassHandlers@DropAndWatchMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
-	virtual bool	IsValid( void );
+	// The mode needs its "Target" object.
+	// FUNCTION: STBC 0x00425100 ?IsValid@DropAndWatchMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Target" ) != NULL; }
 	virtual void	Update( void );
 	virtual void	Activate( void );
-	virtual void	Rotate( const NiMatrix3 &rotation );
+	// The camera does not turn in this mode.
+	// FUNCTION: STBC 0x00425120 ?Rotate@DropAndWatchMode@@UAEXABVNiMatrix3@@@Z @game/CameraMode
+	virtual void	Rotate( const NiMatrix3 &rotation ) {}
 
 	// The registry's function for "DropAndWatch" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -580,8 +642,8 @@ protected:
 /*
 	The placement watch mode (0x6C bytes, vtable 0x889224, GetObjType 0x80C9).
 */
-// FUNCTION: STBC 0x004261d0 ??_GPlacementWatchMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00426200 ??1PlacementWatchMode@@UAE@XZ
+// FUNCTION: STBC 0x004261d0 ??_GPlacementWatchMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00426200 ??1PlacementWatchMode@@UAE@XZ @game/CameraMode
 class PlacementWatchMode : public CameraMode {
 public:
 					PlacementWatchMode( CameraObjectClass *camera_ );
@@ -593,22 +655,37 @@ public:
 	static PlacementWatchMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00426100 ?GetObjType@PlacementWatchMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_PLACEMENT_WATCH_MODE; }
+	// FUNCTION: STBC 0x00426110 ?IsTypeOf@PlacementWatchMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLACEMENT_WATCH_MODE ) {
+			return true;
+		}
+		return CameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00426160 ?GetClassNameA@PlacementWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "PlacementWatchMode"; }
+	// FUNCTION: STBC 0x00426170 ?GetSwigTypeName@PlacementWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_PlacementWatchMode"; }
+	// FUNCTION: STBC 0x00426180 ?GetPythonClassName@PlacementWatchMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "PlacementWatchModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00426190 ?GetClassHandlers@PlacementWatchMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
 	virtual void	SetAttrID( char *attr, long id );
-	virtual bool	IsValid( void );
+	// The mode needs its "Source" object.
+	// FUNCTION: STBC 0x004261a0 ?IsValid@PlacementWatchMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Source" ) != NULL; }
 	virtual void	Update( void );
-	virtual void	Rotate( const NiMatrix3 &rotation );
+	// The camera does not turn in this mode.
+	// FUNCTION: STBC 0x004261c0 ?Rotate@PlacementWatchMode@@UAEXABVNiMatrix3@@@Z @game/CameraMode
+	virtual void	Rotate( const NiMatrix3 &rotation ) {}
 
 	// The registry's function for "PlacementWatch" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -623,8 +700,8 @@ protected:
 /*
 	The locked position mode (0x6C bytes, vtable 0x8892AC, GetObjType 0x80CA).
 */
-// FUNCTION: STBC 0x004269c0 ??_GLockedPositionMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x004269f0 ??1LockedPositionMode@@UAE@XZ
+// FUNCTION: STBC 0x004269c0 ??_GLockedPositionMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x004269f0 ??1LockedPositionMode@@UAE@XZ @game/CameraMode
 class LockedPositionMode : public CameraMode {
 public:
 					LockedPositionMode( CameraObjectClass *camera_ );
@@ -636,21 +713,36 @@ public:
 	static LockedPositionMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x004268f0 ?GetObjType@LockedPositionMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_LOCKED_POSITION_MODE; }
+	// FUNCTION: STBC 0x00426900 ?IsTypeOf@LockedPositionMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_LOCKED_POSITION_MODE ) {
+			return true;
+		}
+		return CameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00426950 ?GetClassNameA@LockedPositionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "LockedPositionMode"; }
+	// FUNCTION: STBC 0x00426960 ?GetSwigTypeName@LockedPositionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_LockedPositionMode"; }
+	// FUNCTION: STBC 0x00426970 ?GetPythonClassName@LockedPositionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "LockedPositionModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00426980 ?GetClassHandlers@LockedPositionMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
-	virtual bool	IsValid( void );
+	// The mode needs its "Target" object.
+	// FUNCTION: STBC 0x00426990 ?IsValid@LockedPositionMode@@UAE_NXZ @game/CameraMode
+	virtual bool	IsValid( void ) { return GetAttrIDObject( "Target" ) != NULL; }
 	virtual void	Update( void );
-	virtual void	Rotate( const NiMatrix3 &rotation );
+	// The camera does not turn in this mode.
+	// FUNCTION: STBC 0x004269b0 ?Rotate@LockedPositionMode@@UAEXABVNiMatrix3@@@Z @game/CameraMode
+	virtual void	Rotate( const NiMatrix3 &rotation ) {}
 
 	// The registry's function for "Locked" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -665,8 +757,8 @@ protected:
 	while after it is gone. The vtable's last two slots override the ideal
 	position (0x4272D0) and direction (0x427550).
 */
-// FUNCTION: STBC 0x00426f60 ??_GTorpCameraMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00426f90 ??1TorpCameraMode@@UAE@XZ
+// FUNCTION: STBC 0x00426f60 ??_GTorpCameraMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00426f90 ??1TorpCameraMode@@UAE@XZ @game/CameraMode
 class TorpCameraMode : public IdealControlledCameraMode {
 public:
 					TorpCameraMode( CameraObjectClass *camera_ );
@@ -675,21 +767,34 @@ public:
 					TorpCameraMode( long id ) : IdealControlledCameraMode( id ) {}
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00426ea0 ?GetObjType@TorpCameraMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_TORP_CAMERA_MODE; }
+	// FUNCTION: STBC 0x00426eb0 ?IsTypeOf@TorpCameraMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TORP_CAMERA_MODE ) {
+			return true;
+		}
+		return IdealControlledCameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00426f10 ?GetClassNameA@TorpCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "TorpCameraMode"; }
+	// FUNCTION: STBC 0x00426f20 ?GetSwigTypeName@TorpCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_TorpCameraMode"; }
+	// FUNCTION: STBC 0x00426f30 ?GetPythonClassName@TorpCameraMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "TorpCameraModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00426f40 ?GetClassHandlers@TorpCameraMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// CameraMode
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	Rotate( const NiMatrix3 &rotation );
+	// The camera does not turn in this mode.
+	// FUNCTION: STBC 0x00426f50 ?Rotate@TorpCameraMode@@UAEXABVNiMatrix3@@@Z @game/CameraMode
+	virtual void	Rotate( const NiMatrix3 &rotation ) {}
 
 	// IdealControlledCameraMode
 	virtual NiPoint3	GetIdealPosition( void );
@@ -722,8 +827,8 @@ PlaceByDirectionMode_Cast (0x5BC880) calls the TGObject Cast. The base is
 the one the vtable shows: App.pyc has no shadow class for it.
 ================
 */
-// FUNCTION: STBC 0x00427b40 ??_GPlaceByDirectionMode@@UAEPAXI@Z
-// FUNCTION: STBC 0x00427b70 ??1PlaceByDirectionMode@@UAE@XZ
+// FUNCTION: STBC 0x00427b40 ??_GPlaceByDirectionMode@@UAEPAXI@Z @game/CameraMode
+// FUNCTION: STBC 0x00427b70 ??1PlaceByDirectionMode@@UAE@XZ @game/CameraMode
 class PlaceByDirectionMode : public CameraMode {
 public:
 	static PlaceByDirectionMode *	Cast( CameraMode *mode );
@@ -731,14 +836,25 @@ public:
 	static PlaceByDirectionMode *	Cast( TGObject *object );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00427aa0 ?GetObjType@PlaceByDirectionMode@@UAEHXZ @game/CameraMode
+	virtual int		GetObjType( void ) { return CT_PLACE_BY_DIRECTION_MODE; }
+	// FUNCTION: STBC 0x00427ab0 ?IsTypeOf@PlaceByDirectionMode@@UAE_NH@Z @game/CameraMode
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PLACE_BY_DIRECTION_MODE ) {
+			return true;
+		}
+		return CameraMode::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00427b00 ?GetClassNameA@PlaceByDirectionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetClassName( void ) { return "PlaceByDirectionMode"; }
+	// FUNCTION: STBC 0x00427b10 ?GetSwigTypeName@PlaceByDirectionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetSwigTypeName( void ) { return "_p_PlaceByDirectionMode"; }
+	// FUNCTION: STBC 0x00427b20 ?GetPythonClassName@PlaceByDirectionMode@@UAEPADXZ @game/CameraMode
+	virtual char *	GetPythonClassName( void ) { return "PlaceByDirectionModePtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00427b30 ?GetClassHandlers@PlaceByDirectionMode@@UAEPAVTGEventHandlerTable@@XZ @game/CameraMode
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

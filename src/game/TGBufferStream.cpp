@@ -18,8 +18,8 @@ TGBufferStream::TGBufferStream
 // FUNCTION: STBC 0x006cefe0
 TGBufferStream::TGBufferStream( void ) {
 	buffer = NULL;
-	size = 0;
-	position = 0;
+	bufferSize = 0;
+	offset = 0;
 	boolPosition = 0;
 	boolMask = 0;
 }
@@ -98,8 +98,8 @@ void TGBufferStream::AttachBuffer( char *data, int size ) {
 	writeMode = 0;
 	exception->code = TGSTREAM_OK;
 	buffer = data;
-	this->size = size;
-	position = 0;
+	this->bufferSize = size;
+	offset = 0;
 	boolPosition = 0;
 	boolMask = 0;
 }
@@ -113,8 +113,8 @@ TGBufferStream::Close
 void TGBufferStream::Close( void ) {
 	if ( buffer != NULL ) {
 		buffer = NULL;
-		size = 0;
-		position = 0;
+		bufferSize = 0;
+		offset = 0;
 		boolPosition = 0;
 		boolMask = 0;
 	} else {
@@ -130,7 +130,7 @@ TGBufferStream::GetLength
 // FUNCTION: STBC 0x006cf1f0
 int TGBufferStream::GetLength( void ) {
 	if ( buffer != NULL ) {
-		return size;
+		return bufferSize;
 	}
 	exception->code = TGSTREAM_NOT_OPEN;
 	return -1;
@@ -164,17 +164,17 @@ Copies what is left when the buffer runs out.
 */
 // FUNCTION: STBC 0x006cf230
 void TGBufferStream::Read( void *data, int count ) {
-	if ( position + count > size ) {
+	if ( offset + count > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		int remaining = size - position;
+		int remaining = bufferSize - offset;
 		if ( remaining > 0 ) {
-			memcpy( data, buffer + position, remaining );
-			position += remaining;
+			memcpy( data, buffer + offset, remaining );
+			offset += remaining;
 		}
 		return;
 	}
-	memcpy( data, buffer + position, count );
-	position += count;
+	memcpy( data, buffer + offset, count );
+	offset += count;
 }
 
 /*
@@ -186,17 +186,17 @@ Copies what fits when the buffer runs out.
 */
 // FUNCTION: STBC 0x006cf2b0
 void TGBufferStream::Write( void *data, int count ) {
-	if ( position + count > size ) {
+	if ( offset + count > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		int remaining = size - position;
+		int remaining = bufferSize - offset;
 		if ( remaining > 0 ) {
-			memcpy( buffer + position, data, remaining );
-			position += remaining;
+			memcpy( buffer + offset, data, remaining );
+			offset += remaining;
 		}
 		return;
 	}
-	memcpy( buffer + position, data, count );
-	position += count;
+	memcpy( buffer + offset, data, count );
+	offset += count;
 }
 
 /*
@@ -210,9 +210,9 @@ is full, as TGStream::ReadCLine does from a file.
 // FUNCTION: STBC 0x006cf330
 void TGBufferStream::ReadCLine( char *line, int lineSize, char terminator ) {
 	int i;
-	for ( i = 0; i < lineSize - 1 && position < size; i++ ) {
-		line[i] = buffer[position];
-		position++;
+	for ( i = 0; i < lineSize - 1 && offset < bufferSize; i++ ) {
+		line[i] = buffer[offset];
+		offset++;
 		if ( line[i] == terminator ) {
 			i++;
 			break;
@@ -231,15 +231,15 @@ Writes the line and a newline; a line that doesn't fit fills the buffer.
 // FUNCTION: STBC 0x006cf3a0
 void TGBufferStream::WriteCLine( char *string ) {
 	int length = strlen( string );
-	if ( position + length + 1 > size ) {
+	if ( offset + length + 1 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	memcpy( buffer + position, string, length );
-	position += length;
-	buffer[position] = '\n';
-	position++;
+	memcpy( buffer + offset, string, length );
+	offset += length;
+	buffer[offset] = '\n';
+	offset++;
 }
 
 /*
@@ -280,7 +280,7 @@ TGBufferStream::ReadCWLine
 */
 // FUNCTION: STBC 0x006cf4a0
 void TGBufferStream::ReadCWLine( unsigned short *line, int lineSize, unsigned short terminator ) {
-	for ( int i = 0; i < lineSize - 1 && position + 1 < size; i++ ) {
+	for ( int i = 0; i < lineSize - 1 && offset + 1 < bufferSize; i++ ) {
 		unsigned short c = ReadShort();
 		line[i] = c;
 		if ( c == 0 ) {
@@ -316,11 +316,11 @@ TGBufferStream::ReadChar
 */
 // FUNCTION: STBC 0x006cf540
 char TGBufferStream::ReadChar( void ) {
-	if ( position + 1 > size ) {
+	if ( offset + 1 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
 		return 0;
 	}
-	return buffer[position++];
+	return buffer[offset++];
 }
 
 /*
@@ -343,14 +343,14 @@ Takes the next bit of the current packed byte.
 // FUNCTION: STBC 0x006cf580
 bool TGBufferStream::ReadBool( void ) {
 	if ( boolMask == 0 ) {
-		if ( position + 1 > size ) {
+		if ( offset + 1 > bufferSize ) {
 			// BUG: a read failure recorded as a write failure.
 			exception->code = TGSTREAM_WRITE_FAILED;
 			return false;
 		}
-		boolPosition = position;
+		boolPosition = offset;
 		boolMask = 1;
-		position++;
+		offset++;
 	}
 	unsigned char packed = buffer[boolPosition];
 	unsigned char count = packed >> MAX_PACKED_BOOLS;
@@ -376,13 +376,13 @@ TGBufferStream::ReadShort
 */
 // FUNCTION: STBC 0x006cf600
 short TGBufferStream::ReadShort( void ) {
-	if ( position + 2 > size ) {
+	if ( offset + 2 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		position += 2;
+		offset += 2;
 		return 0;
 	}
-	short value = *(short *)( buffer + position );
-	position += 2;
+	short value = *(short *)( buffer + offset );
+	offset += 2;
 	return value;
 }
 
@@ -393,13 +393,13 @@ TGBufferStream::ReadInt
 */
 // FUNCTION: STBC 0x006cf640
 int TGBufferStream::ReadInt( void ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		position += 4;
+		offset += 4;
 		return 0;
 	}
-	int value = *(int *)( buffer + position );
-	position += 4;
+	int value = *(int *)( buffer + offset );
+	offset += 4;
 	return value;
 }
 
@@ -410,13 +410,13 @@ TGBufferStream::ReadLong
 */
 // FUNCTION: STBC 0x006cf670
 long TGBufferStream::ReadLong( void ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		position += 4;
+		offset += 4;
 		return 0;
 	}
-	long value = *(long *)( buffer + position );
-	position += 4;
+	long value = *(long *)( buffer + offset );
+	offset += 4;
 	return value;
 }
 
@@ -437,13 +437,13 @@ TGBufferStream::ReadFloat
 */
 // FUNCTION: STBC 0x006cf6b0
 float TGBufferStream::ReadFloat( void ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		position += 4;
+		offset += 4;
 		return 0.0f;
 	}
-	float value = *(float *)( buffer + position );
-	position += 4;
+	float value = *(float *)( buffer + offset );
+	offset += 4;
 	return value;
 }
 
@@ -454,13 +454,13 @@ TGBufferStream::ReadDouble
 */
 // FUNCTION: STBC 0x006cf6f0
 double TGBufferStream::ReadDouble( void ) {
-	if ( position + 8 > size ) {
+	if ( offset + 8 > bufferSize ) {
 		exception->code = TGSTREAM_READ_FAILED;
-		position += 8;
+		offset += 8;
 		return 0.0;
 	}
-	double value = *(double *)( buffer + position );
-	position += 8;
+	double value = *(double *)( buffer + offset );
+	offset += 8;
 	return value;
 }
 
@@ -471,12 +471,12 @@ TGBufferStream::WriteChar
 */
 // FUNCTION: STBC 0x006cf730
 void TGBufferStream::WriteChar( char value ) {
-	if ( position + 1 > size ) {
+	if ( offset + 1 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
 		return;
 	}
-	buffer[position] = value;
-	position++;
+	buffer[offset] = value;
+	offset++;
 }
 
 /*
@@ -501,15 +501,15 @@ MAX_PACKED_BOOLS.
 void TGBufferStream::WriteBool( bool value ) {
 	unsigned char packed;
 	if ( boolMask == 0 ) {
-		if ( position + 1 > size ) {
+		if ( offset + 1 > bufferSize ) {
 			exception->code = TGSTREAM_WRITE_FAILED;
-			position = size;
+			offset = bufferSize;
 			return;
 		}
-		boolPosition = position;
+		boolPosition = offset;
 		packed = 0;
 		boolMask = 1;
-		position++;
+		offset++;
 	} else {
 		packed = buffer[boolPosition];
 	}
@@ -534,13 +534,13 @@ TGBufferStream::WriteShort
 */
 // FUNCTION: STBC 0x006cf7f0
 void TGBufferStream::WriteShort( short value ) {
-	if ( position + 2 > size ) {
+	if ( offset + 2 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	*(short *)( buffer + position ) = value;
-	position += 2;
+	*(short *)( buffer + offset ) = value;
+	offset += 2;
 }
 
 /*
@@ -550,13 +550,13 @@ TGBufferStream::WriteInt
 */
 // FUNCTION: STBC 0x006cf830
 void TGBufferStream::WriteInt( int value ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	*(int *)( buffer + position ) = value;
-	position += 4;
+	*(int *)( buffer + offset ) = value;
+	offset += 4;
 }
 
 /*
@@ -566,13 +566,13 @@ TGBufferStream::WriteLong
 */
 // FUNCTION: STBC 0x006cf870
 void TGBufferStream::WriteLong( long value ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	*(long *)( buffer + position ) = value;
-	position += 4;
+	*(long *)( buffer + offset ) = value;
+	offset += 4;
 }
 
 /*
@@ -582,13 +582,13 @@ TGBufferStream::WriteFloat
 */
 // FUNCTION: STBC 0x006cf8b0
 void TGBufferStream::WriteFloat( float value ) {
-	if ( position + 4 > size ) {
+	if ( offset + 4 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	*(float *)( buffer + position ) = value;
-	position += 4;
+	*(float *)( buffer + offset ) = value;
+	offset += 4;
 }
 
 /*
@@ -598,13 +598,13 @@ TGBufferStream::WriteDouble
 */
 // FUNCTION: STBC 0x006cf8f0
 void TGBufferStream::WriteDouble( double value ) {
-	if ( position + 8 > size ) {
+	if ( offset + 8 > bufferSize ) {
 		exception->code = TGSTREAM_WRITE_FAILED;
-		position = size;
+		offset = bufferSize;
 		return;
 	}
-	*(double *)( buffer + position ) = value;
-	position += 8;
+	*(double *)( buffer + offset ) = value;
+	offset += 8;
 }
 
 /*
@@ -619,32 +619,32 @@ void TGBufferStream::WriteID( long id ) {
 
 /*
 ================
-TGBufferStream::SetPos
+TGBufferStream::SetPosition
 
 Moves to offset, fseek style.
 ================
 */
 // FUNCTION: STBC 0x006cf940
-void TGBufferStream::SetPos( long offset, int origin ) {
+void TGBufferStream::SetPosition( long offset, int origin ) {
 	if ( origin == SEEK_SET ) {
-		if ( offset >= size ) {
+		if ( offset >= bufferSize ) {
 			exception->code = TGSTREAM_SEEK_FAILED;
 			return;
 		}
-		position = offset;
+		this->offset = offset;
 	} else if ( origin == SEEK_CUR ) {
-		if ( position + offset > size ) {
+		if ( this->offset + offset > bufferSize ) {
 			exception->code = TGSTREAM_SEEK_FAILED;
 			return;
 		}
-		position += offset;
+		this->offset += offset;
 	} else {
-		if ( offset >= size ) {
+		if ( offset >= bufferSize ) {
 			exception->code = TGSTREAM_SEEK_FAILED;
-			position = 0;
+			this->offset = 0;
 			return;
 		}
-		position = size - offset;
+		this->offset = bufferSize - offset;
 	}
 }
 
@@ -655,7 +655,7 @@ TGBufferStream::GetPos
 */
 // FUNCTION: STBC 0x006cf9b0
 long TGBufferStream::GetPos( void ) {
-	return position;
+	return offset;
 }
 
 /*
@@ -665,5 +665,5 @@ TGBufferStream::Eof
 */
 // FUNCTION: STBC 0x006cf9c0
 bool TGBufferStream::Eof( void ) {
-	return position >= size ? true : false;
+	return offset >= bufferSize ? true : false;
 }

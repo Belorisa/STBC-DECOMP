@@ -39,7 +39,7 @@ class TGUIObject;
 #define ET_TIMER_CLOAK_TOGGLE_REFRESH		0x8000B1
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00547db0 ??_GTacWeaponsCtrl@@UAEPAXI@Z
+// FUNCTION: STBC 0x00547db0 ??_GTacWeaponsCtrl@@UAEPAXI@Z @game/TacWeaponsCtrl
 class TacWeaponsCtrl : public STStylizedWindow {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -52,20 +52,26 @@ public:
 	virtual			~TacWeaponsCtrl( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00547cf0 ?GetObjType@TacWeaponsCtrl@@UAEHXZ
+	// FUNCTION: STBC 0x00547cf0 ?GetObjType@TacWeaponsCtrl@@UAEHXZ @game/TacWeaponsCtrl
 	virtual int		GetObjType( void ) { return CT_TAC_WEAPONS_CTRL; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00547d00 ?IsTypeOf@TacWeaponsCtrl@@UAE_NH@Z @game/TacWeaponsCtrl
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TAC_WEAPONS_CTRL ) {
+			return true;
+		}
+		return STStylizedWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00547d70 ?GetClassName@TacWeaponsCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x00547d70 ?GetClassNameA@TacWeaponsCtrl@@UAEPADXZ @game/TacWeaponsCtrl
 	virtual char *	GetClassName( void ) { return "TacWeaponsCtrl"; }
-	// FUNCTION: STBC 0x00547d80 ?GetSwigTypeName@TacWeaponsCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x00547d80 ?GetSwigTypeName@TacWeaponsCtrl@@UAEPADXZ @game/TacWeaponsCtrl
 	virtual char *	GetSwigTypeName( void ) { return "_p_TacWeaponsCtrl"; }
-	// FUNCTION: STBC 0x00547d90 ?GetPythonClassName@TacWeaponsCtrl@@UAEPADXZ
+	// FUNCTION: STBC 0x00547d90 ?GetPythonClassName@TacWeaponsCtrl@@UAEPADXZ @game/TacWeaponsCtrl
 	virtual char *	GetPythonClassName( void ) { return "TacWeaponsCtrlPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00547da0 ?GetClassHandlers@TacWeaponsCtrl@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00547da0 ?GetClassHandlers@TacWeaponsCtrl@@UAEPAVTGEventHandlerTable@@XZ @game/TacWeaponsCtrl
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -123,18 +129,5 @@ protected:
 	static TGEventHandlerTable	classHandlers;		// invented name
 	long			timerID;						// 0xAC the timer that refreshes the control (invented name)
 };
-
-/*
-================
-TacWeaponsCtrl::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00547d00 ?IsTypeOf@TacWeaponsCtrl@@UAE_NH@Z
-inline bool TacWeaponsCtrl::IsTypeOf( int type ) {
-	if ( type == CT_TAC_WEAPONS_CTRL ) {
-		return true;
-	}
-	return STStylizedWindow::IsTypeOf( type );
-}
 
 #endif /* !__TACWEAPONSCTRL_H__ */

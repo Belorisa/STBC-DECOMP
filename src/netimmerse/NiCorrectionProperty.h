@@ -22,8 +22,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007f9b90 ??_GNiCorrectionProperty@@UAEPAXI@Z @netimmerse/NiCorrectionProperty
+// FUNCTION: STBC 0x7F9BB0 ??1NiCorrectionProperty@@UAE@XZ @netimmerse/NiCorrectionProperty
 class NiCorrectionProperty : public NiProperty {
 public:
+	// FUNCTION: STBC 0x7F9B80 ?GetRTTI@NiCorrectionProperty@@UBEPBVNiRTTI@@XZ @netimmerse/NiCorrectionProperty
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiCorrectionProperty );
+public:
+
 	/*
 	================
 	NiCorrectionProperty::LinkRecord
@@ -33,14 +40,9 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007f9870 ??_GLinkRecord@NiCorrectionProperty@@UAEPAXI@Z @netimmerse/NiCorrectionProperty
+	// FUNCTION: STBC 0x7F9890 ??1LinkRecord@NiCorrectionProperty@@UAE@XZ @netimmerse/NiCorrectionProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7F9B80 ?GetRTTI@NiCorrectionProperty@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -50,18 +52,16 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// FUNCTION: STBC 0x7F9BD0 ?Type@NiCorrectionProperty@@UAEHXZ
-	virtual int				Type() { return CORRECTION; }
-	static int				GetType() { return CORRECTION; }
+	virtual int				Type();
+	static int				GetType();
 
-							NiCorrectionProperty() { SetCorrect( true ); }
+							NiCorrectionProperty();
 
-	void					SetCorrect( bool correct ) { SetBit( correct, CORRECT_POS ); }
-	bool					GetCorrect() const { return GetBit( CORRECT_POS ); }
+	void					SetCorrect( bool correct );
+	bool					GetCorrect() const;
 
 	// the correction property of objects without one
-	// FUNCTION: STBC 0x820B90 ?GetDefault@NiCorrectionProperty@@SA?AV?$NiPointer@VNiCorrectionProperty@@@@XZ
-	static NiPointer<NiCorrectionProperty>	GetDefault() { return defaultProperty; }
+	static NiPointer<NiCorrectionProperty>	GetDefault();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -70,11 +70,9 @@ public:
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
-	static NiPointer<NiCorrectionProperty>	defaultProperty;	// name invented
+	static NiPointer<NiCorrectionProperty>	defaultProperty;	// the original's ms_spDefault; `default` is a keyword
 
 protected:
-	void					CopyMembers( NiCorrectionProperty *dest );
-
 	// the fields of the flags
 	enum {
 		CORRECT_POS			= 0
@@ -82,5 +80,61 @@ protected:
 };
 
 NiRegisterStream( NiCorrectionProperty );
+
+/*
+================
+NiCorrectionProperty::GetType
+================
+*/
+inline int NiCorrectionProperty::GetType() {
+	return CORRECTION;
+}
+
+/*
+================
+NiCorrectionProperty::NiCorrectionProperty
+================
+*/
+inline NiCorrectionProperty::NiCorrectionProperty() {
+	SetCorrect( true );
+}
+
+/*
+================
+NiCorrectionProperty::SetCorrect
+================
+*/
+inline void NiCorrectionProperty::SetCorrect( bool correct ) {
+	SetBit( correct, CORRECT_POS );
+}
+
+/*
+================
+NiCorrectionProperty::GetCorrect
+================
+*/
+inline bool NiCorrectionProperty::GetCorrect() const {
+	return GetBit( CORRECT_POS );
+}
+
+/*
+================
+NiCorrectionProperty::GetDefault
+================
+*/
+// FUNCTION: STBC 0x820B90 ?GetDefault@NiCorrectionProperty@@SA?AV?$NiPointer@VNiCorrectionProperty@@@@XZ @netimmerse/NiPropertyState
+inline NiPointer<NiCorrectionProperty> NiCorrectionProperty::GetDefault() {
+	return defaultProperty;
+}
+
+/*
+================
+NiCorrectionProperty::Type
+================
+*/
+// FUNCTION: STBC 0x7F9BD0 ?Type@NiCorrectionProperty@@UAEHXZ @netimmerse/NiCorrectionProperty
+inline int NiCorrectionProperty::Type() {
+	return CORRECTION;
+}
 
 #endif /* !__NICORRECTIONPROPERTY_H__ */

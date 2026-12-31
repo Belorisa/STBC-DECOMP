@@ -1,97 +1,101 @@
 // NiAppWindow.cpp -- the application framework's main window
 
+// ahead of <iostream>: DamageTool.exe's numbers count this header's one static member before the
+// stream initialisers, in this unit and NiKeyboard.cpp's alone
+#include "NiAppWindow.h"
 #include "NiRTLib.h"
 #include <windows.h>
 #include <commctrl.h>
-#include "NiMain.h"
-#include "NiAppWindow.h"
 #include "NiApplication.h"
 #include <string.h>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007be870 _$E53
-// FUNCTION: STBC 0x007be880 _$E57
-// FUNCTION: STBC 0x007be8b0 _$E61
-// FUNCTION: STBC 0x007be8c0 _$E65
-// FUNCTION: STBC 0x007be8d0 _$E69
-// FUNCTION: STBC 0x007be8e0 _$E73
-// FUNCTION: STBC 0x007be8f0 _$E95
-// FUNCTION: STBC 0x007be900 _$E102
-// FUNCTION: STBC 0x007be910 _$E115
-// FUNCTION: STBC 0x007be920 _$E120
-// FUNCTION: STBC 0x007be930 _$E127
-// FUNCTION: STBC 0x007be940 _$E131
-// FUNCTION: STBC 0x007be950 _$E135
-// FUNCTION: STBC 0x007be960 _$E142
-// FUNCTION: STBC 0x007be970 _$E152
-// FUNCTION: STBC 0x007be980 _$E156
-// FUNCTION: STBC 0x007be990 _$E161
-// FUNCTION: STBC 0x007be9a0 _$E173
-// FUNCTION: STBC 0x007be9b0 _$E177
-// FUNCTION: STBC 0x007be9c0 _$E181
-// FUNCTION: STBC 0x007be9d0 _$E188
-// FUNCTION: STBC 0x007be9e0 _$E192
-// FUNCTION: STBC 0x007be9f0 _$E198
-// FUNCTION: STBC 0x007bea00 _$E202
-// FUNCTION: STBC 0x007bea10 _$E206
-// FUNCTION: STBC 0x007bea20 _$E210
-// FUNCTION: STBC 0x007bea30 _$E214
-// FUNCTION: STBC 0x007bea40 _$E218
-// FUNCTION: STBC 0x007bea50 _$E222
-// FUNCTION: STBC 0x007bea60 _$E226
-// FUNCTION: STBC 0x007bea70 _$E230
-// FUNCTION: STBC 0x007bea80 _$E234
-// FUNCTION: STBC 0x007bea90 _$E238
-// FUNCTION: STBC 0x007beaa0 _$E243
-// FUNCTION: STBC 0x007beab0 _$E247
-// FUNCTION: STBC 0x007beac0 _$E252
-// FUNCTION: STBC 0x007bead0 _$E256
-// FUNCTION: STBC 0x007beae0 _$E260
-// FUNCTION: STBC 0x007beaf0 _$E264
-// FUNCTION: STBC 0x007beb00 _$E268
-// FUNCTION: STBC 0x007beb10 _$E273
-// FUNCTION: STBC 0x007beb20 _$E277
-// FUNCTION: STBC 0x007beb30 _$E281
-// FUNCTION: STBC 0x007beb40 _$E285
-// FUNCTION: STBC 0x007beb50 _$E291
-// FUNCTION: STBC 0x007beb60 _$E296
-// FUNCTION: STBC 0x007beb70 _$E301
-// FUNCTION: STBC 0x007beb80 _$E305
-// FUNCTION: STBC 0x007beb90 _$E310
-// FUNCTION: STBC 0x007beba0 _$E314
-// FUNCTION: STBC 0x007bebb0 _$E318
-// FUNCTION: STBC 0x007bebc0 _$E323
-// FUNCTION: STBC 0x007bebd0 _$E327
-// FUNCTION: STBC 0x007bebe0 _$E332
-// FUNCTION: STBC 0x007bebf0 _$E336
-// FUNCTION: STBC 0x007bec00 _$E340
-// FUNCTION: STBC 0x007bec10 _$E345
-// FUNCTION: STBC 0x007bec20 _$E350
-// FUNCTION: STBC 0x007bec30 _$E354
-// FUNCTION: STBC 0x007bec40 _$E358
-// FUNCTION: STBC 0x007bec50 _$E362
-// FUNCTION: STBC 0x007bec60 _$E366
-// FUNCTION: STBC 0x007bec70 _$E370
-// FUNCTION: STBC 0x007bec80 _$E374
-// FUNCTION: STBC 0x007bec90 _$E378
-// FUNCTION: STBC 0x007beca0 _$E382
-// FUNCTION: STBC 0x007becb0 _$E387
-// FUNCTION: STBC 0x007becc0 _$E391
-// FUNCTION: STBC 0x007becd0 _$E396
-// FUNCTION: STBC 0x007bece0 _$E401
+// FUNCTION: STBC 0x007be870 _$E57
+// FUNCTION: STBC 0x007be880 _$E61
+// FUNCTION: STBC 0x007be8b0 _$E81
+// FUNCTION: STBC 0x007be8c0 _$E85
+// FUNCTION: STBC 0x007be8d0 _$E89
+// FUNCTION: STBC 0x007be8e0 _$E93
+// FUNCTION: STBC 0x007be8f0 _$E99
+// FUNCTION: STBC 0x007be900 _$E110
+// FUNCTION: STBC 0x007be910 _$E124
+// FUNCTION: STBC 0x007be920 _$E129
+// FUNCTION: STBC 0x007be930 _$E138
+// FUNCTION: STBC 0x007be940 _$E142
+// FUNCTION: STBC 0x007be950 _$E149
+// FUNCTION: STBC 0x007be960 _$E156
+// FUNCTION: STBC 0x007be970 _$E166
+// FUNCTION: STBC 0x007be980 _$E170
+// FUNCTION: STBC 0x007be990 _$E175
+// FUNCTION: STBC 0x007be9a0 _$E180
+// FUNCTION: STBC 0x007be9b0 _$E189
+// FUNCTION: STBC 0x007be9c0 _$E193
+// FUNCTION: STBC 0x007be9d0 _$E200
+// FUNCTION: STBC 0x007be9e0 _$E204
+// FUNCTION: STBC 0x007be9f0 _$E210
+// FUNCTION: STBC 0x007bea00 _$E214
+// FUNCTION: STBC 0x007bea10 _$E218
+// FUNCTION: STBC 0x007bea20 _$E222
+// FUNCTION: STBC 0x007bea30 _$E226
+// FUNCTION: STBC 0x007bea40 _$E230
+// FUNCTION: STBC 0x007bea50 _$E234
+// FUNCTION: STBC 0x007bea60 _$E238
+// FUNCTION: STBC 0x007bea70 _$E242
+// FUNCTION: STBC 0x007bea80 _$E246
+// FUNCTION: STBC 0x007bea90 _$E251
+// FUNCTION: STBC 0x007beaa0 _$E256
+// FUNCTION: STBC 0x007beab0 _$E260
+// FUNCTION: STBC 0x007beac0 _$E265
+// FUNCTION: STBC 0x007bead0 _$E269
+// FUNCTION: STBC 0x007beae0 _$E273
+// FUNCTION: STBC 0x007beaf0 _$E277
+// FUNCTION: STBC 0x007beb00 _$E281
+// FUNCTION: STBC 0x007beb10 _$E286
+// FUNCTION: STBC 0x007beb20 _$E290
+// FUNCTION: STBC 0x007beb30 _$E294
+// FUNCTION: STBC 0x007beb40 _$E298
+// FUNCTION: STBC 0x007beb50 _$E304
+// FUNCTION: STBC 0x007beb60 _$E309
+// FUNCTION: STBC 0x007beb70 _$E314
+// FUNCTION: STBC 0x007beb80 _$E318
+// FUNCTION: STBC 0x007beb90 _$E323
+// FUNCTION: STBC 0x007beba0 _$E327
+// FUNCTION: STBC 0x007bebb0 _$E331
+// FUNCTION: STBC 0x007bebc0 _$E336
+// FUNCTION: STBC 0x007bebd0 _$E340
+// FUNCTION: STBC 0x007bebe0 _$E345
+// FUNCTION: STBC 0x007bebf0 _$E349
+// FUNCTION: STBC 0x007bec00 _$E353
+// FUNCTION: STBC 0x007bec10 _$E358
+// FUNCTION: STBC 0x007bec20 _$E363
+// FUNCTION: STBC 0x007bec30 _$E367
+// FUNCTION: STBC 0x007bec40 _$E371
+// FUNCTION: STBC 0x007bec50 _$E376
+// FUNCTION: STBC 0x007bec60 _$E380
+// FUNCTION: STBC 0x007bec70 _$E384
+// FUNCTION: STBC 0x007bec80 _$E388
+// FUNCTION: STBC 0x007bec90 _$E392
+// FUNCTION: STBC 0x007beca0 _$E401
+// FUNCTION: STBC 0x007becb0 _$E406
+// FUNCTION: STBC 0x007becc0 _$E410
+// FUNCTION: STBC 0x007becd0 _$E415
+// FUNCTION: STBC 0x007bece0 _$E420
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007be890 _$E415
-// FUNCTION: STBC 0x007be810 _$E17
-// FUNCTION: STBC 0x007be830 _$E15
-// FUNCTION: STBC 0x007be840 _$E23
-// FUNCTION: STBC 0x007be860 _$E21
+// FUNCTION: STBC 0x007be890 _$E443
+// FUNCTION: STBC 0x007be810 _$E18
+// FUNCTION: STBC 0x007be830 _$E16
+// FUNCTION: STBC 0x007be840 _$E24
+// FUNCTION: STBC 0x007be860 _$E22
+
+// DATA: STBC 0x9766AC
+char NiAppWindow::windowClassName[] = "NetImmerse Application";
 
 /*
 ================
 NiAppWindow::NiAppWindow
 
-Keeps a copy of the caption, "NetImmerse Application" when none is given.
+Keeps a copy of the caption, windowClassName when none is given.
 The window is created later.
 ================
 */
@@ -102,8 +106,8 @@ NiAppWindow::NiAppWindow( const char *caption_, unsigned int width_, unsigned in
 		caption = new char[strlen( caption_ ) + 1];
 		strcpy( caption, caption_ );
 	} else {
-		caption = new char[strlen( "NetImmerse Application" ) + 1];
-		strcpy( caption, "NetImmerse Application" );
+		caption = new char[strlen( windowClassName ) + 1];
+		strcpy( caption, windowClassName );
 	}
 	width = parentWidth = width_;
 	height = parentHeight = height_;
@@ -241,18 +245,18 @@ HWND NiAppWindow::CreateMainWindow( int showCommand ) {
 	unsigned long childStyle = WS_CHILD;
 	HWND mainWindow;
 	if ( NiApplication::application->GetFullscreen() && NiApplication::application->GetRendererType() != RENDERER_DIRECT3D ) {
-		mainWindow = CreateWindowEx( 0, "NetImmerse Application", GetWindowCaption(), WS_POPUP, 0, 0, rect.right - rect.left,
+		mainWindow = CreateWindowEx( 0, windowClassName, GetWindowCaption(), WS_POPUP, 0, 0, rect.right - rect.left,
 									 rect.bottom - rect.top, 0, 0, NiApplication::GetInstanceReference(), 0 );
 	} else {
 		childStyle = WS_CHILD | WS_VISIBLE;
-		mainWindow = CreateWindowEx( 0, "NetImmerse Application", GetWindowCaption(), GetWindowStyle(), 0, 0, rect.right - rect.left,
+		mainWindow = CreateWindowEx( 0, windowClassName, GetWindowCaption(), GetWindowStyle(), 0, 0, rect.right - rect.left,
 									 rect.bottom - rect.top, 0, 0, NiApplication::GetInstanceReference(), 0 );
 	}
 	window = mainWindow;
 	if ( numStatusPanes ) {
 		StatusWindowCreate();
 	}
-	renderWindow = CreateWindowEx( 0, "NetImmerse Application", 0, childStyle, 0, 0, GetWidth(), GetHeight(), mainWindow, 0,
+	renderWindow = CreateWindowEx( 0, windowClassName, 0, childStyle, 0, 0, GetWidth(), GetHeight(), mainWindow, 0,
 								NiApplication::GetInstanceReference(), 0 );
 	ShowWindow( window, showCommand );
 	UpdateWindow( window );

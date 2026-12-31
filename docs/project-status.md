@@ -23,8 +23,8 @@ The counts below are refreshed by `python tools/merge_lane.py counts` at every m
 ## What the binary tells us
 
 - **PE32 x86**, image base `0x400000`, `.text` about 4.7 MB. Linker 6.0. PDB name `stbc.pdb` (not shipped).
-- **Compiler (Rich header):** most C/C++ objects come from MSVC 6.0 `cl` **12.00.8966** (446 C++ and 80 C
-  objects). That build is normally VC6 SP5 with the Processor Pack; this still has to be confirmed. Other
+- **Compiler (Rich header):** most C/C++ objects (446 C++ and 80 C) carry build **8966**, the build of VC6 SP5's
+  `c1`, `c1xx` and `c2`; its `cl.exe` is 12.00.8804 (below). Other
   objects come from builds 8799, 8047 and 8447, probably prebuilt third-party and CRT libraries.
 - **Statically linked libraries** (these are separate modules for the project plan):
   - **NetImmerse 3.1** (NDL), the 3D engine (`NetImmerse Version 3.1`)
@@ -37,8 +37,7 @@ The counts below are refreshed by `python tools/merge_lane.py counts` at every m
 
 ## Approximate module map
 
-Based on which code refers to each module's identifying strings. The boundaries are rough, to 64 KB at best,
-and still need to be confirmed at the function level.
+Rough ranges, from which code refers to each module's identifying strings; the annotations in `src/` hold the exact ones.
 
 | range (VA) | module | evidence |
 |---|---|---|
@@ -56,25 +55,25 @@ Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
 
 | module | matched under the rules | bytes matched | MATCH-PENDING |
 |---|---|---|---|
-| Python 1.5.2 | 1490 | 1490 | 0 |
-| SWIG `App` wrappers (`game/AppWrap`) | 5580 | 5580 | 0 |
-| Totally Games framework (`src/game`, other units) | 11077 | 11314 | 237 |
-| MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
-| MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
-| NetImmerse 3.1 | 3659 | 3661 | 2 |
+| Python 1.5.2 | 1491 | 1491 | 0 |
+| SWIG `App` wrappers (`game/AppWrap`) | 5488 | 5488 | 0 |
+| Totally Games framework (`src/game`, other units) | 11261 | 11504 | 243 |
+| MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 495 | 495 | 0 |
+| MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 215 | 215 | 0 |
+| NetImmerse 3.1 | 3706 | 3708 | 2 |
 | GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **22646** | **22885** | **239** |
+| **total** | **22790** | **23035** | **245** |
 
-`.text` built from source: 4,325,634 of 4,745,714 bytes (91.148%) under the rules; bytes matched: 4,567,309 (96.241%).
-Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
-Counted as matched: 22,646 by the general rules, 0 by the user's ruling on the function itself (`RULED-MATCH`).
-Open work: 28 functions not yet exact, 239 MATCH-PENDING, 0 that don't compile or resolve.
-Behaves as retail (not byte-exact, never counted as matched): of the 28 functions open on 2026-12-28, 24 pass
-`tools/behave.py` with at least half of their code exercised and 4 with less; none differs. Refreshed on request (`python tools/behave.py --all`), not at every merge.
+`.text` built from source: 4,331,974 of 4,745,714 bytes (91.282%) under the rules; bytes matched: 4,568,401 (96.264%).
+Compiler-generated static initialisers (`_$E`), counted apart: 60,271 of 60,275 matched, 4 MATCH-PENDING.
+Counted as matched: 22,790 by the general rules, 0 by the user's ruling on the function itself (`RULED-MATCH`).
+Open work: 28 functions not yet exact, 245 MATCH-PENDING, 0 that don't compile or resolve.
+Behaves as retail (not byte-exact, never counted as matched): the functions open on 2026-12-28 pass
+`tools/behave.py`, 24 of 28 with at least half of their code exercised; none differs. Those opened since are exact text under other headers. Refreshed on request (`python tools/behave.py --all`), not at every merge.
 A pass can rest on few completed trials: most of some functions' trials end in a fault or at the step limit on both sides
 (MetaVolumePolygonizer::FloodGroup: 1 of 40 completes).
-Outside those counts: NetFile::GetFileChecksum (0x6A62F0, ORIGINAL-ASM, 73.1) isn't exact, and about 30 pieces of code
-(some 1.2 KB) have no source; `openwork.py gaps` lists only the 4 of 64 bytes or more (480 bytes).
+Outside those counts: NetFile::GetFileChecksum (0x6A62F0, ORIGINAL-ASM, 73.1) isn't exact, and 15 pieces of code have no source: 12 of the game's
+(some 70 bytes) and 3 of the CRT's assembly; `openwork.py gaps` lists none, since each is under 64 bytes.
 MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`; what is
 open, by class and wall, is `python tools/openwork.py phases` and `triage`, the placeholder names still to give
 `python tools/names.py --summary`, and the playtest sightings `docs/issues/README.md`.

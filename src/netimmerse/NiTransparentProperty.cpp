@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080b000 _$E98
+// FUNCTION: STBC 0x0080b000 _$E101
 // FUNCTION: STBC 0x0080b020 _$E17
 // FUNCTION: STBC 0x0080b040 _$E15
 // FUNCTION: STBC 0x0080b050 _$E23
 // FUNCTION: STBC 0x0080b070 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080b080 _$E53
-// FUNCTION: STBC 0x0080b090 _$E57
-// FUNCTION: STBC 0x0080b0a0 _$E61
-// FUNCTION: STBC 0x0080b0b0 _$E65
-// FUNCTION: STBC 0x0080b0c0 _$E69
-// FUNCTION: STBC 0x0080b110 _$E74
+// FUNCTION: STBC 0x0080b080 _$E56
+// FUNCTION: STBC 0x0080b090 _$E60
+// FUNCTION: STBC 0x0080b0a0 _$E64
+// FUNCTION: STBC 0x0080b0b0 _$E68
+// FUNCTION: STBC 0x0080b0c0 _$E72
+// FUNCTION: STBC 0x0080b110 _$E77
 
-// FUNCTION: STBC 0x0080a8e0 _$E80
-// FUNCTION: STBC 0x0080a900 _$E77
+// FUNCTION: STBC 0x0080a8e0 _$E83
+// FUNCTION: STBC 0x0080a900 _$E80
 // DATA: STBC 0x9A2508 ?rtti@NiTransparentProperty@@2VNiRTTI@@B
 const NiRTTI NiTransparentProperty::rtti( "NiTransparentProperty", &NiProperty::rtti );
 
@@ -32,15 +32,15 @@ NiTransparentProperty::RegisterLoader
 // FUNCTION: STBC 0x80A920 ?RegisterLoader@NiTransparentProperty@@SAHXZ
 NiImplementRegister( NiTransparentProperty )
 
-// FUNCTION: STBC 0x0080aa70 _$E86
-// FUNCTION: STBC 0x0080aa90 _$E83
+// FUNCTION: STBC 0x0080aa70 _$E89
+// FUNCTION: STBC 0x0080aa90 _$E86
 // DATA: STBC 0x9A2510
 NiPointer<NiTransparentProperty> NiTransparentProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	_NiTransparentPropertyInit (DamageTool.exe's name)
+	_NiTransparentPropertyInit (DamageTool.exe's name, as its object's)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
@@ -54,9 +54,9 @@ public:
 	~_NiTransparentPropertyInit() { NiTransparentProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x0080aad0 _$E91
-// FUNCTION: STBC 0x0080ab90 _$E89
-static _NiTransparentPropertyInit init;
+// FUNCTION: STBC 0x0080aad0 _$E94
+// FUNCTION: STBC 0x0080ab90 _$E92
+static _NiTransparentPropertyInit _NiTransparentPropertyInitObject;
 
 /*
 ================

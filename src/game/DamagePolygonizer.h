@@ -39,7 +39,6 @@
 
 #include "DamageBitArray.h"
 #include "MetaVolume.h"
-#include "DamageMesh.h"
 #include "NiTriShape.h"
 #include "NiNode.h"
 #include "NiObject.h"
@@ -54,6 +53,7 @@
 #include <math.h>
 #include <string.h>
 
+class FeatureCollector;
 class NiBinaryVoxelExtraData;
 class NiTextureProperty;
 class VoxelBsp;
@@ -172,14 +172,6 @@ public:
 								groupUpper[2] = z;
 							}
 						}
-	// clears the cell's bit in seedCells, counting it out when it was set
-	// (name invented: the flood takes each cell it reaches off the seeds)
-	// FUNCTION: STBC 0x004c4d70 ?ClearSeedCell@MetaVolumePolygonizer@@QAEXGGG@Z @game/DamagePolygonizer
-	void				ClearSeedCell( unsigned short x, unsigned short y, unsigned short z ) {
-							if ( seedCells.Clear( ( size[1] * z + y ) * size[0] + x ) ) {
-								seedCount--;
-							}
-						}
 	// floods a run of the grid's cells along x through the cell into the
 	// group (name invented: FloodGroup's step)
 	void				FloodRun( unsigned short x, unsigned short y, unsigned short z, unsigned int *start, unsigned int *end );
@@ -201,11 +193,13 @@ public:
 
 	// takes the model's voxel data and builds a grid over all of it; with
 	// clear, the cells that are neither solid nor on the surface are left
-	// out (invented name)
-	void				SetVoxelData( NiBinaryVoxelExtraData *data, bool clear );
+	// out. The name is DamageTool.exe's (0x4152C0,
+	// ?SetClippingVolume@MetaVolumePolygonizer@@QAEXPAVBinaryVoxel@@@Z:
+	// Damage::SetVolumeClipper's one call there too; it takes no clear)
+	void				SetClippingVolume( NiBinaryVoxelExtraData *data, bool clear );
 	// the voxel data's corners and cells along each axis (DamageTool.exe
 	// 0x415380, ?SetExtents@MetaVolumePolygonizer@@QAEXABVNiPoint3@@0GGG@Z);
-	// no caller in retail: SetVoxelData fits the voxel data's own getters better
+	// no caller in retail: SetClippingVolume fits the voxel data's own getters better
 	void				SetExtents( const NiPoint3 &min, const NiPoint3 &max, unsigned short sizeX, unsigned short sizeY,
 									unsigned short sizeZ );
 
@@ -324,6 +318,17 @@ protected:
 		// FUNCTION: STBC 0x004c4d50 ??1IndexChunk@MetaVolumePolygonizer@@QAE@XZ @game/DamagePolygonizer
 							~IndexChunk() { delete next; }
 	};
+
+public:
+	// clears the cell's bit in seedCells, counting it out when it was set
+	// (name invented: the flood takes each cell it reaches off the seeds)
+	// FUNCTION: STBC 0x004c4d70 ?ClearSeedCell@MetaVolumePolygonizer@@QAEXGGG@Z @game/DamagePolygonizer
+	void				ClearSeedCell( unsigned short x, unsigned short y, unsigned short z ) {
+							if ( seedCells.Clear( ( size[1] * z + y ) * size[0] + x ) ) {
+								seedCount--;
+							}
+						}
+protected:
 
 	// An edge vertex of the damage mesh, the value of the map at 0x78. The
 	// name is DamageTool.exe's (NiTMap<__int64, MetaVolumePolygonizer::

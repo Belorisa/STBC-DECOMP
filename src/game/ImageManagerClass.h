@@ -63,6 +63,7 @@ public:
 	// marking every image for the renderer again; nothing in retail calls it
 	// (0x44E840; name invented, after the renderer's).
 	void	SetMipmapSkipLevel( unsigned int level );
+	unsigned int	GetMipmapSkipLevel( void );		// (name invented, after the renderer's)
 	NiTextureModeProperty::FilterMode	GetTextureFilterMode( void ) { return textureFilterMode; }
 	int	GetDefaultTextureFilterQuality( void ) { return textureFilterQuality; }
 

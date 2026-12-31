@@ -28,13 +28,10 @@
 
 class TGModelProperty;
 
-// The marker that ends a PhaserProperty's stream record (invented name).
-#define PHASERPROPERTY_STREAM_END		45
-
 // The type PhaserProperty::Cast (0x685800) checks.
 #define CT_PHASER_PROPERTY		0x8132
 
-// FUNCTION: STBC 0x00685cb0 ??_GPhaserProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00685cb0 ??_GPhaserProperty@@UAEPAXI@Z @game/PhaserProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PhaserProperty : public EnergyWeaponProperty {
 public:
@@ -42,22 +39,49 @@ public:
 	virtual			~PhaserProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00685b20 ?GetObjType@PhaserProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00685b20 ?GetObjType@PhaserProperty@@UAEHXZ @game/PhaserProperty
 	virtual int		GetObjType( void ) { return CT_PHASER_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00685b30 ?IsTypeOf@PhaserProperty@@UAE_NH@Z @game/PhaserProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PHASER_PROPERTY ) {
+			return true;
+		}
+		return EnergyWeaponProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x00685b80 ?GetClassName@PhaserProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00685b80 ?GetClassNameA@PhaserProperty@@UAEPADXZ @game/PhaserProperty
 	virtual char *	GetClassName( void ) { return "PhaserProperty"; }
-	// FUNCTION: STBC 0x00685b90 ?GetSwigTypeName@PhaserProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00685b90 ?GetSwigTypeName@PhaserProperty@@UAEPADXZ @game/PhaserProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_PhaserProperty"; }
-	// FUNCTION: STBC 0x00685ba0 ?GetPythonClassName@PhaserProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00685ba0 ?GetPythonClassName@PhaserProperty@@UAEPADXZ @game/PhaserProperty
 	virtual char *	GetPythonClassName( void ) { return "PhaserPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.PhaserProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00685bb0 ?WriteScript@PhaserProperty@@UAEXPAVTGStream@@@Z @game/PhaserProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.PhaserProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
@@ -82,13 +106,13 @@ public:
 	NiColorA		GetOuterCoreColor( void ) { return outerCoreColor; }
 	NiColorA		GetInnerCoreColor( void ) { return innerCoreColor; }
 	// The copies kept out of line are the SWIG wrappers' (Copy calls them).
-	// FUNCTION: STBC 0x0063d620 ?SetOuterShellColor@PhaserProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x0063d620 ?SetOuterShellColor@PhaserProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetOuterShellColor( NiColorA color ) { outerShellColor = color; }
-	// FUNCTION: STBC 0x0063d710 ?SetInnerShellColor@PhaserProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x0063d710 ?SetInnerShellColor@PhaserProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetInnerShellColor( NiColorA color ) { innerShellColor = color; }
-	// FUNCTION: STBC 0x0063d800 ?SetOuterCoreColor@PhaserProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x0063d800 ?SetOuterCoreColor@PhaserProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetOuterCoreColor( NiColorA color ) { outerCoreColor = color; }
-	// FUNCTION: STBC 0x0063d8f0 ?SetInnerCoreColor@PhaserProperty@@QAEXVNiColorA@@@Z
+	// FUNCTION: STBC 0x0063d8f0 ?SetInnerCoreColor@PhaserProperty@@QAEXVNiColorA@@@Z @game/AppWrap
 	void			SetInnerCoreColor( NiColorA color ) { innerCoreColor = color; }
 	void			SetWidth( float width_ ) { width = width_; }
 	void			SetLength( float length_ ) { length = length_; }
@@ -171,6 +195,8 @@ protected:
 	char *			textureName;			// 0x13C the texture's name (SetTextureName sets it)
 	float			width;					// 0x140
 	float			length;					// 0x144
+
+	static const int	STREAM_END;			// the marker that ends the stream record; retail keeps it at 0x89510C, unread (name invented)
 };
 
 /*
@@ -178,7 +204,7 @@ protected:
 PhaserProperty::GetOrientationForward
 ================
 */
-// FUNCTION: STBC 0x004e74e0
+// FUNCTION: STBC 0x004e74e0 @game/PhaserGraphic
 inline TGPoint3 PhaserProperty::GetOrientationForward( void ) {
 	return orientationForward;
 }
@@ -188,22 +214,9 @@ inline TGPoint3 PhaserProperty::GetOrientationForward( void ) {
 PhaserProperty::GetOrientationUp
 ================
 */
-// FUNCTION: STBC 0x004e7510
+// FUNCTION: STBC 0x004e7510 @game/PhaserGraphic
 inline TGPoint3 PhaserProperty::GetOrientationUp( void ) {
 	return orientationUp;
-}
-
-/*
-================
-PhaserProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00685b30
-inline bool PhaserProperty::IsTypeOf( int type ) {
-	if ( type == CT_PHASER_PROPERTY ) {
-		return true;
-	}
-	return EnergyWeaponProperty::IsTypeOf( type );
 }
 
 #endif /* !__PHASERPROPERTY_H__ */

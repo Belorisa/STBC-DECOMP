@@ -28,11 +28,14 @@
 #define __NIBEZIERPATCH_H__
 
 #include <string.h>
+// ahead of the class headers: NiBezierCylinder's copy of Set (0x850D20) stands
+// before its first registration (0x850E80), and NiBezierTriangle's of Get
+// (0x838D90) between NiCamera's and NiGeometryData's (0x838D80, 0x838DC0)
+#include "NiBezierHash.h"
 #include "NiAVObject.h"
 #include "NiTriShapeDynamicData.h"
 #include "NiTSimpleArray.h"
 #include "NiTSimpleMultArray.h"
-#include "NiBezierHash.h"
 
 class NiColorA;
 #include "NiPoint2.h"
@@ -70,14 +73,15 @@ public:
 							~NiBezierHashOwner() { delete vertexCache; }
 };
 
-// FUNCTION: STBC 0x8326A0 ??_GNiBezierPatch@@UAEPAXI@Z
+// FUNCTION: STBC 0x8326A0 ??_GNiBezierPatch@@UAEPAXI@Z @netimmerse/NiBezierPatch
 class NiBezierPatch : public NiAVObject {
 	friend class NiBezierMesh;
 public:
-	// FUNCTION: STBC 0x832690 ?GetRTTI@NiBezierPatch@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x832690 ?GetRTTI@NiBezierPatch@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierPatch
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
+	// cloning, without NiDeclareClone: its copy constructor would need the two
+	// state classes, which this header only declares
 	virtual NiObject *		CreateClone();
 
 	// streaming
@@ -94,8 +98,8 @@ public:
 	virtual NiPointer<NiPropertyState>	GetPropertyState();
 	virtual NiPointer<NiDynamicEffectState>	GetEffectState();
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
@@ -108,8 +112,7 @@ public:
 	// does not exceed GetMaxLevel's (name invented)
 	virtual void			SetLevel( unsigned char level_ );
 	// the highest level SetLevel accepts (name invented)
-	// FUNCTION: STBC 0x8326C0 ?GetMaxLevel@NiBezierPatch@@UAEEXZ
-	virtual unsigned char	GetMaxLevel() { return 0; }
+	virtual unsigned char	GetMaxLevel();
 	// ComputeWeights, then the evaluator: returns the index of the vertex
 	// added (name invented)
 	virtual unsigned int	AddVertex( float, float );
@@ -142,6 +145,9 @@ public:
 	// 0x4DA120, 0x4DA140 and 0x4DA160, which NiBezierMesh's patch linking
 	// calls)
 	unsigned short			GetDegree() const { return degree; }
+	// (name invented.) Retail has no caller; the SDK's STBCExporter.dlu tells a
+	// mesh's patches apart by it (0x10036F55)
+	unsigned short			GetControlPointCount() const;
 	NiPoint3 *				GetCtrlPoint() const { return ctrlPoint; }
 	unsigned short *		GetCtrlIndex() const { return ctrlIndex; }
 	// the setters and the retessellation at the current level that
@@ -162,13 +168,7 @@ public:
 	// the texture set count, handed to the tessellated coordinates (name
 	// invented)
 	// (out of line at 0x83A650, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A650 ?SetTextureSets@NiBezierPatch@@QAEXG@Z @netimmerse/NiBezierTriangle2
-	void					SetTextureSets( unsigned short textureSets_ ) {
-								textureSets = textureSets_;
-								if ( textureCoordinates ) {
-									textureCoordinates->Reset( textureSets_ );
-								}
-							}
+	void					SetTextureSets( unsigned short textureSets_ );
 	// sets the ADAPTIVE flag and retessellates when it changes (name invented)
 	void					SetAdaptive( int adaptive );
 	// the tessellated positions and normals in world space, updated first
@@ -288,5 +288,27 @@ protected:
 };
 
 NiRegisterStream( NiBezierPatch );
+
+/*
+================
+NiBezierPatch::GetControlPointCount
+================
+*/
+inline unsigned short NiBezierPatch::GetControlPointCount() const {
+	return controlPointCount;
+}
+
+/*
+================
+NiBezierPatch::SetTextureSets
+================
+*/
+// FUNCTION: STBC 0x83A650 ?SetTextureSets@NiBezierPatch@@QAEXG@Z @netimmerse/NiBezierTriangle2
+inline void NiBezierPatch::SetTextureSets( unsigned short textureSets_ ) {
+	textureSets = textureSets_;
+	if ( textureCoordinates ) {
+		textureCoordinates->Reset( textureSets_ );
+	}
+}
 
 #endif /* !__NIBEZIERPATCH_H__ */

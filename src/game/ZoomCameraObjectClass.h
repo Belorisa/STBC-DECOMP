@@ -37,16 +37,27 @@ public:
 					ZoomCameraObjectClass( long id = 0 );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00679ed0 ?GetObjType@ZoomCameraObjectClass@@UAEHXZ @game/ZoomCameraObjectClass
+	virtual int		GetObjType( void ) { return CT_ZOOM_CAMERA_OBJECT; }
+	// FUNCTION: STBC 0x00679ee0 ?IsTypeOf@ZoomCameraObjectClass@@UAE_NH@Z @game/ZoomCameraObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ZOOM_CAMERA_OBJECT ) {
+			return true;
+		}
+		return CameraObjectClass::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00679f40 ?GetClassNameA@ZoomCameraObjectClass@@UAEPADXZ @game/ZoomCameraObjectClass
+	virtual char *	GetClassName( void ) { return "ZoomCameraObjectClass"; }
+	// FUNCTION: STBC 0x00679f50 ?GetSwigTypeName@ZoomCameraObjectClass@@UAEPADXZ @game/ZoomCameraObjectClass
+	virtual char *	GetSwigTypeName( void ) { return "_p_ZoomCameraObjectClass"; }
+	// FUNCTION: STBC 0x00679f60 ?GetPythonClassName@ZoomCameraObjectClass@@UAEPADXZ @game/ZoomCameraObjectClass
+	virtual char *	GetPythonClassName( void ) { return "ZoomCameraObjectClassPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00679f70 ?GetClassHandlers@ZoomCameraObjectClass@@UAEPAVTGEventHandlerTable@@XZ @game/ZoomCameraObjectClass
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 

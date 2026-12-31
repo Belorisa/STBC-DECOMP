@@ -24,8 +24,8 @@
 #include "NiBezierMesh.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x834E40 ??_GNiBezierSkinController@@UAEPAXI@Z
-// FUNCTION: STBC 0x834E60 ??1NiBezierSkinController@@UAE@XZ
+// FUNCTION: STBC 0x834E40 ??_GNiBezierSkinController@@UAEPAXI@Z @netimmerse/NiBezierSkinController
+// FUNCTION: STBC 0x834E60 ??1NiBezierSkinController@@UAE@XZ @netimmerse/NiBezierSkinController
 class NiBezierSkinController : public NiSkinController {
 public:
 	/*
@@ -36,12 +36,12 @@ public:
 	vtable of its own (0x89A9C0). The class name follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
-	// FUNCTION: STBC 0x834F70 ??_GLinkRecord@NiBezierSkinController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x834F90 ??1LinkRecord@NiBezierSkinController@@UAE@XZ
+	// FUNCTION: STBC 0x834F70 ??_GLinkRecord@NiBezierSkinController@@UAEPAXI@Z @netimmerse/NiBezierSkinController
+	// FUNCTION: STBC 0x834F90 ??1LinkRecord@NiBezierSkinController@@UAE@XZ @netimmerse/NiBezierSkinController
 	class LinkRecord : public NiSkinController::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x835160 ?GetRTTI@NiBezierSkinController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x835160 ?GetRTTI@NiBezierSkinController@@UBEPBVNiRTTI@@XZ @netimmerse/NiBezierSkinController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// streaming
@@ -52,16 +52,11 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x835180 ?TargetIsRequiredType@NiBezierSkinController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiBezierMesh, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
-	// FUNCTION: STBC 0x834DB0 ?GetMaxVertexCount@NiBezierSkinController@@UBEGXZ
-	virtual unsigned short	GetMaxVertexCount() const { return ( (NiBezierMesh *)target )->GetVertexCount(); }
+	virtual unsigned short	GetMaxVertexCount() const;
 	// a new default object, which NiSkinController::CreateClone fills
-	// FUNCTION: STBC 0x834DC0 ?AllocateClone@NiBezierSkinController@@UAEPAVNiSkinController@@XZ
-	virtual NiSkinController *	AllocateClone() { return new NiBezierSkinController; }
+	virtual NiSkinController *	AllocateClone();
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -71,5 +66,15 @@ public:
 };
 
 NiRegisterStream( NiBezierSkinController );
+
+/*
+================
+NiBezierSkinController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x835180 ?TargetIsRequiredType@NiBezierSkinController@@UBE_NXZ @netimmerse/NiBezierSkinController
+inline bool NiBezierSkinController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiBezierMesh, target );
+}
 
 #endif /* !__NIBEZIERSKINCONTROLLER_H__ */

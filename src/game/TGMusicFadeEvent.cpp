@@ -13,18 +13,18 @@
 #include <string.h>
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00715ed0 _$E32
-// FUNCTION: STBC 0x00715ee0 _$E29
-// FUNCTION: STBC 0x00715ef0 _$E31
-// FUNCTION: STBC 0x00715f00 _$E30
-// FUNCTION: STBC 0x00715f10 _$E38
-// FUNCTION: STBC 0x00715f20 _$E35
-// FUNCTION: STBC 0x00715f30 _$E37
-// FUNCTION: STBC 0x00715f40 _$E36
+// FUNCTION: STBC 0x00715ed0 _$E36
+// FUNCTION: STBC 0x00715ee0 _$E33
+// FUNCTION: STBC 0x00715ef0 _$E35
+// FUNCTION: STBC 0x00715f00 _$E34
+// FUNCTION: STBC 0x00715f10 _$E42
+// FUNCTION: STBC 0x00715f20 _$E39
+// FUNCTION: STBC 0x00715f30 _$E41
+// FUNCTION: STBC 0x00715f40 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00715f50 _$E54
-// FUNCTION: STBC 0x00715f70 _$E53
+// FUNCTION: STBC 0x00715f50 _$E61
+// FUNCTION: STBC 0x00715f70 _$E60
 
 /*
 ================

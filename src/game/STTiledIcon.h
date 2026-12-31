@@ -32,7 +32,7 @@ class TGObject;
 #define CT_ST_TILED_ICON		0x80FA
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0053a7d0 ??_GSTTiledIcon@@UAEPAXI@Z
+// FUNCTION: STBC 0x0053a7d0 ??_GSTTiledIcon@@UAEPAXI@Z @game/STTiledIcon
 class STTiledIcon : public TGIcon {
 public:
 	// The axes (the SWIG constants STTiledIcon_DIRECTION_*).
@@ -58,16 +58,22 @@ public:
 	virtual			~STTiledIcon( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0053a730 ?GetObjType@STTiledIcon@@UAEHXZ
+	// FUNCTION: STBC 0x0053a730 ?GetObjType@STTiledIcon@@UAEHXZ @game/STTiledIcon
 	virtual int		GetObjType( void ) { return CT_ST_TILED_ICON; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x0053a740 ?IsTypeOf@STTiledIcon@@UAE_NH@Z @game/STTiledIcon
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_TILED_ICON ) {
+			return true;
+		}
+		return TGIcon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0053a7a0 ?GetClassName@STTiledIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x0053a7a0 ?GetClassNameA@STTiledIcon@@UAEPADXZ @game/STTiledIcon
 	virtual char *	GetClassName( void ) { return "STTiledIcon"; }
-	// FUNCTION: STBC 0x0053a7b0 ?GetSwigTypeName@STTiledIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x0053a7b0 ?GetSwigTypeName@STTiledIcon@@UAEPADXZ @game/STTiledIcon
 	virtual char *	GetSwigTypeName( void ) { return "_p_STTiledIcon"; }
-	// FUNCTION: STBC 0x0053a7c0 ?GetPythonClassName@STTiledIcon@@UAEPADXZ
+	// FUNCTION: STBC 0x0053a7c0 ?GetPythonClassName@STTiledIcon@@UAEPADXZ @game/STTiledIcon
 	virtual char *	GetPythonClassName( void ) { return "STTiledIconPtr"; }
 
 	// TGUIObject: the poly's texture coordinates repeat the art on the
@@ -87,18 +93,5 @@ protected:
 	float			tileNumX;				// 0x50 the times the art repeats across, without tile size
 	float			tileNumY;				// 0x54
 };
-
-/*
-================
-STTiledIcon::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x0053a740
-inline bool STTiledIcon::IsTypeOf( int type ) {
-	if ( type == CT_ST_TILED_ICON ) {
-		return true;
-	}
-	return TGIcon::IsTypeOf( type );
-}
 
 #endif /* !__STTILEDICON_H__ */

@@ -113,7 +113,7 @@ protected:
 	unsigned int	savedHeight;			// 0x54
 	unsigned int	savedBitDepth;			// 0x58 16 or 32
 	bool			savedWindowed;			// 0x5C
-	bool			deepZBuffer;			// 0x5D cleared by SwitchToMovieMode; GetRendererFlags asks for RENDER_Z_BUFFER_DEEP (2) with it, RENDER_Z_BUFFER (1) without (name invented)
+	bool			deepZBuffer;			// 0x5D cleared by SwitchToMovieMode; GetRendererFlags asks for USE_DEEP_ZBUFFER (2) with it, USE_ZBUFFER (1) without (name invented)
 	bool			playMovies;				// 0x5E PlayNextFrame does nothing while it is clear
 	float			volume;					// 0x60 SetMovieVolume's volume, 0 to 1
 };

@@ -33,8 +33,8 @@ class TGKeyboardEvent;
 #define ET_ST_LOAD_DIALOG_LOAD	0x80009E
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00523f30 ??_GSTLoadDialog@@UAEPAXI@Z
-// FUNCTION: STBC 0x00523f60 ??1STLoadDialog@@UAE@XZ
+// FUNCTION: STBC 0x00523f30 ??_GSTLoadDialog@@UAEPAXI@Z @game/STLoadDialog
+// FUNCTION: STBC 0x00523f60 ??1STLoadDialog@@UAE@XZ @game/STLoadDialog
 class STLoadDialog : public STFileDialog {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -46,18 +46,24 @@ public:
 					STLoadDialog( float width, float height );
 
 	// TGObject
-	// FUNCTION: STBC 0x00523e80 ?GetObjType@STLoadDialog@@UAEHXZ
+	// FUNCTION: STBC 0x00523e80 ?GetObjType@STLoadDialog@@UAEHXZ @game/STLoadDialog
 	virtual int		GetObjType( void ) { return CT_ST_LOAD_DIALOG; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00523ef0 ?GetClassName@STLoadDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x00523e90 ?IsTypeOf@STLoadDialog@@UAE_NH@Z @game/STLoadDialog
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_ST_LOAD_DIALOG ) {
+			return true;
+		}
+		return STFileDialog::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00523ef0 ?GetClassNameA@STLoadDialog@@UAEPADXZ @game/STLoadDialog
 	virtual char *	GetClassName( void ) { return "STLoadDialog"; }
-	// FUNCTION: STBC 0x00523f00 ?GetSwigTypeName@STLoadDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x00523f00 ?GetSwigTypeName@STLoadDialog@@UAEPADXZ @game/STLoadDialog
 	virtual char *	GetSwigTypeName( void ) { return "_p_STLoadDialog"; }
-	// FUNCTION: STBC 0x00523f10 ?GetPythonClassName@STLoadDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x00523f10 ?GetPythonClassName@STLoadDialog@@UAEPADXZ @game/STLoadDialog
 	virtual char *	GetPythonClassName( void ) { return "STLoadDialogPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00523f20 ?GetClassHandlers@STLoadDialog@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00523f20 ?GetClassHandlers@STLoadDialog@@UAEPAVTGEventHandlerTable@@XZ @game/STLoadDialog
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	static void		RegisterHandlerNames( void );		// invented name
@@ -77,18 +83,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// 0x9890A0 (invented name)
 };
-
-/*
-================
-STLoadDialog::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00523e90 ?IsTypeOf@STLoadDialog@@UAE_NH@Z
-inline bool STLoadDialog::IsTypeOf( int type ) {
-	if ( type == CT_ST_LOAD_DIALOG ) {
-		return true;
-	}
-	return STFileDialog::IsTypeOf( type );
-}
 
 #endif /* !__STLOADDIALOG_H__ */

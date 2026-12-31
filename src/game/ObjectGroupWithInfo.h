@@ -54,7 +54,7 @@ public:
 	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x0043f240 ?GetClassName@ObjectGroupWithInfo@@UAEPADXZ @game/UtopiaModule
+	// FUNCTION: STBC 0x0043f240 ?GetClassNameA@ObjectGroupWithInfo@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ObjectGroupWithInfo"; }
 	// FUNCTION: STBC 0x0043f250 ?GetSwigTypeName@ObjectGroupWithInfo@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_ObjectGroupWithInfo"; }
@@ -62,7 +62,7 @@ public:
 	virtual char *	GetPythonClassName( void ) { return "ObjectGroupWithInfoPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0043f270 ?GetClassHandlers@ObjectGroupWithInfo@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0043f270 ?GetClassHandlers@ObjectGroupWithInfo@@UAEPAVTGEventHandlerTable@@XZ @game/UtopiaModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }

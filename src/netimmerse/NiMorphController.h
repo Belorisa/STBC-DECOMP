@@ -38,21 +38,6 @@ class NiBound;
 // FUNCTION: STBC 0x007a9930 ??_GNiMorphController@@UAEPAXI@Z @netimmerse/NiMorphController
 class NiMorphController : public NiTimeController {
 public:
-	/*
-	================
-	NiMorphController::LinkRecord
-
-	The record CreateFromStream hands the stream: NiTimeController's link IDs, under
-	a vtable of its own (0x898658). The class name follows DamageTool.exe's records (no build shows this one).
-	================
-	*/
-	// FUNCTION: STBC 0x7A9250 ??_GLinkRecord@NiMorphController@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7A9270 ??1LinkRecord@NiMorphController@@UAE@XZ
-	class LinkRecord : public NiTimeController::LinkRecord {
-	public:
-								LinkRecord() {}
-	};
-
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7A8350)
 	static int				RegisterLoader();
@@ -67,11 +52,24 @@ public:
 		UNKNOWN_20_POS		= 5		// compared by IsEqual; Update recalculates an NiTriBasedGeom target's normals
 	};
 
-	// FUNCTION: STBC 0x7A9920 ?GetRTTI@NiMorphController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7A9920 ?GetRTTI@NiMorphController@@UBEPBVNiRTTI@@XZ @netimmerse/NiMorphController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiMorphController );
+public:
+
+	/*
+	================
+	NiMorphController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs, under
+	a vtable of its own (0x898658). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7A9250 ??_GLinkRecord@NiMorphController@@UAEPAXI@Z @netimmerse/NiMorphController
+	// FUNCTION: STBC 0x7A9270 ??1LinkRecord@NiMorphController@@UAE@XZ @netimmerse/NiMorphController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	};
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -83,16 +81,14 @@ public:
 							NiMorphController();
 	virtual					~NiMorphController();
 
-	// FUNCTION: STBC 0x7A8650 ?PostLinkObject@NiMorphController@@UAEXXZ
-	virtual void			PostLinkObject() { CalculateMorphBound(); }
+	virtual void			PostLinkObject();
 
 	virtual void			Update( float time );
 	virtual void			SetTarget( NiObjectNET *target_ );
 	virtual bool			TargetIsRequiredType() const;
 
-	// FUNCTION: STBC 0x7A8640 ?CalculateMorphBound@NiMorphController@@UAEXXZ
 	// Gamebryo 1.1.2: NiMorpherController's virtual CalculateMorphBound
-	virtual void			CalculateMorphBound() { ComputeMorphBound(); }
+	virtual void			CalculateMorphBound();
 
 	// takes the keys; with none, the controller has no keys (name invented)
 	void					SetKeys( NiFloatKey **keys_, unsigned int numKeys_, NiFloatKey::KeyType keyType_ );
@@ -122,7 +118,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiMorphController *dest );
 	void					ComputeMorphBound();	// builds the bound from the keys (name invented)
 	void					GenMorphInterp( float time );	// Gamebryo 1.1.2: NiMorpherController::GenMorphInterp; morphs the target's vertices by the weights at time
 
@@ -140,5 +135,17 @@ protected:
 };
 
 NiRegisterStream( NiMorphController );
+
+/*
+================
+NiMorphController::TargetIsRequiredType
+
+The target must be an NiAVObject.
+================
+*/
+// FUNCTION: STBC 0x7A9970 ?TargetIsRequiredType@NiMorphController@@UBE_NXZ @netimmerse/NiMorphController
+inline bool NiMorphController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIMORPHCONTROLLER_H__ */

@@ -30,36 +30,9 @@
 #include "NiTStringMap.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7A5B50 ??_GNiKeyframeManager@@UAEPAXI@Z
+// FUNCTION: STBC 0x7A5B50 ??_GNiKeyframeManager@@UAEPAXI@Z @netimmerse/NiKeyframeManager
 class NiKeyframeManager : public NiTimeController {
 public:
-	/*
-	================
-	NiKeyframeManager::LinkRecord
-
-	What NiKeyframeManager::LoadBinary reads for LinkObject: per sequence its
-	name, the 0x40 value and the text keys' link ID, and per controller of the
-	sequence the node name and the controller's link ID. The record's vtable is
-	0x898514. Each array's vtable has its own scalar deleting destructor
-	(0x7A54F0, 0x7A5520, 0x7A5550): the sequence values and the controller counts
-	share the first with NiSwitchNode's revision IDs (AnimOnly.exe's three call one
-	Add, 0x43FD10, and read the values as unsigned ints, 0x40E6F0), the text key
-	link IDs have the second and the controller link IDs the third. The class name
-	follows DamageTool.exe's records (no build shows this one).
-	================
-	*/
-	// FUNCTION: STBC 0x7A4110 ??_GLinkRecord@NiKeyframeManager@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7A4130 ??1LinkRecord@NiKeyframeManager@@UAE@XZ
-	class LinkRecord : public NiTimeController::LinkRecord {
-	public:
-		NiTArray<char *>			sequenceNames;		// 0x10 owned strings
-		NiTArray<unsigned int>		sequenceValues;		// 0x28 the 0x40 value of each sequence
-		NiTArray<NiTextKeyExtraData *>	textKeyLinkIDs;	// 0x40 the sequences' 0x3C link IDs
-		NiTArray<unsigned int>		controllerCounts;	// 0x58 controllers per sequence
-		NiTArray<char *>			controllerNames;	// 0x70 owned strings, the controllers in sequence order
-		NiTArray<NiKeyframeController *>	controllerLinkIDs;	// 0x88 the controllers' link IDs
-	};
-
 	/*
 	================
 	NiKeyframeManager::Sequence
@@ -137,11 +110,9 @@ public:
 		unsigned int			GetCount() const { return objectNames.GetSize(); }
 		char *					GetObjectName( unsigned int index ) const { return objectNames.GetAt( index ); }
 
-		// FUNCTION: STBC 0x7A5BC0 ?GetReferenceController@Sequence@NiKeyframeManager@@QAEPAVNiKeyframeController@@XZ
-		NiKeyframeController *	GetReferenceController() { return controllers.GetAt( textKeyReference ); }
+		NiKeyframeController *	GetReferenceController();
 
-		// FUNCTION: STBC 0x7A5B90 ?GetController@Sequence@NiKeyframeManager@@QAE?AV?$NiPointer@VNiKeyframeController@@@@I@Z
-		NiPointer<NiKeyframeController>	GetController( unsigned int index ) { return controllers.GetAt( index ); }
+		NiPointer<NiKeyframeController>	GetController( unsigned int index );
 
 		// the per-frame steps for each state (Gamebryo 1.1.2 names)
 		void					PerformAnimation( float time );	// ANIMATING: updates at time plus the offset
@@ -208,11 +179,39 @@ public:
 		float					offset;				// 0x54 added to the time (Gamebryo lineage name)
 	};
 
-	// FUNCTION: STBC 0x7A5AF0 ?GetRTTI@NiKeyframeManager@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7A5AF0 ?GetRTTI@NiKeyframeManager@@UBEPBVNiRTTI@@XZ @netimmerse/NiKeyframeManager
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiKeyframeManager );
+public:
+
+	/*
+	================
+	NiKeyframeManager::LinkRecord
+
+	What NiKeyframeManager::LoadBinary reads for LinkObject: per sequence its
+	name, the 0x40 value and the text keys' link ID, and per controller of the
+	sequence the node name and the controller's link ID. The record's vtable is
+	0x898514. Each array's vtable has its own scalar deleting destructor
+	(0x7A54F0, 0x7A5520, 0x7A5550): the sequence values and the controller counts
+	share the first with NiSwitchNode's revision IDs (AnimOnly.exe's three call one
+	Add, 0x43FD10, and read the values as unsigned ints, 0x40E6F0), the text key
+	link IDs have the second and the controller link IDs the third. The class name
+	follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7A4110 ??_GLinkRecord@NiKeyframeManager@@UAEPAXI@Z @netimmerse/NiKeyframeManager
+	// FUNCTION: STBC 0x7A4130 ??1LinkRecord@NiKeyframeManager@@UAE@XZ @netimmerse/NiKeyframeManager
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+		NiTArray<char *>			sequenceNames;		// 0x10 owned strings
+		NiTArray<unsigned int>		sequenceValues;		// 0x28 the 0x40 value of each sequence
+		NiTArray<NiTextKeyExtraData *>	textKeyLinkIDs;	// 0x40 the sequences' 0x3C link IDs
+		NiTArray<unsigned int>		controllerCounts;	// 0x58 controllers per sequence
+		NiTArray<char *>			controllerNames;	// 0x70 owned strings, the controllers in sequence order
+		NiTArray<NiKeyframeController *>	controllerLinkIDs;	// 0x88 the controllers' link IDs
+	};
+
 	virtual void			ProcessClone( NiObject *clone );
 
 	// streaming
@@ -224,29 +223,25 @@ public:
 
 	virtual					~NiKeyframeManager();
 
-	// FUNCTION: STBC 0x7A5B00 ?Start@NiKeyframeManager@@UAEXM@Z
+	// FUNCTION: STBC 0x7A5B00 ?Start@NiKeyframeManager@@UAEXM@Z @netimmerse/NiKeyframeManager
 	virtual void			Start( float time ) {}
-	// FUNCTION: STBC 0x7A5B20 ?Stop@NiKeyframeManager@@UAEXXZ
-	virtual void			Stop() {}
-	virtual void			Update( float time );
-	// FUNCTION: STBC 0x7A5B30 ?OnPreDisplay@NiKeyframeManager@@UAEXXZ
-	virtual void			OnPreDisplay() {}
-	// FUNCTION: STBC 0x7A5C10 ?TargetIsRequiredType@NiKeyframeManager@@UBE_NXZ
-	// the target must be an NiAVObject
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiAVObject, target );
-							}
-
-	// FUNCTION: STBC 0x7A5B10 ?Start@NiKeyframeManager@@UAEXXZ
+	// FUNCTION: STBC 0x7A5B10 ?Start@NiKeyframeManager@@UAEXXZ @netimmerse/NiKeyframeManager
 	// Gamebryo 1.1.2's Start() { }, declared between Start(float) and Stop() as
 	// retail's addresses order them
 	virtual void			Start() {}
-	// FUNCTION: STBC 0x7A5B40 ?VirtualSlot21@NiKeyframeManager@@UAEXXZ
+	// FUNCTION: STBC 0x7A5B20 ?Stop@NiKeyframeManager@@UAEXXZ @netimmerse/NiKeyframeManager
+	virtual void			Stop() {}
+	virtual void			Update( float time );
+	// FUNCTION: STBC 0x7A5B30 ?OnPreDisplay@NiKeyframeManager@@UAEXXZ @netimmerse/NiKeyframeManager
+	virtual void			OnPreDisplay() {}
+	// the target must be an NiAVObject
+	virtual bool			TargetIsRequiredType() const;
+
+	// FUNCTION: STBC 0x7A5B40 ?VirtualSlot21@NiKeyframeManager@@UAEXXZ @netimmerse/NiKeyframeManager
 	virtual void			VirtualSlot21() {}
-	// FUNCTION: STBC 0x7A5C00 ?GetTargetRTTI@NiKeyframeManager@@UBEPBVNiRTTI@@XZ
 	// returns NiAVObject's NiRTTI, the type TargetIsRequiredType asks for
 	// (Gamebryo 1.1.2: NiKeyframeManager::GetTargetRTTI)
-	virtual const NiRTTI *	GetTargetRTTI() const { return &NiAVObject::rtti; }
+	virtual const NiRTTI *	GetTargetRTTI() const;
 
 							NiKeyframeManager() {}
 	// a manager put at the head of the target's controllers (nothing in
@@ -258,9 +253,6 @@ public:
 	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
-
-protected:
-	void					CopyMembers( NiKeyframeManager *dest );
 
 public:
 	// adds the sequence under its name unless a manager owns it (public:
@@ -304,5 +296,45 @@ public:
 };
 
 NiRegisterStream( NiKeyframeManager );
+
+/*
+================
+NiKeyframeManager::Sequence::GetController
+================
+*/
+// FUNCTION: STBC 0x7A5B90 ?GetController@Sequence@NiKeyframeManager@@QAE?AV?$NiPointer@VNiKeyframeController@@@@I@Z @netimmerse/NiKeyframeManager
+inline NiPointer<NiKeyframeController> NiKeyframeManager::Sequence::GetController( unsigned int index ) {
+	return controllers.GetAt( index );
+}
+
+/*
+================
+NiKeyframeManager::Sequence::GetReferenceController
+================
+*/
+// FUNCTION: STBC 0x7A5BC0 ?GetReferenceController@Sequence@NiKeyframeManager@@QAEPAVNiKeyframeController@@XZ @netimmerse/NiKeyframeManager
+inline NiKeyframeController *NiKeyframeManager::Sequence::GetReferenceController() {
+	return controllers.GetAt( textKeyReference );
+}
+
+/*
+================
+NiKeyframeManager::GetTargetRTTI
+================
+*/
+// FUNCTION: STBC 0x7A5C00 ?GetTargetRTTI@NiKeyframeManager@@UBEPBVNiRTTI@@XZ @netimmerse/NiKeyframeManager
+inline const NiRTTI *NiKeyframeManager::GetTargetRTTI() const {
+	return &NiAVObject::rtti;
+}
+
+/*
+================
+NiKeyframeManager::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7A5C10 ?TargetIsRequiredType@NiKeyframeManager@@UBE_NXZ @netimmerse/NiKeyframeManager
+inline bool NiKeyframeManager::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NIKEYFRAMEMANAGER_H__ */

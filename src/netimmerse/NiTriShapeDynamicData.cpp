@@ -5,21 +5,21 @@
 #include "NiTriShapeDynamicData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080c820 _$E97
+// FUNCTION: STBC 0x0080c820 _$E100
 // FUNCTION: STBC 0x0080c840 _$E17
 // FUNCTION: STBC 0x0080c860 _$E15
 // FUNCTION: STBC 0x0080c870 _$E23
 // FUNCTION: STBC 0x0080c890 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080c8a0 _$E64
-// FUNCTION: STBC 0x0080c8b0 _$E72
-// FUNCTION: STBC 0x0080c8c0 _$E76
-// FUNCTION: STBC 0x0080c8d0 _$E80
-// FUNCTION: STBC 0x0080c910 _$E84
+// FUNCTION: STBC 0x0080c8a0 _$E67
+// FUNCTION: STBC 0x0080c8b0 _$E75
+// FUNCTION: STBC 0x0080c8c0 _$E79
+// FUNCTION: STBC 0x0080c8d0 _$E83
+// FUNCTION: STBC 0x0080c910 _$E87
 
-// FUNCTION: STBC 0x0080c250 _$E90
-// FUNCTION: STBC 0x0080c270 _$E87
+// FUNCTION: STBC 0x0080c250 _$E93
+// FUNCTION: STBC 0x0080c270 _$E90
 // DATA: STBC 0x9A25C0 ?rtti@NiTriShapeDynamicData@@2VNiRTTI@@B
 const NiRTTI NiTriShapeDynamicData::rtti( "NiTriShapeDynamicData", &NiTriShapeData::rtti );
 

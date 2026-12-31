@@ -275,7 +275,10 @@ class Mutations(unittest.TestCase):
         real_read = img_class.read
 
         def read(img, addr, n):
-            data = bytearray(real_read(img, addr, n))
+            data = real_read(img, addr, n)
+            if data is None:    # past the file's data: an uninitialised datum's address
+                return None
+            data = bytearray(data)
             for i in range(n):
                 if fill[0] <= addr + i < fill[1]:
                     data[i] = 0x55          # push ebp: code, not fill
@@ -317,6 +320,37 @@ class Mutations(unittest.TestCase):
             img_class.read = real_read
         self.assertTrue([e for e in res.data_errors if "0x%X" % addr in e],
                         "a datum whose zero tail differs from retail still verifies: a verifier hole")
+
+    def test_uninitialised_datum_with_a_value_in_retail(self):
+        """Retail made to hold a value where a datum of ours is uninitialised: TGObject's annotated .bss data. Ours
+        starts as zeros, so the datum doesn't hold; before this was compared, TGProfilingInfo::ticksPerSecond stood
+        as 0 where retail has 1.0."""
+        unit = "game/TGObject"
+        if not self.objs[unit].exists():
+            self.skipTest("needs game/TGObject built")
+        _, units, res, _, _ = decomp.run_compare(self.objs, self.all_units, only={unit}, cache=False)
+        u = units[unit]
+        addr = next((e.addr for e in u.entries if e.kind == "DATA" and e.addr in u.symbols
+                     and u.symbols[e.addr].defined and u.obj.section(u.symbols[e.addr].section).is_bss), None)
+        self.assertIsNotNone(addr, "the control unit has no annotated uninitialised datum any more")
+        self.assertFalse([e for e in res.data_errors if "0x%X" % addr in e], "the control datum doesn't verify")
+        img_class = decomp.pe.Image
+        real_read = img_class.read
+
+        def read(img, at, n):
+            data = real_read(img, at, n)
+            if not at <= addr < at + n:
+                return data
+            data = bytearray(data if data is not None else bytes(n))
+            data[addr - at] = 0x3F
+            return bytes(data)
+        img_class.read = read
+        try:
+            _, _, res, _, _ = decomp.run_compare(self.objs, self.all_units, only={unit}, cache=False)
+        finally:
+            img_class.read = real_read
+        self.assertTrue([e for e in res.data_errors if "0x%X" % addr in e],
+                        "an uninitialised datum still verifies where retail holds a value: a verifier hole")
 
     def test_false_symbol_claim(self):
         """A config/symbols.txt identity claim moved: the matched function that reads it must stop matching."""

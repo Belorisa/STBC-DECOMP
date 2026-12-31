@@ -39,10 +39,10 @@ class TGString;
 // GetObjType's value for a TGStringDialog.
 #define TGSTRINGDIALOG_TYPE		0x20F
 
-// FUNCTION: STBC 0x00726310 ??_GTGStringDialog@@UAEPAXI@Z
+// FUNCTION: STBC 0x00726310 ??_GTGStringDialog@@UAEPAXI@Z @game/TGUIModule
 class TGStringDialog : public TGDialogWindow {
 public:
-	// FUNCTION: STBC 0x00726220 ??0TGStringDialog@@QAE@J@Z
+	// FUNCTION: STBC 0x00726220 ??0TGStringDialog@@QAE@J@Z @game/TGUIModule
 					TGStringDialog( long id = 0 ) : TGDialogWindow( id ) {}
 					TGStringDialog( float width, float height, char *message, char *frameName, float frameSize,
 						char *buttonFrameName, float buttonFrameSize, char *label, char *string,
@@ -50,22 +50,28 @@ public:
 	virtual			~TGStringDialog( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00726240 ?GetObjType@TGStringDialog@@UAEHXZ
+	// FUNCTION: STBC 0x00726240 ?GetObjType@TGStringDialog@@UAEHXZ @game/TGUIModule
 	virtual int		GetObjType( void ) { return TGSTRINGDIALOG_TYPE; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00726250 ?IsTypeOf@TGStringDialog@@UAE_NH@Z @game/TGUIModule
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == TGSTRINGDIALOG_TYPE ) {
+			return true;
+		}
+		return TGDialogWindow::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	// FUNCTION: STBC 0x007262d0 ?GetClassName@TGStringDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x007262d0 ?GetClassNameA@TGStringDialog@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetClassName( void ) { return "TGStringDialog"; }
-	// FUNCTION: STBC 0x007262e0 ?GetSwigTypeName@TGStringDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x007262e0 ?GetSwigTypeName@TGStringDialog@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGStringDialog"; }
-	// FUNCTION: STBC 0x007262f0 ?GetPythonClassName@TGStringDialog@@UAEPADXZ
+	// FUNCTION: STBC 0x007262f0 ?GetPythonClassName@TGStringDialog@@UAEPADXZ @game/TGUIModule
 	virtual char *	GetPythonClassName( void ) { return "TGStringDialogPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00726300 ?GetClassHandlers@TGStringDialog@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00726300 ?GetClassHandlers@TGStringDialog@@UAEPAVTGEventHandlerTable@@XZ @game/TGUIModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// TGUIObject
@@ -104,18 +110,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-TGStringDialog::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00726250
-inline bool TGStringDialog::IsTypeOf( int type ) {
-	if ( type == TGSTRINGDIALOG_TYPE ) {
-		return true;
-	}
-	return TGDialogWindow::IsTypeOf( type );
-}
 
 #endif /* !__TGSTRINGDIALOG_H__ */

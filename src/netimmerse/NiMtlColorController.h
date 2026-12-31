@@ -27,6 +27,12 @@
 // FUNCTION: STBC 0x007aca80 ??_GNiMaterialColorController@@UAEPAXI@Z @netimmerse/NiMtlColorController
 class NiMaterialColorController : public NiTimeController {
 public:
+	// FUNCTION: STBC 0x7ACA70 ?GetRTTI@NiMaterialColorController@@UBEPBVNiRTTI@@XZ @netimmerse/NiMtlColorController
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiMaterialColorController );
+public:
+
 	/*
 	================
 	NiMaterialColorController::LinkRecord
@@ -37,18 +43,13 @@ public:
 	================
 	*/
 	// FUNCTION: STBC 0x007acaa0 ??_GLinkRecord@NiMaterialColorController@@UAEPAXI@Z @netimmerse/NiMtlColorController
+	// FUNCTION: STBC 0x7ACAC0 ??1LinkRecord@NiMaterialColorController@@UAE@XZ @netimmerse/NiMtlColorController
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
 		NiPosData *				dataLinkID;
 	};
-
-	// FUNCTION: STBC 0x7ACA70 ?GetRTTI@NiMaterialColorController@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -61,10 +62,7 @@ public:
 	virtual					~NiMaterialColorController();
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x7ACAF0 ?TargetIsRequiredType@NiMaterialColorController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiMaterialProperty, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							NiMaterialColorController( NiPosData *data_ = 0 );
 
@@ -116,12 +114,20 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiMaterialColorController *dest );
-
 	unsigned int			lastIndex;	// the key the last update found
 	NiPointer<NiPosData>	data;
 };
 
 NiRegisterStream( NiMaterialColorController );
+
+/*
+================
+NiMaterialColorController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7ACAF0 ?TargetIsRequiredType@NiMaterialColorController@@UBE_NXZ @netimmerse/NiMtlColorController
+inline bool NiMaterialColorController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiMaterialProperty, target );
+}
 
 #endif /* !__NIMTLCOLORCONTROLLER_H__ */

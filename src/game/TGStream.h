@@ -150,9 +150,10 @@ public:
 	virtual float	GetVectorY( void );
 	virtual float	GetVectorZ( void );
 	virtual long	GetPos( void );
-	// fseek()s: GetPos's counterpart (name invented; SWON's later
-	// TGBufferStream asserts on a "SetPosition()", Tesla_pt.exe 0x977578).
-	virtual void	SetPos( long offset, int origin );
+	// fseek()s: GetPos's counterpart. SWON's name: its TGBufferStream asserts
+	// "SetPosition() for buffered write files hasn't been written yet." in the
+	// same slot after GetPos's (Tesla_pt.exe 0xD23CF5).
+	virtual void	SetPosition( long offset, int origin );
 	virtual int		GetLength( void );
 	virtual bool	Eof( void );
 	// The code of the last failure, and clearing it (names invented).
@@ -259,7 +260,7 @@ TGStream::LoadBoundedVector
 Reads a vector of slot 39 into vectorX..vectorZ.
 ================
 */
-// FUNCTION: STBC 0x006cf030
+// FUNCTION: STBC 0x006cf030 @game/TGBufferStream
 inline void TGStream::LoadBoundedVector( float maxLength ) {
 	ReadBoundedVector( &vectorX, &vectorY, &vectorZ, maxLength );
 }
@@ -271,7 +272,7 @@ TGStream::LoadUnitVector
 Reads a vector of slot 35 into vectorX..vectorZ.
 ================
 */
-// FUNCTION: STBC 0x006cf050
+// FUNCTION: STBC 0x006cf050 @game/TGBufferStream
 inline void TGStream::LoadUnitVector( void ) {
 	ReadUnitVector( &vectorX, &vectorY, &vectorZ );
 }
@@ -283,7 +284,7 @@ TGStream::LoadVector
 Reads a vector of slot 37 into vectorX..vectorZ.
 ================
 */
-// FUNCTION: STBC 0x006cf070
+// FUNCTION: STBC 0x006cf070 @game/TGBufferStream
 inline void TGStream::LoadVector( void ) {
 	ReadVector( &vectorX, &vectorY, &vectorZ, false );
 }
@@ -293,7 +294,7 @@ inline void TGStream::LoadVector( void ) {
 TGStream::GetVectorX
 ================
 */
-// FUNCTION: STBC 0x006cf090
+// FUNCTION: STBC 0x006cf090 @game/TGBufferStream
 inline float TGStream::GetVectorX( void ) {
 	return vectorX;
 }
@@ -303,7 +304,7 @@ inline float TGStream::GetVectorX( void ) {
 TGStream::GetVectorY
 ================
 */
-// FUNCTION: STBC 0x006cf0a0
+// FUNCTION: STBC 0x006cf0a0 @game/TGBufferStream
 inline float TGStream::GetVectorY( void ) {
 	return vectorY;
 }
@@ -313,7 +314,7 @@ inline float TGStream::GetVectorY( void ) {
 TGStream::GetVectorZ
 ================
 */
-// FUNCTION: STBC 0x006cf0b0
+// FUNCTION: STBC 0x006cf0b0 @game/TGBufferStream
 inline float TGStream::GetVectorZ( void ) {
 	return vectorZ;
 }

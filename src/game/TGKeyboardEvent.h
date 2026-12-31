@@ -79,10 +79,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005c9e30 ?GetObjType@TGKeyboardEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_KEYBOARD_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005c9e40 ?IsTypeOf@TGKeyboardEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_KEYBOARD_EVENT ) {
+			return true;
+		}
+		return TGIEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x005c9e80 ?GetClassName@TGKeyboardEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005c9e80 ?GetClassNameA@TGKeyboardEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGKeyboardEvent"; }
 	// FUNCTION: STBC 0x005c9e90 ?GetSwigTypeName@TGKeyboardEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGKeyboardEvent"; }
@@ -103,18 +109,5 @@ public:
 	long			keyData;				// 0x2C
 	int				keyState;				// 0x30 KS_*
 };
-
-/*
-================
-TGKeyboardEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005c9e40 ?IsTypeOf@TGKeyboardEvent@@UAE_NH@Z @game/AppWrap
-inline bool TGKeyboardEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_KEYBOARD_EVENT ) {
-		return true;
-	}
-	return TGIEvent::IsTypeOf( type );
-}
 
 #endif /* !__TGKEYBOARDEVENT_H__ */

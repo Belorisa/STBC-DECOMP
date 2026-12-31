@@ -25,9 +25,16 @@
 #include "NiTriStripsData.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x0080F5D0 ??_GNiTriStrips@@UAEPAXI@Z
+// FUNCTION: STBC 0x0080F5D0 ??_GNiTriStrips@@UAEPAXI@Z @netimmerse/NiTriStrips
+// FUNCTION: STBC 0x80F5F0 ??1NiTriStrips@@UAE@XZ @netimmerse/NiTriStrips
 class NiTriStrips : public NiTriBasedGeom {
 public:
+	// FUNCTION: STBC 0x80F5C0 ?GetRTTI@NiTriStrips@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriStrips
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiTriStrips );
+public:
+
 	/*
 	================
 	NiTriStrips::LinkRecord
@@ -39,16 +46,10 @@ public:
 	model data's link ID at 0x28.
 	================
 	*/
-	// FUNCTION: STBC 0x80F300 ??_GLinkRecord@NiTriStrips@@UAEPAXI@Z
-	// FUNCTION: STBC 0x80F320 ??1LinkRecord@NiTriStrips@@UAE@XZ
+	// FUNCTION: STBC 0x80F300 ??_GLinkRecord@NiTriStrips@@UAEPAXI@Z @netimmerse/NiTriStrips
+	// FUNCTION: STBC 0x80F320 ??1LinkRecord@NiTriStrips@@UAE@XZ @netimmerse/NiTriStrips
 	class LinkRecord : public NiTriBasedGeom::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x80F5C0 ?GetRTTI@NiTriStrips@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -85,7 +86,14 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiTriStrips *dest );
+	// where GetPickInfo's last search ended (DamageTool.exe's ms_usPickID,
+	// ms_usPrevQuery, ms_usStrip, ms_usI and ms_pStripList, in Gamebryo 1.2.2's
+	// order)
+	static unsigned short	pickID;			// the data searched
+	static unsigned short	prevQuery;		// the triangle asked for
+	static unsigned short	strip;			// the strip it is in
+	static unsigned short	i;				// the triangle within that strip
+	static const unsigned short *	stripList;	// the strip's vertex indices
 };
 
 NiRegisterStream( NiTriStrips );

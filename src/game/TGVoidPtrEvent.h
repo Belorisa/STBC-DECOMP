@@ -32,17 +32,23 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x005C7C70 ?GetObjType@TGVoidPtrEvent@@UAEHXZ @game/AppWrap
 	virtual int		GetObjType( void ) { return CT_TG_VOID_PTR_EVENT; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x005c7ce0 ?Serialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
-	virtual bool	Serialize( TGStream *stream ) { return false; }
-	// FUNCTION: STBC 0x005c7cf0 ?UnSerialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
-	virtual bool	UnSerialize( TGStream *stream ) { return false; }
-	// FUNCTION: STBC 0x005c7cb0 ?GetClassName@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
+	// FUNCTION: STBC 0x005c7c80 ?IsTypeOf@TGVoidPtrEvent@@UAE_NH@Z @game/AppWrap
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_VOID_PTR_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x005c7cb0 ?GetClassNameA@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGVoidPtrEvent"; }
 	// FUNCTION: STBC 0x005c7cc0 ?GetSwigTypeName@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGVoidPtrEvent"; }
 	// FUNCTION: STBC 0x005c7cd0 ?GetPythonClassName@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetPythonClassName( void ) { return "TGVoidPtrEventPtr"; }
+	// FUNCTION: STBC 0x005c7ce0 ?Serialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
+	virtual bool	Serialize( TGStream *stream ) { return false; }
+	// FUNCTION: STBC 0x005c7cf0 ?UnSerialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
+	virtual bool	UnSerialize( TGStream *stream ) { return false; }
 
 	// TGEvent
 	virtual bool	Copy( TGEvent *event );
@@ -61,22 +67,9 @@ protected:
 TGVoidPtrEvent::TGVoidPtrEvent
 ================
 */
-// FUNCTION: STBC 0x005c7c50
+// FUNCTION: STBC 0x005c7c50 @game/AppWrap
 inline TGVoidPtrEvent::TGVoidPtrEvent( long id ) : TGEvent( id ) {
 	value = NULL;
-}
-
-/*
-================
-TGVoidPtrEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005c7c80
-inline bool TGVoidPtrEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_VOID_PTR_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
 }
 
 #endif /* !__TGVOIDPTREVENT_H__ */

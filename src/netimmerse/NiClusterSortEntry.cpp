@@ -4,7 +4,7 @@
 #include "NiClusterSortEntry.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00825ce0 _$E46
+// FUNCTION: STBC 0x00825ce0 _$E72
 // FUNCTION: STBC 0x00825d00 _$E17
 // FUNCTION: STBC 0x00825d20 _$E15
 // FUNCTION: STBC 0x00825d30 _$E23
@@ -13,7 +13,7 @@
 // DATA: STBC 0x9B2E6C ?freeList@NiBoxSortableItem@@2PAV1@A
 NiBoxSortableItem *NiBoxSortableItem::freeList;
 
-// FUNCTION: STBC 0x00825bf0 _$E34
+// FUNCTION: STBC 0x00825bf0 _$E60
 // DATA: STBC 0x9B2E60 ?blocks@NiBoxSortableItem@@2V?$NiTSimpleList@PAD@@A
 NiTSimpleList<char *> NiBoxSortableItem::blocks;
 
@@ -39,12 +39,12 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x00825c00 _$E39
-// FUNCTION: STBC 0x00825c10 _$E37
-static NiBoxSortableItemShutdown shutdown;
+// FUNCTION: STBC 0x00825c00 _$E65
+// FUNCTION: STBC 0x00825c10 _$E63
+static NiBoxSortableItemShutdown itemShutdown;
 
-// DATA: STBC 0x9798A4 ?blockSize@NiBoxSortableItem@@2HA
-int NiBoxSortableItem::blockSize = 4;
+// DATA: STBC 0x9798A4 ?growFreeListBy@NiBoxSortableItem@@2HA
+int NiBoxSortableItem::growFreeListBy = 4;
 
 /*
 ================
@@ -66,16 +66,16 @@ void *NiBoxSortableItem::operator new( size_t size, const char *file, int line )
 	} else {
 		// a new block: the first entry is returned, the others chained into
 		// the free list
-		size_t blockBytes = sizeof( NiBoxSortableItem ) * blockSize;
+		size_t blockBytes = sizeof( NiBoxSortableItem ) * growFreeListBy;
 		entry = (NiBoxSortableItem *)new char[blockBytes];
 		if ( !entry ) {
 			return 0;
 		}
 		blocks.AddHead( (char *)entry );
-		for ( int i = 1; i < blockSize; i++ ) {
+		for ( int i = 1; i < growFreeListBy; i++ ) {
 			entry[i - 1].nextFree = &entry[i];
 		}
-		entry[blockSize - 1].nextFree = 0;
+		entry[growFreeListBy - 1].nextFree = 0;
 		freeList = &entry[1];
 	}
 	return entry;

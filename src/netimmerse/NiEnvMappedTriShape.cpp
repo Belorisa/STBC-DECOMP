@@ -6,38 +6,38 @@
 #include "NiEnvMappedTriShape.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fb900 _$E53
-// FUNCTION: STBC 0x007fb910 _$E61
-// FUNCTION: STBC 0x007fb920 _$E65
-// FUNCTION: STBC 0x007fb930 _$E69
-// FUNCTION: STBC 0x007fb940 _$E73
-// FUNCTION: STBC 0x007fb950 _$E95
-// FUNCTION: STBC 0x007fb960 _$E57
-// FUNCTION: STBC 0x007fb970 _$E102
-// FUNCTION: STBC 0x007fb980 _$E115
-// FUNCTION: STBC 0x007fb990 _$E120
-// FUNCTION: STBC 0x007fb9a0 _$E127
-// FUNCTION: STBC 0x007fb9b0 _$E131
-// FUNCTION: STBC 0x007fb9c0 _$E135
-// FUNCTION: STBC 0x007fb9d0 _$E142
-// FUNCTION: STBC 0x007fb9e0 _$E154
-// FUNCTION: STBC 0x007fb9f0 _$E158
-// FUNCTION: STBC 0x007fba00 _$E162
-// FUNCTION: STBC 0x007fba10 _$E169
-// FUNCTION: STBC 0x007fba20 _$E173
-// FUNCTION: STBC 0x007fba30 _$E179
-// FUNCTION: STBC 0x007fba40 _$E183
-// FUNCTION: STBC 0x007fba90 _$E187
+// FUNCTION: STBC 0x007fb900 _$E72
+// FUNCTION: STBC 0x007fb910 _$E76
+// FUNCTION: STBC 0x007fb920 _$E80
+// FUNCTION: STBC 0x007fb930 _$E84
+// FUNCTION: STBC 0x007fb940 _$E88
+// FUNCTION: STBC 0x007fb950 _$E94
+// FUNCTION: STBC 0x007fb960 _$E98
+// FUNCTION: STBC 0x007fb970 _$E109
+// FUNCTION: STBC 0x007fb980 _$E123
+// FUNCTION: STBC 0x007fb990 _$E128
+// FUNCTION: STBC 0x007fb9a0 _$E137
+// FUNCTION: STBC 0x007fb9b0 _$E141
+// FUNCTION: STBC 0x007fb9c0 _$E148
+// FUNCTION: STBC 0x007fb9d0 _$E155
+// FUNCTION: STBC 0x007fb9e0 _$E160
+// FUNCTION: STBC 0x007fb9f0 _$E169
+// FUNCTION: STBC 0x007fba00 _$E173
+// FUNCTION: STBC 0x007fba10 _$E180
+// FUNCTION: STBC 0x007fba20 _$E184
+// FUNCTION: STBC 0x007fba30 _$E190
+// FUNCTION: STBC 0x007fba40 _$E194
+// FUNCTION: STBC 0x007fba90 _$E198
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fb8e0 _$E200
+// FUNCTION: STBC 0x007fb8e0 _$E213
 // FUNCTION: STBC 0x007fb880 _$E17
 // FUNCTION: STBC 0x007fb8a0 _$E15
 // FUNCTION: STBC 0x007fb8b0 _$E23
 // FUNCTION: STBC 0x007fb8d0 _$E21
 
-// FUNCTION: STBC 0x007fb090 _$E193
-// FUNCTION: STBC 0x007fb0b0 _$E190
+// FUNCTION: STBC 0x007fb090 _$E204
+// FUNCTION: STBC 0x007fb0b0 _$E201
 // DATA: STBC 0x9A1FD8 ?rtti@NiEnvMappedTriShape@@2VNiRTTI@@B
 const NiRTTI NiEnvMappedTriShape::rtti( "NiEnvMappedTriShape", &NiTriShape::rtti );
 
@@ -99,7 +99,7 @@ void NiEnvMappedTriShape::Display( NiCamera *camera ) {
 		camera->UpdateRenderClipPlanes();
 		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
 		renderer->RenderShape( NiSmartPointerCast( NiTriShapeData, modelData ), GetWorldBound() );
-		shapesDrawn++;
+		objectsDrawn++;
 		trianglesDrawn += GetTriangleCount();
 		verticesDrawn += GetVertexCount();
 	}

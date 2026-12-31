@@ -42,18 +42,29 @@ public:
 	virtual			~RepairSubsystem( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x005650e0 ?GetObjType@RepairSubsystem@@UAEHXZ @game/RepairSubsystem
+	virtual int		GetObjType( void ) { return CT_REPAIR_SUBSYSTEM; }
+	// FUNCTION: STBC 0x005650f0 ?IsTypeOf@RepairSubsystem@@UAE_NH@Z @game/RepairSubsystem
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_REPAIR_SUBSYSTEM ) {
+			return true;
+		}
+		return PoweredSubsystem::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00565150 ?GetClassNameA@RepairSubsystem@@UAEPADXZ @game/RepairSubsystem
+	virtual char *	GetClassName( void ) { return "RepairSubsystem"; }
+	// FUNCTION: STBC 0x00565160 ?GetSwigTypeName@RepairSubsystem@@UAEPADXZ @game/RepairSubsystem
+	virtual char *	GetSwigTypeName( void ) { return "_p_RepairSubsystem"; }
+	// FUNCTION: STBC 0x00565170 ?GetPythonClassName@RepairSubsystem@@UAEPADXZ @game/RepairSubsystem
+	virtual char *	GetPythonClassName( void ) { return "RepairSubsystemPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00565180 ?GetClassHandlers@RepairSubsystem@@UAEPAVTGEventHandlerTable@@XZ @game/RepairSubsystem
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
@@ -95,18 +106,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-RepairSubsystem::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x005650f0
-inline bool RepairSubsystem::IsTypeOf( int type ) {
-	if ( type == CT_REPAIR_SUBSYSTEM ) {
-		return true;
-	}
-	return PoweredSubsystem::IsTypeOf( type );
-}
 
 #endif /* !__REPAIRSUBSYSTEM_H__ */

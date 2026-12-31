@@ -1,23 +1,23 @@
 // NiPick.cpp -- ray picks through the scene graph
 
 #include "NiRTLib.h"
-#include "NiPick.h"
 #include "NiAVObject.h"
+#include "NiPick.h"
 #include "NiNode.h"
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00812240 _$E65
-// FUNCTION: STBC 0x00812250 _$E69
-// FUNCTION: STBC 0x00812260 _$E73
-// FUNCTION: STBC 0x00812270 _$E77
-// FUNCTION: STBC 0x00812280 _$E81
-// FUNCTION: STBC 0x00812290 _$E98
+// FUNCTION: STBC 0x00812240 _$E72
+// FUNCTION: STBC 0x00812250 _$E76
+// FUNCTION: STBC 0x00812260 _$E80
+// FUNCTION: STBC 0x00812270 _$E84
+// FUNCTION: STBC 0x00812280 _$E88
+// FUNCTION: STBC 0x00812290 _$E94
 // FUNCTION: STBC 0x008122a0 _$E103
 // FUNCTION: STBC 0x008122b0 _$E107
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00812220 _$E114
+// FUNCTION: STBC 0x00812220 _$E118
 // FUNCTION: STBC 0x008121c0 _$E17
 // FUNCTION: STBC 0x008121e0 _$E15
 // FUNCTION: STBC 0x008121f0 _$E23

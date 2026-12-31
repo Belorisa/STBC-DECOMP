@@ -31,11 +31,22 @@
 #include "NiAVObject.h"
 #include "NiDynamicEffectState.h"
 #include "NiGeometryData.h"
+// NiProcessor.h in Gamebryo 1.1.2 and 1.2.2, included here there too;
+// DamageTool.exe's initialiser numbers count its five static members between
+// NiGeometryData's registration and this class's
+#include "NiProcessorSpecificCode.h"
+#include "NiPropertyState.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007EEAB0 ??_GNiGeometry@@UAEPAXI@Z
+// FUNCTION: STBC 0x007EEAB0 ??_GNiGeometry@@UAEPAXI@Z @netimmerse/NiGeometry
 class NiGeometry : public NiAVObject {
 public:
+	// FUNCTION: STBC 0x007EEAA0 ?GetRTTI@NiGeometry@@UBEPBVNiRTTI@@XZ @netimmerse/NiGeometry
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiGeometry );
+public:
+
 	/*
 	================
 	NiGeometry::LinkRecord
@@ -51,11 +62,6 @@ public:
 		NiGeometryData *		modelDataLinkID;
 	};
 
-	// FUNCTION: STBC 0x007EEAA0 ?GetRTTI@NiGeometry@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 protected:
 	virtual void			ProcessClone( NiObject *clone );
 public:
@@ -91,14 +97,10 @@ public:
 
 	// the model data's arrays, virtual (DamageTool.exe's symbols name them
 	// GetPacked*)
-	// FUNCTION: STBC 0x007ee8d0 ?GetPackedVertices@NiGeometry@@UBEPAVNiPoint3@@XZ
-	virtual NiPoint3 *		GetPackedVertices() const { return modelData->GetVertices(); }
-	// FUNCTION: STBC 0x007ee8e0 ?GetPackedNormals@NiGeometry@@UBEPAVNiPoint3@@XZ
-	virtual NiPoint3 *		GetPackedNormals() const { return modelData->GetNormals(); }
-	// FUNCTION: STBC 0x007ee900 ?GetPackedColors@NiGeometry@@UBEPAVNiColorA@@XZ
-	virtual NiColorA *		GetPackedColors() const { return modelData->GetColors(); }
-	// FUNCTION: STBC 0x007ee8f0 ?GetPackedTextures@NiGeometry@@UBEPAVNiPoint2@@XZ
-	virtual NiPoint2 *		GetPackedTextures() const { return modelData->GetTextures(); }
+	virtual NiPoint3 *		GetPackedVertices() const;
+	virtual NiPoint3 *		GetPackedNormals() const;
+	virtual NiColorA *		GetPackedColors() const;
+	virtual NiPoint2 *		GetPackedTextures() const;
 
 	// the model data: a new one of another vertex count rebuilds the world
 	// copies
@@ -108,6 +110,10 @@ public:
 	// AnimOnly.exe 0x498040, from NiMorphController::Update and
 	// NiMorpherController::OnPreDisplay)
 	NiGeometryData *		GetModelDataPointer() const { return modelData; }
+	// a new revision of the model data, so the renderer reads it again (name
+	// invented): out of line in Dark Age of Camelot's game.dll, thirteen
+	// callers (NetImmerse 3.1, 0x43948B)
+	void					MarkModelDataChanged();
 	// the model data's bound (Gamebryo lineage names; AnimOnly.exe 0x452290)
 	void					SetModelBound( const NiBound &bound );
 	NiBound &				GetModelBound() const;
@@ -144,8 +150,6 @@ public:
 
 
 protected:
-	void					CopyMembers( NiGeometry *dest );
-
 	NiPointer<NiPropertyState>	propertyState;
 	NiPointer<NiDynamicEffectState>	effectState;
 	NiPointer<NiGeometryData>	modelData;
@@ -156,6 +160,15 @@ protected:
 };
 
 NiRegisterStream( NiGeometry );
+
+/*
+================
+NiGeometry::MarkModelDataChanged
+================
+*/
+inline void NiGeometry::MarkModelDataChanged() {
+	modelData->IncRevisionID();
+}
 
 /*
 ================

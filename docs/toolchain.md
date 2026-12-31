@@ -102,15 +102,19 @@ the cache entry's timestamp and size isn't copied again.
     and section order; Nebula, PhaserProperty, PositionOrientationProperty, ViewScreenNode, PhaserGraphic,
     TractorBeamGraphic and ShieldPatchParticles (AtmosphereShockWave's EH state 3 inside the inlined
     NiVertexColorProperty constructor, SetBit judged possibly throwing; 35 -> 36, nothing lost) by retail's EH states and
-    matches; TGModelPropertySet by matches, 15 -> 16 of 16, and section order, 14 -> 15; VisibleDamageBuilder by
+    matches; BackdropSphere, which holds StarSphere too, by the same two (user's ruling, 2026-12-29: StarSphere::CreateMesh has
+    retail's 8 EH states with it and 6 without, the cleanups of the inlined NiAlphaProperty and NiTextureModeProperty
+    constructors; 62 -> 63, nothing lost, the functions' order 62 -> 54 of 62); TGModelPropertySet by matches, 15 -> 16 of 16, and section order, 14 -> 15; VisibleDamageBuilder by
     SubdivideTri, exact and pending, whose frame is retail's 0x154 only when NiPoint3's constructor (0x414540) is compiled
     after it, and by the initialisers' order, 46 -> 48 of 60, the functions' unchanged at 54 of 63; NiBinaryVoxelData by
     CreateEdgeLines, 78 -> 79 of 81, exact with its source unchanged, and by the initialisers' order, 34 -> 38 of 52, the
-    functions' unchanged at 60 of 63; a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
+    functions' unchanged at 60 of 63; a doubt kept open, `docs/rulings-cases.md`; 36 units of the TG framework's Network, Model,
+    ModelProperty, Python, Sound and System libraries, 20 game files
+    with short include lists and the 224 that read GameHeaders.h first, by their initialisers' exact places alone (user's rulings, 2026-12-30)): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
     time did. It is on because retail's `_$E` stub and inline-copy placement fits it (an explicit `/Yu` contradicts
-    it): over the whole tree it gains MetaVolumePolygonizer::CreateUnknown138, ViewScreenNode::SetOffTexture,
-    PositionOrientationProperty::UpdateAxisLines, NiBezierRectangle3::Unknown84ACF0 and NiFile::NiFile, and loses
-    PhaserBank::GetArcPosition and GameSpy::ServerListCallBack (accepted losses, PARKED). The unit's leading include
+    it): over the whole tree it gains MetaVolumePolygonizer::CreateGridLinesNode, ViewScreenNode::SetOffTexture,
+    PositionOrientationProperty::UpdateAxisLines, NiBezierRectangle3::CreateRectangle2 and NiFile::NiFile, and lost
+    PhaserBank::GetArcPosition and GameSpy::ServerListCallBack, which are exact since the shared list ends the block earlier. The unit's leading include
     block is precompiled, and that changes where the compiler emits the headers' inline copies relative to the unit's
     own functions, which decides when an inline is known not to throw (an EH state) and where its out-of-line copy
     lands. Under the switch `cl_args` adds `/YX /Fp<pch>`. Each compile creates its `.pch` afresh beside its object
@@ -120,7 +124,7 @@ the cache entry's timestamp and size isn't copied again.
     at the unit's first declaration or at `#pragma hdrstop`. The fingerprint
     covers the flag through the arguments (with the default path `build/pch/<unit>.pch`); the `.pch` content follows
     from the headers it already digests. `cl /E` runs without `/YX` (`cl_args(..., pch=False)`). The trace tools
-    (`c2trace`, `c2dbg`, `framemap`, `ctxscan`, `c2il`, `ghidra/export_types.py`) pass the same flags with a `.pch`
+    (`c2trace`, `c2dbg`, `framemap`, `ctxscan`, `c2il`, `tools/ghidra/export_types.py`) pass the same flags with a `.pch`
     in their own work folders; `trial.py` compiles every variant of a `/YX` unit, the base included, from the scratch
     copy of the source, because the preprocessed text no longer shows where the precompiled block ends. The
     switch is the user's ruling (`docs/rulings.md`, "Build flags and precompiled headers").
@@ -187,7 +191,7 @@ The verbs `AGENTS.md`'s adapter table doesn't list: reports and leads a lane rea
 | `behave` | differential behaviour: retail's bytes and ours run side by side in an x86 emulator on the same seeded inputs and memory; per function `equivalent` (every trial agreed on the writes outside the stack, the calls, the return and the preserved registers), `differs` with the smallest differing trial, `differs?` (only after a call the stub couldn't fill an out-parameter for) or `inconclusive`, an equivalence that reached under half of a body marked weak, boundary-directed follow-up trials after the seeded ones; the summary by wall and score band says which open functions are codegen walls that behave like retail and which compute something else (a report; needs `unicorn`) | `python tools/behave.py <addr>... \| --all [--wall W] [--trials N] [--follow F] [--min-reach R] [--seed S] [--budget B] [--json F] [-v]`, `--matched N`, `--mutate N` |
 | `callcost` | over whole-unit inline traces (`c2trace.py <unit> --all`): one shared inline's cost changed at every site against retail's call sets (open functions closer or further, matched ones that move), or each open function's own-cost window for retail's counts | `python tools/callcost.py callee NAME [--deltas=-12..12] [-v]`, `own [--range N] [--callee NAME]`, `units` |
 | `sdkdebug` | the SDK's debug NetImmerse 3.1 (AnimOnly.exe): asserts with the original file and line, the original files' function runs, pairs with our functions, our units compiled at /Od against its bodies (an inline's or a statement's spelling the release bytes can't settle) | `python tools/sdkdebug.py [asserts \| files \| map \| fn <addr> \| od \| cmp <addr> \| find <scratch.cpp> \| rtti]` |
-| `sibling` | other builds of the same code as siblings (the demo, the SDK's ModelPropertyEditor, DamageTool, STBCExporter): paired functions side by side, call sets that differ, sibling-only helpers; per open function, which siblings side with retail's call set against ours; DamageTool's decorated names against ours; DamageTool's original objects against our units | `python tools/sibling.py [callsets [--open] \| new \| fn <addr>] [--build demo\|mpe\|damagetool\|exporter\|all]`, `open [--strong] [--unit RE]`, `syms [ADDR ...]`, `objects [--unit RE] [--min N] [--json F]` |
+| `sibling` | other builds of the same code as siblings (the demo, the SDK's ModelPropertyEditor, DamageTool, STBCExporter): paired functions side by side, call sets that differ, sibling-only helpers; per open function, which siblings side with retail's call set against ours; DamageTool's decorated names against ours, overload sets whole, with the ones retail contradicts apart (`config/damagetool_signatures.txt`); DamageTool's original objects against our units | `python tools/sibling.py [callsets [--open] \| new \| fn <addr>] [--build demo\|mpe\|damagetool\|exporter\|all]`, `open [--strong] [--unit RE]`, `syms [ADDR ...] [--all]`, `objects [--unit RE] [--min N] [--json F]` |
 | `ctxscan` | a frame/register flip that moves with the declarations a unit sees: the counts of dummy declarations before the function that give retail's bytes (a report; it never edits `src/`) | `python tools/ctxscan.py 0x554040 [--top] [--range 0 63]` |
 | `c2imm` | why a declaration count flips a function: the global allocator's immediate table (64 buckets by value or symbol number), the ids the webs take from its free list, the k at which they change, the web pair tied in the frame list or schedule that decides the bytes, and (`--measure`) every k compiled against the prediction (a report; it never edits `src/`) | `python tools/c2imm.py 0x59D5B0 [--top] [--k K] [--pair A/B] [--probe typedef] [--measure]` |
 | `c2memo` | a branch target that flips with the checkout path or a header name: the jcc threading memo of C2 (the last retargeted branch and label, by address, never cleared), each check's verdict (`SKIP` = refused), the same-shape pairs at risk, and (`--force`) whether forcing the coincidence changes a function's bytes (a report; it never edits `src/`) | `python tools/c2memo.py game/ModelHelpers [--force 0x45CD20]`, `--all [--jobs N]` |
@@ -211,7 +215,7 @@ The verbs `AGENTS.md`'s adapter table doesn't list: reports and leads a lane rea
 | `layoutcheck` | our class layouts against retail's code: member access widths, signedness and float/integer, member calls by class, allocation sizes, vtable lengths (report only) | `python tools/layoutcheck.py [--class C] [--check member\|size\|vtable] [--weak] [--json FILE]` |
 | `vtslots` | each declared virtual against retail's vtable slot by slot: our slots from CodeView and a vcall-thunk probe (`&Class::Method` compiled with the owning unit's flags), retail's slot targets named by the annotations; moved, wrong or missing overrides, classes whose slots differ between units, and unidentified slot targets with the name our slot gives them (report only) | `python tools/vtslots.py [--class C] [--all] [--leads] [--no-probe] [--json F]` |
 | `advisory` / `finish` | the readability backlog: advisory findings by rule, unit or class; the finished units it can be cleaned in | `python tools/openwork.py advisory [RULE] [UNIT\|Class]`, `finish [N]` |
-| `names` | the evidence a name could come from, for each placeholder of a class or unit (a report; it renames nothing) | `python tools/names.py ShipClass [--direct]`, `--summary [--list direct]` |
+| `names` | the evidence a name could come from, for each placeholder of a class or unit (a report; it renames nothing); DamageTool.exe's classes, enums, static members and methods our source doesn't use | `python tools/names.py ShipClass [--direct]`, `--summary [--list direct]`, `--damagetool [Class ...] [--json]` |
 | `swonpair` | TG framework name leads from SWON's Placement Tool build (VC7.0, `docs/evidence.md`): the `TG*::Method` names and Hungarian members its strings give, per class or original source file, beside our placeholders (a report; pairs are checked by hand) | `python tools/swonpair.py classes`, `class C`, `members C`, `file TGX.cpp` `[--tsv F]` |
 | `vtable_ids` | retail identities read through vtables: slot i of a compiled vtable (build/obj) names the function in slot i of the class's retail vtable (`config/vtables.txt`); unambiguous ones proposed, conflicting annotations listed (writes `config/symbols.txt` only with `--write`) | `python tools/vtable_ids.py [--write]` (after `build`) |
 | `od_names` | the /Od frame order of a scope's named locals (VC6's front end orders them by a hash of the name) and the fewest renames that give a target order, for matching AnimOnly's debug frames | `python tools/od_names.py NAME ...`, `--order N1 N2 ...`, `--solve "var:decl=cand,..."`, `--table SPEC` |
@@ -221,10 +225,12 @@ The verbs `AGENTS.md`'s adapter table doesn't list: reports and leads a lane rea
 | `rename_resolve` | the rebase conflicts of a naming lane: each unmerged file under src/ where one side is a rename and nothing else is rebuilt from the other side under the new names and staged; lines holding a name renamed only in places are listed; other files are left unmerged | `python tools/rename_resolve.py [--dry-run] [checkout]` |
 | `export_public` | refresh the public export from a private commit: the runtime left out (its functions named in `config/symbols.txt` from the build report), baseline and exceptions pruned, the user's scratch paths scrubbed and refused if any remain; stages only: gate and commit in the export tree, push on the user's word | `python tools/export_public.py [--rev main] [--export C:/Recomp/stbc-export]` |
 | `levercheck` | the lever entries whose cited examples disagree with the functions' status, and whether a lever audit is due (every 9 lane merges) | `python tools/levercheck.py [due] [--json F]` |
+| `accessorscan` / `idiomscan` | direct member accesses that go round the class's own accessor or setter, plain ones and their variants: lead lists | `python tools/accessorscan.py`, `python tools/idiomscan.py` |
+| `c2float` | why a float is copied through the FPU or with integer moves in one function | `python tools/c2float.py game/EngPowerCtrl HandlePowerChange` |
 | `flagsweep` | asks whether a function is exact under another compile recipe. Each unit is compiled once per flag recipe (`/G3`-`/G6`, `/GB`, `/Op`, `/Op-`, `/O1`, `/O2 /Os`, `/Oy-`, the `/Ob` level swapped, `/Oa`, `/Ow`, `/Gy`, `/GF` on and off, `/Gf`, `/GX-`, `/Zp4`, `/Zp1`), each alone against the unit's flags. Every annotated function is compared as `match` does (`trial.py`'s `MatchScorer`), with the matches the unit loses or gains under the recipe. Each listed function is also compiled in a scratch copy with one of 12 pragmas around its definition (`optimize`, `inline_depth`, `inline_recursion`, `auto_inline`), against a copy with its standing pragma lines removed. It runs parallel and resumable (`units.jsonl` and `functions.jsonl` in the result folder). `--summary` lists exact recipes and gains, `--open` writes the open list, and `--diff` shows a function under extra flags against the unit's flags or retail (`//Oa` from Git Bash). A hit is a diagnosis, never a match: flags are the user's (findings: "Compilers and flags") | `python tools/flagsweep.py --jobs 6 --list FILE --out DIR`, `--summary DIR [--gain N]`, `--open FILE`, `--diff ADDR //FLAG... [--retail]` |
 | `units` | unit boundaries against retail: static runs inside a unit's code, units split by others' code, definition order | `python tools/units.py [boundaries\|scattered\|order] [UNIT]` |
-| `comdat <unit>` | where retail kept a unit's inline and template copies, and the unit's emission order against retail's | `python tools/comdat.py <unit> [lo hi]`, `comdat.py layout <unit>`, `comdat.py order <unit>` |
-| `statics` | renumber and place `_$E` static initialisers | `python tools/statics.py renumber`, `place-all [--write]` |
+| `comdat <unit>` | where retail kept a unit's inline and template copies, and the unit's emission order against retail's | `python tools/comdat.py <unit> [lo hi]`, `comdat.py layout <unit>`, `comdat.py order <unit>`, `comdat.py census` (the count over every game and engine unit; the merge and a lane's check print it beside main's, with the units where it rose, and never stop on it) |
+| `statics` | renumber and place `_$E` static initialisers; the units whose initialisers stand out of retail's `.CRT$XCU` order (the include order), against the list of the known ones | `python tools/statics.py renumber`, `place-all [--write]`, `order [<unit>...] [--check]` |
 | `annotate-inlines` | annotate claimed functions already inline in their header | `python tools/annotate_inlines.py [--apply]` |
 | `trace` | runtime leads | `python tools/trace.py` |
 
@@ -616,8 +622,17 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   corroborate (`[scripts: N files]`). A candidate the class or a base already declares is a conflict (`weak`); a
   candidate already spelled in a file that uses the placeholder is flagged, since a local or parameter there would
   shadow the member (`this->ship`). Index cached in `build/names.pkl` by `src/`'s timestamps. The external sources
-  are `localpaths` keys (`game_scripts`, `bcsdk`, `gamebryo_sdk`, `gamebryo_appframeworks`, `gamebryo_bsim`); one
+  are `localpaths` keys (`game_scripts`, `bcsdk`, `gamebryo_sdk`, `gamebryo_appframeworks`, `gamebryo_bsim`, `damagetool`); one
   that isn't there is named on stderr once per run, so its evidence reads as absent, not as none.
+  `--damagetool [Class ...] [--json]` goes the other way: what DamageTool.exe's COFF symbols and RTTI name and the game and
+  engine source doesn't. Decorated names are undecorated whole (dbghelp) and their types read from that text, templates'
+  arguments and nested types included; DamageTool's renamed classes count as ours (`sibling.py`'s `CLASS_RENAMES`). Classes and
+  enums are looked for anywhere in the code; static members (as they are, or in the project's style: `ms_uiDefPers` is
+  `defPers`) and methods in the class itself, one of ours. A line gives the project's spelling of a static, whether the
+  name is `elsewhere` in our code or only `in a comment`, DamageTool.exe's address and the undecorated symbol (for a type, a
+  symbol that mentions it). The names of MFC, the C++ library and Windows are left out and counted. A class's own
+  report ends with its lines. They are leads: which member or function of ours the name belongs to is shown by a pair
+  (`sibling.py syms`, `fn`) or by the data both builds' functions reach.
 - **`swonpair`** (`tools/swonpair.py classes | class C | members C | file TGX.cpp [--tsv F]`): name leads for TG
   framework placeholders from SWON's Placement Tool build `Tesla_pt.exe` (VC7.0, 2003; `docs/evidence.md`). It reads
   a Ghidra export of that build, one line per function (entry, size, name, called entries, the strings it
@@ -823,11 +838,18 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   position, so it always sides with retail: the evidence is that another build, under other declarations, made
   retail's decision too. Two or more siblings siding with retail (`--strong`) is a strong pointer that the call is
   the source's, not a budget or declaration accident. `syms` (DamageTool) prints, for the open functions (`--all`:
-  every annotated one; or the addresses given), the decorated name of the paired DamageTool function against ours,
-  both undecorated (dbghelp), and what differs: name (a placeholder of ours named there is `placeholder name`),
+  every annotated one; or the addresses given), DamageTool's decorated name against ours,
+  both undecorated (dbghelp). A function is compared with its own overload set (every form of its `Class::Method` in
+  each build, DamageTool's classes renamed as ours): the forms both have are settled first, the rest pair by address, then by
+  the fewest differences, so an overload pairs without a pair by bytes and a form only ours has (`overloads it lacks`) is no
+  difference. A function whose name DamageTool lacks is compared with the names at the address it pairs with. It prints what differs: name (a placeholder of ours named there is `placeholder name`),
   parameter types, `const`, return type, access, virtual/static, calling convention. DamageTool's linker folded
   identical bodies, so an address can carry several names; the closest to ours is shown, and a year of revisions
   lies between the builds, so a difference is a lead for retail's bytes to confirm, never a correction by itself.
+  A difference retail contradicts has a line in `config/damagetool_signatures.txt` (the function, our decorated name,
+  the retail address that shows it, the reason and where the tree records it) and is printed as such after the others,
+  which are open; a line whose decorated name is no longer ours is void: the difference is open again, and named. Add a
+  line only with a reason that a comment or a card records.
   `objects` (DamageTool only) reads the COFF table's grouping by original object: each `@comp.id` record starts one
   object, its `.text` records (with their section lengths) are the object's code sections, and a DamageTool function
   belongs to the object whose section holds its address. Per object with code it prints the sections, the units of
@@ -890,7 +912,8 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   entry.
 - **`merge_lane.py`**: `check` in a worker's slot runs everything the merge will (build, prune, regress, the lane's
   [match] findings, the gate) and lists the lane's new PARKED, BUG, LINEAGE and RULE-EXCEPTION notes, its removed MATCH-PENDING notes and every added line whose comment says `invented` (`(invented)` helpers, names, text), grouped by file and cut after 40 with a count; `merge <slot> -m "..."
-  [--accept <addr>...] [--allow-tooling]` rebases, gates, fast-forwards main, builds main for its own report (a declaration-sensitive function may
+  [--accept <addr>...] [--allow-tooling]` rebases, gates, lists what the reviewer reads (the notes, the includes and names added, the ledgers, a unit newly out
+  of retail's include order by `statics.py order --check`, which never stops it), fast-forwards main, builds main for its own report (a declaration-sensitive function may
   compile differently at main's path), updates the baseline, cards and progress numbers, and refreshes the Ghidra
   exports. Its subject must start with `merge: `, and an `--accept` address that lost nothing is a regression
   (a mistyped or stale acceptance). A symbols.txt conflict is settled per name against the common ancestor: a
@@ -951,7 +974,7 @@ The options and procedures behind `AGENTS.md`'s adapter table.
     prior toward or away from the module's spelling; candidates compile in prior order and equal scores rank by it;
   - *internal consistency*: a variant that makes one of several parallel constructs the function spells alike (loop
     conditions' variable side, a constant's side, pointer tests, increments, compound assignments) differ from the
-    rest is rejected before compiling (CameraMode::ReadFromStream's lone `0 <= i`, ruled MATCH-PENDING 2026-11-23).
+    rest is rejected before compiling (CameraMode::UnSerialize's lone `0 <= i`, ruled MATCH-PENDING 2026-11-23).
   `--group G` (`tools/permute_group.py`) takes a card group's members (or the addresses given) and the headers its
   cards name (or `--shared`), and permutes each definition of those headers that two members call, once: every
   variant compiles in each member unit (the preprocessed unit with the header's lines replaced; a scratch header for
@@ -986,8 +1009,8 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   the [match] rules and the reader test. Tests: `tools/tests/test_permute.py`. Read `c2trace` first where it says
   what the deciding site needs (the `c2-residue` skill): a statement order the scheduler ties on, a symbol numbered
   earlier or later.
-- **`trace`** (`tools/trace.py targets`, then `run` while the user plays, then `report` into
-  `build/runtime/report.txt`; Frida, `pip install frida`): the class of `this`, the callers and the argument classes
+- **`trace`** (`tools/trace.py targets`, then `run` while the user plays, then `report`, which prints
+  (send it to a file); Frida, `pip install frida`): the class of `this`, the callers and the argument classes
   of unidentified functions in the running game (the game: `--game`, else `"game"` in `config/project.json`, else in
   `config/local_paths.json`). Leads to check against the disassembly, not evidence on their own:
   a `this` seen in a derived class names the owner only up to the common base.
@@ -1058,7 +1081,7 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   allocation's callers names the last writer) and compare the culprit's retail code, as `behave` does.
 - **`layoutcheck`** (`tools/layoutcheck.py [--class C] [--check member|size|vtable] [--weak] [--top N] [--json FILE]
   [--fresh]`, after `build`; about 30 s warm): our class layouts against what retail's code does with them, to find
-  wrong types in the headers. Our side is the compiler's: `ghidra/export_types.py`'s `/Z7` build into build/types/
+  wrong types in the headers. Our side is the compiler's: `tools/ghidra/export_types.py`'s `/Z7` build into build/types/
   (`build_objects(stale_only=True)`: a unit is compiled again only when its build/obj/ object is newer; `--fresh`
   rebuilds all, about a minute) and its CodeView reader, the merged types cached in build/layoutcheck_types.pkl.
   Three checks: **member** follows, by a must-analysis over each annotated function's retail blocks, the registers
@@ -1249,7 +1272,7 @@ The options and procedures behind `AGENTS.md`'s adapter table.
 
 ## Ghidra sync (`ghidra names`)
 
-`merge_lane.py` refreshes the three exports at every merge (by hand, after `build`: `python tools/ghidra/export_types.py`,
+`merge_lane.py` refreshes the exports at every merge, the types only when a header changed (by hand, after `build`: `python tools/ghidra/export_types.py`,
 `export_names.py`, `export_data.py`); then run `ApplyStbcAll.java` in Ghidra's Script Manager and save. It runs, in
 this order, `ApplyStbcTypes.java` on `build/ghidra_types.json` (every class, struct, union and enum from the
 compiler's own `/Z7` type records: flattened members, typed `<Class>_vftable` structures), `ApplyStbcNames.java` on
@@ -1259,7 +1282,7 @@ names); then save. Workers may also rename single matched functions through the 
 
 ## Static initialisers (`statics.py`)
 
-Both commands read `build/report.json` and `build/obj`, so run a `build` (or `match` of the units) first. `match`
+The commands read `build/report.json` and `build/obj`, so run a `build` (or `match` of the units) first. `match`
 refreshes its units' rows in the report (when a report exists); `diff` compiles without refreshing them, so `renumber`
 leaves any unit whose object is newer than the report and says to `match` it.
 
@@ -1275,7 +1298,9 @@ leaves any unit whose object is newer than the report and says to `match` it.
   0x4B5630 `_$E434`, both +1). An address settled alone whose number another annotation ends with (its targets
   were read from the stale annotations) joins the shift instead. An annotation that no initialiser of its unit fits
   is a source problem, not a shift, and is left alone. A unit whose rows really disagree ("no single shift fits"),
-  or whose renumbering would still give one number to two annotations, is left as it was, and printed.
+  or whose renumbering would still give one number to two annotations, is left as it was, and printed. One row out by
+  one more than the rest is enough for that (the locale-id exit behind a unit's own objects): pair the unit's
+  initialisers with the annotations by the object each one builds, and set the numbers by hand.
 - `python tools/statics.py place-all [--write] [--evict] [--units <unit>... | --changed [<base>]]` places the NetImmerse registration stubs
   (NiStreamMacros.h: a `call NiXxx::Register; mov [static], eax; ret` body and the `jmp` stub entering it) in their
   units. The linker lays out `.text` and `.bss` in the same object order, so the bodies cut into blocks wherever every
@@ -1301,5 +1326,20 @@ leaves any unit whose object is newer than the report and says to `match` it.
     and reviewed with it.
 - `python tools/statics.py place <unit> <lo> <hi> [--write]` annotates one unit's registration stubs in a range, when
   the caller has the evidence of ownership.
+- `python tools/statics.py order [<unit>...] [--json] [--lines]` compares the order of each unit's own `.CRT$XCU`
+  entries with retail's table (0x8BB000 to 0x8D84D0): the initialisers its headers and its own statics register, in
+  the order the unit meets them, so the table shows the original's `#include` order as far as headers register
+  something (`docs/levers/statics.md`). Each `_$E` takes its annotated address's index in the table; the entries off
+  the longest rising run are out of place, each printed with the class or static it registers, the entries retail puts
+  it between and its cause: `header` (an include read too early or too late) or `own static` (an object the unit
+  defines, which no include order moves). When two entries are swapped the run keeps one of them, so either can be the
+  misplaced one. Without units it prints the ones out of order; a named unit also gets its entries
+  without a place in the table (their `_$E` isn't annotated) and the count of retail entries within its span that it lacks.
+  - `order --check` fails (exit 1) only on a unit out of order that `config/include_order.txt` lacks: run it after a
+    lane that changes headers or include lists, on a tree that is built and renumbered. A listed unit now in order, or with
+    other entries out of place, is mentioned and doesn't fail. A unit with failing `_$E` rows or without an object is
+    `not judged` (exit 2). `order --lines` prints the units as lines of that file. No other tool runs the check.
+  - `comdat.py order` is another comparison: the addresses of one unit's code sections in `.text` against its object
+    order (function definitions, inline copies, and with `--statics` the stubs' code), not the order the initialisers run in.
 
 The tool's rules have tests: `python -m unittest discover -s tools/tests`.

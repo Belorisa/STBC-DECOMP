@@ -23,30 +23,15 @@
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007a8200 ??_GNiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
+// FUNCTION: STBC 0x7A8240 ??1NiLookAtController@@UAE@XZ @netimmerse/NiLookAtController
 class NiLookAtController : public NiTimeController {
 public:
-	/*
-	================
-	NiLookAtController::LinkRecord
-
-	The record CreateFromStream hands the stream: NiTimeController's link IDs and
-	the looked-at object's, under a vtable of its own (0x898600). The class
-	name is DamageTool.exe's convention (no build shows this one).
-	================
-	*/
-	// FUNCTION: STBC 0x007a8220 ??_GLinkRecord@NiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
-	class LinkRecord : public NiTimeController::LinkRecord {
-	public:
-								LinkRecord() { lookAtLinkID = 0; }
-
-		NiAVObject *			lookAtLinkID;
-	};
-
-	// FUNCTION: STBC 0x7A81F0 ?GetRTTI@NiLookAtController@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7A81F0 ?GetRTTI@NiLookAtController@@UBEPBVNiRTTI@@XZ @netimmerse/NiLookAtController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
-	virtual NiObject *		CreateClone();
+	NiDeclareClone( NiLookAtController );
+public:
+
 	virtual void			ProcessClone( NiObject *clone );
 
 	// streaming
@@ -58,16 +43,33 @@ public:
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x7A8280 ?TargetIsRequiredType@NiLookAtController@@UBE_NXZ
-	virtual bool			TargetIsRequiredType() const {
-								return NiIsKindOf( NiAVObject, target );
-							}
+	virtual bool			TargetIsRequiredType() const;
 
 							NiLookAtController() {
 								SetFlip( false );
 								SetAxis( X );
 								lookAt = 0;
 							}
+
+	/*
+	================
+	NiLookAtController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the looked-at object's, under a vtable of its own (0x898600). The class
+	name is DamageTool.exe's convention (no build shows this one). Declared
+	behind the constructor: retail keeps its ??_G (0x7A8220) after the
+	controller's (0x7A8200).
+	================
+	*/
+	// FUNCTION: STBC 0x007a8220 ??_GLinkRecord@NiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
+	// FUNCTION: STBC 0x7A8250 ??1LinkRecord@NiLookAtController@@UAE@XZ @netimmerse/NiLookAtController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { lookAtLinkID = 0; }
+
+		NiAVObject *			lookAtLinkID;
+	};
 
 	// the axis that is turned to the object (Gamebryo lineage names)
 	enum Axis {
@@ -106,11 +108,19 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiLookAtController *dest );
-
 	NiAVObject *			lookAt;		// the object the target faces; not referenced
 };
 
 NiRegisterStream( NiLookAtController );
+
+/*
+================
+NiLookAtController::TargetIsRequiredType
+================
+*/
+// FUNCTION: STBC 0x7A8280 ?TargetIsRequiredType@NiLookAtController@@UBE_NXZ @netimmerse/NiLookAtController
+inline bool NiLookAtController::TargetIsRequiredType() const {
+	return NiIsKindOf( NiAVObject, target );
+}
 
 #endif /* !__NILOOKATCONTROLLER_H__ */

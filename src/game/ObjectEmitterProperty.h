@@ -13,15 +13,14 @@
 #define __OBJECTEMITTERPROPERTY_H__
 
 #include "PositionOrientationProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type ObjectEmitterProperty::Cast (0x684A80) checks.
 #define CT_OBJECT_EMITTER_PROPERTY		0x8146
 
-// FUNCTION: STBC 0x00684ca0 ??_GObjectEmitterProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00684ca0 ??_GObjectEmitterProperty@@UAEPAXI@Z @game/ObjectEmitterProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ObjectEmitterProperty : public PositionOrientationProperty {
 public:
@@ -29,20 +28,47 @@ public:
 	virtual			~ObjectEmitterProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00684b20 ?GetObjType@ObjectEmitterProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00684b20 ?GetObjType@ObjectEmitterProperty@@UAEHXZ @game/ObjectEmitterProperty
 	virtual int		GetObjType( void ) { return CT_OBJECT_EMITTER_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00684b30 ?IsTypeOf@ObjectEmitterProperty@@UAE_NH@Z @game/ObjectEmitterProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_OBJECT_EMITTER_PROPERTY ) {
+			return true;
+		}
+		return PositionOrientationProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00684b70 ?GetClassName@ObjectEmitterProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00684b70 ?GetClassNameA@ObjectEmitterProperty@@UAEPADXZ @game/ObjectEmitterProperty
 	virtual char *	GetClassName( void ) { return "ObjectEmitterProperty"; }
-	// FUNCTION: STBC 0x00684b80 ?GetSwigTypeName@ObjectEmitterProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00684b80 ?GetSwigTypeName@ObjectEmitterProperty@@UAEPADXZ @game/ObjectEmitterProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_ObjectEmitterProperty"; }
-	// FUNCTION: STBC 0x00684b90 ?GetPythonClassName@ObjectEmitterProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00684b90 ?GetPythonClassName@ObjectEmitterProperty@@UAEPADXZ @game/ObjectEmitterProperty
 	virtual char *	GetPythonClassName( void ) { return "ObjectEmitterPropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.ObjectEmitterProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00684ba0 ?WriteScript@ObjectEmitterProperty@@UAEXPAVTGStream@@@Z @game/ObjectEmitterProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.ObjectEmitterProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual bool	Copy( TGModelProperty *property );
 
@@ -64,18 +90,5 @@ public:
 protected:
 	int				emittedObjectType;	// 0x50 an emittedObjectType_t
 };
-
-/*
-================
-ObjectEmitterProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00684b30
-inline bool ObjectEmitterProperty::IsTypeOf( int type ) {
-	if ( type == CT_OBJECT_EMITTER_PROPERTY ) {
-		return true;
-	}
-	return PositionOrientationProperty::IsTypeOf( type );
-}
 
 #endif /* !__OBJECTEMITTERPROPERTY_H__ */

@@ -6,6 +6,7 @@
 	The module of the model and animation managers: at the end it purges
 	the unused models, and at the shutdown it clears the animations and
 	frees every model. The class and its names are invented.
+	The class name is invented, and g_k before it doesn't fit retail's .bss order.
 
 	Evidence: the one instance at 0x997648 is built by 0x6C2F90 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x895A34) and
@@ -25,11 +26,10 @@
 
 #include "TGModule.h"
 
-// FUNCTION: STBC 0x006c2f80 ??1TGModelModule@@QAE@XZ
+// FUNCTION: STBC 0x006c2f80 ??1TGModelModule@@QAE@XZ @game/TGModelModule
 class TGModelModule : public TGModule {
 public:
-	// FUNCTION: STBC 0x006c2f90 ??0TGModelModule@@QAE@XZ
-					TGModelModule( void ) : TGModule( 0x80000000 ) {}
+					TGModelModule( void );
 
 	// TGModule
 	virtual void	Initialize( void );

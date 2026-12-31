@@ -129,8 +129,8 @@ TextureAnimManager
 The texture animations, by name.
 ================
 */
-// FUNCTION: STBC 0x4F40D0 ??0TextureAnimManager@@QAE@XZ
-// FUNCTION: STBC 0x4F4030 ??1TextureAnimManager@@QAE@XZ
+// FUNCTION: STBC 0x4F40D0 ??0TextureAnimManager@@QAE@XZ @game/TextureAnimManager
+// FUNCTION: STBC 0x4F4030 ??1TextureAnimManager@@QAE@XZ @game/TextureAnimManager
 class TextureAnimManager {
 public:
 	// FUNCTION: STBC 0x00620740 ?AddContainer@TextureAnimManager@@QAEPAVTextureAnimContainer@@PAD@Z @game/AppWrap

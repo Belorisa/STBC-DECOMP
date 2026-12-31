@@ -39,6 +39,7 @@
 #include "NiTriShape.h"
 #include "NiPointer.h"
 #include "NiTList.h"
+#include "IntersectionModifier.h"
 
 class NiTextureProperty;
 
@@ -48,37 +49,26 @@ class MetaSurfacePolygonizer;
 class DamageVoxelGrid;
 struct DamageBitArray;
 class NiBinaryVoxelExtraData;
-class TriShapeInfo;
 class MetaVolumePool;
 
-class Damage {
+class Damage : public IntersectionModifier {
 public:
 					Damage();
 					~Damage();
 
-	// The OBBForest's callbacks. Slot 0 forwards to the builder: see
-	// MetaSurfacePolygonizer::Preprocess. Slots 0-2 are
-	// DamageTool.exe's Preprocess, RayIntersectsTriangle and
-	// SegmentIntersectsTriangle (0x40BDE0-0x40BE30), there with 5 arguments
-	// each; retail's lists are longer (ret 0x18 and 0x28).
-	virtual bool	Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
-								   unsigned short *corner2, TriShapeInfo **piece );
+	// The OBBForest's callbacks (IntersectionModifier): slot 0 forwards to the
+	// builder, see MetaSurfacePolygonizer::Preprocess.
+	virtual bool	Preprocess( NiTriShape *shape, int triangle, unsigned short &corner, unsigned short &corner1,
+								   unsigned short &corner2, MetaSurfacePolygonizer::TriShapeInfo **piece );
 	// Slots 1 and 2: 1 when the piece's volumes are too weak at point,
 	// else 2 when the polygonizer's march from origin + distance * direction
-	// meets a set cell, else 0. The leaf passes the addresses of its own
-	// locals for a hit it may report (0x468E79-0x468EB1): the hit shape, the
-	// normal and the triangle, which nothing sets here. References as in
-	// DamageTool.exe: ?RayIntersectsTriangle@Damage@@UAE_NPAVNiTriShape@@ABVNiPoint3@@1AAV3@AAM@Z
-	// (the ray, the point and the distance; the shape is by value there).
+	// meets a set cell, else 0.
 	virtual int		RayIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
-								   const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece );
+								   const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, MetaSurfacePolygonizer::TriShapeInfo *piece );
 	virtual int		SegmentIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
-								   const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece );
-	// Slots 3-5, which the OBB pair tests (OBBLeaf::FindRoughOBBIntersections)
-	// read in place of the shape's own: the shape's piece's removed
-	// triangles and removed vertices, which they skip, and the triangles
-	// the shape is drawn with (names invented, from those uses; GetTriList
-	// after the builder's)
+								   const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, MetaSurfacePolygonizer::TriShapeInfo *piece );
+	// the piece's removed triangles and vertices, and the triangles the
+	// shape is drawn with
 	virtual DamageBitArray *	GetRemovedTriangles( NiTriShape *shape );
 	virtual DamageBitArray *	GetRemovedVertices( NiTriShape *shape );
 	virtual unsigned short *	GetTriList( NiTriShape *shape );
@@ -117,6 +107,12 @@ public:
 	unsigned int	GetCellCount( void );
 	// whether the cell lies in the current grid's box and is set (invented name)
 	bool			IsCellSet( unsigned short x, unsigned short y, unsigned short z );
+	// the fraction of the polygonizer's grid that is set, by its place beside
+	// the grid's other queries; retail's divides the count by itself (invented
+	// name)
+	float			GetSetFraction( void );
+	// the polygonizer's current grid (invented name)
+	DamageVoxelGrid *	GetGrid( void );
 	// whether the voxel data has the cell solid or on the surface (invented name)
 	bool			IsCellFilled( unsigned short x, unsigned short y, unsigned short z );
 
@@ -130,6 +126,9 @@ public:
 	void			SetSurfaceOBBs( OBBForest *model_ );
 	// the polygonizer's two counters at 0x00 and 0x04
 	void			SetVolumeIsoLevel( float value );
+	// the second alone, which SetVolumeIsoLevel sets with the first (name
+	// invented, after it)
+	void			SetVolumeBreakLevel( float value );
 	// gives the polygonizer the model's voxel data and the builder the grid
 	// built from it (DamageTool.exe's takes the BinaryVoxel itself)
 	void			SetVolumeClipper( NiBinaryVoxelExtraData *data );

@@ -34,11 +34,11 @@
 class NiCamera;
 class TextureAnimTrack;
 
-// FUNCTION: STBC 0x004d98c0 ??_GAnimatedTriShapeParticles@@UAEPAXI@Z
-// FUNCTION: STBC 0x004d98e0 ??1AnimatedTriShapeParticles@@UAE@XZ
+// FUNCTION: STBC 0x004d98c0 ??_GAnimatedTriShapeParticles@@UAEPAXI@Z @game/AnimatedTriShapeParticles
+// FUNCTION: STBC 0x004d98e0 ??1AnimatedTriShapeParticles@@UAE@XZ @game/AnimatedTriShapeParticles
 class AnimatedTriShapeParticles : public NiTriShape {
 public:
-	// FUNCTION: STBC 0x004d98b0 ?GetRTTI@AnimatedTriShapeParticles@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x004d98b0 ?GetRTTI@AnimatedTriShapeParticles@@UBEPBVNiRTTI@@XZ @game/AnimatedTriShapeParticles
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// builds the quads for the camera after the base's pass

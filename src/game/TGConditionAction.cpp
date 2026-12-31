@@ -8,9 +8,6 @@
 
 #include <windows.h>
 
-// <windows.h>'s ANSI/wide macro would rename TGObject's method.
-#undef GetClassName
-
 #include "TGConditionAction.h"
 #include "TGCondition.h"
 #include "PyEmbed.h"
@@ -18,16 +15,16 @@
 #include <iostream>
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x00704a50 _$E59
-// FUNCTION: STBC 0x00704a60 _$E56
-// FUNCTION: STBC 0x00704a70 _$E58
-// FUNCTION: STBC 0x00704a80 _$E57
-// FUNCTION: STBC 0x00704a90 _$E65
-// FUNCTION: STBC 0x00704aa0 _$E62
-// FUNCTION: STBC 0x00704ab0 _$E64
-// FUNCTION: STBC 0x00704ac0 _$E63
-// FUNCTION: STBC 0x00704f80 _$E72
-// FUNCTION: STBC 0x00704fa0 _$E71
+// FUNCTION: STBC 0x00704a50 _$E36
+// FUNCTION: STBC 0x00704a60 _$E33
+// FUNCTION: STBC 0x00704a70 _$E35
+// FUNCTION: STBC 0x00704a80 _$E34
+// FUNCTION: STBC 0x00704a90 _$E42
+// FUNCTION: STBC 0x00704aa0 _$E39
+// FUNCTION: STBC 0x00704ab0 _$E41
+// FUNCTION: STBC 0x00704ac0 _$E40
+// FUNCTION: STBC 0x00704f80 _$E82
+// FUNCTION: STBC 0x00704fa0 _$E81
 
 /*
 ================

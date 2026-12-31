@@ -8,16 +8,16 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00820120 _$E65
+// FUNCTION: STBC 0x00820120 _$E68
 // FUNCTION: STBC 0x00820140 _$E17
 // FUNCTION: STBC 0x00820160 _$E15
 // FUNCTION: STBC 0x00820170 _$E23
 // FUNCTION: STBC 0x00820190 _$E21
 
 // The three constants' dynamic initialisers.
-// FUNCTION: STBC 0x00820010 _$E52
-// FUNCTION: STBC 0x00820030 _$E55
-// FUNCTION: STBC 0x00820050 _$E58
+// FUNCTION: STBC 0x00820010 _$E55
+// FUNCTION: STBC 0x00820030 _$E58
+// FUNCTION: STBC 0x00820050 _$E61
 
 // DATA: STBC 0x9A2BB8 ?ZERO@NiPoint2@@2V1@B
 const NiPoint2 NiPoint2::ZERO( 0.0f, 0.0f );

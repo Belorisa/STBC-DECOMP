@@ -4,16 +4,17 @@
 // debug copy of PackUntransformedVB (0x52C88E).
 
 #include "NiRTLib.h"
+#include "NiPoint2.h"
 #include "D3DVBManager.h"
 #include "NiGeometryData.h"
 #include "NiPoint3.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007cbe40 _$E64
-// FUNCTION: STBC 0x007cbe50 _$E72
+// FUNCTION: STBC 0x007cbe40 _$E70
+// FUNCTION: STBC 0x007cbe50 _$E75
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007cbdc0 _$E79
+// FUNCTION: STBC 0x007cbdc0 _$E82
 // FUNCTION: STBC 0x007cbde0 _$E17
 // FUNCTION: STBC 0x007cbe00 _$E15
 // FUNCTION: STBC 0x007cbe10 _$E23

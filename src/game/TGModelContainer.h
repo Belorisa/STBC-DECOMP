@@ -50,7 +50,7 @@ public:
 	// The order of the manager's array: by file.
 	char *			GetFile( void ) { return file; }
 	int				Compare( TGModelContainer *other );
-	int				CompareKey( char *key );
+	int				Compare( char *key );
 
 	// Reads the file at once, with the texture path (each replaces the
 	// entry's when given); false when it can't be read (invented name).

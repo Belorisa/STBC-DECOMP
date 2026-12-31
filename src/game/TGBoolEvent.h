@@ -25,24 +25,30 @@
 #define CT_TG_BOOL_EVENT		0x104
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00437240 ??_GTGBoolEvent@@UAEPAXI@Z @game/TGParagraph
-// FUNCTION: STBC 0x00437270 ??1TGBoolEvent@@UAE@XZ @game/TGParagraph
+// FUNCTION: STBC 0x00437240 ??_GTGBoolEvent@@UAEPAXI@Z @game/ObjectClass
+// FUNCTION: STBC 0x00437270 ??1TGBoolEvent@@UAE@XZ @game/ObjectClass
 class TGBoolEvent : public TGEvent {
 public:
-	// FUNCTION: STBC 0x004371b0 ??0TGBoolEvent@@QAE@J@Z @game/TGParagraph
+	// FUNCTION: STBC 0x004371b0 ??0TGBoolEvent@@QAE@J@Z @game/ObjectClass
 					TGBoolEvent( long id = 0 ) : TGEvent( id ) { SetBool( false ); }
 
 	// TGObject
-	// FUNCTION: STBC 0x004371d0 ?GetObjType@TGBoolEvent@@UAEHXZ @game/TGParagraph
+	// FUNCTION: STBC 0x004371d0 ?GetObjType@TGBoolEvent@@UAEHXZ @game/ObjectClass
 	virtual int		GetObjType( void ) { return CT_TG_BOOL_EVENT; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004371e0 ?IsTypeOf@TGBoolEvent@@UAE_NH@Z @game/ObjectClass
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_BOOL_EVENT ) {
+			return true;
+		}
+		return TGEvent::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00437210 ?GetClassName@TGBoolEvent@@UAEPADXZ @game/TGParagraph
+	// FUNCTION: STBC 0x00437210 ?GetClassNameA@TGBoolEvent@@UAEPADXZ @game/ObjectClass
 	virtual char *	GetClassName( void ) { return "TGBoolEvent"; }
-	// FUNCTION: STBC 0x00437220 ?GetSwigTypeName@TGBoolEvent@@UAEPADXZ @game/TGParagraph
+	// FUNCTION: STBC 0x00437220 ?GetSwigTypeName@TGBoolEvent@@UAEPADXZ @game/ObjectClass
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGBoolEvent"; }
-	// FUNCTION: STBC 0x00437230 ?GetPythonClassName@TGBoolEvent@@UAEPADXZ @game/TGParagraph
+	// FUNCTION: STBC 0x00437230 ?GetPythonClassName@TGBoolEvent@@UAEPADXZ @game/ObjectClass
 	virtual char *	GetPythonClassName( void ) { return "TGBoolEventPtr"; }
 
 	// TGEvent
@@ -68,19 +74,6 @@ inline void TGBoolEvent::SetBool( bool value ) {
 	} else {
 		flags &= ~TGBE_BOOL_VAL;
 	}
-}
-
-/*
-================
-TGBoolEvent::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004371e0 ?IsTypeOf@TGBoolEvent@@UAE_NH@Z @game/TGParagraph
-inline bool TGBoolEvent::IsTypeOf( int type ) {
-	if ( type == CT_TG_BOOL_EVENT ) {
-		return true;
-	}
-	return TGEvent::IsTypeOf( type );
 }
 
 #endif /* !__TGBOOLEVENT_H__ */

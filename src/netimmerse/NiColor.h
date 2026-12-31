@@ -31,11 +31,17 @@ public:
 					// FUNCTION: STBC 0x4342A0 ??0NiColor@@QAE@ABV0@@Z @game/LightObjectClass
 					NiColor( const NiColor &c ) { r = c.r; g = c.g; b = c.b; }
 
-	// FUNCTION: STBC 0x40DB40 ??4NiColor@@QAEAAV0@ABV0@@Z @game/SetClass
-	NiColor &		operator=( const NiColor &c ) { r = c.r; g = c.g; b = c.b; return *this; }
+	NiColor &		operator=( const NiColor &c );
 	bool			operator==( const NiColor &c ) const;
 	bool			operator!=( const NiColor &c ) const { return !( *this == c ); }
+	// Gamebryo's text; +, / and the product with a colour have no caller in
+	// retail: the NetImmerse 3.1 in Dark Age of Camelot's game.dll has them out
+	// of line (0x444CED, 0x444D34, 0x45EBA0), as it has NiColorA's product
+	// (0x45B9A4)
+	NiColor			operator+( const NiColor &c ) const;
 	NiColor			operator*( float scalar ) const;
+	NiColor			operator*( const NiColor &c ) const;
+	NiColor			operator/( float scalar ) const;
 	friend NiColor	operator*( float scalar, const NiColor &c );
 	NiColor &		operator*=( float scalar );
 
@@ -73,6 +79,7 @@ public:
 	NiColorA		operator+( const NiColorA &c ) const;
 	NiColorA		operator-( const NiColorA &c ) const;
 	NiColorA		operator*( float scalar ) const;
+	NiColorA		operator*( const NiColorA &c ) const;
 	NiColorA		operator/( float scalar ) const;
 	friend NiColorA	operator*( float scalar, const NiColorA &c );
 	NiColorA &		operator+=( const NiColorA &c );
@@ -105,8 +112,24 @@ inline NiColor::NiColor( float r_, float g_, float b_ ) {
 	b = b_;
 }
 
+// FUNCTION: STBC 0x40DB40 ??4NiColor@@QAEAAV0@ABV0@@Z @game/SetClass
+inline NiColor &NiColor::operator=( const NiColor &c ) {
+	r = c.r;
+	g = c.g;
+	b = c.b;
+	return *this;
+}
+
 inline bool NiColor::operator==( const NiColor &c ) const {
 	return r == c.r && g == c.g && b == c.b;
+}
+
+inline NiColor NiColor::operator+( const NiColor &c ) const {
+	NiColor result = *this;
+	result.r += c.r;
+	result.g += c.g;
+	result.b += c.b;
+	return result;
 }
 
 inline NiColor NiColor::operator*( float scalar ) const {
@@ -114,6 +137,22 @@ inline NiColor NiColor::operator*( float scalar ) const {
 	result.r *= scalar;
 	result.g *= scalar;
 	result.b *= scalar;
+	return result;
+}
+
+inline NiColor NiColor::operator*( const NiColor &c ) const {
+	NiColor result = *this;
+	result.r *= c.r;
+	result.g *= c.g;
+	result.b *= c.b;
+	return result;
+}
+
+inline NiColor NiColor::operator/( float scalar ) const {
+	NiColor result = *this;
+	result.r /= scalar;
+	result.g /= scalar;
+	result.b /= scalar;
 	return result;
 }
 
@@ -169,6 +208,15 @@ inline NiColorA NiColorA::operator*( float scalar ) const {
 	result.g *= scalar;
 	result.b *= scalar;
 	result.a *= scalar;
+	return result;
+}
+
+inline NiColorA NiColorA::operator*( const NiColorA &c ) const {
+	NiColorA result = *this;
+	result.r *= c.r;
+	result.g *= c.g;
+	result.b *= c.b;
+	result.a *= c.a;
 	return result;
 }
 

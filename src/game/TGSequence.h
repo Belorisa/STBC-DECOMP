@@ -41,22 +41,32 @@ struct TGSequenceEntry {				// invented name
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00700560 ??_GTGSequence@@UAEPAXI@Z
+// FUNCTION: STBC 0x00700560 ??_GTGSequence@@UAEPAXI@Z @game/TGSequence
 class TGSequence : public TGAction {
 public:
 					TGSequence( long id = 0 );
 	virtual			~TGSequence( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x007004f0 ?GetObjType@TGSequence@@UAEHXZ @game/TGSequence
+	virtual int		GetObjType( void ) { return CT_TG_SEQUENCE; }
+	// FUNCTION: STBC 0x00700500 ?IsTypeOf@TGSequence@@UAE_NH@Z @game/TGSequence
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_SEQUENCE ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00700530 ?GetClassNameA@TGSequence@@UAEPADXZ @game/TGSequence
+	virtual char *	GetClassName( void ) { return "TGSequence"; }
+	// FUNCTION: STBC 0x00700540 ?GetSwigTypeName@TGSequence@@UAEPADXZ @game/TGSequence
+	virtual char *	GetSwigTypeName( void ) { return "_p_TGSequence"; }
+	// FUNCTION: STBC 0x00700550 ?GetPythonClassName@TGSequence@@UAEPADXZ @game/TGSequence
+	virtual char *	GetPythonClassName( void ) { return "TGSequencePtr"; }
 
 	// TGAction
 	virtual void	Play( void );
@@ -94,18 +104,5 @@ protected:
 public:
 	static TGSequence *	Create( void ) { return new TGSequence; }	// the SWIG wrapper TGSequence_Create expands it
 };
-
-/*
-================
-TGSequence::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00700500
-inline bool TGSequence::IsTypeOf( int type ) {
-	if ( type == CT_TG_SEQUENCE ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 #endif /* !__TGSEQUENCE_H__ */

@@ -26,8 +26,7 @@
 template <class T> class TGQueue {			// invented name
 public:
 					TGQueue( void ) { data = new T[1]; size = 1; head = QUEUE_EMPTY; tail = 0; }
-	// FUNCTION: STBC 0x00728e90 ??1?$TGQueue@PAVTGIcon@@@@QAE@XZ
-					~TGQueue( void ) { delete [] data; }
+					~TGQueue( void );
 
 	bool			IsEmpty( void ) { return head == QUEUE_EMPTY; }
 	void			Push( T item );
@@ -39,6 +38,16 @@ public:
 	unsigned int	head;					// 0x08 the oldest entry; QUEUE_EMPTY when empty
 	unsigned int	tail;					// 0x0C where the next entry goes
 };
+
+/*
+================
+TGQueue::~TGQueue
+================
+*/
+// FUNCTION: STBC 0x00728e90 ??1?$TGQueue@PAVTGIcon@@@@QAE@XZ @game/TGRootPane
+template <class T> inline TGQueue<T>::~TGQueue( void ) {
+	delete [] data;
+}
 
 /*
 ================
@@ -87,7 +96,7 @@ TGQueue::Resize
 Copies the entries, oldest first, to the start of a new array.
 ================
 */
-// FUNCTION: STBC 0x00728f60 ?Resize@?$TGQueue@PAVTGIcon@@@@QAEXI@Z
+// FUNCTION: STBC 0x00728f60 ?Resize@?$TGQueue@PAVTGIcon@@@@QAEXI@Z @game/TGRootPane
 template <class T> inline void TGQueue<T>::Resize( unsigned int newSize ) {
 	T *newData = new T[newSize];
 	unsigned int count = 0;

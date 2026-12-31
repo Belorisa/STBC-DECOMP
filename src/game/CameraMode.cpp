@@ -6,24 +6,19 @@
 ===============================================================================
 */
 
-#include <iostream>
+#include "GameHeaders.h"
+#pragma hdrstop
+
 #include <string.h>
 
 #include "CameraMode.h"
-#include "TGEventHandlerTable.h"
-#include "TGStream.h"
-#include "TGEvent.h"
-#include "TGEventManager.h"
-#include "NiMain.h"
 #include "CameraObjectClass.h"
 #include "ObjectClass.h"
 #include "NiCamera.h"
 #include "DamageableObject.h"
 #include "PlacementObject.h"
 #include "SetClass.h"
-#include "UtopiaApp.h"
 #include "BezierCurve.h"
-#include "TGPoint3.h"
 #include "NiMath.h"
 #include "TorpedoTube.h"
 #include "Torpedo.h"
@@ -34,70 +29,67 @@
 #include "ShipSubsystem.h"
 #include "ShipClass.h"
 #include "NiLight.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // <iostream>'s statics: the ios_base::Init and _Winit quads.
-// FUNCTION: STBC 0x0041d750 _$E32
-// FUNCTION: STBC 0x0041d760 _$E29
-// FUNCTION: STBC 0x0041d770 _$E31
-// FUNCTION: STBC 0x0041d780 _$E30
-// FUNCTION: STBC 0x0041d790 _$E38
-// FUNCTION: STBC 0x0041d7a0 _$E35
-// FUNCTION: STBC 0x0041d7b0 _$E37
-// FUNCTION: STBC 0x0041d7c0 _$E36
+// FUNCTION: STBC 0x0041d750 _$E36
+// FUNCTION: STBC 0x0041d760 _$E33
+// FUNCTION: STBC 0x0041d770 _$E35
+// FUNCTION: STBC 0x0041d780 _$E34
+// FUNCTION: STBC 0x0041d790 _$E42
+// FUNCTION: STBC 0x0041d7a0 _$E39
+// FUNCTION: STBC 0x0041d7b0 _$E41
+// FUNCTION: STBC 0x0041d7c0 _$E40
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00429610 _$E624
-// FUNCTION: STBC 0x00429630 _$E623
+// FUNCTION: STBC 0x00429610 _$E696
+// FUNCTION: STBC 0x00429630 _$E695
 
 // The dynamic initialisers of the handler tables and their exit-time
 // destructors, in the tables' order.
-// FUNCTION: STBC 0x0041dc10 _$E530
-// FUNCTION: STBC 0x0041dc20 _$E526
-// FUNCTION: STBC 0x0041dc30 _$E529
-// FUNCTION: STBC 0x0041dc40 _$E527
-// FUNCTION: STBC 0x0041dc60 _$E535
-// FUNCTION: STBC 0x0041dc70 _$E532
-// FUNCTION: STBC 0x0041dc80 _$E534
-// FUNCTION: STBC 0x0041dc90 _$E533
-// FUNCTION: STBC 0x0041dcb0 _$E540
-// FUNCTION: STBC 0x0041dcc0 _$E537
-// FUNCTION: STBC 0x0041dcd0 _$E539
-// FUNCTION: STBC 0x0041dce0 _$E538
-// FUNCTION: STBC 0x0041dd00 _$E545
-// FUNCTION: STBC 0x0041dd10 _$E542
-// FUNCTION: STBC 0x0041dd20 _$E544
-// FUNCTION: STBC 0x0041dd30 _$E543
-// FUNCTION: STBC 0x0041dd50 _$E550
-// FUNCTION: STBC 0x0041dd60 _$E547
-// FUNCTION: STBC 0x0041dd70 _$E549
-// FUNCTION: STBC 0x0041dd80 _$E548
-// FUNCTION: STBC 0x0041dda0 _$E555
-// FUNCTION: STBC 0x0041ddb0 _$E552
-// FUNCTION: STBC 0x0041ddc0 _$E554
-// FUNCTION: STBC 0x0041ddd0 _$E553
-// FUNCTION: STBC 0x0041ddf0 _$E560
-// FUNCTION: STBC 0x0041de00 _$E557
-// FUNCTION: STBC 0x0041de10 _$E559
-// FUNCTION: STBC 0x0041de20 _$E558
-// FUNCTION: STBC 0x0041de40 _$E565
-// FUNCTION: STBC 0x0041de50 _$E562
-// FUNCTION: STBC 0x0041de60 _$E564
-// FUNCTION: STBC 0x0041de70 _$E563
-// FUNCTION: STBC 0x0041de90 _$E571
-// FUNCTION: STBC 0x0041dea0 _$E567
-// FUNCTION: STBC 0x0041deb0 _$E570
-// FUNCTION: STBC 0x0041dec0 _$E568
-// FUNCTION: STBC 0x0041dee0 _$E576
-// FUNCTION: STBC 0x0041def0 _$E573
-// FUNCTION: STBC 0x0041df00 _$E575
-// FUNCTION: STBC 0x0041df10 _$E574
-// FUNCTION: STBC 0x0041df30 _$E581
-// FUNCTION: STBC 0x0041df40 _$E578
-// FUNCTION: STBC 0x0041df50 _$E580
-// FUNCTION: STBC 0x0041df60 _$E579
+// FUNCTION: STBC 0x0041dc10 _$E599
+// FUNCTION: STBC 0x0041dc20 _$E595
+// FUNCTION: STBC 0x0041dc30 _$E598
+// FUNCTION: STBC 0x0041dc40 _$E596
+// FUNCTION: STBC 0x0041dc60 _$E604
+// FUNCTION: STBC 0x0041dc70 _$E601
+// FUNCTION: STBC 0x0041dc80 _$E603
+// FUNCTION: STBC 0x0041dc90 _$E602
+// FUNCTION: STBC 0x0041dcb0 _$E609
+// FUNCTION: STBC 0x0041dcc0 _$E606
+// FUNCTION: STBC 0x0041dcd0 _$E608
+// FUNCTION: STBC 0x0041dce0 _$E607
+// FUNCTION: STBC 0x0041dd00 _$E614
+// FUNCTION: STBC 0x0041dd10 _$E611
+// FUNCTION: STBC 0x0041dd20 _$E613
+// FUNCTION: STBC 0x0041dd30 _$E612
+// FUNCTION: STBC 0x0041dd50 _$E619
+// FUNCTION: STBC 0x0041dd60 _$E616
+// FUNCTION: STBC 0x0041dd70 _$E618
+// FUNCTION: STBC 0x0041dd80 _$E617
+// FUNCTION: STBC 0x0041dda0 _$E624
+// FUNCTION: STBC 0x0041ddb0 _$E621
+// FUNCTION: STBC 0x0041ddc0 _$E623
+// FUNCTION: STBC 0x0041ddd0 _$E622
+// FUNCTION: STBC 0x0041ddf0 _$E629
+// FUNCTION: STBC 0x0041de00 _$E626
+// FUNCTION: STBC 0x0041de10 _$E628
+// FUNCTION: STBC 0x0041de20 _$E627
+// FUNCTION: STBC 0x0041de40 _$E634
+// FUNCTION: STBC 0x0041de50 _$E631
+// FUNCTION: STBC 0x0041de60 _$E633
+// FUNCTION: STBC 0x0041de70 _$E632
+// FUNCTION: STBC 0x0041de90 _$E640
+// FUNCTION: STBC 0x0041dea0 _$E636
+// FUNCTION: STBC 0x0041deb0 _$E639
+// FUNCTION: STBC 0x0041dec0 _$E637
+// FUNCTION: STBC 0x0041dee0 _$E645
+// FUNCTION: STBC 0x0041def0 _$E642
+// FUNCTION: STBC 0x0041df00 _$E644
+// FUNCTION: STBC 0x0041df10 _$E643
+// FUNCTION: STBC 0x0041df30 _$E650
+// FUNCTION: STBC 0x0041df40 _$E647
+// FUNCTION: STBC 0x0041df50 _$E649
+// FUNCTION: STBC 0x0041df60 _$E648
 // DATA: STBC 0x0097ef40
 TGEventHandlerTable CameraMode::classHandlers;
 
@@ -143,39 +135,39 @@ struct CameraModeRegistration {
 
 // The registry's dynamic initialiser, the registration of its destructor
 // and the destructor.
-// FUNCTION: STBC 0x0041df80 _$E587
-// FUNCTION: STBC 0x0041df90 _$E583
-// FUNCTION: STBC 0x0041dfa0 _$E586
-// FUNCTION: STBC 0x0041dfb0 _$E584
+// FUNCTION: STBC 0x0041df80 _$E656
+// FUNCTION: STBC 0x0041df90 _$E652
+// FUNCTION: STBC 0x0041dfa0 _$E655
+// FUNCTION: STBC 0x0041dfb0 _$E653
 // DATA: STBC 0x0097ed78
 NiTStringMap<CameraMode::CreateFunction> CameraMode::creators;
 
-// FUNCTION: STBC 0x0041dfd0 _$E590
-// FUNCTION: STBC 0x0041dfe0 _$E589
+// FUNCTION: STBC 0x0041dfd0 _$E659
+// FUNCTION: STBC 0x0041dfe0 _$E658
 static CameraModeRegistration chaseRegistration( "Chase", ChaseCameraMode::Create );
-// FUNCTION: STBC 0x0041e0a0 _$E593
-// FUNCTION: STBC 0x0041e0b0 _$E592
+// FUNCTION: STBC 0x0041e0a0 _$E662
+// FUNCTION: STBC 0x0041e0b0 _$E661
 static CameraModeRegistration targetRegistration( "Target", TargetCameraMode::Create );
-// FUNCTION: STBC 0x0041e170 _$E596
-// FUNCTION: STBC 0x0041e180 _$E595
+// FUNCTION: STBC 0x0041e170 _$E665
+// FUNCTION: STBC 0x0041e180 _$E664
 static CameraModeRegistration zoomTargetRegistration( "ZoomTarget", ZoomTargetMode::Create );
-// FUNCTION: STBC 0x0041e240 _$E599
-// FUNCTION: STBC 0x0041e250 _$E598
+// FUNCTION: STBC 0x0041e240 _$E668
+// FUNCTION: STBC 0x0041e250 _$E667
 static CameraModeRegistration mapRegistration( "Map", MapCameraMode::Create );
-// FUNCTION: STBC 0x0041e310 _$E602
-// FUNCTION: STBC 0x0041e320 _$E601
+// FUNCTION: STBC 0x0041e310 _$E671
+// FUNCTION: STBC 0x0041e320 _$E670
 static CameraModeRegistration dropAndWatchRegistration( "DropAndWatch", DropAndWatchMode::Create );
-// FUNCTION: STBC 0x0041e3e0 _$E605
-// FUNCTION: STBC 0x0041e3f0 _$E604
+// FUNCTION: STBC 0x0041e3e0 _$E674
+// FUNCTION: STBC 0x0041e3f0 _$E673
 static CameraModeRegistration placementWatchRegistration( "PlacementWatch", PlacementWatchMode::Create );
-// FUNCTION: STBC 0x0041e4b0 _$E608
-// FUNCTION: STBC 0x0041e4c0 _$E607
+// FUNCTION: STBC 0x0041e4b0 _$E677
+// FUNCTION: STBC 0x0041e4c0 _$E676
 static CameraModeRegistration lockedRegistration( "Locked", LockedPositionMode::Create );
-// FUNCTION: STBC 0x0041e580 _$E611
-// FUNCTION: STBC 0x0041e590 _$E610
+// FUNCTION: STBC 0x0041e580 _$E680
+// FUNCTION: STBC 0x0041e590 _$E679
 static CameraModeRegistration torpCamRegistration( "TorpCam", TorpCameraMode::Create );
-// FUNCTION: STBC 0x0041e650 _$E614
-// FUNCTION: STBC 0x0041e660 _$E613
+// FUNCTION: STBC 0x0041e650 _$E683
+// FUNCTION: STBC 0x0041e660 _$E682
 static CameraModeRegistration placeByDirectionRegistration( "PlaceByDirection", PlaceByDirectionMode::Create );
 
 // DropAndWatchMode::Update's angles read these from memory; PI * 0.5f * 3.0f
@@ -187,154 +179,153 @@ static const float PI = 3.14159265f;
 // DATA: STBC 0x00888dc8
 static const float HALF_PI = 1.57079633f;
 
-
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0041d7d0 _$E109
-// FUNCTION: STBC 0x0041d7e0 _$E108
-// FUNCTION: STBC 0x0041d7f0 _$E113
-// FUNCTION: STBC 0x0041d800 _$E112
-// FUNCTION: STBC 0x0041d810 _$E117
-// FUNCTION: STBC 0x0041d820 _$E116
-// FUNCTION: STBC 0x0041d830 _$E121
-// FUNCTION: STBC 0x0041d840 _$E120
-// FUNCTION: STBC 0x0041d850 _$E125
-// FUNCTION: STBC 0x0041d860 _$E124
-// FUNCTION: STBC 0x0041d870 _$E129
-// FUNCTION: STBC 0x0041d880 _$E128
-// FUNCTION: STBC 0x0041d890 _$E142
-// FUNCTION: STBC 0x0041d8a0 _$E141
-// FUNCTION: STBC 0x00420120 _$E149
-// FUNCTION: STBC 0x00420130 _$E148
-// FUNCTION: STBC 0x00420480 _$E162
-// FUNCTION: STBC 0x00420490 _$E161
-// FUNCTION: STBC 0x004207b0 _$E167
-// FUNCTION: STBC 0x004207c0 _$E166
-// FUNCTION: STBC 0x004218f0 _$E174
-// FUNCTION: STBC 0x00421900 _$E173
-// FUNCTION: STBC 0x00421d80 _$E178
-// FUNCTION: STBC 0x00421d90 _$E177
-// FUNCTION: STBC 0x00422bd0 _$E182
-// FUNCTION: STBC 0x00422be0 _$E181
-// FUNCTION: STBC 0x004235c0 _$E189
-// FUNCTION: STBC 0x004235d0 _$E188
-// FUNCTION: STBC 0x004243f0 _$E199
-// FUNCTION: STBC 0x00424400 _$E198
-// FUNCTION: STBC 0x00424860 _$E203
-// FUNCTION: STBC 0x00424870 _$E202
-// FUNCTION: STBC 0x004249c0 _$E208
-// FUNCTION: STBC 0x004249d0 _$E207
-// FUNCTION: STBC 0x00425f50 _$E220
-// FUNCTION: STBC 0x00425f60 _$E219
-// FUNCTION: STBC 0x00425f70 _$E224
-// FUNCTION: STBC 0x00425f80 _$E223
-// FUNCTION: STBC 0x00426750 _$E228
-// FUNCTION: STBC 0x00426760 _$E227
-// FUNCTION: STBC 0x00426a00 _$E235
-// FUNCTION: STBC 0x00426a10 _$E234
-// FUNCTION: STBC 0x00426c60 _$E239
-// FUNCTION: STBC 0x00426c70 _$E238
-// FUNCTION: STBC 0x00427040 _$E245
-// FUNCTION: STBC 0x00427050 _$E244
-// FUNCTION: STBC 0x00427880 _$E249
-// FUNCTION: STBC 0x00427890 _$E248
-// FUNCTION: STBC 0x00427bb0 _$E253
-// FUNCTION: STBC 0x00427bc0 _$E252
-// FUNCTION: STBC 0x00427e30 _$E257
-// FUNCTION: STBC 0x00427e40 _$E256
-// FUNCTION: STBC 0x00428180 _$E261
-// FUNCTION: STBC 0x00428190 _$E260
-// FUNCTION: STBC 0x004281a0 _$E265
-// FUNCTION: STBC 0x004281b0 _$E264
-// FUNCTION: STBC 0x004281c0 _$E269
-// FUNCTION: STBC 0x004281d0 _$E268
-// FUNCTION: STBC 0x004281e0 _$E273
-// FUNCTION: STBC 0x004281f0 _$E272
-// FUNCTION: STBC 0x00428200 _$E277
-// FUNCTION: STBC 0x00428210 _$E276
-// FUNCTION: STBC 0x00428220 _$E281
-// FUNCTION: STBC 0x00428230 _$E280
-// FUNCTION: STBC 0x00428240 _$E285
-// FUNCTION: STBC 0x00428250 _$E284
-// FUNCTION: STBC 0x00428260 _$E290
-// FUNCTION: STBC 0x00428270 _$E289
-// FUNCTION: STBC 0x00428280 _$E294
-// FUNCTION: STBC 0x00428290 _$E293
-// FUNCTION: STBC 0x004282a0 _$E299
-// FUNCTION: STBC 0x004282b0 _$E298
-// FUNCTION: STBC 0x004282c0 _$E303
-// FUNCTION: STBC 0x004282d0 _$E302
-// FUNCTION: STBC 0x004282e0 _$E307
-// FUNCTION: STBC 0x004282f0 _$E306
-// FUNCTION: STBC 0x00428300 _$E311
-// FUNCTION: STBC 0x00428310 _$E310
-// FUNCTION: STBC 0x00428320 _$E315
-// FUNCTION: STBC 0x00428330 _$E314
-// FUNCTION: STBC 0x00428340 _$E320
-// FUNCTION: STBC 0x00428350 _$E319
-// FUNCTION: STBC 0x00428360 _$E324
-// FUNCTION: STBC 0x00428370 _$E323
-// FUNCTION: STBC 0x00428380 _$E328
-// FUNCTION: STBC 0x00428390 _$E327
-// FUNCTION: STBC 0x004283a0 _$E332
-// FUNCTION: STBC 0x004283b0 _$E331
-// FUNCTION: STBC 0x004283c0 _$E338
-// FUNCTION: STBC 0x004283d0 _$E337
-// FUNCTION: STBC 0x004283e0 _$E343
-// FUNCTION: STBC 0x004283f0 _$E342
-// FUNCTION: STBC 0x00428400 _$E348
-// FUNCTION: STBC 0x00428410 _$E347
-// FUNCTION: STBC 0x00428420 _$E352
-// FUNCTION: STBC 0x00428430 _$E351
-// FUNCTION: STBC 0x00428440 _$E357
-// FUNCTION: STBC 0x00428450 _$E356
-// FUNCTION: STBC 0x00428460 _$E361
-// FUNCTION: STBC 0x00428470 _$E360
-// FUNCTION: STBC 0x00428480 _$E365
-// FUNCTION: STBC 0x00428490 _$E364
-// FUNCTION: STBC 0x004284a0 _$E370
-// FUNCTION: STBC 0x004284b0 _$E369
-// FUNCTION: STBC 0x004284c0 _$E374
-// FUNCTION: STBC 0x004284d0 _$E373
-// FUNCTION: STBC 0x004284e0 _$E379
-// FUNCTION: STBC 0x004284f0 _$E378
-// FUNCTION: STBC 0x00428500 _$E383
-// FUNCTION: STBC 0x00428510 _$E382
-// FUNCTION: STBC 0x00428520 _$E387
-// FUNCTION: STBC 0x00428530 _$E386
-// FUNCTION: STBC 0x00428540 _$E392
-// FUNCTION: STBC 0x00428550 _$E391
-// FUNCTION: STBC 0x00428560 _$E397
-// FUNCTION: STBC 0x00428570 _$E396
-// FUNCTION: STBC 0x00428580 _$E401
-// FUNCTION: STBC 0x00428590 _$E400
-// FUNCTION: STBC 0x004285a0 _$E405
-// FUNCTION: STBC 0x004285b0 _$E404
-// FUNCTION: STBC 0x004285c0 _$E409
-// FUNCTION: STBC 0x004285d0 _$E408
-// FUNCTION: STBC 0x004285e0 _$E413
-// FUNCTION: STBC 0x004285f0 _$E412
-// FUNCTION: STBC 0x00428600 _$E417
-// FUNCTION: STBC 0x00428610 _$E416
-// FUNCTION: STBC 0x00428620 _$E421
-// FUNCTION: STBC 0x00428630 _$E420
-// FUNCTION: STBC 0x00428680 _$E425
-// FUNCTION: STBC 0x00428690 _$E424
-// FUNCTION: STBC 0x004286a0 _$E429
-// FUNCTION: STBC 0x004286b0 _$E428
-// FUNCTION: STBC 0x004286c0 _$E434
-// FUNCTION: STBC 0x004286d0 _$E433
-// FUNCTION: STBC 0x004286e0 _$E438
-// FUNCTION: STBC 0x004286f0 _$E437
-// FUNCTION: STBC 0x00428700 _$E443
-// FUNCTION: STBC 0x00428710 _$E442
-// FUNCTION: STBC 0x00428720 _$E448
-// FUNCTION: STBC 0x00428730 _$E447
-// FUNCTION: STBC 0x004295b0 _$E515
-// FUNCTION: STBC 0x004295c0 _$E514
-// FUNCTION: STBC 0x004295d0 _$E520
-// FUNCTION: STBC 0x004295e0 _$E519
-// FUNCTION: STBC 0x004295f0 _$E524
-// FUNCTION: STBC 0x00429600 _$E523
+// FUNCTION: STBC 0x0041d7d0 _$E87
+// FUNCTION: STBC 0x0041d7e0 _$E86
+// FUNCTION: STBC 0x0041d7f0 _$E91
+// FUNCTION: STBC 0x0041d800 _$E90
+// FUNCTION: STBC 0x0041d810 _$E111
+// FUNCTION: STBC 0x0041d820 _$E110
+// FUNCTION: STBC 0x0041d830 _$E115
+// FUNCTION: STBC 0x0041d840 _$E114
+// FUNCTION: STBC 0x0041d850 _$E119
+// FUNCTION: STBC 0x0041d860 _$E118
+// FUNCTION: STBC 0x0041d870 _$E123
+// FUNCTION: STBC 0x0041d880 _$E122
+// FUNCTION: STBC 0x0041d890 _$E129
+// FUNCTION: STBC 0x0041d8a0 _$E128
+// FUNCTION: STBC 0x00420120 _$E140
+// FUNCTION: STBC 0x00420130 _$E139
+// FUNCTION: STBC 0x00420480 _$E154
+// FUNCTION: STBC 0x00420490 _$E153
+// FUNCTION: STBC 0x004207b0 _$E159
+// FUNCTION: STBC 0x004207c0 _$E158
+// FUNCTION: STBC 0x004218f0 _$E168
+// FUNCTION: STBC 0x00421900 _$E167
+// FUNCTION: STBC 0x00421d80 _$E172
+// FUNCTION: STBC 0x00421d90 _$E171
+// FUNCTION: STBC 0x00422bd0 _$E179
+// FUNCTION: STBC 0x00422be0 _$E178
+// FUNCTION: STBC 0x004235c0 _$E186
+// FUNCTION: STBC 0x004235d0 _$E185
+// FUNCTION: STBC 0x004243f0 _$E196
+// FUNCTION: STBC 0x00424400 _$E195
+// FUNCTION: STBC 0x00424860 _$E200
+// FUNCTION: STBC 0x00424870 _$E199
+// FUNCTION: STBC 0x004249c0 _$E205
+// FUNCTION: STBC 0x004249d0 _$E204
+// FUNCTION: STBC 0x00425f50 _$E210
+// FUNCTION: STBC 0x00425f60 _$E209
+// FUNCTION: STBC 0x00425f70 _$E219
+// FUNCTION: STBC 0x00425f80 _$E218
+// FUNCTION: STBC 0x00426750 _$E223
+// FUNCTION: STBC 0x00426760 _$E222
+// FUNCTION: STBC 0x00426a00 _$E230
+// FUNCTION: STBC 0x00426a10 _$E229
+// FUNCTION: STBC 0x00426c60 _$E234
+// FUNCTION: STBC 0x00426c70 _$E233
+// FUNCTION: STBC 0x00427040 _$E240
+// FUNCTION: STBC 0x00427050 _$E239
+// FUNCTION: STBC 0x00427880 _$E244
+// FUNCTION: STBC 0x00427890 _$E243
+// FUNCTION: STBC 0x00427bb0 _$E248
+// FUNCTION: STBC 0x00427bc0 _$E247
+// FUNCTION: STBC 0x00427e30 _$E252
+// FUNCTION: STBC 0x00427e40 _$E251
+// FUNCTION: STBC 0x00428180 _$E256
+// FUNCTION: STBC 0x00428190 _$E255
+// FUNCTION: STBC 0x004281a0 _$E260
+// FUNCTION: STBC 0x004281b0 _$E259
+// FUNCTION: STBC 0x004281c0 _$E264
+// FUNCTION: STBC 0x004281d0 _$E263
+// FUNCTION: STBC 0x004281e0 _$E268
+// FUNCTION: STBC 0x004281f0 _$E267
+// FUNCTION: STBC 0x00428200 _$E272
+// FUNCTION: STBC 0x00428210 _$E271
+// FUNCTION: STBC 0x00428220 _$E276
+// FUNCTION: STBC 0x00428230 _$E275
+// FUNCTION: STBC 0x00428240 _$E281
+// FUNCTION: STBC 0x00428250 _$E280
+// FUNCTION: STBC 0x00428260 _$E286
+// FUNCTION: STBC 0x00428270 _$E285
+// FUNCTION: STBC 0x00428280 _$E290
+// FUNCTION: STBC 0x00428290 _$E289
+// FUNCTION: STBC 0x004282a0 _$E295
+// FUNCTION: STBC 0x004282b0 _$E294
+// FUNCTION: STBC 0x004282c0 _$E299
+// FUNCTION: STBC 0x004282d0 _$E298
+// FUNCTION: STBC 0x004282e0 _$E303
+// FUNCTION: STBC 0x004282f0 _$E302
+// FUNCTION: STBC 0x00428300 _$E307
+// FUNCTION: STBC 0x00428310 _$E306
+// FUNCTION: STBC 0x00428320 _$E311
+// FUNCTION: STBC 0x00428330 _$E310
+// FUNCTION: STBC 0x00428340 _$E316
+// FUNCTION: STBC 0x00428350 _$E315
+// FUNCTION: STBC 0x00428360 _$E320
+// FUNCTION: STBC 0x00428370 _$E319
+// FUNCTION: STBC 0x00428380 _$E324
+// FUNCTION: STBC 0x00428390 _$E323
+// FUNCTION: STBC 0x004283a0 _$E328
+// FUNCTION: STBC 0x004283b0 _$E327
+// FUNCTION: STBC 0x004283c0 _$E334
+// FUNCTION: STBC 0x004283d0 _$E333
+// FUNCTION: STBC 0x004283e0 _$E339
+// FUNCTION: STBC 0x004283f0 _$E338
+// FUNCTION: STBC 0x00428400 _$E344
+// FUNCTION: STBC 0x00428410 _$E343
+// FUNCTION: STBC 0x00428420 _$E348
+// FUNCTION: STBC 0x00428430 _$E347
+// FUNCTION: STBC 0x00428440 _$E353
+// FUNCTION: STBC 0x00428450 _$E352
+// FUNCTION: STBC 0x00428460 _$E357
+// FUNCTION: STBC 0x00428470 _$E356
+// FUNCTION: STBC 0x00428480 _$E361
+// FUNCTION: STBC 0x00428490 _$E360
+// FUNCTION: STBC 0x004284a0 _$E366
+// FUNCTION: STBC 0x004284b0 _$E365
+// FUNCTION: STBC 0x004284c0 _$E370
+// FUNCTION: STBC 0x004284d0 _$E369
+// FUNCTION: STBC 0x004284e0 _$E375
+// FUNCTION: STBC 0x004284f0 _$E374
+// FUNCTION: STBC 0x00428500 _$E379
+// FUNCTION: STBC 0x00428510 _$E378
+// FUNCTION: STBC 0x00428520 _$E383
+// FUNCTION: STBC 0x00428530 _$E382
+// FUNCTION: STBC 0x00428540 _$E388
+// FUNCTION: STBC 0x00428550 _$E387
+// FUNCTION: STBC 0x00428560 _$E393
+// FUNCTION: STBC 0x00428570 _$E392
+// FUNCTION: STBC 0x00428580 _$E397
+// FUNCTION: STBC 0x00428590 _$E396
+// FUNCTION: STBC 0x004285a0 _$E401
+// FUNCTION: STBC 0x004285b0 _$E400
+// FUNCTION: STBC 0x004285c0 _$E406
+// FUNCTION: STBC 0x004285d0 _$E405
+// FUNCTION: STBC 0x004285e0 _$E410
+// FUNCTION: STBC 0x004285f0 _$E409
+// FUNCTION: STBC 0x00428600 _$E414
+// FUNCTION: STBC 0x00428610 _$E413
+// FUNCTION: STBC 0x00428620 _$E418
+// FUNCTION: STBC 0x00428630 _$E417
+// FUNCTION: STBC 0x00428680 _$E422
+// FUNCTION: STBC 0x00428690 _$E421
+// FUNCTION: STBC 0x004286a0 _$E431
+// FUNCTION: STBC 0x004286b0 _$E430
+// FUNCTION: STBC 0x004286c0 _$E436
+// FUNCTION: STBC 0x004286d0 _$E435
+// FUNCTION: STBC 0x004286e0 _$E440
+// FUNCTION: STBC 0x004286f0 _$E439
+// FUNCTION: STBC 0x00428700 _$E445
+// FUNCTION: STBC 0x00428710 _$E444
+// FUNCTION: STBC 0x00428720 _$E450
+// FUNCTION: STBC 0x00428730 _$E449
+// FUNCTION: STBC 0x004295b0 _$E520
+// FUNCTION: STBC 0x004295c0 _$E519
+// FUNCTION: STBC 0x004295d0 _$E525
+// FUNCTION: STBC 0x004295e0 _$E524
+// FUNCTION: STBC 0x004295f0 _$E529
+// FUNCTION: STBC 0x00429600 _$E528
 
 // DATA: STBC 0x00888dcc
 const float CameraLagTracker::MAX_REDUNDANT_INTERVAL = 0.25f;
@@ -657,134 +648,6 @@ CameraMode::CameraMode( CameraObjectClass *camera_ ) : lagTrackers( 2 ) {
 	active = false;
 	name = NULL;
 	SetAttrID( "Target", 0 );
-}
-
-/*
-================
-CameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x0041e960
-int CameraMode::GetObjType( void ) {
-	return CT_CAMERA_MODE;
-}
-
-/*
-================
-CameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x0041e9b0
-char *CameraMode::GetClassName( void ) {
-	return "CameraMode";
-}
-
-/*
-================
-CameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x0041e9c0
-char *CameraMode::GetSwigTypeName( void ) {
-	return "_p_CameraMode";
-}
-
-/*
-================
-CameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x0041e9d0
-char *CameraMode::GetPythonClassName( void ) {
-	return "CameraModePtr";
-}
-
-/*
-================
-CameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x0041e9e0
-TGEventHandlerTable *CameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-CameraMode::SnapToIdealPosition
-
-A plain mode has no ideal position.
-================
-*/
-// FUNCTION: STBC 0x0041eab0
-void CameraMode::SnapToIdealPosition( void ) {
-}
-
-/*
-================
-CameraMode::Reset
-================
-*/
-// FUNCTION: STBC 0x0041eac0
-void CameraMode::Reset( void ) {
-}
-
-/*
-================
-CameraMode::IsValid
-================
-*/
-// FUNCTION: STBC 0x0041ead0
-bool CameraMode::IsValid( void ) {
-	return true;
-}
-
-/*
-================
-CameraMode::Update
-================
-*/
-// FUNCTION: STBC 0x0041eae0
-void CameraMode::Update( void ) {
-}
-
-/*
-================
-CameraMode::Deactivate
-
-The camera left the mode.
-================
-*/
-// FUNCTION: STBC 0x0041eb00
-void CameraMode::Deactivate( void ) {
-	active = false;
-}
-
-/*
-================
-CameraMode::UpdateSweepPoints
-================
-*/
-// FUNCTION: STBC 0x0041eb10
-void CameraMode::UpdateSweepPoints( BezierCurve *sweep ) {
-}
-
-/*
-================
-CameraMode::GetTurnDirection
-================
-*/
-// FUNCTION: STBC 0x0041eb20
-void CameraMode::GetTurnDirection( NiPoint3 *forward, NiPoint3 *up ) {
-}
-
-/*
-================
-CameraMode::Zoom
-================
-*/
-// FUNCTION: STBC 0x0041eb30
-void CameraMode::Zoom( float zoom ) {
 }
 
 /*
@@ -1663,75 +1526,6 @@ IdealControlledCameraMode::IdealControlledCameraMode( CameraObjectClass *camera_
 
 /*
 ================
-IdealControlledCameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00420f90
-int IdealControlledCameraMode::GetObjType( void ) {
-	return CT_IDEAL_CONTROLLED_CAMERA_MODE;
-}
-
-/*
-================
-IdealControlledCameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00420ff0
-char *IdealControlledCameraMode::GetClassName( void ) {
-	return "IdealControlledCameraMode";
-}
-
-/*
-================
-IdealControlledCameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00421000
-char *IdealControlledCameraMode::GetSwigTypeName( void ) {
-	return "_p_IdealControlledCameraMode";
-}
-
-/*
-================
-IdealControlledCameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00421010
-char *IdealControlledCameraMode::GetPythonClassName( void ) {
-	return "IdealControlledCameraModePtr";
-}
-
-/*
-================
-IdealControlledCameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00421020
-TGEventHandlerTable *IdealControlledCameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-IdealControlledCameraMode::GetIdealPosition
-================
-*/
-// FUNCTION: STBC 0x00421030
-NiPoint3 IdealControlledCameraMode::GetIdealPosition( void ) {
-	return NiPoint3::ZERO;
-}
-
-/*
-================
-IdealControlledCameraMode::GetIdealDirection
-================
-*/
-// FUNCTION: STBC 0x00421060
-void IdealControlledCameraMode::GetIdealDirection( NiPoint3 *forward, NiPoint3 *up ) {
-}
-
-/*
-================
 IdealControlledCameraMode::Activate
 
 The camera made the mode current: it moves toward the ideal position.
@@ -2011,81 +1805,6 @@ ChaseCameraMode::ChaseCameraMode( CameraObjectClass *camera_ ) : IdealControlled
 
 /*
 ================
-ChaseCameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00421ee0
-int ChaseCameraMode::GetObjType( void ) {
-	return CT_CHASE_CAMERA_MODE;
-}
-
-/*
-================
-ChaseCameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00421ef0
-bool ChaseCameraMode::IsTypeOf( int type ) {
-	if ( type == CT_CHASE_CAMERA_MODE ) {
-		return true;
-	}
-	return IdealControlledCameraMode::IsTypeOf( type );
-}
-
-/*
-================
-ChaseCameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00421f50
-char *ChaseCameraMode::GetClassName( void ) {
-	return "ChaseCameraMode";
-}
-
-/*
-================
-ChaseCameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00421f60
-char *ChaseCameraMode::GetSwigTypeName( void ) {
-	return "_p_ChaseCameraMode";
-}
-
-/*
-================
-ChaseCameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00421f70
-char *ChaseCameraMode::GetPythonClassName( void ) {
-	return "ChaseCameraModePtr";
-}
-
-/*
-================
-ChaseCameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00421f80
-TGEventHandlerTable *ChaseCameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-ChaseCameraMode::IsValid
-
-The mode needs its "Target" object.
-================
-*/
-// FUNCTION: STBC 0x00421f90
-bool ChaseCameraMode::IsValid( void ) {
-	return GetAttrIDObject( "Target" ) != NULL;
-}
-
-/*
-================
 ChaseCameraMode::Create
 ================
 */
@@ -2270,92 +1989,6 @@ TargetCameraMode::TargetCameraMode( CameraObjectClass *camera_ ) : IdealControll
 	SetAttrFloat( "BetweenSweepTime", 1.0f );
 	SetAttrPoint( "BetweenPositionStart", &TGPoint3( NiPoint3::ZERO ) );
 	SetAttrID( "Source", 0 );
-}
-
-/*
-================
-TargetCameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00422aa0
-int TargetCameraMode::GetObjType( void ) {
-	return CT_TARGET_CAMERA_MODE;
-}
-
-/*
-================
-TargetCameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00422ab0
-bool TargetCameraMode::IsTypeOf( int type ) {
-	if ( type == CT_TARGET_CAMERA_MODE ) {
-		return true;
-	}
-	return IdealControlledCameraMode::IsTypeOf( type );
-}
-
-/*
-================
-TargetCameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00422b10
-char *TargetCameraMode::GetClassName( void ) {
-	return "TargetCameraMode";
-}
-
-/*
-================
-TargetCameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00422b20
-char *TargetCameraMode::GetSwigTypeName( void ) {
-	return "_p_TargetCameraMode";
-}
-
-/*
-================
-TargetCameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00422b30
-char *TargetCameraMode::GetPythonClassName( void ) {
-	return "TargetCameraModePtr";
-}
-
-/*
-================
-TargetCameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00422b40
-TGEventHandlerTable *TargetCameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-TargetCameraMode::IsValid
-
-The mode needs both objects.
-================
-*/
-// FUNCTION: STBC 0x00422b50
-bool TargetCameraMode::IsValid( void ) {
-	return GetAttrIDObject( "Source" ) != NULL && GetAttrIDObject( "Target" ) != NULL;
-}
-
-/*
-================
-TargetCameraMode::Rotate
-
-The camera does not turn in this mode.
-================
-*/
-// FUNCTION: STBC 0x00422b80
-void TargetCameraMode::Rotate( const NiMatrix3 &rotation ) {
 }
 
 /*
@@ -2550,69 +2183,6 @@ ZoomTargetMode::ZoomTargetMode( CameraObjectClass *camera_ ) : IdealControlledCa
 	SetAttrFloat( "MaximumDistance", 8.0f );
 }
 
-/*
-================
-ZoomTargetMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00423bb0
-int ZoomTargetMode::GetObjType( void ) {
-	return CT_ZOOM_TARGET_MODE;
-}
-
-/*
-================
-ZoomTargetMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00423bc0
-bool ZoomTargetMode::IsTypeOf( int type ) {
-	if ( type == CT_ZOOM_TARGET_MODE ) {
-		return true;
-	}
-	return IdealControlledCameraMode::IsTypeOf( type );
-}
-
-/*
-================
-ZoomTargetMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00423c20
-char *ZoomTargetMode::GetClassName( void ) {
-	return "ZoomTargetMode";
-}
-
-/*
-================
-ZoomTargetMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00423c30
-char *ZoomTargetMode::GetSwigTypeName( void ) {
-	return "_p_ZoomTargetMode";
-}
-
-/*
-================
-ZoomTargetMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00423c40
-char *ZoomTargetMode::GetPythonClassName( void ) {
-	return "ZoomTargetModePtr";
-}
-
-/*
-================
-ZoomTargetMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00423c50
-TGEventHandlerTable *ZoomTargetMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
 // the most places Update tries for the camera before it takes the last
 // (name invented)
 #define DROP_AND_WATCH_MAX_TRIES	8
@@ -2745,81 +2315,6 @@ MapCameraMode::MapCameraMode( CameraObjectClass *camera_ ) : IdealControlledCame
 	SetAttrFloat( "MinimumDistance", 2.0f );
 	SetAttrFloat( "Distance", 4.0f );
 	SetAttrFloat( "MaximumDistance", 40.0f );
-}
-
-/*
-================
-MapCameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x004245f0
-int MapCameraMode::GetObjType( void ) {
-	return CT_MAP_CAMERA_MODE;
-}
-
-/*
-================
-MapCameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00424600
-bool MapCameraMode::IsTypeOf( int type ) {
-	if ( type == CT_MAP_CAMERA_MODE ) {
-		return true;
-	}
-	return IdealControlledCameraMode::IsTypeOf( type );
-}
-
-/*
-================
-MapCameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00424660
-char *MapCameraMode::GetClassName( void ) {
-	return "MapCameraMode";
-}
-
-/*
-================
-MapCameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00424670
-char *MapCameraMode::GetSwigTypeName( void ) {
-	return "_p_MapCameraMode";
-}
-
-/*
-================
-MapCameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00424680
-char *MapCameraMode::GetPythonClassName( void ) {
-	return "MapCameraModePtr";
-}
-
-/*
-================
-MapCameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00424690
-TGEventHandlerTable *MapCameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-MapCameraMode::IsValid
-
-The mode needs its "Target" object.
-================
-*/
-// FUNCTION: STBC 0x004246a0
-bool MapCameraMode::IsValid( void ) {
-	return GetAttrIDObject( "Target" ) != NULL;
 }
 
 /*
@@ -2991,92 +2486,6 @@ DropAndWatchMode::DropAndWatchMode( CameraObjectClass *camera_ ) : CameraMode( c
 
 /*
 ================
-DropAndWatchMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00425060
-int DropAndWatchMode::GetObjType( void ) {
-	return CT_DROP_AND_WATCH_MODE;
-}
-
-/*
-================
-DropAndWatchMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00425070
-bool DropAndWatchMode::IsTypeOf( int type ) {
-	if ( type == CT_DROP_AND_WATCH_MODE ) {
-		return true;
-	}
-	return CameraMode::IsTypeOf( type );
-}
-
-/*
-================
-DropAndWatchMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x004250c0
-char *DropAndWatchMode::GetClassName( void ) {
-	return "DropAndWatchMode";
-}
-
-/*
-================
-DropAndWatchMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x004250d0
-char *DropAndWatchMode::GetSwigTypeName( void ) {
-	return "_p_DropAndWatchMode";
-}
-
-/*
-================
-DropAndWatchMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x004250e0
-char *DropAndWatchMode::GetPythonClassName( void ) {
-	return "DropAndWatchModePtr";
-}
-
-/*
-================
-DropAndWatchMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x004250f0
-TGEventHandlerTable *DropAndWatchMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-DropAndWatchMode::IsValid
-
-The mode needs its "Target" object.
-================
-*/
-// FUNCTION: STBC 0x00425100
-bool DropAndWatchMode::IsValid( void ) {
-	return GetAttrIDObject( "Target" ) != NULL;
-}
-
-/*
-================
-DropAndWatchMode::Rotate
-
-The camera does not turn in this mode.
-================
-*/
-// FUNCTION: STBC 0x00425120
-void DropAndWatchMode::Rotate( const NiMatrix3 &rotation ) {
-}
-
-/*
-================
 DropAndWatchMode::Create
 ================
 */
@@ -3178,9 +2587,9 @@ void DropAndWatchMode::Update( void ) {
 			NiMatrix3 rotation;
 			physics->GetMotionState( &position, &velocity, &acceleration, &angularAxis, &angularSpeed, &angularAcceleration, &unknownC0, &unknownE4, &rotation );
 			physics->AdvanceMotionState( GetAttrFloat( "AnticipationTime" ), &position, &velocity, &acceleration, &angularAxis, &angularSpeed, &angularAcceleration, &unknownC0, &unknownE4, &rotation );
-			forward = rotation * MODEL_FORWARD;
-			right = rotation * MODEL_RIGHT;
-			up = rotation * MODEL_UP;
+			forward = rotation * g_kModelForward;
+			right = rotation * g_kModelRight;
+			up = rotation * g_kModelUp;
 		}
 
 		int tries = 0;
@@ -3262,92 +2671,6 @@ PlacementWatchMode::PlacementWatchMode( CameraObjectClass *camera_ ) : CameraMod
 	SetAttrID( "Source", 0 );
 	SetAttrFloat( "PathSpeedScale", 0.2f );
 	SetAttrFloat( "TimeAlongPath", 0.0f );
-}
-
-/*
-================
-PlacementWatchMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00426100
-int PlacementWatchMode::GetObjType( void ) {
-	return CT_PLACEMENT_WATCH_MODE;
-}
-
-/*
-================
-PlacementWatchMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00426110
-bool PlacementWatchMode::IsTypeOf( int type ) {
-	if ( type == CT_PLACEMENT_WATCH_MODE ) {
-		return true;
-	}
-	return CameraMode::IsTypeOf( type );
-}
-
-/*
-================
-PlacementWatchMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00426160
-char *PlacementWatchMode::GetClassName( void ) {
-	return "PlacementWatchMode";
-}
-
-/*
-================
-PlacementWatchMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00426170
-char *PlacementWatchMode::GetSwigTypeName( void ) {
-	return "_p_PlacementWatchMode";
-}
-
-/*
-================
-PlacementWatchMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00426180
-char *PlacementWatchMode::GetPythonClassName( void ) {
-	return "PlacementWatchModePtr";
-}
-
-/*
-================
-PlacementWatchMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00426190
-TGEventHandlerTable *PlacementWatchMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-PlacementWatchMode::IsValid
-
-The mode needs its "Source" object.
-================
-*/
-// FUNCTION: STBC 0x004261a0
-bool PlacementWatchMode::IsValid( void ) {
-	return GetAttrIDObject( "Source" ) != NULL;
-}
-
-/*
-================
-PlacementWatchMode::Rotate
-
-The camera does not turn in this mode.
-================
-*/
-// FUNCTION: STBC 0x004261c0
-void PlacementWatchMode::Rotate( const NiMatrix3 &rotation ) {
 }
 
 /*
@@ -3470,92 +2793,6 @@ LockedPositionMode::LockedPositionMode( CameraObjectClass *camera_ ) : CameraMod
 
 /*
 ================
-LockedPositionMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x004268f0
-int LockedPositionMode::GetObjType( void ) {
-	return CT_LOCKED_POSITION_MODE;
-}
-
-/*
-================
-LockedPositionMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00426900
-bool LockedPositionMode::IsTypeOf( int type ) {
-	if ( type == CT_LOCKED_POSITION_MODE ) {
-		return true;
-	}
-	return CameraMode::IsTypeOf( type );
-}
-
-/*
-================
-LockedPositionMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00426950
-char *LockedPositionMode::GetClassName( void ) {
-	return "LockedPositionMode";
-}
-
-/*
-================
-LockedPositionMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00426960
-char *LockedPositionMode::GetSwigTypeName( void ) {
-	return "_p_LockedPositionMode";
-}
-
-/*
-================
-LockedPositionMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00426970
-char *LockedPositionMode::GetPythonClassName( void ) {
-	return "LockedPositionModePtr";
-}
-
-/*
-================
-LockedPositionMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00426980
-TGEventHandlerTable *LockedPositionMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-LockedPositionMode::IsValid
-
-The mode needs its "Target" object.
-================
-*/
-// FUNCTION: STBC 0x00426990
-bool LockedPositionMode::IsValid( void ) {
-	return GetAttrIDObject( "Target" ) != NULL;
-}
-
-/*
-================
-LockedPositionMode::Rotate
-
-The camera does not turn in this mode.
-================
-*/
-// FUNCTION: STBC 0x004269b0
-void LockedPositionMode::Rotate( const NiMatrix3 &rotation ) {
-}
-
-/*
-================
 LockedPositionMode::Create
 ================
 */
@@ -3608,80 +2845,6 @@ TorpCameraMode::TorpCameraMode( CameraObjectClass *camera_ ) : IdealControlledCa
 	SetAttrFloat( "LaterDistance", 8.0f );
 	SetAttrFloat( "MoveDistanceTime", 6.0f );
 	g_kEventManager.AddBroadcastMethodHandler( ET_TORPEDO_FIRED, this, "TorpCameraMode::TorpFired" );
-}
-
-/*
-================
-TorpCameraMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00426ea0
-int TorpCameraMode::GetObjType( void ) {
-	return CT_TORP_CAMERA_MODE;
-}
-
-/*
-================
-TorpCameraMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00426eb0
-bool TorpCameraMode::IsTypeOf( int type ) {
-	if ( type == CT_TORP_CAMERA_MODE ) {
-		return true;
-	}
-	return IdealControlledCameraMode::IsTypeOf( type );
-}
-
-/*
-================
-TorpCameraMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00426f10
-char *TorpCameraMode::GetClassName( void ) {
-	return "TorpCameraMode";
-}
-
-/*
-================
-TorpCameraMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00426f20
-char *TorpCameraMode::GetSwigTypeName( void ) {
-	return "_p_TorpCameraMode";
-}
-
-/*
-================
-TorpCameraMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00426f30
-char *TorpCameraMode::GetPythonClassName( void ) {
-	return "TorpCameraModePtr";
-}
-
-/*
-================
-TorpCameraMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00426f40
-TGEventHandlerTable *TorpCameraMode::GetClassHandlers( void ) {
-	return &classHandlers;
-}
-
-/*
-================
-TorpCameraMode::Rotate
-
-The camera does not turn in this mode.
-================
-*/
-// FUNCTION: STBC 0x00426f50
-void TorpCameraMode::Rotate( const NiMatrix3 &rotation ) {
 }
 
 /*
@@ -3822,7 +2985,6 @@ close as it can; the last direction while there is no torpedo.
 ================
 */
 // FUNCTION: STBC 0x00427550
-// PARKED: EH state: retail stores state -1 before the second TGPoint3 is built (its constructor 0x429650 treated as may-throw); this build treats the out-of-line copy as nothrow here, even with TorpCameraMode's constructor not calling it; retail's copy sits at 0x429650 after the unit's _$E stubs, ours right after its first caller
 void TorpCameraMode::GetIdealDirection( NiPoint3 *forward, NiPoint3 *up ) {
 	ObjectClass *torpedo = GetAttrIDObject( "MainTorp" );
 	if ( torpedo == NULL || !torpedo->IsTypeOf( CT_TORPEDO ) ) {
@@ -3866,69 +3028,6 @@ PlaceByDirectionMode::PlaceByDirectionMode( CameraObjectClass *camera_ ) : Camer
 	SetAttrPoint( "Right", &TGPoint3( -NiPoint3::UNIT_X ) );
 	SetAttrFloat( "StartMoveAngle", 1.25f );
 	SetAttrFloat( "EndMoveAngle", 2.5f );
-}
-
-/*
-================
-PlaceByDirectionMode::GetObjType
-================
-*/
-// FUNCTION: STBC 0x00427aa0
-int PlaceByDirectionMode::GetObjType( void ) {
-	return CT_PLACE_BY_DIRECTION_MODE;
-}
-
-/*
-================
-PlaceByDirectionMode::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00427ab0
-bool PlaceByDirectionMode::IsTypeOf( int type ) {
-	if ( type == CT_PLACE_BY_DIRECTION_MODE ) {
-		return true;
-	}
-	return CameraMode::IsTypeOf( type );
-}
-
-/*
-================
-PlaceByDirectionMode::GetClassName
-================
-*/
-// FUNCTION: STBC 0x00427b00
-char *PlaceByDirectionMode::GetClassName( void ) {
-	return "PlaceByDirectionMode";
-}
-
-/*
-================
-PlaceByDirectionMode::GetSwigTypeName
-================
-*/
-// FUNCTION: STBC 0x00427b10
-char *PlaceByDirectionMode::GetSwigTypeName( void ) {
-	return "_p_PlaceByDirectionMode";
-}
-
-/*
-================
-PlaceByDirectionMode::GetPythonClassName
-================
-*/
-// FUNCTION: STBC 0x00427b20
-char *PlaceByDirectionMode::GetPythonClassName( void ) {
-	return "PlaceByDirectionModePtr";
-}
-
-/*
-================
-PlaceByDirectionMode::GetClassHandlers
-================
-*/
-// FUNCTION: STBC 0x00427b30
-TGEventHandlerTable *PlaceByDirectionMode::GetClassHandlers( void ) {
-	return &classHandlers;
 }
 
 /*

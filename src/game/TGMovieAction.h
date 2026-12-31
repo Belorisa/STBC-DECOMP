@@ -45,7 +45,7 @@ public:
 					}
 
 	// Positive when the frame sorts after the entry's.
-	int				CompareKey( int frame_ ) {
+	int				Compare( int frame_ ) {
 						if ( frame_ == frame ) {
 							return 0;
 						}
@@ -56,7 +56,7 @@ public:
 					}
 
 	// Positive when the other entry's frame sorts after this one's.
-	int				Compare( MovieFrameAction *other ) { return CompareKey( other->frame ); }
+	int				Compare( MovieFrameAction *other ) { return Compare( other->frame ); }
 
 	long			actionID;			// 0x00 the TGAction, by its ID
 	int				frame;				// 0x04
@@ -87,7 +87,7 @@ public:
 					}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x006ae1f0 ?GetClassName@TGMovieAction@@UAEPADXZ @game/TGMovieModule
+	// FUNCTION: STBC 0x006ae1f0 ?GetClassNameA@TGMovieAction@@UAEPADXZ @game/TGMovieModule
 	virtual char *	GetClassName( void ) { return "TGMovieAction"; }
 	// FUNCTION: STBC 0x006ae200 ?GetSwigTypeName@TGMovieAction@@UAEPADXZ @game/TGMovieModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMovieAction"; }

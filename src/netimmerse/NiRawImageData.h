@@ -27,10 +27,10 @@
 #define __NIRAWIMAGEDATA_H__
 
 #include "NiObject.h"
+#include "NiPixelDesc.h"
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-class NiPixelDesc;
 class NiFile;
 
 /*
@@ -50,9 +50,16 @@ struct NiPaletteEntry {
 	unsigned char			alpha;
 };
 
-// FUNCTION: STBC 0x7E0900 ??_GNiRawImageData@@UAEPAXI@Z
+// FUNCTION: STBC 0x7E0900 ??_GNiRawImageData@@UAEPAXI@Z @netimmerse/NiRawImageData
 class NiRawImageData : public NiObject {
 public:
+	// FUNCTION: STBC 0x7E08F0 ?GetRTTI@NiRawImageData@@UBEPBVNiRTTI@@XZ @netimmerse/NiRawImageData
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// CopyMembers is empty: an image is shared by its clones (DamageTool.exe's name; 0x7E0310)
+	NiDeclareClone( NiRawImageData );
+public:
+
 	/*
 	================
 	NiRawImageData::LinkRecord
@@ -61,15 +68,10 @@ public:
 	of its own (0x898D74). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7E03D0 ??_GLinkRecord@NiRawImageData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7E03D0 ??_GLinkRecord@NiRawImageData@@UAEPAXI@Z @netimmerse/NiRawImageData
+	// FUNCTION: STBC 0x7E03F0 ??1LinkRecord@NiRawImageData@@UAE@XZ @netimmerse/NiRawImageData
 	class LinkRecord : public NiObject::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x7E08F0 ?GetRTTI@NiRawImageData@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -139,21 +141,20 @@ public:
 	// image from an RGB or palettized one
 	bool					Blt( const NiRawImageData *source, unsigned int x, unsigned int y, float alpha );
 
-	// the pixels (Gamebryo lineage: NiPixelData's const and non-const GetPixels)
-	const unsigned char *	GetPixels() const { return data; }
-	unsigned char *			GetPixels() { return data; }
+	// the fields (Gamebryo lineage: NiPixelData's accessors)
+	unsigned int			GetWidth() const;
+	unsigned int			GetHeight() const;
+	unsigned int			GetPixelStride() const;
+	unsigned int			GetRowStride() const;
+	Format					GetFormat() const;
+	NiPaletteEntry *		GetPalette() const;
+	const unsigned char *	GetPixels() const;
+	unsigned char *			GetPixels();
 	// the pixel at a column and row; NiFrameRate's digit textures call the
-	// out-of-line copy 0x7BC990 (DamageTool.exe's symbol: operator())
-	// (the const overload as Gamebryo's NiPixelData::operator() has it)
-	const unsigned char *	operator()( unsigned int x, unsigned int y ) const { return data + x * pixelStride + y * rowStride; }
-	// FUNCTION: STBC 0x7BC990 ??RNiRawImageData@@QAEPAEII@Z @netimmerse/NiFrameRate
-	unsigned char *			operator()( unsigned int x, unsigned int y ) { return data + x * pixelStride + y * rowStride; }
-	Format					GetFormat() const { return format; }
-	unsigned int			GetWidth() const { return width; }
-	unsigned int			GetHeight() const { return height; }
-	unsigned int			GetPixelStride() const { return pixelStride; }	// Gamebryo lineage name
-	unsigned int			GetRowStride() const { return rowStride; }	// Gamebryo lineage name
-	NiPaletteEntry *		GetPalette() const { return palette; }
+	// out-of-line copy 0x7BC990 (DamageTool.exe's symbol: operator(); the
+	// const overload as Gamebryo's NiPixelData has it)
+	const unsigned char *	operator()( unsigned int x, unsigned int y ) const;
+	unsigned char *			operator()( unsigned int x, unsigned int y );
 
 	// the "%s = FORMAT_..." viewer string of a format
 	static char *			GetViewerString( const char *prefix, Format format_ );
@@ -170,9 +171,6 @@ public:
 	static const NiPixelDesc	RGBA_DESC;
 
 protected:
-	// empty: an image is shared by its clones (DamageTool.exe's name; 0x7E0310)
-	void					CopyMembers( NiRawImageData *dest );
-
 	// the image file readers fill the image in place
 	friend bool				NiReadBMP( NiFile &file, NiRawImageData *image );
 	friend bool				NiReadSGI( NiFile &file, NiRawImageData *image );
@@ -193,5 +191,104 @@ protected:
 };
 
 NiRegisterStream( NiRawImageData );
+
+// The bodies stand behind the registration: NiFrameRate keeps its copy of
+// operator() (0x7BC990) between this class's (0x7BC980) and NiImage's
+// (0x7BC9B0). The accessors' order is that of AnimOnly.exe's copies (0x40E5F0
+// to 0x40E6D0) and of Gamebryo's NiPixelData.inl.
+
+/*
+================
+NiRawImageData::GetWidth
+================
+*/
+inline unsigned int NiRawImageData::GetWidth() const {
+	return width;
+}
+
+/*
+================
+NiRawImageData::GetHeight
+================
+*/
+inline unsigned int NiRawImageData::GetHeight() const {
+	return height;
+}
+
+/*
+================
+NiRawImageData::GetPixelStride
+================
+*/
+inline unsigned int NiRawImageData::GetPixelStride() const {
+	return pixelStride;
+}
+
+/*
+================
+NiRawImageData::GetRowStride
+================
+*/
+inline unsigned int NiRawImageData::GetRowStride() const {
+	return rowStride;
+}
+
+/*
+================
+NiRawImageData::GetFormat
+================
+*/
+inline NiRawImageData::Format NiRawImageData::GetFormat() const {
+	return format;
+}
+
+/*
+================
+NiRawImageData::GetPalette
+================
+*/
+inline NiPaletteEntry *NiRawImageData::GetPalette() const {
+	return palette;
+}
+
+/*
+================
+NiRawImageData::GetPixels
+================
+*/
+inline const unsigned char *NiRawImageData::GetPixels() const {
+	return data;
+}
+
+/*
+================
+NiRawImageData::GetPixels
+================
+*/
+inline unsigned char *NiRawImageData::GetPixels() {
+	return data;
+}
+
+/*
+================
+NiRawImageData::operator()
+
+The row's offset first, as in AnimOnly.exe's copy (0x466AA0) and in
+Gamebryo's NiPixelData.
+================
+*/
+inline const unsigned char *NiRawImageData::operator()( unsigned int x, unsigned int y ) const {
+	return data + y * rowStride + x * pixelStride;
+}
+
+/*
+================
+NiRawImageData::operator()
+================
+*/
+// FUNCTION: STBC 0x7BC990 ??RNiRawImageData@@QAEPAEII@Z @netimmerse/NiFrameRate
+inline unsigned char *NiRawImageData::operator()( unsigned int x, unsigned int y ) {
+	return data + y * rowStride + x * pixelStride;
+}
 
 #endif /* !__NIRAWIMAGEDATA_H__ */

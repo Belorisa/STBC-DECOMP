@@ -15,15 +15,14 @@
 #define __IMPULSEENGINEPROPERTY_H__
 
 #include "PoweredSubsystemProperty.h"
-
-class TGStream;
+#include "TGStream.h"
 
 class TGModelProperty;
 
 // The type ImpulseEngineProperty::Cast (0x683BC0) checks.
 #define CT_IMPULSE_ENGINE_PROPERTY		0x813C
 
-// FUNCTION: STBC 0x00683e00 ??_GImpulseEngineProperty@@UAEPAXI@Z
+// FUNCTION: STBC 0x00683e00 ??_GImpulseEngineProperty@@UAEPAXI@Z @game/ImpulseEngineProperty
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ImpulseEngineProperty : public PoweredSubsystemProperty {
 public:
@@ -31,20 +30,47 @@ public:
 	virtual			~ImpulseEngineProperty( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00683c80 ?GetObjType@ImpulseEngineProperty@@UAEHXZ
+	// FUNCTION: STBC 0x00683c80 ?GetObjType@ImpulseEngineProperty@@UAEHXZ @game/ImpulseEngineProperty
 	virtual int		GetObjType( void ) { return CT_IMPULSE_ENGINE_PROPERTY; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00683c90 ?IsTypeOf@ImpulseEngineProperty@@UAE_NH@Z @game/ImpulseEngineProperty
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_IMPULSE_ENGINE_PROPERTY ) {
+			return true;
+		}
+		return PoweredSubsystemProperty::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x00683cd0 ?GetClassName@ImpulseEngineProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00683cd0 ?GetClassNameA@ImpulseEngineProperty@@UAEPADXZ @game/ImpulseEngineProperty
 	virtual char *	GetClassName( void ) { return "ImpulseEngineProperty"; }
-	// FUNCTION: STBC 0x00683ce0 ?GetSwigTypeName@ImpulseEngineProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00683ce0 ?GetSwigTypeName@ImpulseEngineProperty@@UAEPADXZ @game/ImpulseEngineProperty
 	virtual char *	GetSwigTypeName( void ) { return "_p_ImpulseEngineProperty"; }
-	// FUNCTION: STBC 0x00683cf0 ?GetPythonClassName@ImpulseEngineProperty@@UAEPADXZ
+	// FUNCTION: STBC 0x00683cf0 ?GetPythonClassName@ImpulseEngineProperty@@UAEPADXZ @game/ImpulseEngineProperty
 	virtual char *	GetPythonClassName( void ) { return "ImpulseEnginePropertyPtr"; }
 
 	// TGModelProperty
-	virtual void	WriteScript( TGStream *stream );
+	// Writes "<variable> = App.ImpulseEngineProperty_Create("<name>")", the variable being the
+	// name without its spaces, then the lines of WriteInit.
+	// FUNCTION: STBC 0x00683d00 ?WriteScript@ImpulseEngineProperty@@UAEXPAVTGStream@@@Z @game/ImpulseEngineProperty
+	virtual void	WriteScript( TGStream *stream ) {
+		char *propertyName = name.GetCString();
+		TGString variable( propertyName );
+		int space;
+		while ( ( space = variable.FindC( " " ) ) != -1 ) {
+			variable.Remove( space, 1 );
+		}
+		char *variableName = variable.GetCString();
+
+		stream->WriteCLine( variableName );
+		stream->WriteCLine( " = App.ImpulseEngineProperty_Create(" );
+		stream->WriteCLine( "\"" );
+		stream->WriteCLine( propertyName );
+		stream->WriteCLine( "\")\n\n" );
+		WriteInit( stream, variableName );
+
+		delete[] variableName;
+		delete[] propertyName;
+	}
 	virtual void	WriteInit( TGStream *stream, char *variableName );
 	virtual bool	Copy( TGModelProperty *property );
 
@@ -76,18 +102,5 @@ protected:
 	float			maxAngularAccel;		// 0x58
 	char *			engineSound;			// 0x5C the sound's name (SetEngineSound sets it)
 };
-
-/*
-================
-ImpulseEngineProperty::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00683c90
-inline bool ImpulseEngineProperty::IsTypeOf( int type ) {
-	if ( type == CT_IMPULSE_ENGINE_PROPERTY ) {
-		return true;
-	}
-	return PoweredSubsystemProperty::IsTypeOf( type );
-}
 
 #endif /* !__IMPULSEENGINEPROPERTY_H__ */

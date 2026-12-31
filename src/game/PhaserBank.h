@@ -26,10 +26,10 @@
 
 #include "EnergyWeapon.h"
 #include "NiPointer.h"
-#include "PhaserGraphic.h"
 #include "TGPoint3.h"
 #include "WeaponPayload.h"
 
+class PhaserGraphic;
 class PhaserProperty;
 class TGObject;
 
@@ -89,19 +89,31 @@ public:
 	virtual			~PhaserBank( void );
 
 	// TGObject
-	virtual int		GetObjType( void );
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x00570dd0 ?GetObjType@PhaserBank@@UAEHXZ @game/PhaserBank
+	virtual int		GetObjType( void ) { return CT_PHASER_BANK; }
+	// FUNCTION: STBC 0x00570de0 ?IsTypeOf@PhaserBank@@UAE_NH@Z @game/PhaserBank
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_PHASER_BANK ) {
+			return true;
+		}
+		return EnergyWeapon::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual char *	GetClassName( void );
-	virtual char *	GetSwigTypeName( void );
-	virtual char *	GetPythonClassName( void );
+	// FUNCTION: STBC 0x00570e40 ?GetClassNameA@PhaserBank@@UAEPADXZ @game/PhaserBank
+	virtual char *	GetClassName( void ) { return "PhaserBank"; }
+	// FUNCTION: STBC 0x00570e50 ?GetSwigTypeName@PhaserBank@@UAEPADXZ @game/PhaserBank
+	virtual char *	GetSwigTypeName( void ) { return "_p_PhaserBank"; }
+	// FUNCTION: STBC 0x00570e60 ?GetPythonClassName@PhaserBank@@UAEPADXZ @game/PhaserBank
+	virtual char *	GetPythonClassName( void ) { return "PhaserBankPtr"; }
 
 	// TGEventHandlerObject
-	virtual TGEventHandlerTable *	GetClassHandlers( void );
+	// FUNCTION: STBC 0x00570e70 ?GetClassHandlers@PhaserBank@@UAEPAVTGEventHandlerTable@@XZ @game/PhaserBank
+	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// ShipSubsystem
-	virtual NiPoint3	GetPosition( void );
+	// FUNCTION: STBC 0x00570e80 ?GetPosition@PhaserBank@@UAE?AVNiPoint3@@XZ @game/PhaserBank
+	virtual NiPoint3	GetPosition( void ) { return position; }
 	virtual void	SetProperty( SubsystemProperty *property_ );
 	virtual void	Update( float deltaTime );
 
@@ -202,18 +214,5 @@ protected:
 	static const float	DAMAGE_FACTOR_LEVEL1;
 	static const float	DAMAGE_FACTOR_LEVEL2;
 };
-
-/*
-================
-PhaserBank::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00570de0
-inline bool PhaserBank::IsTypeOf( int type ) {
-	if ( type == CT_PHASER_BANK ) {
-		return true;
-	}
-	return EnergyWeapon::IsTypeOf( type );
-}
 
 #endif /* !__PHASERBANK_H__ */

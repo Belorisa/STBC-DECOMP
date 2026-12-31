@@ -8,19 +8,19 @@
 #include "NiStringExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00808920 _$E74
+// FUNCTION: STBC 0x00808920 _$E77
 // FUNCTION: STBC 0x00808940 _$E17
 // FUNCTION: STBC 0x00808960 _$E15
 // FUNCTION: STBC 0x00808970 _$E23
 // FUNCTION: STBC 0x00808990 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008089a0 _$E53
-// FUNCTION: STBC 0x008089b0 _$E57
-// FUNCTION: STBC 0x008089f0 _$E61
+// FUNCTION: STBC 0x008089a0 _$E56
+// FUNCTION: STBC 0x008089b0 _$E60
+// FUNCTION: STBC 0x008089f0 _$E64
 
-// FUNCTION: STBC 0x008081b0 _$E67
-// FUNCTION: STBC 0x008081d0 _$E64
+// FUNCTION: STBC 0x008081b0 _$E70
+// FUNCTION: STBC 0x008081d0 _$E67
 // DATA: STBC 0x9A2458 ?rtti@NiStringExtraData@@2VNiRTTI@@B
 const NiRTTI NiStringExtraData::rtti( "NiStringExtraData", &NiExtraData::rtti );
 
@@ -186,14 +186,4 @@ void NiStringExtraData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiExtraData::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
 	strings->Add( NiGetViewerString( "m_pString", string ) );
-}
-
-/*
-================
-NiStringExtraData::~NiStringExtraData
-================
-*/
-// FUNCTION: STBC 0x808A00
-NiStringExtraData::~NiStringExtraData() {
-	delete [] string;
 }

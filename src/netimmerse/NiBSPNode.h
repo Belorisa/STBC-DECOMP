@@ -23,9 +23,16 @@
 #include "NiPlane.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x007F8C20 ??_GNiBSPNode@@UAEPAXI@Z
+// FUNCTION: STBC 0x007F8C20 ??_GNiBSPNode@@UAEPAXI@Z @netimmerse/NiBSPNode
+// FUNCTION: STBC 0x7F8C40 ??1NiBSPNode@@UAE@XZ @netimmerse/NiBSPNode
 class NiBSPNode : public NiNode {
 public:
+	// FUNCTION: STBC 0x007F8C10 ?GetRTTI@NiBSPNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiBSPNode
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiBSPNode );
+public:
+
 	/*
 	================
 	NiBSPNode::LinkRecord
@@ -37,16 +44,10 @@ public:
 	record and stores the vptr 0x89991C last.
 	================
 	*/
-	// FUNCTION: STBC 0x7F86D0 ??_GLinkRecord@NiBSPNode@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7F86F0 ??1LinkRecord@NiBSPNode@@UAE@XZ
+	// FUNCTION: STBC 0x7F86D0 ??_GLinkRecord@NiBSPNode@@UAEPAXI@Z @netimmerse/NiBSPNode
+	// FUNCTION: STBC 0x7F86F0 ??1LinkRecord@NiBSPNode@@UAE@XZ @netimmerse/NiBSPNode
 	class LinkRecord : public NiNode::LinkRecord {
 	};
-
-	// FUNCTION: STBC 0x007F8C10 ?GetRTTI@NiBSPNode@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -77,8 +78,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiBSPNode *dest );
-
 	// the world plane from the model plane (name invented)
 	void					UpdateWorldPlane();
 

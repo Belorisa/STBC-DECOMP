@@ -28,16 +28,26 @@
 #ifndef __NIAVOBJECT_H__
 #define __NIAVOBJECT_H__
 
-#include "NiObjectNET.h"
-#include "NiProperty.h"
+// In the alphabet's order, as Gamebryo 1.1.2 lists its own (NiBound, NiObjectNET,
+// NiPlane, NiPoint3, NiProperty, NiQuaternion). DamageTool.exe's objects show
+// where each stands: VC6 numbers a static initialiser past every static data
+// member declared ahead of it, and in each object that begins with this header
+// (NiAVObject.cpp's, NiBound.cpp's, NiOBBNode.cpp's) 16 stand ahead of
+// NiExtraData's registration (NiPoint3's 5, NiBound's 2, NiBoundingVolume's 7,
+// NiMatrix3's 2) and NiQuaternion's 2 between NiProperty's and this class's.
+// Retail has little code between those two (CloakingSubsystem, 0x55F3C0 and
+// 0x55F750).
 #include "NiBound.h"
-#include "NiMatrix3.h"
-#include "NiPoint3.h"
-#include "NiQuaternion.h"
 #include "NiBoundingVolume.h"
+#include "NiCollisionGroup.h"
+#include "NiMatrix3.h"
+#include "NiObjectNET.h"
+#include "NiPlane.h"
+#include "NiPoint3.h"
+#include "NiProperty.h"
+#include "NiQuaternion.h"
 #include "NiStreamMacros.h"
 
-class NiCollisionRecord;
 // Gamebryo 1.1.2's NiAVObject.h declares the two states (NiSmartPointer) and
 // the renderer, and includes neither NiPropertyState.h, the property classes
 // it pulls in, nor NiDynamicEffectState.h (NiGeometry.h includes that one):
@@ -47,7 +57,6 @@ class NiCollisionRecord;
 class NiPropertyState;
 class NiDynamicEffectState;
 class NiRender;
-struct NiCollisionIntersect;
 class NiPick;
 class NiCamera;
 class NiBitVector;
@@ -56,6 +65,23 @@ class NiNode;
 // FUNCTION: STBC 0x007ddfa0 ??_GNiAVObject@@UAEPAXI@Z @netimmerse/NiAVObject
 class NiAVObject : public NiObjectNET {
 public:
+	// registers the class's loader once; every unit that includes this
+	// header calls it from a static initializer (0x7DBF70)
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+
+	// told of a collision; a nonzero return stops the search (Gamebryo
+	// lineage: NiAVObject's collide callback)
+	typedef int				( *CollideCallback )( NiCollisionGroup::Intersect &intersect );
+
+	CollideCallback			GetCollideCallback() const;
+
+	// FUNCTION: STBC 0x7DDF90 ?GetRTTI@NiAVObject@@UBEPBVNiRTTI@@XZ @netimmerse/NiAVObject
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	NiDeclareClone( NiAVObject );
+public:
+
 	/*
 	================
 	NiAVObject::LinkRecord
@@ -73,22 +99,6 @@ public:
 		NiTArray<NiProperty *>	propertyLinkIDs;
 	};
 
-	// registers the class's loader once; every unit that includes this
-	// header calls it from a static initializer (0x7DBF70)
-	static int				RegisterLoader();
-	static void				CreateFromStream( NiStream &stream, NiObject *&object );
-
-	// told of a collision; a nonzero return stops the search (Gamebryo
-	// lineage: NiAVObject's collide callback)
-	typedef int				( *CollideCallback )( NiCollisionIntersect &intersect );
-
-	CollideCallback			GetCollideCallback() const { return collideCallback; }
-
-	// FUNCTION: STBC 0x7DDF90 ?GetRTTI@NiAVObject@@UBEPBVNiRTTI@@XZ
-	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
-
-	// cloning
-	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
 	virtual void			CleanupClone();
 
@@ -103,42 +113,32 @@ public:
 	virtual					~NiAVObject();
 
 	// transforms the model data (NiNode passes it on to the children)
-	// FUNCTION: STBC 0x4341B0 ?ApplyTransform@NiAVObject@@UAEXABVNiMatrix3@@ABVNiPoint3@@_N@Z
-	virtual void			ApplyTransform( const NiMatrix3 &rotate, const NiPoint3 &translate, bool onLeft ) {}
-	// FUNCTION: STBC 0x004341c0 ?GetWorldBound@NiAVObject@@UAEAAVNiBound@@XZ @game/TGAnimNode
-	virtual NiBound &		GetWorldBound() { return worldBound; }
+	virtual void			ApplyTransform( const NiMatrix3 &rotate, const NiPoint3 &translate, bool onLeft );
+	// DamageTool.exe's symbol is const and returns a const reference; retail's
+	// callers write through it (TGUIBatch's constructor the center, 0x74853F)
+	virtual NiBound &		GetWorldBound();
 
 	// world-space copies of the model vertices and normals (NiGeometry
 	// keeps them; NiNode passes the calls on to the children)
-	// FUNCTION: STBC 0x434240 ?CreateWorldVertices@NiAVObject@@UAEXXZ
-	virtual void			CreateWorldVertices() {}
-	// FUNCTION: STBC 0x434250 ?UpdateWorldVertices@NiAVObject@@UAEXXZ
-	virtual void			UpdateWorldVertices() {}
-	// FUNCTION: STBC 0x434260 ?DestroyWorldVertices@NiAVObject@@UAEXXZ
-	virtual void			DestroyWorldVertices() {}
-	// FUNCTION: STBC 0x434270 ?CreateWorldNormals@NiAVObject@@UAEXXZ
-	virtual void			CreateWorldNormals() {}
-	// FUNCTION: STBC 0x434280 ?UpdateWorldNormals@NiAVObject@@UAEXXZ
-	virtual void			UpdateWorldNormals() {}
-	// FUNCTION: STBC 0x434290 ?DestroyWorldNormals@NiAVObject@@UAEXXZ
-	virtual void			DestroyWorldNormals() {}
+	virtual void			CreateWorldVertices();
+	virtual void			UpdateWorldVertices();
+	virtual void			DestroyWorldVertices();
+	virtual void			CreateWorldNormals();
+	virtual void			UpdateWorldNormals();
+	virtual void			DestroyWorldNormals();
 	virtual void			SetAppCulled( bool appCulled );
 	// through GetBit, as its debug copy is (AnimOnly.exe 0x4174D0: GetBit( 0 ))
-	// FUNCTION: STBC 0x004341a0 ?GetAppCulled@NiAVObject@@UBE_NXZ @game/TGAnimNode
-	virtual bool			GetAppCulled() const { return GetBit( APP_CULLED_POS ); }
+	virtual bool			GetAppCulled() const;
 	virtual NiAVObject *	GetObjectByName( const char *name_ );
 	// the oriented-bounding-box tree of the geometry below, and its release;
 	// IsVisualObject is false for an object that draws nothing (cameras,
 	// lights, sound sources); OnPreDisplay and OnPostDisplay run around
 	// Display (names: DamageTool.exe's NiAVObject vtable, 0x4303F0, 0x430400,
 	// 0x438B20, 0x437510, 0x437530)
-	// FUNCTION: STBC 0x434210 ?CreateOBB@NiAVObject@@UAEXH@Z
-	virtual void			CreateOBB( int ) {}
-	// FUNCTION: STBC 0x434220 ?DestroyOBB@NiAVObject@@UAEXXZ
-	virtual void			DestroyOBB() {}
+	virtual void			CreateOBB( int );
+	virtual void			DestroyOBB();
 	virtual void			UpdateDownwardPass( float time );
-	// FUNCTION: STBC 0x456E90 ?IsVisualObject@NiAVObject@@UAE_NXZ
-	virtual bool			IsVisualObject() { return true; }
+	virtual bool			IsVisualObject();
 	// the property and effect states, gathered on the way down
 	virtual void			UpdatePropertiesDownward( NiPropertyState *parentState );
 	virtual void			UpdateEffectsDownward( NiDynamicEffectState *parentState );
@@ -146,20 +146,15 @@ public:
 	virtual NiPointer<NiDynamicEffectState>	GetEffectState();
 	// draws the object for a camera that sees it (Gamebryo lineage name;
 	// the geometry draws through the camera's renderer)
-	// FUNCTION: STBC 0x4341E0 ?Display@NiAVObject@@UAEXPAVNiCamera@@@Z
-	virtual void			Display( NiCamera *camera ) {}
-	// FUNCTION: STBC 0x4341F0 ?TestCollision@NiAVObject@@UAE_NMAAVNiCollisionRecord@@0@Z
-	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) { return false; }
-	// FUNCTION: STBC 0x434200 ?FindCollisions@NiAVObject@@UAEHMAAVNiCollisionRecord@@0@Z
-	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) { return 0; }
-	// FUNCTION: STBC 0x434230 ?FindIntersections@NiAVObject@@UAE_NABVNiPoint3@@0AAVNiPick@@@Z
-	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick ) { return false; }
+	virtual void			Display( NiCamera *camera );
+	virtual bool			TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual int				FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 );
+	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 protected:
 	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			OnPostDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
-	// FUNCTION: STBC 0x4341D0 ?UpdateWorldBound@NiAVObject@@MAEXXZ
-	virtual void			UpdateWorldBound() {}
+	virtual void			UpdateWorldBound();
 
 							NiAVObject();
 public:
@@ -201,6 +196,10 @@ public:
 	void					SetTranslate( float x, float y, float z );
 	const NiPoint3 &		GetTranslate() const;
 	void					SetRotate( const NiMatrix3 &rotate );
+	// by an angle about an axis. Retail has no caller; the SDK's
+	// STBCExporter.dlu keeps a copy (0x1000FBD0) and expands it (0x1001E288,
+	// 0x1001E770)
+	void					SetRotate( float angle, float x, float y, float z );
 	const NiMatrix3 &		GetRotate() const;
 	// the rotation as a unit quaternion (Gamebryo lineage overloads)
 	void					SetRotate( const NiQuaternion &quat );
@@ -213,14 +212,14 @@ public:
 	float					GetWorldScale() const;
 	// the local velocity (Gamebryo lineage names); PhysicsObjectClass
 	// (0x5A04C0, 0x5A05A0) inlines both
-	void					SetVelocity( const NiPoint3 &velocity ) { localVelocity = velocity; }
-	const NiPoint3 &		GetVelocity() const { return localVelocity; }
+	void					SetVelocity( const NiPoint3 &velocity );
+	const NiPoint3 &		GetVelocity() const;
 
 	// properties
 	void					AttachProperty( NiProperty *property );
 	void					DetachProperty( NiProperty *property );	// Gamebryo lineage
 	// (Gamebryo 1.1.2's NiAVObject.inl; AnimOnly.exe 0x417890)
-	void					DetachAllProperties() { properties.RemoveAll(); }
+	void					DetachAllProperties();
 	NiPointer<NiProperty>	GetProperty( int type );
 	NiPointer<NiProperty>	RemoveProperty( int type );
 
@@ -253,15 +252,15 @@ public:
 	// 0x417470, 0x4174F0)
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }
 	bool					GetBit( unsigned short pos ) const { return ( flags >> pos ) & 1; }
-	PropagateMode			GetPropagationMode() const { return (PropagateMode)( ( flags & PROPAGATE_MASK ) >> PROPAGATE_POS ); }
+	PropagateMode			GetPropagationMode() const;
 
 	// alternate bounding volumes (Gamebryo lineage: the model and world ABVs)
 	void					SetModelSpaceBoundingVolume( NiBoundingVolume *volume );
-	NiBoundingVolume *		GetModelABV() const { return modelABV; }
-	NiBoundingVolume *		GetWorldABV() const { return worldABV; }
+	NiBoundingVolume *		GetModelABV() const;
+	NiBoundingVolume *		GetWorldABV() const;
 	// the properties attached to this object (Gamebryo lineage name)
 	NiPropertyList &		GetPropertyList();
-	const NiPoint3 &		GetWorldVelocity() const { return worldVelocity; }
+	const NiPoint3 &		GetWorldVelocity() const;
 
 	// the collision tests of two moving objects by their world volumes,
 	// the bound sphere standing in for a missing one: whether they meet
@@ -273,7 +272,7 @@ public:
 
 	// hands a collision to the collide callbacks of both roots, each from
 	// its own side (DamageTool.exe's name, as NiOBBNode's twin 0x828F10 has)
-	int						CollisionCallback( NiCollisionIntersect &intersect );
+	int						CollisionCallback( NiCollisionGroup::Intersect &intersect );
 
 	// parentState with this object's properties in their type slots; a copy
 	// when a property changes it and copyOnChange is set
@@ -283,8 +282,6 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	void					CopyMembers( NiAVObject *dest );
-
 	// gives dest a clone of each property of the list, the last first
 	// (this goes unused)
 	void					CloneProperties( NiAVObject *dest, NiPropertyList *list );
@@ -312,6 +309,250 @@ protected:
 };
 
 NiRegisterStream( NiAVObject );
+
+/*
+================
+NiAVObject::GetCollideCallback
+================
+*/
+inline NiAVObject::CollideCallback NiAVObject::GetCollideCallback() const {
+	return collideCallback;
+}
+
+/*
+================
+NiAVObject::IsVisualObject
+================
+*/
+// FUNCTION: STBC 0x456E90 ?IsVisualObject@NiAVObject@@UAE_NXZ @game/TGFuzzyTriShape
+inline bool NiAVObject::IsVisualObject() {
+	return true;
+}
+
+/*
+================
+NiAVObject::SetVelocity
+================
+*/
+inline void NiAVObject::SetVelocity( const NiPoint3 &velocity ) {
+	localVelocity = velocity;
+}
+
+/*
+================
+NiAVObject::GetVelocity
+================
+*/
+inline const NiPoint3 &NiAVObject::GetVelocity() const {
+	return localVelocity;
+}
+
+/*
+================
+NiAVObject::DetachAllProperties
+================
+*/
+inline void NiAVObject::DetachAllProperties() {
+	properties.RemoveAll();
+}
+
+/*
+================
+NiAVObject::GetPropagationMode
+================
+*/
+inline NiAVObject::PropagateMode NiAVObject::GetPropagationMode() const {
+	return (PropagateMode)( ( flags & PROPAGATE_MASK ) >> PROPAGATE_POS );
+}
+
+/*
+================
+NiAVObject::GetModelABV
+================
+*/
+inline NiBoundingVolume *NiAVObject::GetModelABV() const {
+	return modelABV;
+}
+
+/*
+================
+NiAVObject::GetWorldABV
+================
+*/
+inline NiBoundingVolume *NiAVObject::GetWorldABV() const {
+	return worldABV;
+}
+
+/*
+================
+NiAVObject::GetWorldVelocity
+================
+*/
+inline const NiPoint3 &NiAVObject::GetWorldVelocity() const {
+	return worldVelocity;
+}
+
+/*
+================
+NiAVObject::SetAppCulled
+
+The inline setter the linker took from a game unit (0x434180). Through
+SetBit, as its debug copy is (AnimOnly.exe 0x417450: SetBit( appCulled, 0 )).
+================
+*/
+// FUNCTION: STBC 0x00434180 ?SetAppCulled@NiAVObject@@UAEX_N@Z @game/LightObjectClass
+inline void NiAVObject::SetAppCulled( bool appCulled ) {
+	SetBit( appCulled, APP_CULLED_POS );
+}
+
+/*
+================
+NiAVObject::GetAppCulled
+================
+*/
+// FUNCTION: STBC 0x004341a0 ?GetAppCulled@NiAVObject@@UBE_NXZ @game/LightObjectClass
+inline bool NiAVObject::GetAppCulled() const {
+	return GetBit( APP_CULLED_POS );
+}
+
+/*
+================
+NiAVObject::ApplyTransform
+================
+*/
+// FUNCTION: STBC 0x4341B0 ?ApplyTransform@NiAVObject@@UAEXABVNiMatrix3@@ABVNiPoint3@@_N@Z @game/LightObjectClass
+inline void NiAVObject::ApplyTransform( const NiMatrix3 &rotate, const NiPoint3 &translate, bool onLeft ) {
+}
+
+/*
+================
+NiAVObject::GetWorldBound
+================
+*/
+// FUNCTION: STBC 0x004341c0 ?GetWorldBound@NiAVObject@@UAEAAVNiBound@@XZ @game/LightObjectClass
+inline NiBound &NiAVObject::GetWorldBound() {
+	return worldBound;
+}
+
+/*
+================
+NiAVObject::UpdateWorldBound
+================
+*/
+// FUNCTION: STBC 0x4341D0 ?UpdateWorldBound@NiAVObject@@MAEXXZ @game/LightObjectClass
+inline void NiAVObject::UpdateWorldBound() {
+}
+
+/*
+================
+NiAVObject::Display
+================
+*/
+// FUNCTION: STBC 0x4341E0 ?Display@NiAVObject@@UAEXPAVNiCamera@@@Z @game/LightObjectClass
+inline void NiAVObject::Display( NiCamera *camera ) {
+}
+
+/*
+================
+NiAVObject::TestCollision
+================
+*/
+// FUNCTION: STBC 0x4341F0 ?TestCollision@NiAVObject@@UAE_NMAAVRecord@NiCollisionGroup@@0@Z @game/LightObjectClass
+inline bool NiAVObject::TestCollision( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
+	return false;
+}
+
+/*
+================
+NiAVObject::FindCollisions
+================
+*/
+// FUNCTION: STBC 0x434200 ?FindCollisions@NiAVObject@@UAEHMAAVRecord@NiCollisionGroup@@0@Z @game/LightObjectClass
+inline int NiAVObject::FindCollisions( float deltaTime, NiCollisionGroup::Record &record0, NiCollisionGroup::Record &record1 ) {
+	return 0;
+}
+
+/*
+================
+NiAVObject::CreateOBB
+================
+*/
+// FUNCTION: STBC 0x434210 ?CreateOBB@NiAVObject@@UAEXH@Z @game/LightObjectClass
+inline void NiAVObject::CreateOBB( int ) {
+}
+
+/*
+================
+NiAVObject::DestroyOBB
+================
+*/
+// FUNCTION: STBC 0x434220 ?DestroyOBB@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::DestroyOBB() {
+}
+
+/*
+================
+NiAVObject::FindIntersections
+================
+*/
+// FUNCTION: STBC 0x434230 ?FindIntersections@NiAVObject@@UAE_NABVNiPoint3@@0AAVNiPick@@@Z @game/LightObjectClass
+inline bool NiAVObject::FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick ) {
+	return false;
+}
+
+/*
+================
+NiAVObject::CreateWorldVertices
+================
+*/
+// FUNCTION: STBC 0x434240 ?CreateWorldVertices@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::CreateWorldVertices() {
+}
+
+/*
+================
+NiAVObject::UpdateWorldVertices
+================
+*/
+// FUNCTION: STBC 0x434250 ?UpdateWorldVertices@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::UpdateWorldVertices() {
+}
+
+/*
+================
+NiAVObject::DestroyWorldVertices
+================
+*/
+// FUNCTION: STBC 0x434260 ?DestroyWorldVertices@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::DestroyWorldVertices() {
+}
+
+/*
+================
+NiAVObject::CreateWorldNormals
+================
+*/
+// FUNCTION: STBC 0x434270 ?CreateWorldNormals@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::CreateWorldNormals() {
+}
+
+/*
+================
+NiAVObject::UpdateWorldNormals
+================
+*/
+// FUNCTION: STBC 0x434280 ?UpdateWorldNormals@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::UpdateWorldNormals() {
+}
+
+/*
+================
+NiAVObject::DestroyWorldNormals
+================
+*/
+// FUNCTION: STBC 0x434290 ?DestroyWorldNormals@NiAVObject@@UAEXXZ @game/LightObjectClass
+inline void NiAVObject::DestroyWorldNormals() {
+}
 
 /*
 ================
@@ -369,6 +610,15 @@ NiAVObject::SetRotate
 */
 inline void NiAVObject::SetRotate( const NiMatrix3 &rotate ) {
 	localRotate = rotate;
+}
+
+/*
+================
+NiAVObject::SetRotate
+================
+*/
+inline void NiAVObject::SetRotate( float angle, float x, float y, float z ) {
+	localRotate.MakeRotation( angle, x, y, z );
 }
 
 /*
@@ -473,19 +723,6 @@ inline NiPropertyList &NiAVObject::GetPropertyList() {
 
 /*
 ================
-NiAVObject::SetAppCulled
-
-The inline setter the linker took from a game unit (0x434180). Through
-SetBit, as its debug copy is (AnimOnly.exe 0x417450: SetBit( appCulled, 0 )).
-================
-*/
-// FUNCTION: STBC 0x00434180 ?SetAppCulled@NiAVObject@@UAEX_N@Z @game/TGAnimNode
-inline void NiAVObject::SetAppCulled( bool appCulled ) {
-	SetBit( appCulled, APP_CULLED_POS );
-}
-
-/*
-================
 NiAVObject::SetPropagationMode
 ================
 */
@@ -500,7 +737,7 @@ NiAVObject::AttachProperty
 The out-of-line copy (0x46C250) comes from a game unit.
 ================
 */
-// FUNCTION: STBC 0x46C250
+// FUNCTION: STBC 0x46C250 @game/OBBRoot
 inline void NiAVObject::AttachProperty( NiProperty *property ) {
 	properties.AddHead( property );
 }

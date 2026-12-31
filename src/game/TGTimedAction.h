@@ -37,10 +37,16 @@ public:
 	// TGObject
 	// FUNCTION: STBC 0x004dd180 ?GetObjType@TGTimedAction@@UAEHXZ @game/BridgeEffectAction
 	virtual int		GetObjType( void ) { return CT_TG_TIMED_ACTION; }
-	virtual bool	IsTypeOf( int type );
+	// FUNCTION: STBC 0x004dd190 ?IsTypeOf@TGTimedAction@@UAE_NH@Z @game/BridgeEffectAction
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_TG_TIMED_ACTION ) {
+			return true;
+		}
+		return TGAction::IsTypeOf( type );
+	}
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	// FUNCTION: STBC 0x004dd1c0 ?GetClassName@TGTimedAction@@UAEPADXZ @game/BridgeEffectAction
+	// FUNCTION: STBC 0x004dd1c0 ?GetClassNameA@TGTimedAction@@UAEPADXZ @game/BridgeEffectAction
 	virtual char *	GetClassName( void ) { return "TGTimedAction"; }
 	// FUNCTION: STBC 0x004dd1d0 ?GetSwigTypeName@TGTimedAction@@UAEPADXZ @game/BridgeEffectAction
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGTimedAction"; }
@@ -60,18 +66,5 @@ protected:
 	float			duration;				// 0x20 seconds; negative completes at once
 	long			timerID;				// 0x24 the completion timer, 0 for none
 };
-
-/*
-================
-TGTimedAction::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x004dd190 ?IsTypeOf@TGTimedAction@@UAE_NH@Z @game/BridgeEffectAction
-inline bool TGTimedAction::IsTypeOf( int type ) {
-	if ( type == CT_TG_TIMED_ACTION ) {
-		return true;
-	}
-	return TGAction::IsTypeOf( type );
-}
 
 #endif /* !__TGTIMEDACTION_H__ */

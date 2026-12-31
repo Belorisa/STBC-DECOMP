@@ -15,12 +15,6 @@
 
 #include <winsock.h>
 
-// <winsock.h> brings in <windows.h>, whose ANSI/wide macros would rename
-// the game's own methods of the same names.
-#undef GetClassName
-#undef GetObject
-#undef PlaySound
-
 #include "TGNetwork.h"
 #include "TGSocket.h"
 

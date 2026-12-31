@@ -105,7 +105,7 @@ public:
 extern GraphicsMenuInfo *	graphicsMenuInfo;
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x00552bb0 ??_GGraphicsMenu@@UAEPAXI@Z
+// FUNCTION: STBC 0x00552bb0 ??_GGraphicsMenu@@UAEPAXI@Z @game/GraphicsMenu
 class GraphicsMenu : public TGPane {
 public:
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
@@ -115,22 +115,28 @@ public:
 	virtual			~GraphicsMenu( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x00552af0 ?GetObjType@GraphicsMenu@@UAEHXZ
+	// FUNCTION: STBC 0x00552af0 ?GetObjType@GraphicsMenu@@UAEHXZ @game/GraphicsMenu
 	virtual int		GetObjType( void ) { return CT_GRAPHICS_MENU_MANAGER; }
-	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00552b60 ?GetClassName@GraphicsMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00552b00 ?IsTypeOf@GraphicsMenu@@UAE_NH@Z @game/GraphicsMenu
+	virtual bool	IsTypeOf( int type ) {
+		if ( type == CT_GRAPHICS_MENU_MANAGER ) {
+			return true;
+		}
+		return TGPane::IsTypeOf( type );
+	}
+	// FUNCTION: STBC 0x00552b60 ?GetClassNameA@GraphicsMenu@@UAEPADXZ @game/GraphicsMenu
 	virtual char *	GetClassName( void ) { return "GraphicsMenu"; }
-	// FUNCTION: STBC 0x00552b70 ?GetSwigTypeName@GraphicsMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00552b70 ?GetSwigTypeName@GraphicsMenu@@UAEPADXZ @game/GraphicsMenu
 	virtual char *	GetSwigTypeName( void ) { return "_p_GraphicsMenu"; }
-	// FUNCTION: STBC 0x00552b80 ?GetPythonClassName@GraphicsMenu@@UAEPADXZ
+	// FUNCTION: STBC 0x00552b80 ?GetPythonClassName@GraphicsMenu@@UAEPADXZ @game/GraphicsMenu
 	virtual char *	GetPythonClassName( void ) { return "GraphicsMenuPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x00552b90 ?GetClassHandlers@GraphicsMenu@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x00552b90 ?GetClassHandlers@GraphicsMenu@@UAEPAVTGEventHandlerTable@@XZ @game/GraphicsMenu
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// A loaded menu is the open one again.
-	// FUNCTION: STBC 0x00552ba0 ?PostFixUp@GraphicsMenu@@UAEXXZ
+	// FUNCTION: STBC 0x00552ba0 ?PostFixUp@GraphicsMenu@@UAEXXZ @game/GraphicsMenu
 	virtual void	PostFixUp( void ) {
 						graphicsMenuInfo->graphicsMenu = this;
 						TGPane::PostFixUp();
@@ -188,18 +194,5 @@ protected:
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
-
-/*
-================
-GraphicsMenu::IsTypeOf
-================
-*/
-// FUNCTION: STBC 0x00552b00
-inline bool GraphicsMenu::IsTypeOf( int type ) {
-	if ( type == CT_GRAPHICS_MENU_MANAGER ) {
-		return true;
-	}
-	return TGPane::IsTypeOf( type );
-}
 
 #endif /* !__GRAPHICSMENU_H__ */

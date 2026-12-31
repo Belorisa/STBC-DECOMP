@@ -30,7 +30,7 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x7EBB20 ??_GNiClusterAccumulator@@UAEPAXI@Z
+// FUNCTION: STBC 0x7EBB20 ??_GNiClusterAccumulator@@UAEPAXI@Z @netimmerse/NiClusterAccumulator
 class NiClusterAccumulator : public NiAccumulator {
 public:
 	/*
@@ -41,15 +41,16 @@ public:
 	of its own (0x899118). The class name is DamageTool.exe's.
 	================
 	*/
-	// FUNCTION: STBC 0x7EB920 ??_GLinkRecord@NiClusterAccumulator@@UAEPAXI@Z
-	// FUNCTION: STBC 0x7EB940 ??1LinkRecord@NiClusterAccumulator@@UAE@XZ
+	// FUNCTION: STBC 0x7EB920 ??_GLinkRecord@NiClusterAccumulator@@UAEPAXI@Z @netimmerse/NiClusterAccumulator
+	// FUNCTION: STBC 0x7EB940 ??1LinkRecord@NiClusterAccumulator@@UAE@XZ @netimmerse/NiClusterAccumulator
 	class LinkRecord : public NiObject::LinkRecord {
 	};
 
-	// FUNCTION: STBC 0x7EBB10 ?GetRTTI@NiClusterAccumulator@@UBEPBVNiRTTI@@XZ
+	// FUNCTION: STBC 0x7EBB10 ?GetRTTI@NiClusterAccumulator@@UBEPBVNiRTTI@@XZ @netimmerse/NiClusterAccumulator
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	// cloning
+	// cloning, without NiDeclareClone: its copy constructor would need a
+	// default constructor of NiClusterSorter, which no build shows
 	virtual NiObject *		CreateClone();
 
 	// streaming

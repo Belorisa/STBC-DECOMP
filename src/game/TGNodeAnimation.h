@@ -43,7 +43,7 @@ public:
 
 	// The order of the entry's array: by the node's name.
 	int				Compare( TGNodeAnimation *other ) { return strcmp( other->name, name ); }
-	int				CompareKey( const char *key ) { return strcmp( key, name ); }
+	int				Compare( const char *key ) { return strcmp( key, name ); }
 
 	// Replaces the name with a copy of name_ (NULL leaves none).
 	void			SetName( const char *name_ );

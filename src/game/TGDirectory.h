@@ -33,7 +33,7 @@ A file of a listing (invented name). 0x0C bytes, with a vtable of its
 own (0x896B8C: the scalar deleting destructor 0x71F850).
 ================
 */
-// FUNCTION: STBC 0x0071f850 ??_GTGDirectoryFile@@UAEPAXI@Z
+// FUNCTION: STBC 0x0071f850 ??_GTGDirectoryFile@@UAEPAXI@Z @game/TGDirectory
 class TGDirectoryFile {
 public:
 					TGDirectoryFile( void ) { name = NULL; next = NULL; }

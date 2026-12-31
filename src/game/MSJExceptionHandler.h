@@ -66,10 +66,10 @@ typedef BOOL ( __stdcall *SymGetSearchPathProc )( HANDLE, LPSTR, DWORD );
 typedef BOOL ( __stdcall *SymSetSearchPathProc )( HANDLE, LPSTR );
 typedef BOOL ( __stdcall *SymRegisterCallbackProc )( HANDLE, PSYMBOL_REGISTERED_CALLBACK, PVOID );
 
-// FUNCTION: STBC 0x007177b0 ??_GTGSymbolEngine@@UAEPAXI@Z
+// FUNCTION: STBC 0x007177b0 ??_GTGSymbolEngine@@UAEPAXI@Z @game/MSJExceptionHandler
 class TGSymbolEngine {
 public:
-	// FUNCTION: STBC 0x007177a0 ??1TGSymbolEngine@@UAE@XZ
+	// FUNCTION: STBC 0x007177a0 ??1TGSymbolEngine@@UAE@XZ @game/MSJExceptionHandler
 	virtual					~TGSymbolEngine( void ) {}
 
 	BOOL					LoadFunctions( void );
